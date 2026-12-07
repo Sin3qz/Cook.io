@@ -1,0 +1,105 @@
+// Mein Vorrat – Planer-Prüfung: node check.js [pfad/zu/index.html]
+// Spielt Datums- und Takt-Szenarien durch und prüft die Regeln. Endet mit "CHECK OK" oder Exit-Code 1.
+const {chromium}=require('playwright');const path=require('path');
+const FILE='file://'+path.resolve(process.argv[2]||path.join(__dirname,'index.html'));
+const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
+(async()=>{const b=await chromium.launch();let bad=0;const fail=m=>{bad++;console.log('  ✗ '+m)};
+ const base=new Date();base.setHours(10,0,0,0);
+ const cases=[];for(const off of [0,1,3,6,10])for(const takt of [0,1,2,3])cases.push({off,takt});
+ for(const c of cases){
+  const ctx=await b.newContext({viewport:{width:390,height:800}});const p=await ctx.newPage();const errs=[];
+  p.on('pageerror',e=>errs.push(e.message));
+  const now=new Date(base.getTime()+c.off*DAY);await p.clock.setFixedTime(now);
+  await p.addInitScript(t=>localStorage.setItem('vorrat-takt',String(t)),c.takt);
+  await p.goto(FILE);
+  const plan=await p.evaluate(()=>window.__PLAN);const db=await p.evaluate(()=>JSON.parse(document.getElementById('db').textContent));
+  const width=await p.evaluate(()=>document.documentElement.scrollWidth);
+  const dupes=await p.evaluate(()=>{const n=[...document.querySelectorAll('.shop label .w>span')].map(s=>s.textContent);return n.filter((x,i)=>n.indexOf(x)!==i)});
+  const label=`+${c.off} Tage, Takt ${c.takt||'Portionen'}`;
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(errs.length)fail(`${label}: Skriptfehler ${errs.join(' | ')}`);
+  const waste=await p.evaluate(()=>window.__WASTE||[]);if(waste.length)console.log(`  ~ ${label}: verdirbt ohne Plan: ${waste.join(', ')}`);
+  if(width>392)fail(`${label}: Seite zu breit (${width}px)`);
+  if(dupes.length)fail(`${label}: doppelt auf der Einkaufsliste: ${dupes.join(', ')}`);
+  if(!plan||plan.length<Math.min(5,db.meta.horizon))fail(`${label}: nur ${plan&&plan.length} Gerichte geplant`);
+  const ids=new Set();let prev=null;
+  const fishDays=db.done.filter(d=>(d.h||[]).some(h=>h==='fisch'||h==='omega3')).map(d=>pd(d.date));
+  plan.forEach((g,i)=>{const dd=pd(g.date);
+   if(dd<today)fail(`${label}: ${g.id} liegt in der Vergangenheit`);
+   if(ids.has(g.id))fail(`${label}: ${g.id} doppelt`);ids.add(g.id);
+   if(prev){const gap=Math.round((dd-pd(prev.date))/DAY),want=c.takt||prev.days;if(gap!==want)fail(`${label}: Abstand ${gap} statt ${want} vor ${g.id}`);
+    if(prev.protein===g.protein)fail(`${label}: gleiche Eiweißquelle hintereinander (${g.protein})`);
+    if(prev.carb===g.carb)fail(`${label}: gleiche Beilage hintereinander (${g.carb})`);
+    if(prev.base===g.base)console.log(`  ~ ${label}: gleiche Soße hintereinander (${g.base}) ${prev.id}/${g.id}`)}
+   const done=db.done.find(d=>d.id===g.id&&(dd-pd(d.date))/DAY<14);if(done)fail(`${label}: ${g.id} wurde vor <14 Tagen gekocht`);
+   if(g.fish){for(const f of fishDays)if(Math.abs(dd-f)/DAY<db.meta.fishEveryDays)fail(`${label}: Fisch ${g.id} zu nah an Fisch vom ${f.toISOString().slice(0,10)}`);fishDays.push(dd)}
+   const we=dd.getDay()===0||dd.getDay()===6;if(g.type==='weekend'&&!we)console.log(`  ~ ${label}: Wochenend-Rezept ${g.id} auf Werktag`);
+   const heavyWin=plan.slice(Math.max(0,i-3),i+1).filter(x=>x.heavy).length;if(g.heavy&&heavyWin>1)console.log(`  ~ ${label}: zwei deftige Gerichte in vier (${g.id})`);
+   if(g.fam&&plan.slice(Math.max(0,i-3),i).some(x=>x.fam===g.fam))console.log(`  ~ ${label}: Familie „${g.fam}“ zweimal in vier Gerichten (${g.id})`);
+   prev=g});
+  if(c.takt===0&&c.off<=1){console.log(`\n${label}:`);plan.forEach((g,i)=>console.log(`  ${i+1}. ${g.date} ${g.id.padEnd(22)} ${g.days}T ${g.type==='weekend'?'WE':'  '} ${String(Math.round(g.score)).padStart(4)}  fehlt: ${g.need.join(', ')||'–'}`))}
+  await ctx.close()}
+ // Knöpfe mit simuliertem Speicher
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(()=>{const store={},subs=[];const snap=()=>({docs:Object.entries(store).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+   const fire=()=>setTimeout(()=>subs.forEach(f=>f(snap())),5);
+   const db={collection:()=>({doc:id=>({set:async d=>{store[id]=d;fire()}}),onSnapshot:f=>{subs.push(f);fire();return()=>{}}}),doc:path=>({delete:async()=>{delete store[path.split('/')[1]];fire()}})};
+   window.claude={use:async n=>n==='db'?db:null}});
+  await p.goto(FILE);await p.waitForTimeout(150);
+  const first=await p.evaluate(()=>window.__PLAN[0].id);const btn=p.locator(`button[data-k="cooked:${first}:0"]`).first();
+  await btn.click();await btn.click();await p.waitForTimeout(150);
+  const after=await p.evaluate(()=>window.__PLAN.map(g=>g.id));
+  if(after.includes(first))fail(`Knopf: ${first} nach „gekocht“ noch im Plan`);
+  const undo=p.locator('.undo').first();await undo.click();await p.waitForTimeout(400);
+  // Anderes Gericht (skip) und Als Nächstes (pin)
+  const p0=await p.evaluate(()=>window.__PLAN[0].id);const sb=p.locator(`button[data-k="skip:${p0}:0"]`).first();await sb.click();await sb.click();await p.waitForTimeout(150);
+  const afterSkip=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(afterSkip.includes(p0))fail(`Skip: ${p0} noch im Plan`);
+  const want=await p.evaluate(()=>{const ids=window.__PLAN.map(g=>g.id);return [...document.querySelectorAll('button[data-k^="pin:"]')].map(b=>b.dataset.k.split(':')[1]).find(id=>!ids.includes(id))});
+  if(want){await p.locator('#lib details').filter({has:p.locator(`button[data-k="pin:${want}:0"]`)}).locator('summary').click();
+   const pb=p.locator(`button[data-k="pin:${want}:0"]`);await pb.click();await pb.click();await p.waitForTimeout(150);
+   const first2=await p.evaluate(()=>window.__PLAN[0].id);if(first2!==want)fail(`Pin: ${want} nicht als Nächstes (sondern ${first2})`)}else fail('Pin: kein Knopf gefunden');
+  await p.fill('#libq','linsen');const lc=await p.locator('#lib details').count();if(!lc)fail('Suche „linsen“ findet nichts');
+  const back=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(!back.includes(first))fail('Knopf: Rückgängig hat nicht gewirkt');
+  if(errs.length)fail('Knopf-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Ohne Claude (kein Abo): alles muss auf dem Gerät funktionieren und gespeichert bleiben
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(FILE);await p.waitForTimeout(100);
+  if(!(await p.locator('.ck').count()))fail('Ohne Claude: keine Knöpfe');
+  const first=await p.evaluate(()=>window.__PLAN[0].id);const bt=p.locator(`button[data-k="cooked:${first}:0"]`).first();await bt.click();await bt.click();
+  await p.reload();await p.waitForTimeout(100);
+  if((await p.evaluate(()=>window.__PLAN.map(g=>g.id))).includes(first))fail('Ohne Claude: „gekocht“ nach Neuladen verloren');
+  // Formular
+  await p.fill('#f_n','Paprika');await p.dispatchEvent('#f_n','change');
+  const o=await p.inputValue('#f_o'),d=await p.inputValue('#f_d');if(o!=='Obst & Gemüse'||d!=='7')fail(`Formular-Vorschlag falsch: ${o} / ${d}`);
+  await p.click('#addform button[type=submit]');await p.waitForTimeout(80);
+  if(!(await p.evaluate(()=>window.__STOCK.some(s=>s.startsWith('add-')))))fail('Formular: Artikel nicht im Bestand');
+  // Schnelleingabe
+  await p.fill('#bulk','Kokosmilch\nPassierte Tomaten 2\nFantasiezeug');await p.click('#bulkbtn');await p.waitForTimeout(80);
+  const st=await p.evaluate(()=>window.__STOCK);if(!st.some(s=>/^add-add-passata.*:2$/.test(s)))fail('Schnelleingabe: 2× passierte Tomaten fehlen: '+st.filter(s=>s.startsWith('add-')).join(' '));
+  // Einkaufsliste abhaken -> Bestand
+  const cb=p.locator('#shopreq input[type=checkbox]').first();const nm=await p.locator('#shopreq label .w>span').first().textContent();await cb.check();await p.click('#bought');await p.waitForTimeout(80);
+  if((await p.$$eval('#shopreq label .w>span',a=>a.map(x=>x.textContent))).includes(nm))fail(`Abhaken: „${nm}“ steht noch auf der Liste`);
+  // Sicherung & Wiederherstellen auf frischem Gerät
+  await p.click('#bk_copy');await p.waitForTimeout(80);let backup=await p.inputValue('#bk_in');
+  if(!backup)backup=await p.evaluate(()=>JSON.stringify({vorrat:1,events:JSON.parse(localStorage.getItem('vorrat-events'))}));
+  const n0=JSON.parse(backup).events.length;
+  const ctx2=await b.newContext();const p2=await ctx2.newPage();await p2.goto(FILE);await p2.fill('#bk_in',backup);await p2.click('#bk_load');await p2.waitForTimeout(80);
+  const n1=await p2.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')||'[]').length);if(n1!==n0)fail(`Wiederherstellen: ${n1} statt ${n0} Einträge`);
+  if(errs.length)fail('Ohne-Claude-Test Skriptfehler: '+errs.join(' | '));await ctx.close();await ctx2.close()}
+ // Offline eingetragen, später gemeinsamer Speicher verfügbar -> wird nachgereicht
+ {const ctx=await b.newContext();const p=await ctx.newPage();
+  await p.addInitScript(()=>{localStorage.setItem('vorrat-events',JSON.stringify([{id:'gone-bananen-1',type:'gone',ref:'bananen',date:'2026-12-07',at:1}]));
+   const store={},subs=[];window.__store=store;const snap=()=>({docs:Object.entries(store).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+   const fire=()=>setTimeout(()=>subs.forEach(f=>f(snap())),5);
+   window.claude={use:async n=>n==='db'?{collection:()=>({doc:id=>({set:async d=>{store[id]=d;fire()}}),onSnapshot:f=>{subs.push(f);fire();return()=>{}}}),doc:()=>({delete:async()=>{}})}:null}});
+  await p.goto(FILE);await p.waitForTimeout(200);
+  if(!(await p.evaluate(()=>'gone-bananen-1' in window.__store)))fail('Offline-Eintrag wurde nicht nachgereicht');await ctx.close()}
+ // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
+  const before=await p.evaluate(()=>[document.getElementById('stand').textContent,document.getElementById('fresh').innerText]);
+  await p.clock.runFor(5*60*1000);
+  const after=await p.evaluate(()=>[document.getElementById('stand').textContent,document.getElementById('fresh').innerText]);
+  if(before[1]===after[1])fail('Mitternacht: Frische-Leiste hat sich nicht aktualisiert');
+  if(errs.length)fail('Mitternacht-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ await b.close();console.log(bad?`\nCHECK FEHLGESCHLAGEN (${bad})`:'\nCHECK OK');process.exit(bad?1:0)})();
