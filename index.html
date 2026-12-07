@@ -86,7 +86,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .tag.opt{border-style:dashed;color:var(--mute)}
 .dish ol{margin:0;padding-left:1.2em;font-size:15px}.dish li{margin-bottom:4px}
 .first{outline:2px solid var(--red)}
-.dish{grid-template-columns:5em minmax(0,1fr)!important}
+@media(min-width:861px){.dish{grid-template-columns:5em minmax(0,1fr)}}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 .more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--green);list-style:none}
 :root[data-theme=dark] .more>summary{color:#8fc7a3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .more>summary{color:#8fc7a3}}
@@ -140,9 +140,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .sst{margin:0;padding-left:1.2em;font-size:15px}.sst li{margin-bottom:4px}
 .snk .st{font-size:13px;font-weight:600;margin-top:8px}.snk .st.ok{color:var(--ok)}.snk .st.buy{color:var(--amber)}
 @media(max-width:860px){.top .wrap,.shop{grid-template-columns:minmax(0,1fr)}.dish{grid-template-columns:minmax(0,1fr)}.day strong{display:inline;font-size:24px;margin-right:8px}}
+@media(max-width:860px){.dish{gap:6px;padding:16px}.bal{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bal div{padding:8px 10px;font-size:12px;line-height:1.3}.bal b{font-size:20px}
+ .dish .acts .btn{min-height:40px;padding:0 12px;font-size:14px}}
 @media(max-width:420px){.row{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 5em;font-size:14px}}
 .libbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:6px}
-.libbar input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
+.libbar input[type=search],.libbar input#qn{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
 .libbar input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--green)}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
@@ -215,6 +217,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <section class="band" ><div class="wrap">
   <h2>Einkaufsliste</h2>
   <p class="sub" id="shopsub"></p>
+  <div class="acts" style="margin:0 0 16px"><label class="btn filebtn" for="scanfile">📷 Bon scannen</label><button type="button" class="btn sec" id="goentry">✍️ Einkauf eintragen</button></div>
   <div class="shop">
     <div class="box"><h3>Von dir hinzugefügt <span class="cnt" id="mancnt"></span></h3><div id="shopman"></div><h3 style="margin-top:22px">Brauchst du für den Plan</h3><div id="shopreq"></div><h3 style="margin-top:22px">Später frisch kaufen</h3><div id="shoplater"></div></div>
     <div class="box"><h3>Optional – macht's besser</h3><div id="shopopt"></div><h3 style="margin-top:22px">Gesunder Grundvorrat</h3><p class="note" style="margin:0 0 6px">Hält lange, macht Frühstück und Snacks gesünder.</p><div id="shopstap"></div></div>
@@ -222,7 +225,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   <div class="actions"><button class="btn" id="bought" type="button">✓ Abgehakte als gekauft eintragen</button><button class="btn sec" id="copy" type="button">Liste kopieren</button><button class="btn sec" id="reset" type="button">Häkchen zurücksetzen</button><span id="copied" class="sub" style="margin:auto 0" role="status"></span></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Eingekauft? Hier eintragen</h2>
+  <h2 id="eintragen">Eingekauft? Hier eintragen</h2>
   <p class="sub">Ort, Haltbarkeit und Rezept-Zuordnung werden automatisch vorgeschlagen – der Plan rechnet danach sofort neu. Vertippt? Im Bestand auf „leer“ oder unten bei „Deine Klicks“ rückgängig.</p>
   <div class="addgrid">
   <form class="box" id="addform" autocomplete="off">
@@ -255,6 +258,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <section class="band" ><div class="wrap">
   <h2>Bestand</h2>
   <p class="sub" id="stocksub"></p>
+  <form class="libbar" id="qform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="qn">Zum Bestand hinzufügen</label><input id="qn" list="catalog" maxlength="80" placeholder="z. B. Paprika 2" style="min-width:0" autocomplete="off"><button class="btn" type="submit">Hinzufügen</button></form>
+  <p class="note" id="qmsg" role="status" style="margin-top:4px">Verbraucht? Neben dem Artikel <b>−1</b> (eins weniger) oder <b>leer</b> (2× tippen). Vertippt? Unter <a href="#mehr" style="color:var(--green);font-weight:600">Mehr</a> rückgängig machen.</p>
   <div class="libbar"><label class="sr" for="stockq">Im Bestand suchen</label><input type="search" id="stockq" placeholder="🔍 Im Bestand suchen …" autocomplete="off"></div>
   <div class="grid" id="stock"></div>
   <p class="note"><em class="for">Nr. 2</em> = im Plan für Gericht Nr. 2 · <em class="mhd">MHD</em> = Mindesthaltbarkeit, Puffer eingerechnet · <em class="off">offen</em> = angebrochen · Alles mit Datum verschwindet 3 Tage nach Ablauf von selbst; Basics (Gewürze, Öl, Reis …) bleiben. Haltbarkeiten ohne MHD sind Schätzungen ab Kaufdatum.</p>
@@ -293,7 +298,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <h3>So hältst du alles aktuell</h3>
     <ul>
       <li><span>„✓ Heute gekocht“ am Gericht</span><span>Zutaten raus, Plan neu</span></li>
-      <li><span>„leer“ im Bestand</span><span>sofort raus</span></li>
+      <li><span>„leer“ / „−1“ im Bestand</span><span>sofort raus / eins weniger</span></li>
+      <li><span>Bestand: „Hinzufügen“ (z. B. „Paprika 2“)</span><span>schnell rein</span></li>
+      <li><span>Einkauf: „📷 Bon scannen“</span><span>Liste prüfen, eintragen</span></li>
       <li><span>Eingekauft: Formular oder „Ganzer Einkauf“</span><span>Bestand rein, Plan neu</span></li>
       <li><span>Einkaufsliste abhaken → „als gekauft eintragen“</span><span>in einem Rutsch</span></li>
       <li><span>„Ich koche gerade …“ oben</span><span>Kochtage neu</span></li>
@@ -8039,7 +8046,7 @@ document.getElementById('plan').innerHTML=DONE.slice(-2).map(g=>`<article class=
  <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))+' <span class="onl">– steht schon auf deiner Einkaufsliste</span>'}</div>
  <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${urg.length?'<b>Verbraucht, was bald abläuft:</b> '+esc(urg.join(', '))+'. ':''}${esc(r.note||'')}</p>
  ${seasonOf(r,p.date).length?`<p class="seas">🌱 Saison: ${esc(seasonOf(r,p.date).join(', '))}</p>`:''}
- <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button><button type="button" class="btn sec ck" data-k="cooked:${esc(r.id)}:1">Gestern gekocht</button><button type="button" class="btn sec ck" data-k="skip:${esc(r.id)}:0" title="2 Wochen pausieren, Planer wählt Ersatz">↷ Anderes Gericht</button>${optTodo.length?`<button type="button" class="btn sec shopb" data-shop="o:${esc(r.id)}">🛒 Optionales auf die Liste (${optTodo.length})</button>`:''}</div>
+ <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${k===0?`<button type="button" class="btn sec ck" data-k="cooked:${esc(r.id)}:1">Gestern gekocht</button>`:''}<button type="button" class="btn sec ck" data-k="skip:${esc(r.id)}:0" title="2 Wochen pausieren, Planer wählt Ersatz">↷ Anderes Gericht</button>${optTodo.length?`<button type="button" class="btn sec shopb" data-shop="o:${esc(r.id)}">🛒 Optionales auf die Liste (${optTodo.length})</button>`:''}</div>
  <details class="more" data-open="p:${esc(r.id)}"${OPEN.has('p:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary><div class="mgrid">
  <div><p class="nut"><span>Eiweiß:</span> ${esc(r.protein)} · <span>Beilage:</span> ${esc(r.carb)} · <span>Soße:</span> ${esc(r.base)} · <span>Gemüse:</span> ${esc((r.veg||[]).join(', '))}</p>
  <div class="tags">${p.rows.map(chip).join('')}${p.opt.map(w=>`<span class="tag opt">+ ${esc(w.i.n||w.i.k)}${w.i.a?' · '+esc(w.i.a):''} (optional)</span>`).join('')}</div></div>
@@ -8259,7 +8266,7 @@ let TESS=null;
 const loadTess=()=>TESS||(TESS=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{TESS=null;no(new Error('Laden fehlgeschlagen'))};document.head.appendChild(s)}));
 document.getElementById('scanfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById('scanmsg'),bar=document.getElementById('scanbar'),pr=document.getElementById('scanprog');
  const step=(t,p)=>{m.textContent=t;bar.hidden=false;pr.style.width=Math.round(p*100)+'%'};
- try{step('Bild wird aufbereitet …',.05);const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('Bild nicht lesbar'));im.src=URL.createObjectURL(f)}));   // ältere iPhonesconst cv=prepImage(bmp);
+ try{document.getElementById('scanbox').scrollIntoView({behavior:'smooth',block:'center'});step('Bild wird aufbereitet …',.05);const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('Bild nicht lesbar'));im.src=URL.createObjectURL(f)}));   // ältere iPhonesconst cv=prepImage(bmp);
   step('Texterkennung wird geladen (beim ersten Mal ca. 4 MB) …',.15);const T=await loadTess();
   const w=await T.createWorker('deu',1,{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu/4.0.0_best_int',workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
    logger:x=>{if(x.status==='recognizing text')step('Lese den Kassenzettel … '+Math.round(x.progress*100)+' %',.25+.7*x.progress)}});
@@ -8274,11 +8281,14 @@ document.getElementById('scanfile').addEventListener('change',async e=>{const f=
 function filterStock(){const q=(document.getElementById('stockq').value||'').trim().toLowerCase();
  document.querySelectorAll('#stock .box').forEach(bx=>{let n=0;bx.querySelectorAll('li').forEach(li=>{const hit=!q||li.firstElementChild.textContent.toLowerCase().includes(q);li.hidden=!hit;if(hit)n++});bx.hidden=!!q&&!n})}
 document.getElementById('stockq').addEventListener('input',filterStock);
+document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('qn'),v=inp.value.trim();if(!v)return;const g=addByName(v.replace(/\(\?\)/g,''),iso(today));const m=document.getElementById('qmsg');
+ if(g)m.textContent=g.unknown?`✓ ${g.n} eingetragen – neu für mich, ohne Ablaufdatum. Genauer geht's unter Einkauf → Formular.`:`✓ ${v} eingetragen (${g.o}${g.d!=null?', hält ca. '+g.d+' Tage':''}).`;inp.value='';inp.focus()});
 let LIBQ='',LIBNOW=false,LIBWE=false;
 // Seiten (Plan, Einkauf, Bestand, Rezepte, Mehr) über #name
 const VIEWS=['plan','einkauf','bestand','rezepte','mehr'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';VIEWS.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
  document.querySelectorAll('.tab').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+document.getElementById('goentry').addEventListener('click',()=>document.getElementById('eintragen').scrollIntoView({behavior:'smooth'}));
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});route();
 // auf-/zugeklappte Karten merken, damit sie beim Neuzeichnen so bleiben
 const OPEN=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.open){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);

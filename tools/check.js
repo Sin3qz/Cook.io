@@ -113,6 +113,10 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await go(p,'bestand');const ub=p.locator('.use1').first();
   if(!(await ub.count()))fail('−1-Taste fehlt bei Vorräten mit Stückzahl');else{const id=await ub.getAttribute('data-use');const c0=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||'').split(':')[1],id);
    await ub.click();await p.waitForTimeout(80);const c1=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||id+':0').split(':')[1],id);if(+c1!==+c0-1)fail(`−1: ${id} ${c0} -> ${c1}`)}
+  {const n0=await p.evaluate(()=>window.__STOCK.length);await p.fill('#qn','Paprika 2');await p.press('#qn','Enter');await p.waitForTimeout(120);
+   const n1=await p.evaluate(()=>window.__STOCK.length);if(n1!==n0+2)fail(`Schnell hinzufügen: ${n0} -> ${n1}`);
+   const lb=p.locator('#stock button.ck[data-k^="gone:add-"]').first();await lb.click();await lb.click();await p.waitForTimeout(120);
+   const n2=await p.evaluate(()=>window.__STOCK.length);if(n2!==n1-1)fail(`leer im Bestand: ${n1} -> ${n2}`)}
   await p.fill('#stockq','passier');await p.waitForTimeout(50);const vis=await p.$$eval('#stock li',a=>a.filter(l=>!l.hidden).map(l=>l.firstElementChild.textContent));
   if(!vis.length||vis.some(t=>!/passier/i.test(t)))fail('Bestandssuche filtert falsch: '+vis.join(', '));await p.fill('#stockq','');
   const bon=await p.evaluate(()=>window.__parseReceipt('EDEKA Musterstr. 5\n12345 Stadt\nG&G SCHWAR. BOHNEN 0,99 A\nEROKKOLI 1,49 A\nPASS. TOMATEN 0,65 A\nHERZ VEG.LYON 0,95 € x 2 1,90 A\nXQZT RTW 1,00 A\nSUMME 5,00\nGURKE 1,00'));
