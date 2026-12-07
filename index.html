@@ -8334,6 +8334,7 @@ function icsText(plan,time){const [hh,mm]=(time||'18:00').split(':').map(Number)
   L.push('END:VEVENT')});
  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
 document.getElementById('icsbtn').addEventListener('click',async()=>{const m=document.getElementById('icsmsg');if(!CUR.plan.length){m.textContent='Gerade nichts geplant.';return}
+ if(window.claude){m.textContent='Kalender-Termine gehen in der App: sin3qz.github.io/Cook.io (Claude erlaubt hier keine Downloads).';return}
  const txt=icsText(CUR.plan,document.getElementById('icstime').value);const name='kochplan-'+iso(today)+'.ics';
  try{const f=new File([txt],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Kochplan'});m.textContent='✓ Geteilt – im Kalender „Hinzufügen“ wählen.';return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
