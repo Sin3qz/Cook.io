@@ -215,6 +215,13 @@ def apply_events(path):
             db["meta"].setdefault("skip", {})[e["ref"]] = (d(e["date"]) + dt.timedelta(days=14)).isoformat()
             db["meta"]["pin"] = [p for p in db["meta"].get("pin", []) if p != e["ref"]]
             db["log"].insert(0, {"d": e["date"], "t": f"2 Wochen pausiert: {recs[e['ref']]['t']}."})
+        elif e["type"] == "use":
+            x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
+            if x and x.get("c") is not None:
+                x["c"] -= 1
+                if x["c"] <= 0:
+                    db["stock"].remove(x)
+                db["log"].insert(0, {"d": e["date"], "t": f"1 × {x['n']} verbraucht."})
         elif e["type"] == "gone":
             x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
             if x:
