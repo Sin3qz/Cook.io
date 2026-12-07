@@ -110,6 +110,11 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const man2=await p.$$eval('#shopman label .w>span',a=>a.map(x=>x.textContent));if(man2.length!==man.length-1)fail('Abgehakter eigener Eintrag nicht übernommen');
   await p.locator('#shopman .mdel').first().click().catch(()=>{});await p.waitForTimeout(80);
   const man3=await p.$$eval('#shopman label .w>span',a=>a.length);if(man2.length&&man3!==man2.length-1)fail('× entfernt keinen Eintrag');
+  await go(p,'bestand');const ub=p.locator('.use1').first();
+  if(!(await ub.count()))fail('−1-Taste fehlt bei Vorräten mit Stückzahl');else{const id=await ub.getAttribute('data-use');const c0=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||'').split(':')[1],id);
+   await ub.click();await p.waitForTimeout(80);const c1=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||id+':0').split(':')[1],id);if(+c1!==+c0-1)fail(`−1: ${id} ${c0} -> ${c1}`)}
+  await p.fill('#stockq','passier');await p.waitForTimeout(50);const vis=await p.$$eval('#stock li',a=>a.filter(l=>!l.hidden).map(l=>l.firstElementChild.textContent));
+  if(!vis.length||vis.some(t=>!/passier/i.test(t)))fail('Bestandssuche filtert falsch: '+vis.join(', '));await p.fill('#stockq','');
   const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)fail('Navigation macht Seite zu breit');
   if(errs.length)fail('Seiten-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen

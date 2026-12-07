@@ -155,6 +155,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .fl textarea{min-height:0;resize:vertical}
 .fl input:focus-visible,.fl select:focus-visible,.fl textarea:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.filebtn{position:relative;display:inline-flex;align-items:center;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.filebtn:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.scanbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px}.scanbar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
 .other{margin-top:16px}.other select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -231,6 +234,13 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <button class="btn" type="submit">+ In den Bestand</button>
     <p class="note" id="addmsg" role="status"></p>
   </form>
+  <div class="box" id="scanbox">
+    <h3>📷 Kassenzettel scannen</h3>
+    <p class="note" style="margin-top:0">Foto vom Bon – möglichst gerade, gut beleuchtet, auf dunklem Untergrund. Die Erkennung läuft auf deinem Gerät; das Ergebnis landet zum Prüfen unten bei „Ganzer Einkauf“.</p>
+    <label class="btn filebtn">Foto aufnehmen oder wählen<input type="file" id="scanfile" accept="image/*" capture="environment"></label>
+    <div class="scanbar" id="scanbar" hidden><i id="scanprog"></i></div>
+    <p class="note" id="scanmsg" role="status"></p>
+  </div>
   <div class="box">
     <h3>Ganzer Einkauf auf einmal</h3>
     <label class="fl">Eine Zeile pro Artikel, Zahl dahinter = Anzahl<textarea id="bulk" rows="7" placeholder="Paprika 2&#10;Passierte Tomaten 3&#10;Feta&#10;Eier 10&#10;Feldsalat"></textarea></label>
@@ -245,6 +255,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <section class="band" ><div class="wrap">
   <h2>Bestand</h2>
   <p class="sub" id="stocksub"></p>
+  <div class="libbar"><label class="sr" for="stockq">Im Bestand suchen</label><input type="search" id="stockq" placeholder="🔍 Im Bestand suchen …" autocomplete="off"></div>
   <div class="grid" id="stock"></div>
   <p class="note"><em class="for">Nr. 2</em> = im Plan für Gericht Nr. 2 · <em class="mhd">MHD</em> = Mindesthaltbarkeit, Puffer eingerechnet · <em class="off">offen</em> = angebrochen · Alles mit Datum verschwindet 3 Tage nach Ablauf von selbst; Basics (Gewürze, Öl, Reis …) bleiben. Haltbarkeiten ohne MHD sind Schätzungen ab Kaufdatum.</p>
 <div class="grid" style="margin-top:16px">
@@ -7836,6 +7847,7 @@ function applyEvents(B,evs){
    D.done.push({id:r.id,t:r.t,date:e.date,used:used.join(', ')||'–',h:r.h,ev:e.id});
    if(e.date>D.meta.lastCooked)D.meta.lastCooked=e.date;D.meta.pin=(D.meta.pin||[]).filter(p=>p!==r.id)}
   else if(e.type==='gone'){const x=D.stock.find(s=>s.id===e.ref);if(x)D.stock=D.stock.filter(s=>s!==x)}
+  else if(e.type==='use'){const x=D.stock.find(s=>s.id===e.ref);if(x&&x.c!=null){x.c-=1;if(x.c<=0)D.stock=D.stock.filter(s=>s!==x)}}
   else if(e.type==='add'&&e.item){const it=e.item,x={id:'add-'+e.id,n:String(it.n).slice(0,80),o:ORTE_ALL.includes(it.o)?it.o:'Vorratsschrank',q:String(it.q||'1').slice(0,40)};
    if(it.k)x.k=String(it.k);if(+it.c>0)x.c=+it.c;if(it.basic)x.basic=true;
    if(it.mhd&&/^\d{4}-\d{2}-\d{2}$/.test(it.mhd)){x.b=it.mhd;x.d=0;x.mhd=true;x.p=3}else if(it.d!=null&&it.d!==''&&!isNaN(+it.d)){x.b=e.date;x.d=+it.d}
@@ -8098,7 +8110,7 @@ const life=x=>{const l=left(x),e=effLeft(x);if(l==null)return '';if(e<0)return `
  if(x.mhd)return ` · <span style="color:${col(e)}">${l<0?'MHD vorbei, prüfen':'MHD '+esc(fmt(expD(x)))}</span>`;
  return ` · <span style="color:${col(l)}">${l===0?'heute':'~'+l+' T.'}</span>`};
 document.getElementById('stock').innerHTML=ORT.map(o=>{const it=LIVE.filter(x=>x.o===o);return `<div class="box"><h3>${esc(o)} <span class="cnt">${it.length}</span></h3><ul>${it.map(x=>
- `<li><span>${esc(x.n)}${badges(x)}</span><span>${esc(x.c!=null&&x.c!==1?x.c+' × '+x.q:x.q)}${life(x)}${` <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button>`}</span></li>`).join('')}</ul></div>`}).join('');
+ `<li><span>${esc(x.n)}${badges(x)}</span><span>${esc(x.c!=null&&x.c!==1?x.c+' × '+x.q:x.q)}${life(x)}${x.c>1?` <button type="button" class="leer use1" data-use="${esc(x.id)}" aria-label="Ein Stück ${esc(x.n)} verbraucht">−1</button>`:''} <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button></span></li>`).join('')}</ul></div>`}).join('');
 
 // Gekocht, Ausgetragen, Verlauf, Klicks
 document.getElementById('done').innerHTML=DONE.length?[...DONE].reverse().slice(0,10).map(g=>`<li><span>✓ ${esc(g.t)}</span><span>${esc(fmt(pd(g.date)))}</span></li>`).join(''):'<li><span>Noch nichts.</span><span></span></li>';
@@ -8110,12 +8122,14 @@ const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)&&e.type!
 document.getElementById('clicks').hidden=!mine.length;
 document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und gespeichert – in deinem Claude-Konto (alle Geräte) und auf diesem Gerät.':'Schon eingerechnet und auf diesem Gerät gespeichert.';
 const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);return e&&e.item?e.item.n:null};
-document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
+document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
  return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
 const nShop=merge(REQ).length+MAN.length;document.getElementById('tb-einkauf').textContent=nShop||'';
 document.getElementById('tb-bestand').textContent=LIVE.filter(x=>!x.basic&&x.d!=null&&effLeft(x)<=2).length||'';
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const kind=b.dataset.shop,rid=kind.slice(2),rec=REC[rid];
  const items=(SHOPQ[kind]||[]).filter(x=>!onList(x.k,x.n));items.forEach(x=>addEvent({type:'shopadd',ref:x.k,date:iso(today),item:{...x,src:rec?rec.t:''}}))});
+document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
+filterStock();
 document.querySelectorAll('.mdel').forEach(b=>b.onclick=ev=>{ev.preventDefault();addEvent({type:'shopdel',ref:b.dataset.del,date:iso(today)})});
 document.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{try{localStorage.setItem('vorrat-takt',b.dataset.r)}catch(e){}render()});
 document.querySelectorAll('.ck').forEach(b=>b.onclick=()=>click(b));
@@ -8148,8 +8162,8 @@ document.getElementById('addform').addEventListener('submit',e=>{e.preventDefaul
  if(c&&g.count)item.c=c;if(fM.value)item.mhd=fM.value;
  addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item});
  document.getElementById('addmsg').textContent=`✓ ${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
-function addByName(line,date){const m=String(line).trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
- const g=guess(m[1]);const c=m[2]?+m[2]:0;const item={n:g.unknown?g.n:g.n,k:g.k,o:g.o,q:c&&!g.count?c+' Stück':'1',d:g.d};if(c&&g.count)item.c=c;
+function addByName(line,date){const m=String(line).replace(/\(\?\)/g,'').trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
+ const g=guess(m[1].replace(/\(\?\)/g,'').trim());const c=m[2]?+m[2]:0;const item={n:g.unknown?g.n:g.n,k:g.k,o:g.o,q:c&&!g.count?c+' Stück':'1',d:g.d};if(c&&g.count)item.c=c;
  addEvent({type:'add',ref:g.k,date,item});return g}
 document.getElementById('bulkbtn').addEventListener('click',()=>{const lines=document.getElementById('bulk').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);
  const res=lines.map(l=>addByName(l,iso(today))).filter(Boolean);const unk=res.filter(g=>g.unknown).map(g=>g.n);
@@ -8167,6 +8181,95 @@ document.getElementById('bk_copy').addEventListener('click',async()=>{const txt=
 document.getElementById('bk_load').addEventListener('click',()=>{const m=document.getElementById('bk_msg');let data;try{data=JSON.parse(document.getElementById('bk_in').value)}catch(e){m.textContent='Das ist keine gültige Sicherung.';return}
  const evs=(data&&Array.isArray(data.events)?data.events:[]).filter(e=>valid(e)&&typeof e.id==='string'&&/^[\w.~:@+-]{1,150}$/.test(e.id));const have=new Set(EV.map(e=>e.id));let n=0;
  evs.forEach(e=>{if(have.has(e.id))return;const c={...e};delete c.synced;LOCAL.push(c);upload(c);n++});saveLocal();mergeEV();render();m.textContent=`✓ ${n} Einträge wiederhergestellt.`;document.getElementById('bk_in').value=''});
+// ---------- Kassenzettel scannen ----------
+// Kassenzettel-Text -> Liste "Name Anzahl" (fehlertolerant). Wird so in die App übernommen.
+function parseReceipt(text,CAT){
+ const up=s=>String(s).toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS');
+ const SKIP=/SUMME|MWST|NETTO|BRUTTO|VISA|MASTERCARD|GIROCARD|KARTE|\bEC\b|\bBAR\b|RUECKGELD|GEGEBEN|LEERGUT|PFAND|POSTEN|\bEUR\b|TEL[ .]|EDEKA|LEBENSMITTEL|PAYBACK|RABATT|ZAHLUNG|STEUER|\bTSE\b|DATUM|UHRZEIT|KASSE|BON-NR|BELEG|TERMINAL|DANKE|WIR LIEBEN|UMSATZ|ANZAHL|GESAMT|ZWISCHENSUMME/;
+ const HEAD=/STRASSE|\bSTR\.\s*\d|\d{5}\s+[A-Z]/;
+ const BRAND=/\b(G[&8+]G|[6C0O]&G|G80|GUT ?& ?GUENSTIG|HERZ|ERZ|BIO|JA!?|K-?CLASSIC|MILSANI|IGLO|JOLO|ARLA|BILLIE|BILL|GREEN|REWE|EDEKA|ALDI|LIDL|NETTO|PENNY|DM|ALNATURA|ENERGY|DMBIO|BEST|GUT|VEGAN|VEG|E)\b\.?/g;
+ const SYN={SCHWAR:'schwarze_bohnen',SCHWARZE:'schwarze_bohnen',KIDNEY:'kidney',BRECHBOHNEN:'gruene_bohnen',BOHNEN:'weisse_bohnen',SONNENMAIS:'mais',MAIS:'mais',TOFU:'tofu',DILL:'dill',RAHMSPINAT:'tk_rahmspinat',
+  SPINAT:'tk_spinat',LAUGEN:'minilaugen',JOGHURT:'naturjoghurt',AVOCADOS:'avocado',AVOCADO:'avocado',CHAMPIGNONS:'champignons',CHAMPIGNON:'champignons',PASS:'passata',PASSIERTE:'passata',
+  TOMATEN:'tomaten',TOMATE:'tomaten',GURKEN:'gurke',GURKE:'gurke',BANANEN:'bananen',BANANE:'bananen',CREME:'kochcreme',KOCHCREME:'kochcreme',KOCHSAHNE:'kochcreme',SAHNE:'kochcreme',
+  DUERUEM:'wraps',DURUM:'wraps',WRAPS:'wraps',TORTILLA:'wraps',HIRTENKAESE:'feta',FETA:'feta',SCHAFSKAESE:'feta',GNOCCHI:'gnocchi',BROKKOLI:'brokkoli',BROCCOLI:'brokkoli',
+  ZWIEBELN:'zwiebeln',ZWIEBEL:'zwiebeln',KNOBLAUCH:'knoblauch',KARTOFFELN:'kartoffeln',KARTOFFEL:'kartoffeln',KAROTTEN:'karotten',MOEHREN:'karotten',PAPRIKA:'paprika',ZUCCHINI:'zucchini',
+  EIER:'eier',MILCH:'hafer_drink',HAFERDRINK:'hafer_drink',BUTTER:'butter',KAESE:'kaese',GOUDA:'kaese',MOZZARELLA:'mozzarella',PARMESAN:'parmesan',QUARK:'quark',SCHMAND:'schmand',
+  FRISCHKAESE:'frischkaese',BUKO:'frischkaese',PHILADELPHIA:'philadelphia',LACHS:'lachs_tk',SEELACHS:'seelachs_tk',KICHERERBSEN:'kichererbsen',LINSEN:'linsen',REIS:'reis',NUDELN:'vollkornnudeln',
+  SPAGHETTI:'spaghetti',PENNE:'vollkornnudeln',COUSCOUS:'couscous',BULGUR:'bulgur',KOKOSMILCH:'kokosmilch',FELDSALAT:'feldsalat',ROSENKOHL:'rosenkohl',LAUCH:'lauch',PORREE:'lauch',
+  ZITRONE:'zitrone',ZITRONEN:'zitrone',LIMETTE:'limette',INGWER:'ingwer',APFEL:'apfel',AEPFEL:'apfel',ORANGEN:'orangen',SUESSKARTOFFEL:'suesskartoffel',SUESSKARTOFFELN:'suesskartoffel',
+  KUERBIS:'hokkaido',HOKKAIDO:'hokkaido',BLUMENKOHL:'blumenkohl',ROTKOHL:'rotkohl',WIRSING:'weisskohl',SPITZKOHL:'weisskohl',SAUERKRAUT:'sauerkraut',WUERSTCHEN:'wiener',WIENER:'wiener',
+  SCHUPFNUDELN:'schupfnudeln',SPAETZLE:'spaetzle',KAESSPAETZLE:'kaesspatzen',HAEHNCHEN:'haehnchen',HACK:'hack',HACKFLEISCH:'hack',ERBSEN:'tk_erbsen',OLIVEN:'oliven',KAPERN:'kapern',
+  PESTO:'pesto',TOMATENMARK:'tomatenmark',SENF:'senf',WALNUESSE:'walnuesse',HUMMUS:'hummus',HALLOUMI:'halloumi',RICOTTA:'ricotta',PETERSILIE:'petersilie',RUCOLA:'rucola',
+  LYON:'lyoner',LYONER:'lyoner',SALAMI:'salami',SCHIN:'speckwuerfel',SCHINKEN:'speckwuerfel',SPECK:'speckwuerfel',TOAST:'toast',BROT:'schwarzbrot',VOLLKORNBROT:'schwarzbrot',
+  HAF:'hafer_drink',MAND:'hafer_drink',KOKOSMAKRONEN:'kokosmakronen',STR:'streichcreme',STREICHCREME:'streichcreme'};
+ const KEYS=Object.keys(SYN);
+ const lev=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
+ const matchD=tok=>{if(tok.length<3)return null;if(SYN[tok])return{k:SYN[tok],d:0};
+  let best=null,bd=9;for(const k of KEYS){if(k.length<4)continue;const lim=k.length>=7?2:1;
+   const cand=tok.length>k.length+1?tok.slice(0,k.length):tok;const dd=lev(cand,k)+(cand!==tok?0.5:0);if(dd<=(cand!==tok?0.5:lim)&&dd<bd){bd=dd;best=SYN[k]}}
+  if(!best&&/^[E8]R/.test(tok)){const b=matchD('B'+tok.slice(1));if(b)return{k:b.k,d:b.d+.5}}   // Lesefehler E/8 statt B
+  return best?{k:best,d:bd}:null};
+ const match=tok=>{const m=matchD(tok);return m?m.k:null};
+ const GENERIC=new Set(['TOMATEN','TOMATE','BOHNEN','KAESE','NUDELN','BROT','SAHNE','MILCH','CREME']);
+ const SKIPW=['LEERGUT','PFAND','SUMME','POSTEN','MWST','NETTO','VISA','RABATT','PAYBACK','RUECKGELD','GEGEBEN','UMSATZ'];
+ const out=[];let last=null,started=false;
+ for(const raw of String(text).split(/\n/)){let L=up(raw).trim();if(!L)continue;
+  const mult=L.match(/X\s*_?\s*(\d{1,2})\b/);   // "0,95 € x 2"
+  if(/^\s*[\d.,]+\s*KG\s*X/.test(L)||/^[\d\s.,€*xX-]+$/.test(L)){continue}
+  if(started&&/^\W*(SUMME|ZU ZAHLEN|ZWISCHENSUMME)/.test(L))break;   // Ende der Artikelliste
+  if(SKIP.test(L)||(!started&&HEAD.test(L)))continue;
+  if(L.split(/[^A-Z]+/).some(w=>w.length>=4&&SKIPW.some(s=>lev(w,s)<=1)))continue;   // auch mit Lesefehlern (IEERGUT)
+  if(!started){if(/\d+[,.]\s?\d{2}/.test(L))started=true;else continue}   // Kopf (Adresse) überspringen
+  const priced=/\d+[,.]\s?\d{2}/.test(L);
+  L=L.replace(/-?\d+[,.]\s?\d{2}\s*[A-Z*]{0,3}\b.*$/,'').replace(/€.*$/,'').replace(BRAND,' ').replace(/[^A-Z\s-]/g,' ').replace(/\s+/g,' ').trim();
+  const toks=L.split(/[\s-]+/).filter(t=>t.length>=3);if(!toks.length)continue;
+  // genaues Wort schlägt allgemeines (SCHWAR. BOHNEN -> schwarze Bohnen, PASS. TOMATEN -> passierte Tomaten)
+  const hits=toks.map((t,i)=>({t,i,...(matchD(t)||{})})).filter(h=>h.k);
+  const spec=hits.filter(h=>!GENERIC.has(h.t)&&![...GENERIC].some(g=>lev(h.t,g)<=1));
+  const pool=spec.length?spec:hits;pool.sort((a,b)=>a.d-b.d||b.i-a.i);   // wenigste Abweichung, sonst späteres Wort
+  let key=pool.length?pool[0].k:null;
+  if(!key)for(let i=0;i<toks.length-1&&!key;i++)key=match(toks[i]+toks[i+1]);
+  const count=mult?+mult[1]:1;
+  if(key){const ex=out.find(o=>o.k===key);if(ex)ex.c+=count;else out.push({k:key,n:(CAT[key]&&CAT[key].n)||key,c:count});last=key}
+  else if(priced&&toks.join('').length>=5)out.push({k:null,n:toks.map(t=>t[0]+t.slice(1).toLowerCase()).join(' '),c:count,unsure:true});
+ }
+ return out}
+
+function prepImage(bmp){   // Papier ausschneiden, Graustufen, Hintergrund ausgleichen, Schwarz/Weiß
+ const sc=Math.min(1,2000/Math.max(bmp.width,bmp.height));const W=Math.round(bmp.width*sc),H=Math.round(bmp.height*sc);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data;const xs=[],ys=[];
+ for(let y=0;y<H;y+=4)for(let i=0;i<W;i+=4){const p=(y*W+i)*4,r=d[p],g=d[p+1],b=d[p+2],mn=Math.min(r,g,b),mx=Math.max(r,g,b);if(mn>150&&mx-mn<40){xs.push(i);ys.push(y)}}
+ let x0=0,y0=0,x1=W,y1=H;if(xs.length>500){xs.sort((a,b)=>a-b);ys.sort((a,b)=>a-b);const q=(a,f)=>a[Math.floor(a.length*f)];x0=q(xs,.02);x1=q(xs,.98);y0=q(ys,.02);y1=Math.min(H,q(ys,.995)+20)}
+ const cw=x1-x0,ch=y1-y0,up=Math.max(1,Math.min(2.2,1800/cw));const OW=Math.round(cw*up),OH=Math.round(ch*up);
+ const o=document.createElement('canvas');o.width=OW;o.height=OH;const ox=o.getContext('2d',{willReadFrequently:true});ox.imageSmoothingQuality='high';ox.drawImage(c,x0,y0,cw,ch,0,0,OW,OH);
+ const im=ox.getImageData(0,0,OW,OH),a=im.data,gray=new Uint8Array(OW*OH);for(let i=0;i<OW*OH;i++)gray[i]=(a[i*4]*299+a[i*4+1]*587+a[i*4+2]*114)/1000;
+ const S=new Uint32Array((OW+1)*(OH+1));for(let y=1;y<=OH;y++){let row=0;for(let i=1;i<=OW;i++){row+=gray[(y-1)*OW+i-1];S[y*(OW+1)+i]=S[(y-1)*(OW+1)+i]+row}}
+ const R=Math.round(30*up);
+ for(let y=0;y<OH;y++){const ya=Math.max(0,y-R),yb=Math.min(OH,y+R+1);for(let i=0;i<OW;i++){const xa=Math.max(0,i-R),xb=Math.min(OW,i+R+1);
+  const sum=S[yb*(OW+1)+xb]-S[ya*(OW+1)+xb]-S[yb*(OW+1)+xa]+S[ya*(OW+1)+xa],mean=sum/((yb-ya)*(xb-xa));const v=gray[y*OW+i]/Math.max(mean,1)*255>200?255:0;
+  const p=(y*OW+i)*4;a[p]=a[p+1]=a[p+2]=v;a[p+3]=255}}
+ ox.putImageData(im,0,0);return o}
+let TESS=null;
+const loadTess=()=>TESS||(TESS=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{TESS=null;no(new Error('Laden fehlgeschlagen'))};document.head.appendChild(s)}));
+document.getElementById('scanfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById('scanmsg'),bar=document.getElementById('scanbar'),pr=document.getElementById('scanprog');
+ const step=(t,p)=>{m.textContent=t;bar.hidden=false;pr.style.width=Math.round(p*100)+'%'};
+ try{step('Bild wird aufbereitet …',.05);const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});const cv=prepImage(bmp);
+  step('Texterkennung wird geladen (beim ersten Mal ca. 4 MB) …',.15);const T=await loadTess();
+  const w=await T.createWorker('deu',1,{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu/4.0.0_best_int',workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+   logger:x=>{if(x.status==='recognizing text')step('Lese den Kassenzettel … '+Math.round(x.progress*100)+' %',.25+.7*x.progress)}});
+  const {data}=await w.recognize(cv);await w.terminate();
+  const res=parseReceipt(data.text,CAT);bar.hidden=true;
+  if(!res.length){m.textContent='Leider nichts erkannt. Tipp: Bon glatt hinlegen, von oben fotografieren, dunkler Untergrund – oder unten abtippen.';return}
+  const ta=document.getElementById('bulk');const lines=res.map(o=>o.n+(o.c>1?' '+o.c:'')+(o.unsure?' (?)':''));ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+lines.join('\n');
+  const uns=res.filter(o=>o.unsure).length;m.textContent=`✓ ${res.length} Artikel erkannt${uns?`, ${uns} unsicher (mit „(?)“ markiert)`:''}. Bitte unten prüfen, korrigieren, dann „Alle eintragen“.`;
+  ta.scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(err){bar.hidden=true;m.textContent=window.claude?'Scannen geht in der App (sin3qz.github.io/Cook.io) – hier blockiert Claude das Nachladen der Texterkennung. Bitte abtippen.':'Erkennung fehlgeschlagen ('+(err&&err.message||'unbekannt')+'). Internet nötig beim ersten Mal – oder unten abtippen.'}
+ e.target.value=''});
+function filterStock(){const q=(document.getElementById('stockq').value||'').trim().toLowerCase();
+ document.querySelectorAll('#stock .box').forEach(bx=>{let n=0;bx.querySelectorAll('li').forEach(li=>{const hit=!q||li.firstElementChild.textContent.toLowerCase().includes(q);li.hidden=!hit;if(hit)n++});bx.hidden=!!q&&!n})}
+document.getElementById('stockq').addEventListener('input',filterStock);
 let LIBQ='',LIBNOW=false,LIBWE=false;
 // Seiten (Plan, Einkauf, Bestand, Rezepte, Mehr) über #name
 const VIEWS=['plan','einkauf','bestand','rezepte','mehr'];
@@ -8182,7 +8285,7 @@ const LKEY='vorrat-events';
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem(LKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOCAL))}catch(e){}};
 let LOCAL=loadLocal(),REMOTE=[];
-const valid=e=>!!e&&['cooked','gone','pin','skip','add','shopadd','shopdel'].includes(e.type)&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
+const valid=e=>!!e&&['cooked','gone','use','pin','skip','add','shopadd','shopdel'].includes(e.type)&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
 const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e))m.set(e.id,e)});EV=[...m.values()]};
 const upload=e=>{if(!STORE)return;const{id,synced,...body}=e;STORE.collection('events').doc(id).set(body).then(()=>{e.synced=true;saveLocal()}).catch(()=>msg('Auf diesem Gerät gespeichert – der gemeinsame Speicher ist gerade nicht erreichbar.'))};
 function addEvent(ev){const id=ev.type+'-'+String(ev.ref||'x').replace(/[^a-z0-9_-]/gi,'').slice(0,40)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
