@@ -123,6 +123,28 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const bs=bon.map(o=>(o.k||'?')+':'+o.c).join(',');if(bs!=='schwarze_bohnen:1,brokkoli:1,passata:1,lyoner:2,?:1')fail('Kassenzettel-Parser: '+bs);
   const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)fail('Navigation macht Seite zu breit');
   if(errs.length)fail('Seiten-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Bewertung, Laden-Reihenfolge, eigene Liste, Teilen, Kalender
+ {const ctx=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true,permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(FILE);await p.waitForTimeout(100);
+  const pl0=await p.evaluate(()=>window.__PLAN.map(x=>x.id));const first=pl0[0];
+  await p.locator('.dish:not(.isdone) details.more summary').first().click();await p.locator(`[data-rate="${first}:-1"]`).first().click();await p.waitForTimeout(120);
+  const pl1=await p.evaluate(()=>window.__PLAN.map(x=>x.id));if(pl1.includes(first))fail('👎: Gericht bleibt im Plan: '+first);
+  await go(p,'rezepte');await p.check('#libfav');await p.waitForTimeout(80);if(await p.locator('#lib details').count())fail('Filter Lieblinge zeigt Rezepte ohne ♥');await p.uncheck('#libfav');
+  const fav=pl1[3];await p.locator('#lib details').filter({has:p.locator(`[data-rate="${fav}:1"]`)}).locator('summary').click();await p.locator(`#lib [data-rate="${fav}:1"]`).click();await p.waitForTimeout(100);
+  await p.check('#libfav');await p.waitForTimeout(80);const nf=await p.locator('#lib details').count();if(nf!==1)fail('Filter Lieblinge: '+nf+' statt 1');await p.uncheck('#libfav');
+  const pl2=await p.evaluate(()=>window.__PLAN.map(x=>x.id));if(pl2.indexOf(fav)>pl1.indexOf(fav))fail('♥ rückt Gericht nicht nach vorn/bleibt nicht');
+  await go(p,'plan');if(!(await p.locator('.badge.fav').count()))fail('♥-Abzeichen im Plan fehlt');
+  await go(p,'einkauf');const h0=await p.$$eval('#shopreq h4',a=>a.map(x=>x.textContent));
+  await p.locator('#orderbox summary').click();const last=await p.$$eval('#arealist li span:first-child',a=>a.map(x=>x.textContent));
+  const tgt=h0[h0.length-1];for(let i=last.indexOf(tgt);i>0;i--){await p.locator(`.amv[data-i="${i}"][data-d="-1"]`).click();await p.waitForTimeout(30)}
+  const h1=await p.$$eval('#shopreq h4',a=>a.map(x=>x.textContent));if(h1[0]!==tgt)fail(`Laden-Reihenfolge: ${tgt} nicht oben (${h1.join(',')})`);
+  await p.fill('#shn','Milch');await p.press('#shn','Enter');await p.waitForTimeout(80);await p.fill('#shn','Milch');await p.press('#shn','Enter');await p.waitForTimeout(80);
+  const mm=await p.$$eval('#shopman label .w>span',a=>a.map(x=>x.textContent));if(mm.filter(x=>/milch|drink/i.test(x)).length!==1)fail('Eigene Liste/Duplikat: '+mm.join(','));
+  if(!/schon/.test(await p.textContent('#shmsg')))fail('Duplikat-Hinweis fehlt');
+  await p.click('#copy');await p.waitForTimeout(80);const clip=await p.evaluate(()=>navigator.clipboard.readText());if(!/☐/.test(clip)||!clip.includes(mm[0]))fail('Liste teilen/kopieren: '+clip.slice(0,80));
+  await go(p,'plan');const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#icsbtn')]);const ics=require('fs').readFileSync(await dl.path(),'utf8');
+  const nev=(ics.match(/BEGIN:VEVENT/g)||[]).length;if(nev!==pl2.length)fail(`Kalender: ${nev} Termine statt ${pl2.length}`);
+  if(!/^BEGIN:VCALENDAR\r\n/.test(ics)||!/END:VCALENDAR\r\n$/.test(ics)||/\uFFFD/.test(ics)||ics.split('\r\n').some(l=>Array.from(l).length>61))fail('Kalender-Datei fehlerhaft');
+  if(errs.length)fail('Bewertung/Liste/Kalender Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);

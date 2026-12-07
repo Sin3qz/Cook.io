@@ -238,12 +238,13 @@
       "d": 14
     },
     {
-      "id": "antipasti",
-      "n": "Marinierte Antipasti (?)",
+      "id": "oliven_mariniert",
+      "k": "oliven",
+      "n": "Marinierte Oliven",
       "o": "Kühlschrank",
       "q": "1 Schale",
-      "b": "2026-12-05",
-      "d": 10
+      "b": "2026-12-07",
+      "d": 7
     },
     {
       "id": "dill",
@@ -268,14 +269,6 @@
       "n": "Dürüm-Wraps",
       "o": "Vorratsschrank",
       "q": "8 Stück"
-    },
-    {
-      "id": "toast",
-      "n": "Toast & Brötchen",
-      "o": "Vorratsschrank",
-      "q": "je 1 Packung",
-      "b": "2026-12-05",
-      "d": 7
     },
     {
       "id": "brechbohnen",
@@ -465,6 +458,10 @@
     }
   ],
   "log": [
+    {
+      "d": "2026-12-07",
+      "t": "Korrektur: Marinierte Oliven statt Antipasti (noch ca. 1 Woche). Toast & Brötchen aufgebraucht."
+    },
     {
       "d": "2026-12-07",
       "t": "15 neue Rezepte (u. a. Ofenlachs mit grünen Bohnen, Fisch Livornese, Shepherd's Pie, Erdnuss-Nudeln, Taboulé, Polenta, Graupen-Risotto, Hirse-Auflauf, Miso-Suppe). App in Seiten aufgeteilt, Gerichte zuklappbar, Fehlendes auf die Einkaufsliste."
