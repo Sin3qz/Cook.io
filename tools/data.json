@@ -1,0 +1,6121 @@
+{
+  "meta": {
+    "updated": "2026-12-07",
+    "lastCooked": "2026-12-06",
+    "rhythmDays": 2,
+    "graceDays": 3,
+    "note": "Haltbarkeiten (d) sind Schätzungen ab Kaufdatum b, außer bei mhd:true (dann ist b das MHD-Datum und d=0).",
+    "fishEveryDays": 14,
+    "applied": [],
+    "horizon": 7,
+    "pin": []
+  },
+  "stock": [
+    {
+      "id": "brokkoli",
+      "n": "Brokkoli",
+      "o": "Obst & Gemüse",
+      "q": "1 Kopf",
+      "b": "2026-12-05",
+      "d": 5
+    },
+    {
+      "id": "gurke",
+      "n": "Gurke",
+      "o": "Obst & Gemüse",
+      "q": "1 Stück",
+      "b": "2026-12-05",
+      "d": 4
+    },
+    {
+      "id": "bananen",
+      "n": "Bananen",
+      "o": "Obst & Gemüse",
+      "q": "ca. 0,5 kg",
+      "b": "2026-12-05",
+      "d": 6
+    },
+    {
+      "id": "orangen",
+      "n": "Orangen",
+      "o": "Obst & Gemüse",
+      "q": "ca. 3 (kühl lagern)",
+      "b": "2026-11-29",
+      "d": 18
+    },
+    {
+      "id": "ingwer",
+      "n": "Ingwer",
+      "o": "Obst & Gemüse",
+      "q": "1 Knolle",
+      "b": "2026-12-05",
+      "d": 21
+    },
+    {
+      "id": "suesskartoffel_alt",
+      "n": "Süßkartoffel (ältere)",
+      "o": "Obst & Gemüse",
+      "q": "1 Stück, 2–3 Wochen alt",
+      "b": "2026-11-15",
+      "d": 28,
+      "k": "suesskartoffel"
+    },
+    {
+      "id": "suesskartoffel",
+      "n": "Süßkartoffel",
+      "o": "Obst & Gemüse",
+      "q": "1 Stück, seit 28.11.",
+      "b": "2026-11-28",
+      "d": 28
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Zwiebeln",
+      "o": "Obst & Gemüse",
+      "q": "Basis",
+      "basic": true
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "o": "Obst & Gemüse",
+      "q": "Basis",
+      "basic": true
+    },
+    {
+      "id": "hirtenkaese",
+      "n": "Hirtenkäse",
+      "o": "Kühlschrank",
+      "q": "½ in Lake",
+      "b": "2026-12-06",
+      "d": 4,
+      "open": true,
+      "k": "feta"
+    },
+    {
+      "id": "tofu",
+      "n": "Tofu (Bio)",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 30
+    },
+    {
+      "id": "kochcreme15",
+      "n": "Kochcreme 15 %",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 60,
+      "k": "kochcreme"
+    },
+    {
+      "id": "kochcreme7",
+      "n": "Kochcreme 7 %",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 60,
+      "k": "kochcreme"
+    },
+    {
+      "id": "schupfnudeln",
+      "n": "Schupfnudeln",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-14",
+      "d": 0,
+      "mhd": true,
+      "p": 5
+    },
+    {
+      "id": "wiener",
+      "n": "Wiener Würstchen",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-14",
+      "d": 0,
+      "mhd": true,
+      "p": 3
+    },
+    {
+      "id": "kaesspatzen",
+      "n": "Kässpatzen",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-14",
+      "d": 0,
+      "mhd": true,
+      "p": 3
+    },
+    {
+      "id": "kaese",
+      "n": "Geriebener Käse",
+      "o": "Kühlschrank",
+      "q": "1 Beutel",
+      "b": "2027-01-19",
+      "d": 0,
+      "mhd": true,
+      "p": 14
+    },
+    {
+      "id": "eier",
+      "n": "Eier",
+      "o": "Kühlschrank",
+      "q": "Stück",
+      "c": 2
+    },
+    {
+      "id": "schmand",
+      "n": "Schmand",
+      "o": "Kühlschrank",
+      "q": "1 Becher (MHD unbekannt – geschätzt)",
+      "b": "2026-12-05",
+      "d": 21
+    },
+    {
+      "id": "butter",
+      "n": "Butter",
+      "o": "Kühlschrank",
+      "q": "vorhanden",
+      "basic": true
+    },
+    {
+      "id": "joghurt_honig",
+      "n": "Joghurt mit Honig",
+      "o": "Kühlschrank",
+      "q": "1 Becher",
+      "b": "2026-12-05",
+      "d": 21
+    },
+    {
+      "id": "buko",
+      "n": "Buko Frischkäse",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 30,
+      "k": "frischkaese"
+    },
+    {
+      "id": "philadelphia",
+      "n": "Philadelphia mit Joghurt",
+      "o": "Kühlschrank",
+      "q": "1 Becher",
+      "b": "2026-12-05",
+      "d": 30
+    },
+    {
+      "id": "streichcreme",
+      "n": "Vegane Streichcreme",
+      "o": "Kühlschrank",
+      "q": "1 Becher",
+      "b": "2026-12-05",
+      "d": 14
+    },
+    {
+      "id": "lyoner",
+      "n": "Vegane Lyoner",
+      "o": "Kühlschrank",
+      "q": "2 Packungen",
+      "b": "2026-12-05",
+      "d": 14
+    },
+    {
+      "id": "salami",
+      "n": "Vegane Salami",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 14
+    },
+    {
+      "id": "schwarzbrot",
+      "n": "Schwarzbrot",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 14
+    },
+    {
+      "id": "antipasti",
+      "n": "Marinierte Antipasti (?)",
+      "o": "Kühlschrank",
+      "q": "1 Schale",
+      "b": "2026-12-05",
+      "d": 10
+    },
+    {
+      "id": "dill",
+      "n": "Dill",
+      "o": "Tiefkühler",
+      "q": "1 Packung"
+    },
+    {
+      "id": "minilaugen",
+      "n": "Mini-Laugen",
+      "o": "Tiefkühler",
+      "q": "1 Packung"
+    },
+    {
+      "id": "spaetzle",
+      "n": "Spätzle",
+      "o": "Tiefkühler",
+      "q": "eingefroren 06.12."
+    },
+    {
+      "id": "wraps",
+      "n": "Dürüm-Wraps",
+      "o": "Vorratsschrank",
+      "q": "8 Stück"
+    },
+    {
+      "id": "toast",
+      "n": "Toast & Brötchen",
+      "o": "Vorratsschrank",
+      "q": "je 1 Packung",
+      "b": "2026-12-05",
+      "d": 7
+    },
+    {
+      "id": "brechbohnen",
+      "n": "Brechbohnen",
+      "o": "Vorratsschrank",
+      "q": "1 Dose",
+      "c": 1
+    },
+    {
+      "id": "erbsen_karotten",
+      "n": "Erbsen & Karotten",
+      "o": "Vorratsschrank",
+      "q": "1 Glas",
+      "c": 1
+    },
+    {
+      "id": "schwarze_bohnen",
+      "n": "Schwarze Bohnen",
+      "o": "Vorratsschrank",
+      "q": "1 Dose",
+      "c": 1
+    },
+    {
+      "id": "kidney",
+      "n": "Kidneybohnen",
+      "o": "Vorratsschrank",
+      "q": "1 Dose",
+      "c": 1
+    },
+    {
+      "id": "mais",
+      "n": "Mais",
+      "o": "Vorratsschrank",
+      "q": "1 Dose",
+      "c": 1
+    },
+    {
+      "id": "passata",
+      "n": "Passierte Tomaten",
+      "o": "Vorratsschrank",
+      "q": "500-g-Packungen",
+      "c": 3
+    },
+    {
+      "id": "kichererbsen",
+      "n": "Kichererbsen",
+      "o": "Vorratsschrank",
+      "q": "1 Dose",
+      "c": 1
+    },
+    {
+      "id": "couscous",
+      "n": "Couscous",
+      "o": "Vorratsschrank",
+      "q": "1 Beutel"
+    },
+    {
+      "id": "linsen",
+      "n": "Linsen (grün/braun)",
+      "o": "Vorratsschrank",
+      "q": "1 Beutel"
+    },
+    {
+      "id": "pesto",
+      "n": "Pesto rosso",
+      "o": "Vorratsschrank",
+      "q": "1 Glas, 190 g"
+    },
+    {
+      "id": "kapern",
+      "n": "Kapern",
+      "o": "Vorratsschrank",
+      "q": "1 Glas"
+    },
+    {
+      "id": "spaghetti_box",
+      "n": "Spaghetti-Fertiggericht",
+      "o": "Vorratsschrank",
+      "q": "1 Box"
+    },
+    {
+      "id": "hafer_drink",
+      "n": "Hafer-Mandel-Drink",
+      "o": "Vorratsschrank",
+      "q": "1 l"
+    },
+    {
+      "id": "knaecke",
+      "n": "Knäckebrot/Haferkräcker (?)",
+      "o": "Vorratsschrank",
+      "q": "1 Packung"
+    },
+    {
+      "id": "oats",
+      "n": "Overnight Oats Beeren (?)",
+      "o": "Vorratsschrank",
+      "q": "1 Beutel",
+      "k": "overnight_oats"
+    },
+    {
+      "id": "dosenwurst",
+      "n": "Dosenwurst",
+      "o": "Vorratsschrank",
+      "q": "1 Dose"
+    },
+    {
+      "id": "kokosmakronen",
+      "n": "Kokosmakronen",
+      "o": "Vorratsschrank",
+      "q": "1 Packung"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "o": "Vorratsschrank",
+      "q": "1 Tube"
+    },
+    {
+      "id": "staerke",
+      "n": "Speisestärke",
+      "o": "Vorratsschrank",
+      "q": "vorhanden"
+    },
+    {
+      "id": "chili",
+      "n": "Chili-Gewürzmix",
+      "o": "Vorratsschrank",
+      "q": "vorhanden"
+    },
+    {
+      "id": "essig",
+      "n": "Tafelessig",
+      "o": "Vorratsschrank",
+      "q": "1 Flasche"
+    },
+    {
+      "id": "reis",
+      "n": "Reis",
+      "o": "Vorratsschrank",
+      "q": "Basis",
+      "basic": true
+    },
+    {
+      "id": "bruehe",
+      "n": "Gemüsebrühe",
+      "o": "Vorratsschrank",
+      "q": "Basis",
+      "basic": true
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "o": "Vorratsschrank",
+      "q": "vorhanden",
+      "basic": true
+    },
+    {
+      "id": "zucker",
+      "n": "Rohrzucker & Kandis",
+      "o": "Vorratsschrank",
+      "q": "vorhanden",
+      "basic": true
+    },
+    {
+      "id": "gewuerze",
+      "n": "Gewürze (Salz, Pfeffer, Paprika, Kreuzkümmel, Curry …)",
+      "o": "Vorratsschrank",
+      "q": "Basis",
+      "basic": true
+    },
+    {
+      "id": "tk_spinat",
+      "n": "TK-Blattspinat",
+      "o": "Tiefkühler",
+      "q": "1 Packung"
+    }
+  ],
+  "done": [
+    {
+      "id": "gnocchi_spinat",
+      "t": "Ofen-Gnocchi mit Rahmspinat & Champignons",
+      "date": "2026-12-06",
+      "used": "Gnocchi, Rahmspinat, Champignons, Crème légère, Tomaten, ½ Hirtenkäse",
+      "h": [
+        "gruen"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "d": "2026-12-07",
+      "t": "Haltbarkeits-Schätzungen realistischer: Kochcreme ~2 Monate, Tofu ~4 Wochen, Schmand/Joghurt ~3 Wochen (ungeöffnet). Planer hat einen Rettungsdurchgang gegen Verschwendung."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Alle 56 Rezepte inhaltlich geprüft: unstimmige Kombinationen vereinfacht (Brokkoli-Reis-Auflauf, Krautspätzle, Rotkohl-Linsen-Salat, Chana Saag mit Reis), Zutatenlisten und Schritte abgeglichen."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Vielfalt im Plan: Zutaten aus den letzten 4 Gerichten (auch Käse, Butter, Sahne, Reis, Tomate) werden gemieden; lang haltbare Vorräte drängen sich nicht mehr vor. Butter nur noch, wo sie zum Gericht gehört."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Mehr Vielfalt: Spinat, Feta, Tomate, Karotte und Paprika nur noch, wo sie zum Gericht gehören; neu u. a. Rote Bete, Fenchel, Zuckerschoten, Rucola, Pak Choi, Rotkohl-Salat. 101 verschiedene Zutaten."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Bibliothek auf 56 bewährte Rezepte erweitert, zusammengewürfelte Gerichte durch Klassiker ersetzt (z. B. Schupfnudel-Sauerkraut-Pfanne, Krautspätzle, Kässpatzen mit Feldsalat). Saisongemüse wird leicht bevorzugt."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Bibliothek auf 39 Rezepte erweitert (Rotkohl, Pastinaken, Wirsing, Kürbis, Blumenkohl, Chili sin Carne, Gigantes, Lasagne, Pizza …). Neu: Takt „nach Portionen“ – der nächste Kochtag richtet sich danach, wie lange das Gericht reicht. Basics haben jetzt auch einen „leer“-Knopf."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Senf doch nicht da – ausgetragen, steht für den Lachs (Nr. 7) auf der Einkaufsliste."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Neu: Rezept-Bibliothek (22 Rezepte) + automatischer Planer – Gerichte werden bei jedem Öffnen passend zu Bestand, Haltbarkeit, Abwechslung, Fisch-Regel, Wochenende und Takt ausgewählt. TK-Spinat (1 Packung) und Senf ergänzt, 3× passierte Tomaten bestätigt."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Eier gezählt: 2 Stück – reicht für den Mexikanischen Ofentopf, für die Shakshuka fehlen 4 (steht auf der Einkaufsliste). Schmand-MHD unbekannt: auf ca. 19.12. geschätzt, Prüf-Erinnerung vor G6."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Gerichte geschärft: Curry (G7) jetzt mit Kokos statt Tomate – nicht mehr drei Tomatengerichte hintereinander, und die 3 Packungen passierte Tomaten reichen. Schupfnudel-Auflauf (G3) ohne Kapern, mit Paprika & Oregano."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Gesamtprüfung: Ofenreis-Garzeit verlängert (Reis sicher weich), Shakshuka mit Zucchini statt Spinat (kein Spinat zweimal hintereinander), Verlauf/Gekocht-Anzeige gekürzt, alte Austragungen werden automatisch bereinigt."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Fisch höchstens alle 2 Wochen: Ofen-Seelachs (G7) ersetzt durch Ofen-Kichererbsen-Curry mit Spinat & Ingwer. Lachs (G4) bleibt."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Fisch höchstens 1× pro Kalenderwoche (in jedem Takt). Rezepte mit Mengen für Frühstück & Snacks, Portionen und Reste-Tipp für jedes Gericht."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Avocado gegessen. Plan ist jetzt flexibel: Kochtage rechnen sich aus letztem Kochtag, heute und deinem Takt (täglich / alle 2 / alle 3 Tage); dringende Zutaten rücken automatisch vor."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Plan gesünder & abwechslungsreicher: jede Woche Fisch (Sa Lachs auf Linsen, Fr Ofen-Seelachs), mind. 2× Hülsenfrüchte pro Woche, Spinat/Brokkoli/Rosenkohl ergänzt, Nüsse im Plan, keine Eiweißquelle oder Beilage zweimal hintereinander. Frühstücks-/Snackideen und gesunder Grundvorrat neu."
+    },
+    {
+      "d": "2026-12-07",
+      "t": "Artefakt neu aufgebaut: Einkaufsliste und Gerichts-Status werden automatisch aus Plan + Bestand berechnet; Plan bis 18.12. (jeden 2. Tag, Wochenende ohne One-Pot-Pflicht)."
+    },
+    {
+      "d": "2026-12-06",
+      "t": "Automatisches Austragen: Sachen ohne geplantes Gericht verschwinden 3 Tage nach Ablauf."
+    },
+    {
+      "d": "2026-12-06",
+      "t": "MHD-Sachen mit Puffer bewertet. Wiener Würstchen: MHD (kein Verbrauchsdatum)."
+    },
+    {
+      "d": "2026-12-06",
+      "t": "Süßkartoffeln datiert (eine 2–3 Wochen, eine seit 28.11.). Spätzle eingefroren."
+    },
+    {
+      "d": "2026-12-06",
+      "t": "MHD eingetragen: Schupfnudeln, Kässpatzen, Würstchen 14.12., geriebener Käse 19.01."
+    },
+    {
+      "d": "2026-12-06",
+      "t": "Gericht 1 gekocht (Ofen-Gnocchi). Tomaten und Gnocchi leer, Speckwürfel leer."
+    },
+    {
+      "d": "2026-12-05",
+      "t": "Vorrat per Fotos erfasst, Basics ergänzt, EDEKA-Bon eingetragen (30 Posten, 41,22 €)."
+    }
+  ],
+  "snacks": [
+    {
+      "t": "Overnight Oats mit Banane, Walnüssen & Zimt",
+      "w": "Frühstück · 5 Min. am Vorabend",
+      "ing": [
+        {
+          "a": "50 g",
+          "k": "overnight_oats"
+        },
+        {
+          "a": "150 ml",
+          "k": "hafer_drink"
+        },
+        {
+          "a": "½",
+          "k": "bananen"
+        },
+        {
+          "a": "1 EL",
+          "n": "Walnüsse",
+          "k": "walnuesse"
+        },
+        {
+          "a": "1 Prise Zimt",
+          "k": "gewuerze"
+        }
+      ],
+      "steps": [
+        "Abends Haferflocken, Hafer-Mandel-Drink und Zimt in einem Glas verrühren, abgedeckt in den Kühlschrank.",
+        "Morgens umrühren (bei Bedarf 1 Schuss Drink dazu), Banane in Scheiben und gehackte Walnüsse drauf."
+      ]
+    },
+    {
+      "t": "Joghurt-Bowl mit TK-Beeren & Leinsamen",
+      "w": "Frühstück · 3 Min.",
+      "ing": [
+        {
+          "a": "1 Becher",
+          "k": "joghurt_honig"
+        },
+        {
+          "a": "1 Handvoll",
+          "n": "TK-Beeren",
+          "k": "tk_beeren"
+        },
+        {
+          "a": "1 EL",
+          "n": "Leinsamen (geschrotet)",
+          "k": "leinsamen"
+        }
+      ],
+      "steps": [
+        "Beeren abends in eine Schale geben und im Kühlschrank antauen lassen (oder 1 Min. Mikrowelle).",
+        "Joghurt drauf, Leinsamen drüberstreuen – der Beerensaft ersetzt zusätzlichen Zucker."
+      ]
+    },
+    {
+      "t": "Schwarzbrot mit Avocado & Ei",
+      "w": "Frühstück / Abendbrot · 10 Min.",
+      "ing": [
+        {
+          "a": "2 Scheiben",
+          "k": "schwarzbrot"
+        },
+        {
+          "a": "½",
+          "n": "Avocado",
+          "k": "avocado"
+        },
+        {
+          "a": "1",
+          "k": "eier"
+        },
+        {
+          "a": "1 Prise",
+          "k": "chili"
+        }
+      ],
+      "steps": [
+        "Ei 8 Min. kochen, abschrecken, pellen.",
+        "Avocado mit Gabel zerdrücken, salzen, aufs Brot streichen.",
+        "Ei in Scheiben drauf, Chili und Pfeffer drüber."
+      ]
+    },
+    {
+      "t": "Schwarzbrot mit Philadelphia, Gurke & Kresse",
+      "w": "Abendbrot · 5 Min.",
+      "ing": [
+        {
+          "a": "2 Scheiben",
+          "k": "schwarzbrot"
+        },
+        {
+          "a": "2 EL",
+          "k": "philadelphia"
+        },
+        {
+          "a": "¼",
+          "n": "Gurke",
+          "k": "gurke"
+        },
+        {
+          "a": "1 Schale (optional)",
+          "n": "Kresse",
+          "k": "kresse"
+        }
+      ],
+      "steps": [
+        "Brot dick mit Frischkäse bestreichen.",
+        "Gurke in dünne Scheiben, auflegen, pfeffern, Kresse drüber."
+      ]
+    },
+    {
+      "t": "Orange mit Walnüssen & Zimt",
+      "w": "Snack · 3 Min.",
+      "ing": [
+        {
+          "a": "1",
+          "k": "orangen"
+        },
+        {
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "k": "walnuesse"
+        },
+        {
+          "a": "1 Prise Zimt",
+          "k": "gewuerze"
+        }
+      ],
+      "steps": [
+        "Orange schälen, in Scheiben schneiden, auf einen Teller legen.",
+        "Walnüsse grob hacken und drüberstreuen, Prise Zimt – Vitamin C plus gesunde Fette."
+      ]
+    },
+    {
+      "t": "Banane mit Mandelmus & Kürbiskernen",
+      "w": "Snack · 2 Min.",
+      "ing": [
+        {
+          "a": "1",
+          "k": "bananen"
+        },
+        {
+          "a": "1 TL",
+          "n": "Mandelmus",
+          "k": "mandelmus"
+        },
+        {
+          "a": "1 TL",
+          "n": "Kürbiskerne",
+          "k": "kuerbiskerne"
+        }
+      ],
+      "steps": [
+        "Banane längs halbieren.",
+        "Mandelmus drauf verstreichen, Kürbiskerne drüber – gut vor dem Sport oder am Nachmittag."
+      ]
+    }
+  ],
+  "staples": [
+    {
+      "buy": "TK-Beeren",
+      "o": "Tiefkühler",
+      "a": "1 Beutel",
+      "why": "Frühstück, Vitamine im Winter",
+      "k": "tk_beeren"
+    },
+    {
+      "buy": "Leinsamen (geschrotet)",
+      "o": "Vorratsschrank",
+      "a": "1 Packung",
+      "why": "Omega-3 & Ballaststoffe – über Joghurt, Oats, Salat",
+      "k": "leinsamen"
+    },
+    {
+      "buy": "Mandelmus",
+      "o": "Vorratsschrank",
+      "a": "1 Glas",
+      "why": "Snack mit Banane, in Oats",
+      "k": "mandelmus"
+    },
+    {
+      "buy": "Naturjoghurt oder Skyr",
+      "o": "Kühlschrank",
+      "a": "500 g",
+      "why": "Eiweiß, Dips (G7, G8), Frühstück ohne Zucker",
+      "k": "naturjoghurt"
+    },
+    {
+      "buy": "Kürbiskerne",
+      "o": "Vorratsschrank",
+      "a": "1 Packung",
+      "why": "Topping für Salate und Ofengerichte, Eisen & Magnesium",
+      "k": "kuerbiskerne"
+    },
+    {
+      "buy": "Haferflocken",
+      "o": "Vorratsschrank",
+      "a": "500 g",
+      "why": "Basis für Overnight Oats, falls die Beeren-Oats leer sind",
+      "k": "haferflocken"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "gnocchi_spinat",
+      "t": "Ofen-Gnocchi mit Rahmspinat & Champignons",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Käse",
+      "carb": "Gnocchi",
+      "base": "Sahne",
+      "veg": [
+        "Spinat",
+        "Champignons",
+        "Tomate"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: mit 2 EL Wasser abgedeckt aufwärmen.",
+      "note": "Cremig, schnell, viel Grün.",
+      "ing": [
+        {
+          "k": "gnocchi",
+          "a": "500 g",
+          "n": "Gnocchi (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_rahmspinat",
+          "a": "450 g",
+          "n": "TK-Rahmspinat",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "champignons",
+          "a": "250 g",
+          "n": "Champignons",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tomaten",
+          "a": "3",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse (Mozzarella/Gouda)",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "50 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer, Muskat",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C, Rahmspinat antauen lassen.",
+        "Gnocchi roh mit Champignonscheiben, Tomatenwürfeln, Zwiebel und Knoblauch in die Form.",
+        "Rahmspinat mit Brühe, Salz, Pfeffer, Muskat verrühren, unterheben.",
+        "Käse drüberbröseln, 25–30 Min. backen."
+      ],
+      "fam": "gnocchi",
+      "days": 2
+    },
+    {
+      "id": "tofu_ofenreis",
+      "t": "Brokkoli-Reis-Auflauf mit Feta & Dill-Sahne",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 50 Min. Ofen",
+      "cost": 2,
+      "cuisine": "griechisch",
+      "protein": "Feta",
+      "carb": "Reis",
+      "base": "Sahne",
+      "veg": [
+        "Brokkoli",
+        "Zwiebel",
+        "Dill"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: mit 2 EL Wasser abgedeckt erwärmen.",
+      "note": "Klassischer Gemüse-Reis-Auflauf, frisch durch Zitrone und Dill.",
+      "ing": [
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "brokkoli",
+          "a": "1 Kopf",
+          "n": "Brokkoli",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "feta",
+          "a": "100 g",
+          "n": "Feta/Hirtenkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "dill",
+          "a": "2 EL",
+          "n": "TK-Dill",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "400 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Reis, Zwiebelwürfel und 400 ml kochende Brühe in die Form, fest abdecken, 25 Min. backen.",
+        "Brokkoliröschen (optional Erbsen) unter den Reis heben.",
+        "Kochcreme mit Dill, Knoblauch, Salz (und optional Zitronenabrieb) verrühren, drübergießen, Feta drüberbröseln.",
+        "10 Min. abgedeckt, dann 10–15 Min. offen backen."
+      ],
+      "fam": "reisauflauf",
+      "opt": [
+        {
+          "k": "tk_erbsen",
+          "a": "150 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "zitrone",
+          "a": "½ (Abrieb)",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "days": 2
+    },
+    {
+      "id": "schupfnudel_auflauf",
+      "t": "Schupfnudel-Sauerkraut-Pfanne aus dem Ofen mit Würstchen",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 1,
+      "cuisine": "schwäbisch",
+      "protein": "Würstchen",
+      "carb": "Schupfnudeln",
+      "base": "Sauerkraut",
+      "veg": [
+        "Sauerkraut",
+        "Zwiebel",
+        "Apfel"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: in der Pfanne knusprig braten.",
+      "note": "Der schwäbische Klassiker – Sauerkraut bringt Vitamin C und gute Bakterien.",
+      "ing": [
+        {
+          "k": "schupfnudeln",
+          "a": "500 g",
+          "n": "Schupfnudeln",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "sauerkraut",
+          "a": "1 Dose/Beutel (500 g)",
+          "n": "Sauerkraut",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "wiener",
+          "a": "1 Packung",
+          "n": "Wiener Würstchen (oder vegan)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "apfel",
+          "a": "1",
+          "n": "Apfel",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kümmel, Paprika, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Sauerkraut abtropfen, mit Zwiebelstreifen, Apfelwürfeln und Kümmel mischen.",
+        "Mit Schupfnudeln und Würstchenscheiben in die Form, etwas Öl drüber.",
+        "25–30 Min. backen, nach 15 Min. umrühren, bis die Schupfnudeln goldbraun sind."
+      ],
+      "fam": "spaetzle",
+      "days": 2
+    },
+    {
+      "id": "lachs_linsen",
+      "t": "Lachs mit Walnusskruste auf Senf-Linsen & Ofen-Rosenkohl",
+      "type": "weekend",
+      "time": "30 Min. Arbeit · 25 Min. Ofen",
+      "cost": 3,
+      "cuisine": "französisch",
+      "protein": "Lachs",
+      "carb": "Linsen",
+      "base": "Vinaigrette",
+      "veg": [
+        "Rosenkohl",
+        "Petersilie",
+        "Zwiebel"
+      ],
+      "h": [
+        "fisch",
+        "omega3",
+        "huelsen",
+        "gruen",
+        "nuesse"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Linsensalat kalt mit zerpflücktem Lachs als Bowl.",
+      "note": "Wochenend-Klassiker mit Omega-3.",
+      "prep": "Lachs heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+      "ing": [
+        {
+          "k": "lachs_tk",
+          "a": "2 Filets",
+          "n": "TK-Lachsfilets",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "linsen",
+          "a": "150 g",
+          "n": "Linsen (grün/braun)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "rosenkohl",
+          "a": "400 g",
+          "n": "Rosenkohl",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "walnuesse",
+          "a": "30 g",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "petersilie",
+          "a": "1 Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "senf",
+          "a": "2 TL",
+          "n": "Senf",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "butter",
+          "a": "1 EL",
+          "n": "Butter",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "4 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Lorbeer, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Linsen mit Lorbeer 20–25 Min. bissfest kochen.",
+        "Rosenkohl halbieren, mit Öl und Salz aufs Blech, 10 Min. rösten.",
+        "Walnüsse, Petersilie, Knoblauch, Zitronenabrieb hacken, mit Butter und Senf verkneten, auf den gesalzenen Lachs drücken, zum Rosenkohl, 12–15 Min. backen.",
+        "Linsen warm mit Zwiebel, Senf, Essig, Öl, Salz und restlicher Petersilie mischen. Mit Zitrone servieren."
+      ],
+      "days": 2
+    },
+    {
+      "id": "kaesspatzen_brokkoli",
+      "t": "Kässpatzen mit Röstzwiebeln & Feldsalat",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 20 Min. Ofen",
+      "cost": 2,
+      "cuisine": "schwäbisch",
+      "protein": "Käse",
+      "carb": "Spätzle",
+      "base": "Käse",
+      "veg": [
+        "Feldsalat",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Pfanne mit etwas Butter aufbraten, Salat frisch.",
+      "note": "Klassiker – der Salat sorgt für das Grün.",
+      "ing": [
+        {
+          "k": "kaesspatzen",
+          "a": "1 Packung",
+          "n": "Kässpatzen (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "feldsalat",
+          "a": "150 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "2",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "butter",
+          "a": "1 EL",
+          "n": "Butter",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "senf",
+          "a": "1 TL",
+          "n": "Senf",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Zwiebelringe in Butter goldbraun braten.",
+        "Kässpatzen in die Form, Röstzwiebeln drauf, 15–20 Min. backen.",
+        "Feldsalat mit Vinaigrette (Essig, Öl, Salz, Prise Zucker, optional Senf) anmachen."
+      ],
+      "fam": "spaetzle",
+      "days": 2
+    },
+    {
+      "id": "mex_ofentopf",
+      "t": "Mexikanischer Reis-Bohnen-Auflauf mit Süßkartoffel & Käse",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 50 Min. Ofen",
+      "cost": 1,
+      "cuisine": "mexikanisch",
+      "protein": "Bohnen",
+      "carb": "Reis",
+      "base": "Tomate",
+      "veg": [
+        "Süßkartoffel",
+        "Paprika",
+        "Mais",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "rot",
+        "orange"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, Schmand frisch drauf.",
+      "note": "Günstig, ballaststoffreich, wärmt.",
+      "ing": [
+        {
+          "k": "suesskartoffel",
+          "a": "1",
+          "n": "Süßkartoffel",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "reis",
+          "a": "200 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "schwarze_bohnen",
+          "a": "1 Dose",
+          "n": "Schwarze Bohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kidney",
+          "a": "1 Dose",
+          "n": "Kidneybohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "mais",
+          "a": "1 Dose",
+          "n": "Mais",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "tomatenmark",
+          "a": "2 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "chili",
+          "a": "1–2 TL",
+          "n": "Chili-Gewürz",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "schmand",
+          "a": "1 Becher",
+          "n": "Schmand",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "500 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "limette",
+          "a": "1",
+          "n": "Limette",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "koriander",
+          "a": "1 Bund",
+          "n": "Koriander",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Süßkartoffel und Paprika würfeln, mit Reis, Bohnen, Mais, Zwiebel, Knoblauch in die Form.",
+        "Passierte Tomaten, Tomatenmark, Brühe, Chili, Kreuzkümmel, Salz verrühren, dazugießen.",
+        "40 Min. abgedeckt backen, umrühren, Käse drüber, 10 Min. offen.",
+        "Mit Schmand, optional Limette und Koriander servieren."
+      ],
+      "fam": "reisauflauf",
+      "days": 3
+    },
+    {
+      "id": "kokos_curry",
+      "t": "Kokos-Kichererbsen-Curry mit Spinat & Ingwer (Chana Saag) mit Reis",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "indisch",
+      "protein": "Kichererbsen",
+      "carb": "Reis",
+      "base": "Kokos",
+      "veg": [
+        "Spinat",
+        "Ingwer",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: Curry aufwärmen, Couscous frisch übergießen.",
+      "note": "Nach Art Chana Saag – cremig, vegan möglich.",
+      "ing": [
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kokosmilch",
+          "a": "400 ml",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "tomatenmark",
+          "a": "1 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "250 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Curry, Kreuzkümmel, Kurkuma",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "naturjoghurt",
+          "a": "zum Topping",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "kuerbiskerne",
+          "a": "1 EL",
+          "n": "Kürbiskerne",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Zwiebel, Ingwer, Knoblauch mit Öl, Tomatenmark und Gewürzen in der Form mischen.",
+        "Kichererbsen, Kokosmilch, gefrorenen Spinat dazu, salzen.",
+        "30–35 Min. offen backen, nach 15 Min. umrühren.",
+        "Reis nach Packung kochen und dazu servieren."
+      ],
+      "fam": "curry",
+      "days": 2
+    },
+    {
+      "id": "shakshuka",
+      "t": "Shakshuka mit Paprika, Zucchini & Feta",
+      "type": "weekend",
+      "time": "35 Min. in der Pfanne",
+      "cost": 1,
+      "cuisine": "orientalisch",
+      "protein": "Ei & Feta",
+      "carb": "Fladenbrot",
+      "base": "Tomate",
+      "veg": [
+        "Paprika",
+        "Zucchini",
+        "Tomate"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Soße ohne Eier aufheben, aufkochen, frische Eier darin stocken lassen.",
+      "note": "Brunch-tauglich, viel Gemüse.",
+      "ing": [
+        {
+          "k": "eier",
+          "a": "4",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 4
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "wraps",
+          "a": "3",
+          "n": "Wraps/Fladenbrot",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "chili",
+          "a": "1 TL",
+          "n": "Chili-Gewürz",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kreuzkümmel, Paprika",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Zwiebel, Paprika, Zucchini in Öl 8–10 Min. weich braten, Knoblauch und Gewürze 1 Min. mitrösten.",
+        "Passierte Tomaten dazu, salzen, 10 Min. köcheln.",
+        "Mulden drücken, Eier hinein, Deckel drauf, 6–8 Min. stocken lassen.",
+        "Feta drüber, mit gerösteten Fladen servieren."
+      ],
+      "days": 2
+    },
+    {
+      "id": "linsen_bolo_pasta",
+      "t": "Ofen-Pasta mit Linsen-Bolognese & Karotten",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Rote Linsen",
+      "carb": "Vollkornnudeln",
+      "base": "Tomate",
+      "veg": [
+        "Karotten",
+        "Zucchini",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "vollkorn",
+        "orange"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: mit einem Schuss Wasser aufwärmen – zieht gut durch.",
+      "note": "Nudeln garen roh in der Soße – kein Topf nötig.",
+      "ing": [
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Penne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "rote_linsen",
+          "a": "100 g",
+          "n": "Rote Linsen",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tomatenmark",
+          "a": "2 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "600 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Karotten und Zucchini klein würfeln, mit Zwiebel und Knoblauch in die Form.",
+        "Nudeln roh und Linsen dazu, passierte Tomaten, Tomatenmark, 600 ml heiße Brühe, Oregano, Salz unterrühren (alles muss bedeckt sein).",
+        "Abgedeckt 20 Min. backen, umrühren, Käse drüber, offen 10 Min."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "ofengemuese_couscous",
+      "t": "Ofengemüse mit Kichererbsen, Feta & Zitronen-Couscous",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "mediterran",
+      "protein": "Kichererbsen & Feta",
+      "carb": "Couscous",
+      "base": "Zitrone-Öl",
+      "veg": [
+        "Paprika",
+        "Zucchini",
+        "Zwiebel",
+        "Petersilie"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "rot"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: kalt als Salat mit einem Spritzer Zitrone – ideal zum Mitnehmen.",
+      "note": "Bunt, frisch, kalt wie warm gut.",
+      "ing": [
+        {
+          "k": "couscous",
+          "a": "200 g",
+          "n": "Couscous",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "4 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "250 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kreuzkümmel, Paprika, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Paprika, Zucchini, Zwiebel und Kichererbsen mit Öl und Gewürzen aufs Blech, 20 Min. rösten.",
+        "Feta drüberbröseln, 10 Min. weiter.",
+        "Couscous mit kochender Brühe übergießen, mit Zitronensaft, Öl und Petersilie mischen, Gemüse drauf."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "ofenkartoffeln_quark",
+      "t": "Ofenkartoffeln & Brokkoli mit Kräuterquark",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Quark",
+      "carb": "Kartoffeln",
+      "base": "Quark",
+      "veg": [
+        "Brokkoli",
+        "Kartoffeln",
+        "Gurke"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Kartoffeln in der Pfanne anbraten, Quark kalt dazu.",
+      "note": "Günstig, eiweißreich, ein Blech.",
+      "ing": [
+        {
+          "k": "kartoffeln",
+          "a": "800 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "tk_brokkoli",
+          "a": "400 g",
+          "n": "TK-Brokkoli",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "quark",
+          "a": "500 g",
+          "n": "Magerquark",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "gurke",
+          "a": "½",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "dill",
+          "a": "2 EL",
+          "n": "TK-Kräuter",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "leinsamen",
+          "a": "1 EL",
+          "n": "Leinsamen",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Rosmarin, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Kartoffeln vierteln, mit Öl, Rosmarin, Salz aufs Blech, 20 Min.",
+        "Gefrorenen Brokkoli dazu, 15 Min. weiter.",
+        "Quark mit Wasser glatt rühren, mit geriebener Gurke, Kräutern, Knoblauch, Salz und Leinsamen mischen."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "thai_curry_tofu",
+      "t": "Rotes Thai-Curry mit Tofu, Paprika & Brokkoli",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "thailändisch",
+      "protein": "Tofu",
+      "carb": "Reis",
+      "base": "Kokos",
+      "veg": [
+        "Paprika",
+        "Brokkoli",
+        "Zuckerschoten"
+      ],
+      "h": [
+        "gruen",
+        "huelsen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, Limettensaft frisch drüber.",
+      "note": "Aromatisch, schnell, viel Gemüse.",
+      "ing": [
+        {
+          "k": "tofu",
+          "a": "1 Packung",
+          "n": "Tofu natur",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kokosmilch",
+          "a": "400 ml",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "currypaste",
+          "a": "2 EL",
+          "n": "Rote Currypaste",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tk_brokkoli",
+          "a": "300 g",
+          "n": "TK-Brokkoli",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "zuckerschoten",
+          "a": "150 g",
+          "n": "TK-Zuckerschoten",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "reis",
+          "a": "200 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "450 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "opt": [
+        {
+          "k": "limette",
+          "a": "1",
+          "n": "Limette",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "koriander",
+          "a": "1 Bund",
+          "n": "Koriander",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
+        "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Tofu, Paprika, Zuckerschoten und Brokkoli auf den Reis, Soße drüber.",
+        "Offen 15 Min. backen, mit Limette servieren."
+      ],
+      "fam": "curry",
+      "days": 3
+    },
+    {
+      "id": "ofen_minestrone",
+      "t": "Ofen-Minestrone mit weißen Bohnen & Pesto",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Weiße Bohnen",
+      "carb": "Nudeln",
+      "base": "Brühe",
+      "veg": [
+        "Karotten",
+        "Zucchini",
+        "Lauch",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "3–4 Portionen",
+      "rest": "Tag 2: aufwärmen, schmeckt noch besser; Pesto frisch drauf.",
+      "note": "Wärmende Suppe aus einer Form.",
+      "ing": [
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "vollkornnudeln",
+          "a": "100 g",
+          "n": "Suppennudeln/Vollkorn",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "pesto",
+          "a": "2 EL",
+          "n": "Pesto",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "800 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Gemüse klein schneiden, mit Bohnen, Knoblauch und passierten Tomaten in eine große Form.",
+        "800 ml kochende Brühe dazu, abgedeckt 25 Min. backen.",
+        "Nudeln einrühren, 12–15 Min. weiter. Mit Pesto servieren."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "seelachs_kartoffeln",
+      "t": "Ofen-Seelachs mit Kartoffeln, Karotten & Senf-Dill-Soße",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "norddeutsch",
+      "protein": "Seelachs",
+      "carb": "Kartoffeln",
+      "base": "Senf-Dill",
+      "veg": [
+        "Kartoffeln",
+        "Karotten",
+        "Erbsen"
+      ],
+      "h": [
+        "fisch",
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Fisch und Gemüse abgedeckt bei 160 °C erwärmen.",
+      "note": "Fisch unter der Woche ohne Aufwand.",
+      "ing": [
+        {
+          "k": "seelachs_tk",
+          "a": "2 Filets",
+          "n": "TK-Seelachsfilets",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "karotten",
+          "a": "3",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "150 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "senf",
+          "a": "1 EL",
+          "n": "Senf",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "dill",
+          "a": "2 EL",
+          "n": "TK-Dill",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Kartoffeln und Karotten in Scheiben mit Öl und Salz in die Form, 25 Min.",
+        "Erbsen dazu, gefrorenen Fisch salzen und drauflegen.",
+        "Kochcreme mit Senf, Dill, Salz verrühren, drübergießen, 15–18 Min. backen."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 2
+    },
+    {
+      "id": "rote_linsen_dal",
+      "t": "Rote-Linsen-Dal mit Spinat & Reis",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "indisch",
+      "protein": "Rote Linsen",
+      "carb": "Reis",
+      "base": "Tomate-Kokos",
+      "veg": [
+        "Spinat",
+        "Tomate",
+        "Ingwer"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: mit Wasser verdünnt aufwärmen, Joghurt drauf.",
+      "note": "Eisen, Eiweiß, sehr günstig.",
+      "ing": [
+        {
+          "k": "rote_linsen",
+          "a": "200 g",
+          "n": "Rote Linsen",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "passata",
+          "a": "250 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "900 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Curry, Kurkuma, Kreuzkümmel",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "naturjoghurt",
+          "a": "zum Topping",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zitrone",
+          "a": "½",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Linsen und Reis abspülen, mit Zwiebel, Ingwer, Knoblauch, Gewürzen in die Form.",
+        "Passierte Tomaten, gefrorenen Spinat und 900 ml kochende Brühe dazu.",
+        "Abgedeckt 30–35 Min. backen, einmal umrühren."
+      ],
+      "fam": "curry",
+      "days": 3
+    },
+    {
+      "id": "pilz_risotto",
+      "t": "Ofen-Risotto mit Champignons, Erbsen & Parmesan",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Parmesan",
+      "carb": "Risottoreis",
+      "base": "Brühe-Käse",
+      "veg": [
+        "Champignons",
+        "Erbsen",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: zu Risotto-Bratlingen formen und anbraten.",
+      "note": "Risotto ohne Rühren.",
+      "ing": [
+        {
+          "k": "risottoreis",
+          "a": "250 g",
+          "n": "Risottoreis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "champignons",
+          "a": "250 g",
+          "n": "Champignons",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "200 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "parmesan",
+          "a": "50 g",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "750 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "butter",
+          "a": "1 EL",
+          "n": "Butter",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Reis, Pilzscheiben, Zwiebel, Knoblauch in die Form, 750 ml kochende Brühe dazu.",
+        "Abgedeckt 25 Min. backen.",
+        "Erbsen, Butter, Parmesan unterrühren, 8–10 Min. offen."
+      ],
+      "fam": "reisauflauf",
+      "days": 2
+    },
+    {
+      "id": "kuerbis_kichererbsen",
+      "t": "Ofen-Hokkaido mit Kichererbsen, Feta & Walnüssen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "mediterran",
+      "protein": "Kichererbsen & Feta",
+      "carb": "Kürbis",
+      "base": "Honig-Senf",
+      "veg": [
+        "Hokkaido",
+        "Feldsalat",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "orange",
+        "nuesse"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt auf Feldsalat als Salat.",
+      "note": "Saisonal, süß-salzig, mit Nüssen.",
+      "ing": [
+        {
+          "k": "hokkaido",
+          "a": "1 kleiner",
+          "n": "Hokkaido-Kürbis",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "feldsalat",
+          "a": "100 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "senf",
+          "a": "1 TL",
+          "n": "Senf",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Rosmarin, Salz, Honig",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Kürbis entkernen, mit Schale in Spalten, mit Kichererbsen, Zwiebel, Öl, Rosmarin, Salz aufs Blech, 20 Min.",
+        "Feta und Walnüsse drüber, 10 Min. weiter.",
+        "Auf Feldsalat mit Honig-Senf-Dressing servieren."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "gefuellte_paprika",
+      "t": "Gefüllte Paprika mit Couscous, Bohnen & Käse",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "mediterran",
+      "protein": "Kidneybohnen & Käse",
+      "carb": "Couscous",
+      "base": "Tomate",
+      "veg": [
+        "Paprika",
+        "Mais",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "rot"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Form abgedeckt aufwärmen.",
+      "note": "Die Paprika ist der Topf.",
+      "ing": [
+        {
+          "k": "paprika",
+          "a": "4",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "couscous",
+          "a": "120 g",
+          "n": "Couscous",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kidney",
+          "a": "1 Dose",
+          "n": "Kidneybohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "mais",
+          "a": "1 Dose",
+          "n": "Mais",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika, Kreuzkümmel, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Couscous mit 150 ml kochendem Wasser 5 Min. quellen lassen, mit Bohnen, Mais, Gewürzen mischen.",
+        "Paprika halbieren, füllen, in die Form auf die gewürzten passierten Tomaten setzen.",
+        "Abgedeckt 25 Min., Käse drauf, offen 10 Min."
+      ],
+      "days": 2
+    },
+    {
+      "id": "lauch_quiche",
+      "t": "Lauch-Käse-Quiche mit Feldsalat",
+      "type": "weekend",
+      "time": "25 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "französisch",
+      "protein": "Ei & Bergkäse",
+      "carb": "Quicheteig",
+      "base": "Ei-Sahne",
+      "veg": [
+        "Lauch",
+        "Feldsalat",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "4 Stücke",
+      "rest": "Tag 2: kalt oder 10 Min. bei 160 °C – perfekt zum Mitnehmen.",
+      "note": "Wochenend-Backen, hält zwei Tage.",
+      "ing": [
+        {
+          "k": "quicheteig",
+          "a": "1 Rolle",
+          "n": "Quiche-/Mürbeteig",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "lauch",
+          "a": "2 Stangen",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "eier",
+          "a": "3",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 3
+        },
+        {
+          "k": "kaese",
+          "a": "100 g",
+          "n": "Bergkäse/Gouda gerieben",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "feldsalat",
+          "a": "100 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "olivenoel",
+          "a": "1–2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 190 °C. Teig in die Form, Lauchringe in Öl 5 Min. dünsten, auf dem Teig verteilen.",
+        "Eier mit Kochcreme, Muskat, Salz verquirlen, drübergießen, Käse drüber.",
+        "35 Min. backen. Mit Feldsalat servieren."
+      ],
+      "fam": "teig",
+      "days": 3
+    },
+    {
+      "id": "bratlinge",
+      "t": "Kichererbsen-Bratlinge mit Joghurt-Dip & Rotkohl-Salat",
+      "type": "weekend",
+      "time": "40 Min.",
+      "cost": 1,
+      "cuisine": "orientalisch",
+      "protein": "Kichererbsen",
+      "carb": "Fladenbrot",
+      "base": "Joghurt",
+      "veg": [
+        "Rotkohl",
+        "Gurke",
+        "Petersilie"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "2 Portionen (8 Bratlinge)",
+      "rest": "Tag 2: Bratlinge kalt im Wrap mit Dip.",
+      "note": "Falafel-Art, ohne Frittieren.",
+      "ing": [
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "haferflocken",
+          "a": "40 g",
+          "n": "Haferflocken",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "eier",
+          "a": "1",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 1
+        },
+        {
+          "k": "rotkohl",
+          "a": "¼ Kopf",
+          "n": "Rotkohl",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "gurke",
+          "a": "½",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "200 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "wraps",
+          "a": "2",
+          "n": "Wraps/Fladenbrot",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kreuzkümmel, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Kichererbsen mit Haferflocken, Ei, Knoblauch, Petersilie, Kreuzkümmel, Salz grob pürieren/zerdrücken, 8 Bratlinge formen.",
+        "In Öl je Seite 3–4 Min. goldbraun braten.",
+        "Rotkohl fein hobeln, mit Essig, Öl, Salz kräftig kneten. Joghurt mit Gurke und Salz als Dip.",
+        "Bratlinge mit Salat und Dip im warmen Fladenbrot servieren."
+      ],
+      "days": 2
+    },
+    {
+      "id": "spaetzle_pfanne",
+      "t": "Krautspätzle mit Spitzkohl & Röstzwiebeln",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 25 Min. Ofen",
+      "cost": 1,
+      "cuisine": "schwäbisch",
+      "protein": "Speck",
+      "carb": "Spätzle",
+      "base": "Butter-Kümmel",
+      "veg": [
+        "Spitzkohl",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: in der Pfanne anbraten.",
+      "note": "Schwäbisches Arme-Leute-Essen, herrlich einfach.",
+      "prep": "Spätzle heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+      "ing": [
+        {
+          "k": "spaetzle",
+          "a": "500 g",
+          "n": "Spätzle",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "weisskohl",
+          "a": "½ Kopf",
+          "n": "Spitzkohl/Weißkohl",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "2",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "butter",
+          "a": "2 EL",
+          "n": "Butter",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kümmel, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "speckwuerfel",
+          "a": "100 g",
+          "n": "(Vegane) Speckwürfel",
+          "o": "Kühlschrank",
+          "all": true
+        }
+      ],
+      "steps": [
+        "Spätzle über Nacht im Kühlschrank auftauen. Ofen 200 °C.",
+        "Kohl in feine Streifen, mit Zwiebelringen, Speckwürfeln, Butterflöckchen, Kümmel und Salz in der Form 15 Min. backen.",
+        "Spätzle untermischen, 10–12 Min. backen, bis sie an den Rändern goldbraun sind. Pfeffern."
+      ],
+      "fam": "spaetzle",
+      "days": 2
+    },
+    {
+      "id": "ofen_ratatouille",
+      "t": "Ofen-Ratatouille mit weißen Bohnen & Baguette",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 1,
+      "cuisine": "französisch",
+      "protein": "Weiße Bohnen",
+      "carb": "Baguette",
+      "base": "Tomate",
+      "veg": [
+        "Zucchini",
+        "Paprika",
+        "Aubergine",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: kalt mit Feta oder warm mit Ei obendrauf.",
+      "note": "Viel Gemüse, wenig Aufwand.",
+      "ing": [
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "aubergine",
+          "a": "1",
+          "n": "Aubergine",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "baguette",
+          "a": "1",
+          "n": "Baguette (zum Aufbacken)",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kräuter der Provence, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Gemüse würfeln, mit Zwiebel, Knoblauch, Öl, Kräutern, Salz in die Form, 25 Min.",
+        "Passierte Tomaten und Bohnen unterrühren, 15 Min. weiter.",
+        "Baguette die letzten 8 Min. mit aufbacken."
+      ],
+      "fam": "bohnenofen",
+      "days": 3
+    },
+    {
+      "id": "rotkohl_linsen",
+      "t": "Warmer Rotkohl-Linsen-Salat mit Apfel, Feta & Walnüssen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Linsen & Feta",
+      "carb": "Brot",
+      "base": "Balsamico",
+      "veg": [
+        "Rotkohl",
+        "Apfel",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "nuesse"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: kalt als Salat oder kurz in der Pfanne erwärmen.",
+      "note": "Winterlich, süß-säuerlich, sehr günstig.",
+      "ing": [
+        {
+          "k": "rotkohl",
+          "a": "½ Kopf",
+          "n": "Rotkohl",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "apfel",
+          "a": "2",
+          "n": "Äpfel",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "linsen_dose",
+          "a": "1 Dose",
+          "n": "Linsen (Dose)",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "2–4 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "essig",
+          "a": "2 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Zimt, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Rotkohl in dünne Streifen, Zwiebel in Spalten, mit Öl, 1 EL Essig, Prise Zimt und Salz aufs Blech, 20 Min. rösten.",
+        "Apfelspalten und abgespülte Linsen untermischen, 10 Min. weiter.",
+        "Mit restlichem Essig und Öl abschmecken, Feta und Walnüsse drüber, mit Brot servieren."
+      ],
+      "fam": "blech",
+      "days": 3
+    },
+    {
+      "id": "pastinaken_suppe",
+      "t": "Geröstete Pastinaken-Karotten-Suppe mit Ingwer & weißen Bohnen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "europäisch",
+      "protein": "Weiße Bohnen",
+      "carb": "Brot",
+      "base": "Suppe",
+      "veg": [
+        "Pastinaken",
+        "Karotten",
+        "Ingwer"
+      ],
+      "h": [
+        "huelsen",
+        "orange"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, mit Kürbiskernen und Joghurt toppen.",
+      "note": "Rösten gibt Tiefe – Pürierstab genügt.",
+      "ing": [
+        {
+          "k": "pastinaken",
+          "a": "400 g",
+          "n": "Pastinaken",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "karotten",
+          "a": "3",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "800 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kuerbiskerne",
+          "a": "2 EL",
+          "n": "Kürbiskerne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Curry, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Pastinaken, Karotten, Zwiebel grob würfeln, mit Öl und Curry 30 Min. rösten.",
+        "In einen Topf mit Bohnen, Ingwer und Brühe, 5 Min. köcheln, fein pürieren.",
+        "Mit gerösteten Kürbiskernen und Vollkornbrot servieren."
+      ],
+      "fam": "cremesuppe",
+      "days": 3
+    },
+    {
+      "id": "wirsing_gnocchi",
+      "t": "Wirsing-Gnocchi-Ofen mit Räuchertofu",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 25 Min. Ofen",
+      "cost": 2,
+      "cuisine": "deutsch",
+      "protein": "Räuchertofu",
+      "carb": "Gnocchi",
+      "base": "Sahne",
+      "veg": [
+        "Wirsing",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "soja"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: in der Pfanne anbraten.",
+      "note": "Rauchig-cremig, Wintergemüse.",
+      "ing": [
+        {
+          "k": "wirsing",
+          "a": "½ Kopf",
+          "n": "Wirsing",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "gnocchi",
+          "a": "500 g",
+          "n": "Gnocchi (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "raeuchertofu",
+          "a": "200 g",
+          "n": "Räuchertofu",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Kümmel, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Wirsing in Streifen, Räuchertofu würfeln.",
+        "Mit Gnocchi und Zwiebel in die Form, Kochcreme mit Muskat, Prise Kümmel, Salz drüber.",
+        "Abgedeckt 15 Min., Käse drauf, offen 10 Min."
+      ],
+      "fam": "gnocchi",
+      "days": 3
+    },
+    {
+      "id": "chili_sin_carne",
+      "t": "Chili sin Carne aus dem Ofen mit Sojageschnetzeltem & Bulgur",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 45 Min. Ofen",
+      "cost": 1,
+      "cuisine": "texmex",
+      "protein": "Soja",
+      "carb": "Bulgur",
+      "base": "Tomate-Chili",
+      "veg": [
+        "Paprika",
+        "Karotten",
+        "Mais"
+      ],
+      "h": [
+        "huelsen",
+        "soja",
+        "rot"
+      ],
+      "serv": "3–4 Portionen",
+      "rest": "Tag 2: schmeckt durchgezogen besser – mit Joghurt.",
+      "note": "Eiweißreich, günstig, gut zum Vorkochen.",
+      "ing": [
+        {
+          "k": "soja",
+          "a": "80 g",
+          "n": "Sojageschnetzeltes",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "kidney",
+          "a": "1 Dose",
+          "n": "Kidneybohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "bulgur",
+          "a": "150 g",
+          "n": "Bulgur",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "mais",
+          "a": "1 Dose",
+          "n": "Mais",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "chili",
+          "a": "2 TL",
+          "n": "Chili-Gewürz",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "tomatenmark",
+          "a": "2 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "600 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "naturjoghurt",
+          "a": "zum Topping",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Soja 10 Min. in heißer Brühe einweichen, ausdrücken.",
+        "Ofen 200 °C. Soja, Gemüsewürfel, Bohnen, Mais, Bulgur, Zwiebel, Knoblauch in die Form.",
+        "Passierte Tomaten, Tomatenmark, Chili und 600 ml heiße Brühe drüber, abgedeckt 40–45 Min. backen, einmal umrühren."
+      ],
+      "fam": "bohnenofen",
+      "days": 3
+    },
+    {
+      "id": "bulgur_aubergine",
+      "t": "Türkischer Bulgur-Ofen mit Aubergine, Tomate & Minz-Joghurt",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 1,
+      "cuisine": "türkisch",
+      "protein": "Joghurt & Feta",
+      "carb": "Bulgur",
+      "base": "Tomatenmark-Joghurt",
+      "veg": [
+        "Aubergine",
+        "Paprika",
+        "Tomate"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: kalt mit Zitrone als Salat.",
+      "note": "Würzig, frisch, vegetarisch.",
+      "ing": [
+        {
+          "k": "aubergine",
+          "a": "1",
+          "n": "Aubergine",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "bulgur",
+          "a": "200 g",
+          "n": "Bulgur",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "tomatenmark",
+          "a": "2 EL",
+          "n": "Tomatenmark (oder Paprikamark)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "200 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "feta",
+          "a": "100 g",
+          "n": "Feta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie/Minze",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "bruehe",
+          "a": "450 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprikapulver, Kreuzkümmel, Minze",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Aubergine und Paprika würfeln, mit Öl und Gewürzen 15 Min. rösten.",
+        "Bulgur, 2 EL Tomatenmark, Zwiebel, Knoblauch, 450 ml heiße Brühe unterrühren, abgedeckt 20 Min.",
+        "Feta drüber, 5 Min. offen. Joghurt mit Knoblauch, Minze, Salz als Dip, Kräuter drüber."
+      ],
+      "days": 3
+    },
+    {
+      "id": "haehnchen_blech",
+      "t": "Zitronen-Hähnchen vom Blech mit Kartoffeln, Fenchel & Zucchini",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "mediterran",
+      "protein": "Hähnchen",
+      "carb": "Kartoffeln",
+      "base": "Zitrone-Joghurt",
+      "veg": [
+        "Fenchel",
+        "Zucchini",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: Hähnchen in Streifen in einen Wrap mit dem Gemüse.",
+      "note": "Ein Blech, alles gart zusammen.",
+      "ing": [
+        {
+          "k": "haehnchen",
+          "a": "400 g",
+          "n": "Hähnchenschenkel oder -brust",
+          "o": "Kühlschrank",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "fenchel",
+          "a": "1 Knolle",
+          "n": "Fenchel",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "150 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika, Oregano, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Kartoffeln in Spalten mit Öl, Salz 15 Min. vorbacken.",
+        "Hähnchen, Fenchelspalten, Zucchini, Zwiebel mit Öl, Knoblauch, Oregano, Zitronenabrieb mischen, dazulegen.",
+        "25 Min. backen, bis das Hähnchen durch ist (kein rosa Saft). Joghurt mit Zitronensaft und Salz als Dip."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "ofen_frittata",
+      "t": "Spanische Ofen-Tortilla mit Kartoffeln & Erbsen",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 25 Min. Ofen",
+      "cost": 1,
+      "cuisine": "spanisch",
+      "protein": "Ei",
+      "carb": "Kartoffeln",
+      "base": "Ei",
+      "veg": [
+        "Kartoffeln",
+        "Erbsen",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt in Stücken – perfekt zum Mitnehmen.",
+      "note": "In 35 Min. fertig, eiweißreich.",
+      "ing": [
+        {
+          "k": "eier",
+          "a": "6",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 6
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "150 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "kartoffeln",
+          "a": "300 g",
+          "n": "Kartoffeln (gekocht vom Vortag ideal)",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "2–4 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer, Chili",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 190 °C. Kartoffeln in dünnen Scheiben mit Zwiebel in Öl 10 Min. weich braten.",
+        "Eier verquirlen, salzen, Kartoffeln und Erbsen unterheben, in eine geölte Form.",
+        "20–25 Min. backen, bis die Mitte gestockt ist. Mit Brot servieren."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 2
+    },
+    {
+      "id": "gemuese_lasagne",
+      "t": "Gemüse-Linsen-Lasagne mit Zucchini & Pilzen",
+      "type": "weekend",
+      "time": "35 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Linsen & Käse",
+      "carb": "Lasagne",
+      "base": "Tomate-Béchamel",
+      "veg": [
+        "Zucchini",
+        "Champignons",
+        "Karotten",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "vollkorn"
+      ],
+      "serv": "4 Portionen",
+      "rest": "Tag 2–3: Stücke abgedeckt aufwärmen – lässt sich gut einfrieren.",
+      "note": "Wochenend-Projekt, reicht lange.",
+      "ing": [
+        {
+          "k": "lasagneplatten",
+          "a": "250 g",
+          "n": "Vollkorn-Lasagneplatten",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "rote_linsen",
+          "a": "150 g",
+          "n": "Rote Linsen",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "champignons",
+          "a": "250 g",
+          "n": "Champignons",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kochcreme",
+          "a": "400 ml",
+          "n": "Kochcreme/Milch für Béchamel",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "100 g",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "300 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Muskat",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Zwiebel, Karotten, Zucchini fein würfeln, 5 Min. anbraten, Linsen, passierte Tomaten, Brühe dazu, 15 Min. köcheln.",
+        "Ofen 190 °C. Kochcreme mit Muskat, Salz würzen (schnelle Béchamel).",
+        "Abwechselnd Soße, Platten, Pilzscheiben, Creme schichten, oben Creme und Käse.",
+        "40 Min. backen, 10 Min. ruhen lassen."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "gigantes",
+      "t": "Griechische Ofenbohnen (Gigantes) mit Feta & Brot",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 40 Min. Ofen",
+      "cost": 1,
+      "cuisine": "griechisch",
+      "protein": "Weiße Bohnen & Feta",
+      "carb": "Brot",
+      "base": "Tomate-Dill",
+      "veg": [
+        "Tomate",
+        "Karotten",
+        "Petersilie"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: lauwarm mit Brot – noch besser.",
+      "note": "Griechischer Klassiker, minimaler Aufwand.",
+      "ing": [
+        {
+          "k": "weisse_bohnen",
+          "a": "2 Dosen",
+          "n": "Weiße Riesenbohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "dill",
+          "a": "2 EL",
+          "n": "TK-Dill",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "4 Scheiben",
+          "n": "Brot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "4 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Zimt, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 190 °C. Zwiebel, Karotten fein würfeln, mit Knoblauch, Öl in die Form.",
+        "Bohnen, passierte Tomaten, Dill, Oregano, Prise Zimt, Salz unterrühren.",
+        "35–40 Min. backen, bis es sämig ist. Feta drüberbröseln, mit Brot servieren."
+      ],
+      "fam": "bohnenofen",
+      "days": 3
+    },
+    {
+      "id": "kuerbis_gnocchi",
+      "t": "Kürbis-Gnocchi aus dem Ofen mit Salbei, Rosenkohl & Parmesan",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Parmesan",
+      "carb": "Gnocchi",
+      "base": "Butter-Salbei",
+      "veg": [
+        "Hokkaido",
+        "Rosenkohl",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "orange",
+        "nuesse"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: in der Pfanne knusprig braten.",
+      "note": "Herbst-Winter-Liebling.",
+      "ing": [
+        {
+          "k": "hokkaido",
+          "a": "½",
+          "n": "Hokkaido-Kürbis",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "gnocchi",
+          "a": "500 g",
+          "n": "Gnocchi (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "rosenkohl",
+          "a": "250 g",
+          "n": "Rosenkohl",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "parmesan",
+          "a": "40 g",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "butter",
+          "a": "2 EL",
+          "n": "Butter",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salbei, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Kürbis mit Schale würfeln, mit Gnocchi, Zwiebel, Butterflocken, Salbei, Salz in die Form.",
+        "Rosenkohl halbieren, dazu, 20 Min. backen, einmal wenden.",
+        "Parmesan und Walnüsse drüber."
+      ],
+      "fam": "gnocchi",
+      "days": 2
+    },
+    {
+      "id": "aloo_gobi",
+      "t": "Kartoffel-Blumenkohl-Curry (Aloo Gobi) mit Erbsen & Joghurt",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 1,
+      "cuisine": "indisch",
+      "protein": "Erbsen & Joghurt",
+      "carb": "Kartoffeln",
+      "base": "Gewürz-Tomate",
+      "veg": [
+        "Blumenkohl",
+        "Kartoffeln",
+        "Erbsen",
+        "Tomate"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, Joghurt frisch drauf.",
+      "note": "Würzig geröstet statt gekocht.",
+      "ing": [
+        {
+          "k": "blumenkohl",
+          "a": "1 Kopf",
+          "n": "Blumenkohl",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "500 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "200 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "passata",
+          "a": "250 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "200 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Curry, Kurkuma, Kreuzkümmel, Garam Masala",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Blumenkohlröschen und Kartoffelwürfel mit Öl und Gewürzen 25 Min. rösten.",
+        "Passierte Tomaten mit Ingwer, Knoblauch, Zwiebel verrühren, mit den Erbsen untermischen.",
+        "15 Min. weiter backen. Mit Joghurt servieren."
+      ],
+      "fam": "curry",
+      "days": 3
+    },
+    {
+      "id": "teriyaki_tofu",
+      "t": "Teriyaki-Tofu-Blech mit Brokkoli, Pak Choi & Sesamreis",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "japanisch",
+      "protein": "Tofu",
+      "carb": "Reis",
+      "base": "Teriyaki",
+      "veg": [
+        "Brokkoli",
+        "Pak Choi",
+        "Frühlingszwiebel"
+      ],
+      "h": [
+        "gruen",
+        "soja",
+        "huelsen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: kalt als Bowl mit Gurke.",
+      "note": "Süß-salzig, knusprig.",
+      "ing": [
+        {
+          "k": "tofu",
+          "a": "1 Packung",
+          "n": "Tofu natur",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_brokkoli",
+          "a": "300 g",
+          "n": "TK-Brokkoli",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "pak_choi",
+          "a": "2",
+          "n": "Pak Choi (oder Spitzkohl)",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "sojasauce",
+          "a": "4 EL",
+          "n": "Sojasauce",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "sesam",
+          "a": "1 EL",
+          "n": "Sesam",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "reis",
+          "a": "200 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "450 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "staerke",
+          "a": "1 EL",
+          "n": "Speisestärke",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zucker",
+          "a": "1 EL",
+          "n": "Zucker",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
+        "Tofu würfeln, mit Stärke mischen, mit Brokkoli aufs Blech, 15 Min. rösten, Pak Choi halbiert dazu, 5 Min. weiter.",
+        "Sojasauce, Zucker, Ingwer, Knoblauch, 3 EL Wasser verrühren, über Tofu und Gemüse, 5 Min. weiter. Mit Sesam auf dem Reis."
+      ],
+      "days": 2
+    },
+    {
+      "id": "linseneintopf",
+      "t": "Linseneintopf mit Karotten, Kartoffeln & Würstchen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 50 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Linsen & Würstchen",
+      "carb": "Kartoffeln",
+      "base": "Essig-Brühe",
+      "veg": [
+        "Karotten",
+        "Lauch",
+        "Kartoffeln"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "deftig"
+      ],
+      "serv": "3–4 Portionen",
+      "rest": "Tag 2–3: wird jeden Tag besser.",
+      "note": "Hausmannskost, viel Ballaststoff.",
+      "ing": [
+        {
+          "k": "linsen",
+          "a": "200 g",
+          "n": "Linsen (grün/braun)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "400 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "wiener",
+          "a": "2–4",
+          "n": "Wiener Würstchen (oder vegan)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "essig",
+          "a": "2 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "1,2 l",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Lorbeer, Majoran, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C (oder Herd). Gemüse würfeln, mit Linsen, Lorbeer, Majoran in einen Bräter.",
+        "1,2 l kochende Brühe dazu, abgedeckt 45 Min. garen.",
+        "Würstchen in Scheiben die letzten 10 Min. mitgaren, mit Essig und Salz abschmecken."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "fisch_gratin",
+      "t": "Fischfilet mit Kräuterkruste auf Lauch-Kartoffeln",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "deutsch",
+      "protein": "Seelachs",
+      "carb": "Kartoffeln",
+      "base": "Kräuter-Senf",
+      "veg": [
+        "Lauch",
+        "Kartoffeln",
+        "Petersilie"
+      ],
+      "h": [
+        "fisch",
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: abgedeckt bei 160 °C erwärmen.",
+      "note": "Wie Schlemmerfilet – nur selbst gemacht.",
+      "ing": [
+        {
+          "k": "seelachs_tk",
+          "a": "2 Filets",
+          "n": "TK-Seelachsfilets",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "500 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "1 Scheibe",
+          "n": "Brot für die Kräuterkruste",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Kartoffeln dünn schneiden, mit Lauchringen, Salz und Öl in die Form, 20 Min. vorbacken.",
+        "Gefrorenen Fisch salzen und drauflegen, Kochcreme drumherum gießen.",
+        "Brot zerbröseln, mit Käse, Petersilie und etwas Öl mischen, auf den Fisch drücken, 20 Min. backen."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 2
+    },
+    {
+      "id": "quinoa_bowl",
+      "t": "Ofengemüse-Quinoa-Bowl mit Kichererbsen & Hummus",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "orientalisch",
+      "protein": "Kichererbsen & Hummus",
+      "carb": "Quinoa",
+      "base": "Hummus-Zitrone",
+      "veg": [
+        "Süßkartoffel",
+        "Brokkoli",
+        "Rotkohl"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "orange"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt als Lunch-Bowl.",
+      "note": "Bunte Bowl, viel Ballaststoff.",
+      "ing": [
+        {
+          "k": "quinoa",
+          "a": "150 g",
+          "n": "Quinoa",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "suesskartoffel",
+          "a": "1",
+          "n": "Süßkartoffel",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "tk_brokkoli",
+          "a": "200 g",
+          "n": "TK-Brokkoli",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "hummus",
+          "a": "1 Becher",
+          "n": "Hummus",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika, Kreuzkümmel, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Süßkartoffelwürfel und Kichererbsen mit Öl und Gewürzen 15 Min. rösten, Brokkoli dazu, 15 Min. weiter.",
+        "Quinoa abspülen, mit doppelter Menge Wasser 15 Min. köcheln.",
+        "In Schalen anrichten, Hummus mit Zitronensaft verdünnt drüber."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "vollkorn_pizza",
+      "t": "Vollkorn-Blechpizza mit Gemüse & Mozzarella",
+      "type": "weekend",
+      "time": "30 Min. Arbeit · 20 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Mozzarella",
+      "carb": "Pizzateig",
+      "base": "Tomate",
+      "veg": [
+        "Champignons",
+        "Zwiebel",
+        "Rucola",
+        "Tomate"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: kalt oder 5 Min. in der heißen Pfanne – knusprig.",
+      "note": "Pizzaabend mit viel Gemüse.",
+      "ing": [
+        {
+          "k": "pizzateig",
+          "a": "1 Rolle",
+          "n": "Pizzateig (Vollkorn, Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "passata",
+          "a": "250 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "mozzarella",
+          "a": "2 Kugeln",
+          "n": "Mozzarella",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "champignons",
+          "a": "200 g",
+          "n": "Champignons",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "rucola",
+          "a": "1 Handvoll",
+          "n": "Rucola",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 230 °C. Teig aufs Blech, passierte Tomaten mit Oregano und Salz drauf.",
+        "Champignons und rote Zwiebel in Scheiben, Mozzarella verteilen.",
+        "15–20 Min. backen, Rucola frisch drüber."
+      ],
+      "fam": "teig",
+      "days": 2
+    },
+    {
+      "id": "lauch_bohnen_gratin",
+      "t": "Lauch-Bohnen-Gratin mit Zitrone & Parmesan-Bröseln",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 1,
+      "cuisine": "französisch",
+      "protein": "Weiße Bohnen",
+      "carb": "Brot",
+      "base": "Sahne-Zitrone",
+      "veg": [
+        "Lauch",
+        "Petersilie",
+        "Zitrone"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: aufwärmen, Brot frisch dazu.",
+      "note": "Cremig, grün, schnell.",
+      "ing": [
+        {
+          "k": "lauch",
+          "a": "2 Stangen",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "parmesan",
+          "a": "30 g",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Brot (für Brösel + dazu)",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Lauch in Ringe, mit Bohnen und Knoblauch in die Form.",
+        "Kochcreme mit Zitronenabrieb, Salz, Pfeffer drüber.",
+        "Brot zerbröseln, mit Parmesan drüberstreuen, 25–30 Min. backen. Zitronensaft drüber."
+      ],
+      "fam": "bohnenofen",
+      "days": 2
+    },
+    {
+      "id": "feta_pasta",
+      "t": "Ofen-Feta-Pasta mit Kirschtomaten, Basilikum & Rucola",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "griechisch",
+      "protein": "Feta",
+      "carb": "Nudeln",
+      "base": "Tomate-Feta",
+      "veg": [
+        "Kirschtomaten",
+        "Rucola",
+        "Knoblauch"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: mit einem Schuss Wasser aufwärmen.",
+      "note": "Der Klassiker aus dem Ofen – Feta schmilzt zur Soße.",
+      "ing": [
+        {
+          "k": "feta",
+          "a": "200 g",
+          "n": "Feta (Block)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kirschtomaten",
+          "a": "400 g",
+          "n": "Kirschtomaten",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "rucola",
+          "a": "1 Handvoll",
+          "n": "Rucola",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Nudeln",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "4 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Chili, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "basilikum",
+          "a": "½ Bund",
+          "n": "Basilikum",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Feta in die Mitte der Form, Kirschtomaten und Knoblauch drumherum, mit Öl, Oregano, Chili beträufeln, 30 Min. backen.",
+        "Nudeln kochen.",
+        "Feta und Tomaten zerdrücken, mit Nudeln und etwas Nudelwasser mischen, Basilikum und Rucola unterheben."
+      ],
+      "fam": "ofenpasta",
+      "days": 2
+    },
+    {
+      "id": "kartoffel_lauch_suppe",
+      "t": "Kartoffel-Lauch-Suppe mit Würstchen oder Räuchertofu",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 25 Min. Topf",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Würstchen/Räuchertofu",
+      "carb": "Kartoffeln",
+      "base": "Suppe",
+      "veg": [
+        "Lauch",
+        "Kartoffeln",
+        "Karotten"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "3–4 Portionen",
+      "rest": "Tag 2–3: wird jeden Tag besser.",
+      "note": "Omas Suppe – ein Topf, wenig Arbeit.",
+      "ing": [
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "lauch",
+          "a": "2 Stangen",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "raeuchertofu",
+          "a": "200 g",
+          "n": "Räuchertofu oder Würstchen",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kochcreme",
+          "a": "100 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "bruehe",
+          "a": "1 l",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1–2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Majoran, Muskat, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Lauch in Ringe, Kartoffeln und Karotten würfeln, in Öl 5 Min. andünsten.",
+        "1 l Brühe dazu, 20 Min. köcheln, die Hälfte pürieren.",
+        "Räuchertofu- oder Würstchenwürfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "erbsensuppe",
+      "t": "Erbseneintopf mit Kartoffeln, Karotten & Würstchen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 60 Min. Topf",
+      "cost": 1,
+      "cuisine": "norddeutsch",
+      "protein": "Erbsen & Würstchen",
+      "carb": "Kartoffeln",
+      "base": "Eintopf",
+      "veg": [
+        "Erbsen",
+        "Karotten",
+        "Lauch"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "deftig"
+      ],
+      "serv": "4 Portionen",
+      "rest": "Tag 2–3: aufwärmen, ggf. Wasser dazu – lässt sich einfrieren.",
+      "note": "Deftiger Klassiker, sehr eiweiß- und ballaststoffreich.",
+      "ing": [
+        {
+          "k": "schaelerbsen",
+          "a": "250 g",
+          "n": "Getrocknete Schälerbsen",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kartoffeln",
+          "a": "400 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "wiener",
+          "a": "4",
+          "n": "Wiener Würstchen (oder vegan)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "bruehe",
+          "a": "1,5 l",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Majoran, Lorbeer, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Schälerbsen abspülen, mit Zwiebel, Lorbeer und 1,5 l Brühe 40 Min. köcheln.",
+        "Kartoffeln, Karotten, Lauch klein schneiden, dazu, 20 Min. weiter.",
+        "Würstchen in Scheiben 5 Min. erhitzen, mit Majoran und Salz abschmecken."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "kuerbissuppe",
+      "t": "Kürbissuppe mit Ingwer, Kokos & Kürbiskernen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 25 Min. Topf",
+      "cost": 1,
+      "cuisine": "europäisch",
+      "protein": "Kürbiskerne & Kichererbsen",
+      "carb": "Brot",
+      "base": "Kokos",
+      "veg": [
+        "Hokkaido",
+        "Ingwer",
+        "Zwiebel"
+      ],
+      "h": [
+        "orange",
+        "huelsen",
+        "nuesse"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, Kerne frisch rösten.",
+      "note": "Herbst-Winter-Klassiker, Hokkaido muss nicht geschält werden.",
+      "ing": [
+        {
+          "k": "hokkaido",
+          "a": "1 kleiner",
+          "n": "Hokkaido-Kürbis",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "kokosmilch",
+          "a": "400 ml",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "kuerbiskerne",
+          "a": "2 EL",
+          "n": "Kürbiskerne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "600 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Curry, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Kürbis entkernen, mit Zwiebel und Ingwer würfeln, mit Curry kurz anschwitzen.",
+        "Brühe dazu, 20 Min. köcheln, Kokosmilch dazu, fein pürieren.",
+        "Kichererbsen mit etwas Öl und Salz in der Pfanne knusprig rösten, mit Kürbiskernen auf die Suppe."
+      ],
+      "fam": "cremesuppe",
+      "days": 3
+    },
+    {
+      "id": "tomatensuppe_bohnen",
+      "t": "Ofen-Tomatensuppe mit weißen Bohnen & Basilikum",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Weiße Bohnen",
+      "carb": "Brot",
+      "base": "Tomate",
+      "veg": [
+        "Tomate",
+        "Paprika",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, Brot frisch rösten.",
+      "note": "Geröstet schmeckt Tomatensuppe viel tiefer.",
+      "ing": [
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "4 Scheiben",
+          "n": "Brot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "400 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Basilikum, Oregano, Zucker, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "parmesan",
+          "a": "zum Bestreuen",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Paprika, Zwiebel, Knoblauch grob schneiden, mit Öl 20 Min. rösten.",
+        "Mit passierten Tomaten, Bohnen (die Hälfte) und Brühe pürieren, aufkochen.",
+        "Restliche Bohnen dazu, mit Basilikum, Prise Zucker, Salz abschmecken, mit geröstetem Brot."
+      ],
+      "fam": "cremesuppe",
+      "days": 3
+    },
+    {
+      "id": "haehnchen_curry",
+      "t": "Hähnchen-Curry mit Blumenkohl, Erbsen & Reis",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "indisch",
+      "protein": "Hähnchen",
+      "carb": "Reis",
+      "base": "Kokos-Curry",
+      "veg": [
+        "Blumenkohl",
+        "Erbsen",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, ggf. Wasser dazu.",
+      "note": "Mildes Curry, alles in einer Form.",
+      "ing": [
+        {
+          "k": "haehnchen",
+          "a": "400 g",
+          "n": "Hähnchenbrust",
+          "o": "Kühlschrank",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kokosmilch",
+          "a": "400 ml",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "blumenkohl",
+          "a": "½ Kopf",
+          "n": "Blumenkohl",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "150 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "reis",
+          "a": "200 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "bruehe",
+          "a": "400 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Currypulver, Kurkuma, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Reis, Zwiebel, Ingwer, Knoblauch, Currypulver und 400 ml kochende Brühe in die Form, abgedeckt 20 Min.",
+        "Hähnchenwürfel, Blumenkohlröschen, Erbsen unterheben, Kokosmilch drüber.",
+        "Abgedeckt 15 Min., offen 5 Min., bis das Hähnchen durch ist."
+      ],
+      "fam": "curry",
+      "days": 3
+    },
+    {
+      "id": "fajitas_blech",
+      "t": "Hähnchen-Fajitas vom Blech mit Paprika & Joghurt-Dip",
+      "type": "weekend",
+      "time": "20 Min. Arbeit · 25 Min. Ofen",
+      "cost": 2,
+      "cuisine": "texmex",
+      "protein": "Hähnchen",
+      "carb": "Wraps",
+      "base": "Joghurt",
+      "veg": [
+        "Paprika",
+        "Zwiebel",
+        "Avocado"
+      ],
+      "h": [
+        "rot",
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Füllung kalt im Wrap mitnehmen.",
+      "note": "Gemeinsam am Tisch selbst füllen.",
+      "ing": [
+        {
+          "k": "haehnchen",
+          "a": "400 g",
+          "n": "Hähnchenbrust",
+          "o": "Kühlschrank",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "paprika",
+          "a": "3",
+          "n": "Paprika (bunt)",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "wraps",
+          "a": "6",
+          "n": "Wraps",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "200 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "avocado",
+          "a": "1",
+          "n": "Avocado",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "limette",
+          "a": "1",
+          "n": "Limette",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika, Kreuzkümmel, Chili, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Hähnchen und Paprika in Streifen, Zwiebel in Spalten, mit Öl und Gewürzen aufs Blech, 20–25 Min.",
+        "Avocado mit Limette und Salz zerdrücken, Joghurt mit Salz und Limettenabrieb verrühren.",
+        "Wraps kurz erwärmen, am Tisch füllen."
+      ],
+      "days": 2
+    },
+    {
+      "id": "cannelloni",
+      "t": "Spinat-Ricotta-Cannelloni in Tomatensoße",
+      "type": "weekend",
+      "time": "30 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Ricotta & Käse",
+      "carb": "Cannelloni",
+      "base": "Tomate",
+      "veg": [
+        "Spinat",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "3–4 Portionen",
+      "rest": "Tag 2–3: abgedeckt aufwärmen, lässt sich einfrieren.",
+      "note": "Wochenend-Klassiker zum Füllen.",
+      "ing": [
+        {
+          "k": "cannelloni",
+          "a": "250 g",
+          "n": "Cannelloni",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ricotta",
+          "a": "250 g",
+          "n": "Ricotta",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "8 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kaese",
+          "a": "100 g",
+          "n": "Geriebener Käse/Mozzarella",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Oregano, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Spinat auftauen, gut ausdrücken, hacken, mit Ricotta, Muskat, Salz mischen.",
+        "Passierte Tomaten mit Zwiebel, Knoblauch, Oregano würzen, die Hälfte in die Form.",
+        "Cannelloni füllen, in die Form legen, restliche Soße und Käse drüber.",
+        "Abgedeckt 25 Min., offen 10 Min. bei 190 °C backen."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "gemuese_paella",
+      "t": "Gemüse-Paella aus dem Ofen mit Erbsen & Paprika",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "spanisch",
+      "protein": "Kichererbsen",
+      "carb": "Reis",
+      "base": "Tomate-Paprika",
+      "veg": [
+        "Paprika",
+        "Erbsen",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "gruen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: in der Pfanne mit etwas Öl knusprig braten.",
+      "note": "Spanischer Klassiker ohne Rühren.",
+      "ing": [
+        {
+          "k": "risottoreis",
+          "a": "250 g",
+          "n": "Paella-/Risottoreis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "150 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "tomatenmark",
+          "a": "1 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "bruehe",
+          "a": "750 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika edelsüß, Kurkuma, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Zwiebel, Knoblauch, Paprikastreifen, Reis, Gewürze mit Öl in die Form.",
+        "1 EL Tomatenmark, Kichererbsen, 750 ml kochende Brühe dazu, abgedeckt 25 Min.",
+        "Erbsen drüber, offen 10–15 Min. backen. Mit Zitronenspalten servieren."
+      ],
+      "fam": "reisauflauf",
+      "days": 3
+    },
+    {
+      "id": "pilzrahm_nudeln",
+      "t": "Champignon-Rahm mit Bandnudeln & Petersilie",
+      "type": "onepot",
+      "time": "25 Min. im Topf",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Käse",
+      "carb": "Bandnudeln",
+      "base": "Sahne",
+      "veg": [
+        "Champignons",
+        "Zwiebel",
+        "Petersilie"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: mit einem Schuss Milch/Wasser aufwärmen.",
+      "note": "Schnell, cremig, Kindheitsessen.",
+      "ing": [
+        {
+          "k": "champignons",
+          "a": "400 g",
+          "n": "Champignons",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "bandnudeln",
+          "a": "250 g",
+          "n": "Bandnudeln (Vollkorn)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "parmesan",
+          "a": "30 g",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1–2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Nudeln kochen.",
+        "Pilze in Scheiben in Öl scharf anbraten, Zwiebel dazu, salzen.",
+        "Kochcreme angießen, 3 Min. köcheln, mit Nudeln, Parmesan, Petersilie mischen."
+      ],
+      "fam": "ofenpasta",
+      "days": 2
+    },
+    {
+      "id": "bauernauflauf",
+      "t": "Bauernfrühstück-Auflauf mit Kartoffeln, Lauch & Ei",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Ei",
+      "carb": "Kartoffeln",
+      "base": "Ei",
+      "veg": [
+        "Lauch",
+        "Kartoffeln",
+        "Gurke"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: in Stücken in der Pfanne aufbraten.",
+      "note": "Deftig, günstig, mit Gewürzgurke klassisch.",
+      "ing": [
+        {
+          "k": "kartoffeln",
+          "a": "700 g",
+          "n": "Kartoffeln (festkochend)",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "eier",
+          "a": "5",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 5
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "gewuerzgurken",
+          "a": "3",
+          "n": "Gewürzgurken",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Majoran, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 210 °C. Kartoffeln in dünnen Scheiben mit Öl und Salz 20 Min. backen.",
+        "Lauch und Zwiebel in Ringen dazu, 5 Min.",
+        "Eier mit Majoran, Salz verquirlen, drübergießen, Käse drauf, 10 Min. stocken lassen. Gewürzgurken dazu."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 2
+    },
+    {
+      "id": "moussaka",
+      "t": "Linsen-Moussaka mit Aubergine & Kartoffeln",
+      "type": "weekend",
+      "time": "40 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "griechisch",
+      "protein": "Linsen",
+      "carb": "Kartoffeln",
+      "base": "Tomate-Béchamel",
+      "veg": [
+        "Aubergine",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "4 Portionen",
+      "rest": "Tag 2–3: Stücke aufwärmen – schmeckt durchgezogen am besten.",
+      "note": "Wochenend-Projekt, reicht lange.",
+      "ing": [
+        {
+          "k": "aubergine",
+          "a": "2",
+          "n": "Aubergine",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "linsen",
+          "a": "150 g",
+          "n": "Linsen (grün/braun)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kartoffeln",
+          "a": "400 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kochcreme",
+          "a": "400 ml",
+          "n": "Kochcreme/Milch",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "80 g",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "4 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Zimt, Oregano, Muskat, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Aubergine und Kartoffeln in Scheiben mit Öl 20 Min. rösten.",
+        "Linsen mit Zwiebel, Knoblauch, passierten Tomaten, Zimt, Oregano 25 Min. köcheln.",
+        "Schichten: Kartoffeln, Linsensoße, Aubergine. Kochcreme mit Muskat drüber, Käse drauf.",
+        "Bei 190 °C 35–40 Min. backen, 10 Min. ruhen lassen."
+      ],
+      "days": 3
+    },
+    {
+      "id": "fisch_curry",
+      "t": "Fisch-Curry mit Kokos, Zuckerschoten, Brokkoli & Reis",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "thailändisch",
+      "protein": "Seelachs",
+      "carb": "Reis",
+      "base": "Kokos-Curry",
+      "veg": [
+        "Zuckerschoten",
+        "Brokkoli",
+        "Ingwer"
+      ],
+      "h": [
+        "fisch",
+        "gruen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: vorsichtig erwärmen.",
+      "note": "Günstiger Fisch, mildes Curry.",
+      "ing": [
+        {
+          "k": "seelachs_tk",
+          "a": "2 Filets",
+          "n": "TK-Seelachsfilets",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "kokosmilch",
+          "a": "400 ml",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "zuckerschoten",
+          "a": "150 g",
+          "n": "TK-Zuckerschoten",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "tk_brokkoli",
+          "a": "200 g",
+          "n": "TK-Brokkoli",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "reis",
+          "a": "200 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "currypaste",
+          "a": "1 EL",
+          "n": "Rote Currypaste",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "400 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "opt": [
+        {
+          "k": "limette",
+          "a": "1",
+          "n": "Limette",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Reis mit 400 ml kochender Brühe abgedeckt 20 Min. backen.",
+        "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Zuckerschoten, Brokkoli und gefrorenen Fisch auf den Reis, Soße drüber.",
+        "Abgedeckt 15–18 Min., bis der Fisch zerfällt. Mit Limette servieren."
+      ],
+      "fam": "curry",
+      "days": 2
+    },
+    {
+      "id": "hack_lauch_auflauf",
+      "t": "Hackfleisch-Lauch-Auflauf mit Kartoffeln",
+      "type": "onepot",
+      "time": "20 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "deutsch",
+      "protein": "Hackfleisch",
+      "carb": "Kartoffeln",
+      "base": "Käse-Sahne",
+      "veg": [
+        "Lauch",
+        "Kartoffeln",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: abgedeckt aufwärmen.",
+      "note": "Klassischer Familienauflauf (geht auch mit Soja-Hack).",
+      "ing": [
+        {
+          "k": "hack",
+          "a": "400 g",
+          "n": "Rinderhack (oder Soja-Hack)",
+          "o": "Kühlschrank",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "lauch",
+          "a": "2 Stangen",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "100 g",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika, Muskat, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Hack mit Zwiebel krümelig braten, würzen.",
+        "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit Hack in die Form schichten.",
+        "Kochcreme mit Muskat, Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 3
+    },
+    {
+      "id": "flammkuchen",
+      "t": "Flammkuchen mit Lauch, Zwiebeln & Speckwürfeln",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 15 Min. Ofen",
+      "cost": 1,
+      "cuisine": "elsässisch",
+      "protein": "Speck & Schmand",
+      "carb": "Flammkuchenteig",
+      "base": "Schmand",
+      "veg": [
+        "Lauch",
+        "Zwiebel",
+        "Feldsalat"
+      ],
+      "h": [
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt oder 5 Min. in der heißen Pfanne.",
+      "note": "In 30 Min. fertig, Salat dazu.",
+      "ing": [
+        {
+          "k": "flammkuchenteig",
+          "a": "1 Rolle",
+          "n": "Flammkuchenteig (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "schmand",
+          "a": "1 Becher",
+          "n": "Schmand/Crème fraîche",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "speckwuerfel",
+          "a": "100 g",
+          "n": "(Vegane) Speckwürfel",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "feldsalat",
+          "a": "100 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 230 °C. Teig aufs Blech, mit gewürztem Schmand bestreichen.",
+        "Lauch und Zwiebel in feinen Ringen, Speckwürfel drüber.",
+        "12–15 Min. backen. Feldsalat mit Essig und Öl dazu."
+      ],
+      "fam": "teig",
+      "days": 2
+    },
+    {
+      "id": "pasta_fagioli",
+      "t": "Pasta e Fagioli – italienischer Bohnen-Nudel-Eintopf",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 25 Min. Topf",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Borlotti-/Kidneybohnen",
+      "carb": "Nudeln",
+      "base": "Tomate-Brühe",
+      "veg": [
+        "Karotten",
+        "Sellerie",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "orange"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: Nudeln ziehen nach – mit Brühe verlängern.",
+      "note": "Italienisches Arme-Leute-Essen, sehr sättigend.",
+      "ing": [
+        {
+          "k": "kidney",
+          "a": "1 Dose",
+          "n": "Borlotti- oder Kidneybohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "vollkornnudeln",
+          "a": "150 g",
+          "n": "Kleine Nudeln",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "passata",
+          "a": "250 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "sellerie",
+          "a": "2 Stangen",
+          "n": "Staudensellerie",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "bruehe",
+          "a": "1 l",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Rosmarin, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "parmesan",
+          "a": "zum Bestreuen",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Zwiebel, Karotten, Sellerie, Knoblauch fein würfeln, in Öl 5 Min. andünsten.",
+        "Passierte Tomaten, Bohnen, Rosmarin, Brühe dazu, 10 Min. köcheln, ein Viertel zerdrücken.",
+        "Nudeln einrühren, 10 Min. garen, mit Olivenöl und Parmesan servieren."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "ofen_gemuese_halloumi",
+      "t": "Ofengemüse mit Halloumi, Roter Bete & Kräuterjoghurt",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "mediterran",
+      "protein": "Halloumi",
+      "carb": "Kartoffeln",
+      "base": "Joghurt",
+      "veg": [
+        "Rote Bete",
+        "Brokkoli",
+        "Rote Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt als Salat oder kurz aufbacken.",
+      "note": "Ein Blech, viel Gemüse.",
+      "ing": [
+        {
+          "k": "halloumi",
+          "a": "250 g",
+          "n": "Halloumi",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "500 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "tk_brokkoli",
+          "a": "300 g",
+          "n": "TK-Brokkoli",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "rote_bete",
+          "a": "3",
+          "n": "Rote Bete (roh)",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "150 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "dill",
+          "a": "1 EL",
+          "n": "TK-Kräuter",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Rosmarin, Paprika, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Kartoffeln und Rote Bete in Spalten mit Öl und Gewürzen 20 Min. rösten.",
+        "Brokkoli, Zwiebelspalten und Halloumi-Scheiben dazu, 15 Min. weiter.",
+        "Joghurt mit Kräutern, Salz verrühren, dazu servieren."
+      ],
+      "fam": "blech",
+      "days": 2
+    }
+  ]
+}

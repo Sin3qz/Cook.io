@@ -1,0 +1,714 @@
+# Rezept-Bibliothek – Quelle für data.json["recipes"]. Schlüssel k = Bestands-ID/-Gruppe; n/o = Name/Ort für die Einkaufsliste.
+BASICS = {"reis": ("Reis", "Vorratsschrank"), "bruehe": ("Gemüsebrühe", "Vorratsschrank"), "olivenoel": ("Olivenöl", "Vorratsschrank"),
+          "gewuerze": ("Gewürze", "Vorratsschrank"), "zwiebeln": ("Zwiebeln", "Obst & Gemüse"), "knoblauch": ("Knoblauch", "Obst & Gemüse"),
+          "butter": ("Butter", "Kühlschrank"), "zucker": ("Zucker", "Vorratsschrank")}
+def I(k, a, n=None, o=None, **kw):
+    if k in BASICS and not n:
+        n, o = BASICS[k]
+    d = {"k": k, "a": a}
+    if n: d["n"] = n
+    if o: d["o"] = o
+    d.update(kw)
+    return d
+OG, KS, TK, VS = "Obst & Gemüse", "Kühlschrank", "Tiefkühler", "Vorratsschrank"
+BASIS = lambda a="Salz, Pfeffer": I("gewuerze", a)
+R = []
+def rec(**r): R.append(r)
+
+rec(id="gnocchi_spinat", t="Ofen-Gnocchi mit Rahmspinat & Champignons", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Käse", carb="Gnocchi", base="Sahne", veg=["Spinat", "Champignons", "Tomate"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: mit 2 EL Wasser abgedeckt aufwärmen.", note="Cremig, schnell, viel Grün.",
+    ing=[I("gnocchi", "500 g", "Gnocchi (Kühlregal)", KS, all=True), I("tk_rahmspinat", "450 g", "TK-Rahmspinat", TK, all=True),
+         I("champignons", "250 g", "Champignons", OG, all=True, fresh=True), I("tomaten", "3", "Tomaten", OG, all=True, fresh=True),
+         I("feta", "100 g", "Feta/Hirtenkäse", KS, all=True), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "50 ml"), BASIS("Salz, Pfeffer, Muskat")],
+    steps=["Ofen 200 °C, Rahmspinat antauen lassen.", "Gnocchi roh mit Champignonscheiben, Tomatenwürfeln, Zwiebel und Knoblauch in die Form.",
+           "Rahmspinat mit Brühe, Salz, Pfeffer, Muskat verrühren, unterheben.", "Käse drüberbröseln, 25–30 Min. backen."])
+
+rec(id="tofu_ofenreis", t="Ofenreis mit knusprigem Tofu, Brokkoli & Dill-Sahne", type="onepot", time="15 Min. Arbeit · 50 Min. Ofen", cost=2,
+    cuisine="europäisch", protein="Tofu", carb="Reis", base="Sahne", veg=["Brokkoli", "Bohnen", "Erbsen", "Karotten", "Gurke"], h=["gruen", "huelsen"],
+    serv="2–3 Portionen", rest="Tag 2: Reis mit 2 EL Wasser abgedeckt erwärmen, Gurkensalat kalt dazu.", note="Knuspriger Tofu, viel Gemüse, frischer Salat dazu.",
+    ing=[I("reis", "150 g"), I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("staerke", "1 EL", "Speisestärke", VS), I("brokkoli", "1 Kopf", "Brokkoli", OG, all=True, fresh=True),
+         I("brechbohnen", "1 Dose", "Brechbohnen", VS, use=1), I("erbsen_karotten", "1 Glas", "Erbsen & Karotten", VS, use=1),
+         I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("dill", "2 EL", "TK-Dill", TK), I("feta", "Rest/100 g", "Feta/Hirtenkäse", KS, all=True),
+         I("gurke", "1", "Gurke", OG, all=True, fresh=True), I("essig", "2 EL", "Essig", VS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("bruehe", "400 ml"), I("olivenoel", "1 EL")],
+    steps=["Ofen 200 °C. Reis, Zwiebelwürfel und 400 ml kochende Brühe in die Form, fest abdecken, 25 Min. backen.",
+           "Tofu ausdrücken, würfeln, mit Stärke, Öl, Salz und Paprika mischen.",
+           "Brokkoli, Bohnen, Erbsen & Karotten unter den Reis, Tofu obenauf. Kochcreme mit Dill und Knoblauch drumherum gießen, Käse drüber.",
+           "10 Min. abgedeckt, dann offen 10–15 Min. backen. Dazu Gurke gehobelt mit Essig, Zucker, Salz und Dill."])
+
+rec(id="schupfnudel_auflauf", t="Schupfnudel-Auflauf mit Süßkartoffel, Spinat & Würstchen", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="deutsch", protein="Würstchen", carb="Schupfnudeln", base="Tomate-Sahne", veg=["Süßkartoffel", "Spinat", "Tomate"], h=["gruen", "orange"],
+    serv="3 Portionen", rest="Tag 2: mit etwas Wasser abgedeckt aufwärmen.", note="Deftig, aber mit viel Gemüse.",
+    ing=[I("schupfnudeln", "500 g", "Schupfnudeln", KS, all=True), I("wiener", "1 Packung", "Wiener Würstchen", KS, all=True),
+         I("suesskartoffel", "1", "Süßkartoffel", OG, all=True), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("tomatenmark", "1 EL", "Tomatenmark", VS),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), BASIS("Paprika, Oregano, Salz")],
+    steps=["Ofen 200 °C. Süßkartoffel in 1-cm-Würfel.", "Mit Schupfnudeln, Würstchenscheiben, Zwiebel, Knoblauch und gefrorenem Spinat in die Form.",
+           "Passierte Tomaten, Kochcreme, Tomatenmark, Paprika, Oregano, Salz verrühren, darübergießen.", "20 Min. abgedeckt, umrühren, Käse drüber, 15 Min. offen backen."])
+
+rec(id="lachs_linsen", t="Lachs mit Walnusskruste auf Senf-Linsen & Ofen-Rosenkohl", type="weekend", time="30 Min. Arbeit · 25 Min. Ofen", cost=3,
+    cuisine="französisch", protein="Lachs", carb="Linsen", base="Vinaigrette", veg=["Rosenkohl", "Petersilie", "Zwiebel"], h=["fisch", "omega3", "huelsen", "gruen", "nuesse"],
+    serv="2 Portionen", rest="Tag 2: Linsensalat kalt mit zerpflücktem Lachs als Bowl.", note="Wochenend-Klassiker mit Omega-3.", prep="Lachs heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+    ing=[I("lachs_tk", "2 Filets", "TK-Lachsfilets", TK, all=True), I("linsen", "150 g", "Linsen (grün/braun)", VS), I("rosenkohl", "400 g", "Rosenkohl", OG, all=True, fresh=True),
+         I("walnuesse", "30 g", "Walnüsse", VS), I("petersilie", "1 Bund", "Petersilie", OG, all=True, fresh=True), I("zitrone", "1", "Zitrone", OG, all=True),
+         I("senf", "2 TL", "Senf", VS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("butter", "1 EL"), I("essig", "1 EL", "Essig", VS), I("olivenoel", "4 EL"), BASIS("Lorbeer, Salz, Pfeffer")],
+    steps=["Ofen 220 °C. Linsen mit Lorbeer 20–25 Min. bissfest kochen.", "Rosenkohl halbieren, mit Öl und Salz aufs Blech, 10 Min. rösten.",
+           "Walnüsse, Petersilie, Knoblauch, Zitronenabrieb hacken, mit Butter und Senf verkneten, auf den gesalzenen Lachs drücken, zum Rosenkohl, 12–15 Min. backen.",
+           "Linsen warm mit Zwiebel, Senf, Essig, Öl, Salz und restlicher Petersilie mischen. Mit Zitrone servieren."])
+
+rec(id="kaesspatzen_brokkoli", t="Kässpatzen-Brokkoli-Ofen mit Feldsalat, Orange & Walnüssen", type="onepot", time="10 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="schwäbisch", protein="Käse", carb="Spätzle", base="Käse", veg=["Brokkoli", "Feldsalat", "Orange"], h=["gruen", "nuesse"],
+    serv="2–3 Portionen", rest="Tag 2: in der Pfanne mit etwas Butter knusprig braten, Salat frisch anmachen.", note="Soulfood mit frischem Salat als Ausgleich.",
+    ing=[I("kaesspatzen", "1 Packung", "Kässpatzen", KS, all=True), I("tk_brokkoli", "300 g", "TK-Brokkoli", TK), I("feldsalat", "150 g", "Feldsalat", OG, all=True, fresh=True),
+         I("orangen", "1", "Orange", OG), I("walnuesse", "1 Handvoll", "Walnüsse", VS), I("zwiebeln", "2"), I("butter", "1 EL"), I("essig", "1 EL", "Essig", VS), I("olivenoel", "2 EL")],
+    steps=["Ofen 200 °C. Zwiebelringe in Butter goldbraun braten.", "Kässpatzen mit gefrorenem Brokkoli mischen, Zwiebeln obendrauf, 20–25 Min. backen.",
+           "Feldsalat, Orangenfilets, geröstete Walnüsse; Dressing aus Essig, Öl, Orangensaft, Salz, Prise Zucker."])
+
+rec(id="mex_ofentopf", t="Mexikanischer Ofentopf mit Süßkartoffel, Bohnen & Ei", type="onepot", time="15 Min. Arbeit · 50 Min. Ofen", cost=1,
+    cuisine="mexikanisch", protein="Bohnen & Ei", carb="Reis", base="Tomate", veg=["Süßkartoffel", "Paprika", "Mais", "Tomate"], h=["huelsen", "rot", "orange"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen oder kalt in Wraps mit Schmand – gut zum Mitnehmen.", note="Günstig, ballaststoffreich, wärmt.",
+    ing=[I("suesskartoffel", "1", "Süßkartoffel", OG, all=True), I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("reis", "200 g"),
+         I("schwarze_bohnen", "1 Dose", "Schwarze Bohnen", VS, use=1), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1), I("mais", "1 Dose", "Mais", VS, use=1),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("tomatenmark", "2 EL", "Tomatenmark", VS), I("chili", "1–2 TL", "Chili-Gewürz", VS),
+         I("eier", "2", "Eier", KS, use=2), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("wraps", "4", "Wraps", VS), I("schmand", "1 Becher", "Schmand", KS, all=True),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "500 ml")],
+    opt=[I("limette", "1", "Limette", OG), I("koriander", "1 Bund", "Koriander", OG, fresh=True)],
+    steps=["Ofen 200 °C. Süßkartoffel und Paprika würfeln, mit Reis, Bohnen, Mais, Zwiebel, Knoblauch in die Form.",
+           "Passierte Tomaten, Tomatenmark, Brühe, Chili, Kreuzkümmel, Salz verrühren, dazugießen.",
+           "40 Min. abgedeckt backen, umrühren, Mulden drücken, Eier hinein, Käse drum, 10–12 Min. offen.", "In Wraps mit Schmand servieren."])
+
+rec(id="kokos_curry", t="Kokos-Kichererbsen-Curry mit Spinat & Ingwer auf Couscous", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="indisch", protein="Kichererbsen", carb="Couscous", base="Kokos", veg=["Spinat", "Ingwer", "Zwiebel"], h=["huelsen", "gruen"],
+    serv="2–3 Portionen", rest="Tag 2: Curry aufwärmen, Couscous frisch übergießen.", note="Nach Art Chana Saag – cremig, vegan möglich.",
+    ing=[I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("kokosmilch", "400 ml", "Kokosmilch", VS, all=True), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK),
+         I("ingwer", "1 Stück", "Ingwer", OG), I("couscous", "200 g", "Couscous", VS), I("tomatenmark", "1 EL", "Tomatenmark", VS),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "250 ml"), I("olivenoel", "2 EL"), BASIS("Curry, Kreuzkümmel, Kurkuma")],
+    opt=[I("naturjoghurt", "zum Topping", "Naturjoghurt", KS), I("kuerbiskerne", "1 EL", "Kürbiskerne", VS)],
+    steps=["Ofen 200 °C. Zwiebel, Ingwer, Knoblauch mit Öl, Tomatenmark und Gewürzen in der Form mischen.",
+           "Kichererbsen, Kokosmilch, gefrorenen Spinat dazu, salzen.", "30–35 Min. offen backen, nach 15 Min. umrühren.", "Couscous mit kochender Brühe übergießen, 5 Min. quellen lassen."])
+
+rec(id="shakshuka", t="Shakshuka mit Paprika, Zucchini & Feta", type="weekend", time="35 Min. in der Pfanne", cost=1,
+    cuisine="orientalisch", protein="Ei & Feta", carb="Fladenbrot", base="Tomate", veg=["Paprika", "Zucchini", "Tomate"], h=["gruen", "rot"],
+    serv="2 Portionen", rest="Tag 2: Soße ohne Eier aufheben, aufkochen, frische Eier darin stocken lassen.", note="Brunch-tauglich, viel Gemüse.",
+    ing=[I("eier", "4", "Eier", KS, use=4), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("paprika", "2", "Paprika", OG, all=True, fresh=True),
+         I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("feta", "150 g", "Feta", KS, all=True), I("wraps", "3", "Wraps/Fladenbrot", VS),
+         I("chili", "1 TL", "Chili-Gewürz", VS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "2 EL"), BASIS("Kreuzkümmel, Paprika")],
+    opt=[I("petersilie", "½ Bund", "Petersilie", OG, fresh=True)],
+    steps=["Zwiebel, Paprika, Zucchini in Öl 8–10 Min. weich braten, Knoblauch und Gewürze 1 Min. mitrösten.", "Passierte Tomaten dazu, salzen, 10 Min. köcheln.",
+           "Mulden drücken, Eier hinein, Deckel drauf, 6–8 Min. stocken lassen.", "Feta drüber, mit gerösteten Fladen servieren."])
+
+rec(id="linsen_bolo_pasta", t="Ofen-Pasta mit Linsen-Bolognese & Karotten", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=1,
+    cuisine="italienisch", protein="Rote Linsen", carb="Vollkornnudeln", base="Tomate", veg=["Karotten", "Zucchini", "Tomate"], h=["huelsen", "vollkorn", "orange"],
+    serv="3 Portionen", rest="Tag 2: mit einem Schuss Wasser aufwärmen – zieht gut durch.", note="Nudeln garen roh in der Soße – kein Topf nötig.",
+    ing=[I("vollkornnudeln", "250 g", "Vollkorn-Penne", VS), I("rote_linsen", "100 g", "Rote Linsen", VS), I("passata", "500 g", "Passierte Tomaten", VS, use=1),
+         I("karotten", "2", "Karotten", OG, all=True), I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("tomatenmark", "2 EL", "Tomatenmark", VS),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "600 ml"), BASIS("Oregano, Salz, Pfeffer")],
+    steps=["Ofen 200 °C. Karotten und Zucchini klein würfeln, mit Zwiebel und Knoblauch in die Form.",
+           "Nudeln roh und Linsen dazu, passierte Tomaten, Tomatenmark, 600 ml heiße Brühe, Oregano, Salz unterrühren (alles muss bedeckt sein).",
+           "Abgedeckt 20 Min. backen, umrühren, Käse drüber, offen 10 Min."])
+
+rec(id="ofengemuese_couscous", t="Ofengemüse mit Kichererbsen, Feta & Zitronen-Couscous", type="onepot", time="15 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="mediterran", protein="Kichererbsen & Feta", carb="Couscous", base="Zitrone-Öl", veg=["Paprika", "Zucchini", "Zwiebel", "Petersilie"], h=["huelsen", "gruen", "rot"],
+    serv="2–3 Portionen", rest="Tag 2: kalt als Salat mit einem Spritzer Zitrone – ideal zum Mitnehmen.", note="Bunt, frisch, kalt wie warm gut.",
+    ing=[I("couscous", "200 g", "Couscous", VS), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("paprika", "2", "Paprika", OG, all=True, fresh=True),
+         I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("feta", "150 g", "Feta", KS, all=True), I("zitrone", "1", "Zitrone", OG, all=True),
+         I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("zwiebeln", "1 rote"), I("olivenoel", "4 EL"), I("bruehe", "250 ml"), BASIS("Kreuzkümmel, Paprika, Salz")],
+    steps=["Ofen 220 °C. Paprika, Zucchini, Zwiebel und Kichererbsen mit Öl und Gewürzen aufs Blech, 20 Min. rösten.",
+           "Feta drüberbröseln, 10 Min. weiter.", "Couscous mit kochender Brühe übergießen, mit Zitronensaft, Öl und Petersilie mischen, Gemüse drauf."])
+
+rec(id="ofenkartoffeln_quark", t="Ofenkartoffeln & Brokkoli mit Kräuterquark", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Quark", carb="Kartoffeln", base="Quark", veg=["Brokkoli", "Kartoffeln", "Gurke"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: Kartoffeln in der Pfanne anbraten, Quark kalt dazu.", note="Günstig, eiweißreich, ein Blech.",
+    ing=[I("kartoffeln", "800 g", "Kartoffeln", OG), I("tk_brokkoli", "400 g", "TK-Brokkoli", TK), I("quark", "500 g", "Magerquark", KS, all=True),
+         I("gurke", "½", "Gurke", OG, all=True, fresh=True), I("dill", "2 EL", "TK-Kräuter", TK), I("leinsamen", "1 EL", "Leinsamen", VS), I("olivenoel", "3 EL"), I("knoblauch", "1 Zehe"), BASIS("Rosmarin, Salz")],
+    steps=["Ofen 220 °C. Kartoffeln vierteln, mit Öl, Rosmarin, Salz aufs Blech, 20 Min.", "Gefrorenen Brokkoli dazu, 15 Min. weiter.",
+           "Quark mit Wasser glatt rühren, mit geriebener Gurke, Kräutern, Knoblauch, Salz und Leinsamen mischen."])
+
+rec(id="thai_curry_tofu", t="Rotes Thai-Curry mit Tofu, Paprika & Brokkoli", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="thailändisch", protein="Tofu", carb="Reis", base="Kokos", veg=["Paprika", "Brokkoli", "Karotten"], h=["gruen", "huelsen", "rot"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, Limettensaft frisch drüber.", note="Aromatisch, schnell, viel Gemüse.",
+    ing=[I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("kokosmilch", "400 ml", "Kokosmilch", VS, all=True), I("currypaste", "2 EL", "Rote Currypaste", VS),
+         I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("tk_brokkoli", "300 g", "TK-Brokkoli", TK), I("karotten", "2", "Karotten", OG, all=True),
+         I("reis", "200 g"), I("bruehe", "450 ml"), I("ingwer", "1 Stück", "Ingwer", OG), I("knoblauch", "2 Zehen")],
+    opt=[I("limette", "1", "Limette", OG), I("koriander", "1 Bund", "Koriander", OG, fresh=True)],
+    steps=["Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
+           "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Tofu-, Paprika-, Karottenwürfel und Brokkoli auf den Reis, Soße drüber.", "Offen 15 Min. backen, mit Limette servieren."])
+
+rec(id="ofen_minestrone", t="Ofen-Minestrone mit weißen Bohnen & Pesto", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=1,
+    cuisine="italienisch", protein="Weiße Bohnen", carb="Nudeln", base="Brühe", veg=["Karotten", "Zucchini", "Lauch", "Tomate"], h=["huelsen", "gruen"],
+    serv="3–4 Portionen", rest="Tag 2: aufwärmen, schmeckt noch besser; Pesto frisch drauf.", note="Wärmende Suppe aus einer Form.",
+    ing=[I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True), I("karotten", "2", "Karotten", OG, all=True), I("zucchini", "1", "Zucchini", OG, all=True, fresh=True),
+         I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("vollkornnudeln", "100 g", "Suppennudeln/Vollkorn", VS),
+         I("pesto", "2 EL", "Pesto", VS), I("bruehe", "800 ml"), I("knoblauch", "2 Zehen"), BASIS("Oregano, Salz")],
+    steps=["Ofen 200 °C. Gemüse klein schneiden, mit Bohnen, Knoblauch und passierten Tomaten in eine große Form.",
+           "800 ml kochende Brühe dazu, abgedeckt 25 Min. backen.", "Nudeln einrühren, 12–15 Min. weiter. Mit Pesto servieren."])
+
+rec(id="seelachs_kartoffeln", t="Ofen-Seelachs mit Kartoffeln, Karotten & Senf-Dill-Soße", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="norddeutsch", protein="Seelachs", carb="Kartoffeln", base="Senf-Dill", veg=["Kartoffeln", "Karotten", "Erbsen"], h=["fisch", "gruen"],
+    serv="2 Portionen", rest="Tag 2: Fisch und Gemüse abgedeckt bei 160 °C erwärmen.", note="Fisch unter der Woche ohne Aufwand.",
+    ing=[I("seelachs_tk", "2 Filets", "TK-Seelachsfilets", TK, all=True), I("kartoffeln", "600 g", "Kartoffeln", OG), I("karotten", "3", "Karotten", OG, all=True),
+         I("tk_erbsen", "150 g", "TK-Erbsen", TK), I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("senf", "1 EL", "Senf", VS), I("dill", "2 EL", "TK-Dill", TK), I("olivenoel", "2 EL"), BASIS()],
+    steps=["Ofen 200 °C. Kartoffeln und Karotten in Scheiben mit Öl und Salz in die Form, 25 Min.",
+           "Erbsen dazu, gefrorenen Fisch salzen und drauflegen.", "Kochcreme mit Senf, Dill, Salz verrühren, drübergießen, 15–18 Min. backen."])
+
+rec(id="rote_linsen_dal", t="Rote-Linsen-Dal mit Spinat & Reis", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="indisch", protein="Rote Linsen", carb="Reis", base="Tomate-Kokos", veg=["Spinat", "Tomate", "Ingwer"], h=["huelsen", "gruen"],
+    serv="3 Portionen", rest="Tag 2: mit Wasser verdünnt aufwärmen, Joghurt drauf.", note="Eisen, Eiweiß, sehr günstig.",
+    ing=[I("rote_linsen", "200 g", "Rote Linsen", VS), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK), I("passata", "250 g", "Passierte Tomaten", VS, use=1),
+         I("ingwer", "1 Stück", "Ingwer", OG), I("reis", "150 g"), I("bruehe", "900 ml"), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), BASIS("Curry, Kurkuma, Kreuzkümmel")],
+    opt=[I("naturjoghurt", "zum Topping", "Naturjoghurt", KS), I("zitrone", "½", "Zitrone", OG)],
+    steps=["Ofen 200 °C. Linsen und Reis abspülen, mit Zwiebel, Ingwer, Knoblauch, Gewürzen in die Form.",
+           "Passierte Tomaten, gefrorenen Spinat und 900 ml kochende Brühe dazu.", "Abgedeckt 30–35 Min. backen, einmal umrühren."])
+
+rec(id="pilz_risotto", t="Ofen-Risotto mit Champignons, Erbsen & Parmesan", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Parmesan", carb="Risottoreis", base="Brühe-Käse", veg=["Champignons", "Erbsen", "Zwiebel"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: zu Risotto-Bratlingen formen und anbraten.", note="Risotto ohne Rühren.",
+    ing=[I("risottoreis", "250 g", "Risottoreis", VS), I("champignons", "250 g", "Champignons", OG, all=True, fresh=True), I("tk_erbsen", "200 g", "TK-Erbsen", TK),
+         I("parmesan", "50 g", "Parmesan/Hartkäse", KS), I("bruehe", "750 ml"), I("butter", "1 EL"), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), BASIS()],
+    steps=["Ofen 200 °C. Reis, Pilzscheiben, Zwiebel, Knoblauch in die Form, 750 ml kochende Brühe dazu.",
+           "Abgedeckt 25 Min. backen.", "Erbsen, Butter, Parmesan unterrühren, 8–10 Min. offen."])
+
+rec(id="kuerbis_kichererbsen", t="Ofen-Hokkaido mit Kichererbsen, Feta & Walnüssen", type="onepot", time="15 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="mediterran", protein="Kichererbsen & Feta", carb="Kürbis", base="Honig-Senf", veg=["Hokkaido", "Feldsalat", "Zwiebel"], h=["huelsen", "gruen", "orange", "nuesse"],
+    serv="2 Portionen", rest="Tag 2: kalt auf Feldsalat als Salat.", note="Saisonal, süß-salzig, mit Nüssen.",
+    ing=[I("hokkaido", "1 kleiner", "Hokkaido-Kürbis", OG, all=True), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("feta", "150 g", "Feta", KS, all=True),
+         I("walnuesse", "1 Handvoll", "Walnüsse", VS), I("feldsalat", "100 g", "Feldsalat", OG, all=True, fresh=True), I("senf", "1 TL", "Senf", VS), I("zwiebeln", "1 rote"), I("olivenoel", "3 EL"), BASIS("Rosmarin, Salz, Honig")],
+    steps=["Ofen 210 °C. Kürbis entkernen, mit Schale in Spalten, mit Kichererbsen, Zwiebel, Öl, Rosmarin, Salz aufs Blech, 20 Min.",
+           "Feta und Walnüsse drüber, 10 Min. weiter.", "Auf Feldsalat mit Honig-Senf-Dressing servieren."])
+
+rec(id="gefuellte_paprika", t="Gefüllte Paprika mit Couscous, Bohnen & Käse", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="mediterran", protein="Kidneybohnen & Käse", carb="Couscous", base="Tomate", veg=["Paprika", "Mais", "Tomate"], h=["huelsen", "rot"],
+    serv="2 Portionen", rest="Tag 2: in der Form abgedeckt aufwärmen.", note="Die Paprika ist der Topf.",
+    ing=[I("paprika", "4", "Paprika", OG, all=True, fresh=True), I("couscous", "120 g", "Couscous", VS), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1),
+         I("mais", "1 Dose", "Mais", VS, use=1), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), BASIS("Paprika, Kreuzkümmel, Salz")],
+    steps=["Ofen 200 °C. Couscous mit 150 ml kochendem Wasser 5 Min. quellen lassen, mit Bohnen, Mais, Gewürzen mischen.",
+           "Paprika halbieren, füllen, in die Form auf die gewürzten passierten Tomaten setzen.", "Abgedeckt 25 Min., Käse drauf, offen 10 Min."])
+
+rec(id="lauch_quiche", t="Lauch-Feta-Quiche mit Feldsalat", type="weekend", time="25 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="französisch", protein="Ei & Feta", carb="Quicheteig", base="Ei-Sahne", veg=["Lauch", "Feldsalat", "Zwiebel"], h=["gruen"],
+    serv="4 Stücke", rest="Tag 2: kalt oder 10 Min. bei 160 °C – perfekt zum Mitnehmen.", note="Wochenend-Backen, hält zwei Tage.",
+    ing=[I("quicheteig", "1 Rolle", "Quiche-/Mürbeteig", KS, all=True), I("lauch", "2 Stangen", "Lauch", OG, all=True, fresh=True), I("eier", "3", "Eier", KS, use=3),
+         I("feta", "150 g", "Feta", KS, all=True), I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("feldsalat", "100 g", "Feldsalat", OG, all=True, fresh=True), I("butter", "1 EL"), BASIS("Muskat, Salz, Pfeffer")],
+    steps=["Ofen 190 °C. Teig in die Form, Lauchringe in Butter 5 Min. dünsten, auf dem Teig verteilen.", "Eier mit Kochcreme, Muskat, Salz verquirlen, drübergießen, Feta drüber.",
+           "35 Min. backen. Mit Feldsalat servieren."])
+
+rec(id="bratlinge", t="Kichererbsen-Bratlinge mit Joghurt-Dip & Rohkostsalat", type="weekend", time="40 Min.", cost=1,
+    cuisine="orientalisch", protein="Kichererbsen", carb="Fladenbrot", base="Joghurt", veg=["Karotten", "Gurke", "Petersilie"], h=["huelsen", "gruen"],
+    serv="2 Portionen (8 Bratlinge)", rest="Tag 2: Bratlinge kalt im Wrap mit Dip.", note="Falafel-Art, ohne Frittieren.",
+    ing=[I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("haferflocken", "40 g", "Haferflocken", VS), I("eier", "1", "Eier", KS, use=1),
+         I("karotten", "2", "Karotten", OG, all=True), I("gurke", "½", "Gurke", OG, all=True, fresh=True), I("naturjoghurt", "200 g", "Naturjoghurt", KS, all=True),
+         I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("wraps", "2", "Wraps/Fladenbrot", VS), I("olivenoel", "3 EL"), I("knoblauch", "1 Zehe"), BASIS("Kreuzkümmel, Salz")],
+    steps=["Kichererbsen mit Haferflocken, Ei, Knoblauch, Petersilie, Kreuzkümmel, Salz grob pürieren/zerdrücken, 8 Bratlinge formen.",
+           "In Öl je Seite 3–4 Min. goldbraun braten.", "Karotten raspeln, mit Zitrone/Essig und Öl anmachen. Joghurt mit Gurke und Salz als Dip."])
+
+rec(id="spaetzle_pfanne", t="Ofen-Spätzle mit Rosenkohl, Champignons & Bergkäse", type="onepot", time="10 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="schwäbisch", protein="Käse", carb="Spätzle", base="Sahne", veg=["Rosenkohl", "Champignons", "Zwiebel"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: in der Pfanne knusprig anbraten.", note="Nutzt die eingefrorenen Spätzle.",
+    ing=[I("spaetzle", "500 g", "Spätzle", TK, all=True), I("rosenkohl", "300 g", "Rosenkohl", OG, all=True, fresh=True), I("champignons", "200 g", "Champignons", OG, all=True, fresh=True),
+         I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), BASIS("Muskat, Salz")],
+    steps=["Spätzle über Nacht im Kühlschrank auftauen. Ofen 200 °C.", "Rosenkohl halbieren, Pilze in Scheiben, mit Spätzle und Zwiebel in die Form.",
+           "Kochcreme mit Muskat, Salz drüber, Käse drauf, 25 Min. backen."], prep="Spätzle heute Abend aus dem Tiefkühler in den Kühlschrank legen.")
+
+rec(id="ofen_ratatouille", t="Ofen-Ratatouille mit weißen Bohnen & Baguette", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=1,
+    cuisine="französisch", protein="Weiße Bohnen", carb="Baguette", base="Tomate", veg=["Zucchini", "Paprika", "Aubergine", "Tomate"], h=["huelsen", "gruen", "rot"],
+    serv="3 Portionen", rest="Tag 2: kalt mit Feta oder warm mit Ei obendrauf.", note="Viel Gemüse, wenig Aufwand.",
+    ing=[I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("paprika", "2", "Paprika", OG, all=True, fresh=True), I("aubergine", "1", "Aubergine", OG, all=True, fresh=True),
+         I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("baguette", "1", "Baguette (zum Aufbacken)", VS, all=True),
+         I("zwiebeln", "1"), I("knoblauch", "3 Zehen"), I("olivenoel", "3 EL"), BASIS("Kräuter der Provence, Salz")],
+    steps=["Ofen 200 °C. Gemüse würfeln, mit Zwiebel, Knoblauch, Öl, Kräutern, Salz in die Form, 25 Min.", "Passierte Tomaten und Bohnen unterrühren, 15 Min. weiter.", "Baguette die letzten 8 Min. mit aufbacken."])
+
+# ---------- Erweiterung: Wintergemüse, günstige One-Pots, Abwechslung ----------
+rec(id="rotkohl_linsen", t="Ofen-Rotkohl mit Linsen, Apfel, Feta & Walnüssen", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Linsen & Feta", carb="Kartoffeln", base="Balsamico", veg=["Rotkohl", "Apfel", "Zwiebel"], h=["huelsen", "nuesse"],
+    serv="3 Portionen", rest="Tag 2: kalt als Salat oder kurz in der Pfanne erwärmen.", note="Winterlich, süß-säuerlich, sehr günstig.",
+    ing=[I("rotkohl", "½ Kopf", "Rotkohl", OG, all=True), I("apfel", "2", "Äpfel", OG, all=True), I("linsen_dose", "1 Dose", "Linsen (Dose)", VS, all=True),
+         I("kartoffeln", "500 g", "Kartoffeln", OG), I("feta", "150 g", "Feta", KS, all=True), I("walnuesse", "1 Handvoll", "Walnüsse", VS),
+         I("essig", "2 EL", "Essig", VS), I("zwiebeln", "1 rote"), I("olivenoel", "3 EL"), BASIS("Zimt, Salz, Pfeffer")],
+    steps=["Ofen 210 °C. Rotkohl in dünne Streifen, Kartoffeln in Würfel, Zwiebel in Spalten.", "Mit Öl, Essig, Prise Zimt und Salz mischen, aufs Blech, 25 Min. rösten.",
+           "Apfelspalten und abgespülte Linsen untermischen, Feta und Walnüsse drüber, 10 Min. weiter."])
+
+rec(id="pastinaken_suppe", t="Geröstete Pastinaken-Karotten-Suppe mit Ingwer & weißen Bohnen", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="europäisch", protein="Weiße Bohnen", carb="Brot", base="Suppe", veg=["Pastinaken", "Karotten", "Ingwer"], h=["huelsen", "orange"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, mit Kürbiskernen und Joghurt toppen.", note="Rösten gibt Tiefe – Pürierstab genügt.",
+    ing=[I("pastinaken", "400 g", "Pastinaken", OG, all=True), I("karotten", "3", "Karotten", OG, all=True), I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True),
+         I("ingwer", "1 Stück", "Ingwer", OG), I("bruehe", "800 ml"), I("kuerbiskerne", "2 EL", "Kürbiskerne", VS), I("schwarzbrot", "2 Scheiben", "Vollkornbrot", KS),
+         I("zwiebeln", "1"), I("olivenoel", "2 EL"), BASIS("Curry, Salz")],
+    steps=["Ofen 210 °C. Pastinaken, Karotten, Zwiebel grob würfeln, mit Öl und Curry 30 Min. rösten.", "In einen Topf mit Bohnen, Ingwer und Brühe, 5 Min. köcheln, fein pürieren.",
+           "Mit gerösteten Kürbiskernen und Vollkornbrot servieren."])
+
+rec(id="wirsing_gnocchi", t="Wirsing-Gnocchi-Ofen mit Räuchertofu & Karotten", type="onepot", time="15 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="deutsch", protein="Räuchertofu", carb="Gnocchi", base="Sahne", veg=["Wirsing", "Karotten", "Zwiebel"], h=["gruen", "soja"],
+    serv="3 Portionen", rest="Tag 2: in der Pfanne anbraten.", note="Rauchig-cremig, Wintergemüse.",
+    ing=[I("wirsing", "½ Kopf", "Wirsing", OG, all=True), I("gnocchi", "500 g", "Gnocchi (Kühlregal)", KS, all=True), I("raeuchertofu", "200 g", "Räuchertofu", KS, all=True),
+         I("karotten", "2", "Karotten", OG, all=True), I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("kaese", "1 Handvoll", "Geriebener Käse", KS),
+         I("zwiebeln", "1"), BASIS("Muskat, Kümmel, Salz")],
+    steps=["Ofen 200 °C. Wirsing in Streifen, Karotten in Scheiben, Räuchertofu würfeln.", "Mit Gnocchi und Zwiebel in die Form, Kochcreme mit Muskat, Prise Kümmel, Salz drüber.",
+           "Abgedeckt 15 Min., Käse drauf, offen 10 Min."])
+
+rec(id="chili_sin_carne", t="Chili sin Carne aus dem Ofen mit Sojageschnetzeltem & Bulgur", type="onepot", time="15 Min. Arbeit · 45 Min. Ofen", cost=1,
+    cuisine="texmex", protein="Soja", carb="Bulgur", base="Tomate-Chili", veg=["Paprika", "Karotten", "Mais"], h=["huelsen", "soja", "rot"],
+    serv="3–4 Portionen", rest="Tag 2: schmeckt durchgezogen besser – mit Joghurt.", note="Eiweißreich, günstig, gut zum Vorkochen.",
+    ing=[I("soja", "80 g", "Sojageschnetzeltes", VS, all=True), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1), I("passata", "500 g", "Passierte Tomaten", VS, use=1),
+         I("bulgur", "150 g", "Bulgur", VS), I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("karotten", "2", "Karotten", OG, all=True),
+         I("mais", "1 Dose", "Mais", VS, use=1), I("chili", "2 TL", "Chili-Gewürz", VS), I("tomatenmark", "2 EL", "Tomatenmark", VS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "600 ml")],
+    opt=[I("naturjoghurt", "zum Topping", "Naturjoghurt", KS)],
+    steps=["Soja 10 Min. in heißer Brühe einweichen, ausdrücken.", "Ofen 200 °C. Soja, Gemüsewürfel, Bohnen, Mais, Bulgur, Zwiebel, Knoblauch in die Form.",
+           "Passierte Tomaten, Tomatenmark, Chili und 600 ml heiße Brühe drüber, abgedeckt 40–45 Min. backen, einmal umrühren."])
+
+rec(id="bulgur_aubergine", t="Türkischer Bulgur-Ofen mit Aubergine, Tomate & Minz-Joghurt", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=1,
+    cuisine="türkisch", protein="Joghurt & Feta", carb="Bulgur", base="Joghurt", veg=["Aubergine", "Paprika", "Tomate"], h=["gruen", "rot"],
+    serv="3 Portionen", rest="Tag 2: kalt mit Zitrone als Salat.", note="Würzig, frisch, vegetarisch.",
+    ing=[I("aubergine", "1", "Aubergine", OG, all=True, fresh=True), I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("bulgur", "200 g", "Bulgur", VS),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("naturjoghurt", "200 g", "Naturjoghurt", KS, all=True), I("feta", "100 g", "Feta", KS, all=True),
+         I("petersilie", "½ Bund", "Petersilie/Minze", OG, fresh=True), I("bruehe", "400 ml"), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "3 EL"), BASIS("Paprikapulver, Kreuzkümmel, Minze")],
+    steps=["Ofen 210 °C. Aubergine und Paprika würfeln, mit Öl und Gewürzen 15 Min. rösten.", "Bulgur, passierte Tomaten, Zwiebel, Knoblauch, 400 ml heiße Brühe unterrühren, abgedeckt 20 Min.",
+           "Feta drüber, 5 Min. offen. Joghurt mit Knoblauch, Minze, Salz als Dip, Kräuter drüber."])
+
+rec(id="haehnchen_blech", t="Hähnchen-Gemüse-Blech mit Kartoffeln, Paprika & Zitronen-Joghurt", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="mediterran", protein="Hähnchen", carb="Kartoffeln", base="Zitrone-Joghurt", veg=["Paprika", "Zucchini", "Zwiebel"], h=["gruen", "rot"],
+    serv="2–3 Portionen", rest="Tag 2: Hähnchen in Streifen in einen Wrap mit dem Gemüse.", note="Ein Blech, alles gart zusammen.",
+    ing=[I("haehnchen", "400 g", "Hähnchenschenkel oder -brust", KS, all=True, fresh=True), I("kartoffeln", "600 g", "Kartoffeln", OG), I("paprika", "2", "Paprika", OG, all=True, fresh=True),
+         I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("naturjoghurt", "150 g", "Naturjoghurt", KS, all=True), I("zitrone", "1", "Zitrone", OG, all=True),
+         I("zwiebeln", "1 rote"), I("knoblauch", "3 Zehen"), I("olivenoel", "3 EL"), BASIS("Paprika, Oregano, Salz")],
+    steps=["Ofen 220 °C. Kartoffeln in Spalten mit Öl, Salz 15 Min. vorbacken.", "Hähnchen, Paprika, Zucchini, Zwiebel mit Öl, Knoblauch, Gewürzen, Zitronenabrieb mischen, dazulegen.",
+           "25 Min. backen, bis das Hähnchen durch ist (kein rosa Saft). Joghurt mit Zitronensaft und Salz als Dip."])
+
+rec(id="ofen_frittata", t="Ofen-Frittata mit Spinat, Paprika & Feta", type="onepot", time="10 Min. Arbeit · 25 Min. Ofen", cost=1,
+    cuisine="italienisch", protein="Ei", carb="Brot", base="Ei", veg=["Spinat", "Paprika", "Zwiebel"], h=["gruen", "rot"],
+    serv="2 Portionen", rest="Tag 2: kalt in Stücken – perfekt zum Mitnehmen.", note="In 35 Min. fertig, eiweißreich.",
+    ing=[I("eier", "6", "Eier", KS, use=6), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK), I("paprika", "1", "Paprika", OG, all=True, fresh=True),
+         I("feta", "100 g", "Feta", KS, all=True), I("schwarzbrot", "2–4 Scheiben", "Vollkornbrot", KS), I("zwiebeln", "1"), I("olivenoel", "1 EL"), BASIS("Salz, Pfeffer, Chili")],
+    steps=["Ofen 190 °C. Spinat antauen, gut ausdrücken. Paprika und Zwiebel würfeln.", "Eier verquirlen, salzen, Gemüse und Feta unterheben, in eine geölte Form.", "20–25 Min. backen, bis die Mitte gestockt ist. Mit Brot servieren."])
+
+rec(id="gemuese_lasagne", t="Gemüse-Linsen-Lasagne", type="weekend", time="35 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Linsen & Käse", carb="Lasagne", base="Tomate-Béchamel", veg=["Zucchini", "Karotten", "Spinat", "Tomate"], h=["huelsen", "gruen", "vollkorn"],
+    serv="4 Portionen", rest="Tag 2–3: Stücke abgedeckt aufwärmen – lässt sich gut einfrieren.", note="Wochenend-Projekt, reicht lange.",
+    ing=[I("lasagneplatten", "250 g", "Vollkorn-Lasagneplatten", VS), I("rote_linsen", "150 g", "Rote Linsen", VS), I("passata", "500 g", "Passierte Tomaten", VS, use=1),
+         I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("karotten", "2", "Karotten", OG, all=True), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK),
+         I("kochcreme", "400 ml", "Kochcreme/Milch für Béchamel", KS, all=True), I("kaese", "100 g", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "300 ml"), BASIS("Oregano, Muskat")],
+    steps=["Zwiebel, Karotten, Zucchini fein würfeln, 5 Min. anbraten, Linsen, passierte Tomaten, Brühe dazu, 15 Min. köcheln.",
+           "Ofen 190 °C. Spinat antauen. Kochcreme mit Muskat, Salz würzen (schnelle Béchamel).", "Abwechselnd Soße, Platten, Spinat, Creme schichten, oben Creme und Käse.", "40 Min. backen, 10 Min. ruhen lassen."])
+
+rec(id="gigantes", t="Griechische Ofenbohnen (Gigantes) mit Feta & Brot", type="onepot", time="10 Min. Arbeit · 40 Min. Ofen", cost=1,
+    cuisine="griechisch", protein="Weiße Bohnen & Feta", carb="Brot", base="Tomate-Dill", veg=["Tomate", "Karotten", "Petersilie"], h=["huelsen", "gruen"],
+    serv="3 Portionen", rest="Tag 2: lauwarm mit Brot – noch besser.", note="Griechischer Klassiker, minimaler Aufwand.",
+    ing=[I("weisse_bohnen", "2 Dosen", "Weiße Riesenbohnen", VS, all=True), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("karotten", "2", "Karotten", OG, all=True),
+         I("feta", "150 g", "Feta", KS, all=True), I("dill", "2 EL", "TK-Dill", TK), I("schwarzbrot", "4 Scheiben", "Brot", KS), I("zwiebeln", "1"), I("knoblauch", "3 Zehen"), I("olivenoel", "4 EL"), BASIS("Oregano, Zimt, Salz")],
+    steps=["Ofen 190 °C. Zwiebel, Karotten fein würfeln, mit Knoblauch, Öl in die Form.", "Bohnen, passierte Tomaten, Dill, Oregano, Prise Zimt, Salz unterrühren.",
+           "35–40 Min. backen, bis es sämig ist. Feta drüberbröseln, mit Brot servieren."])
+
+rec(id="kuerbis_gnocchi", t="Kürbis-Gnocchi aus dem Ofen mit Salbei, Spinat & Parmesan", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Parmesan", carb="Gnocchi", base="Butter-Salbei", veg=["Hokkaido", "Spinat", "Zwiebel"], h=["gruen", "orange", "nuesse"],
+    serv="2–3 Portionen", rest="Tag 2: in der Pfanne knusprig braten.", note="Herbst-Winter-Liebling.",
+    ing=[I("hokkaido", "½", "Hokkaido-Kürbis", OG, all=True), I("gnocchi", "500 g", "Gnocchi (Kühlregal)", KS, all=True), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK),
+         I("parmesan", "40 g", "Parmesan/Hartkäse", KS), I("walnuesse", "1 Handvoll", "Walnüsse", VS), I("butter", "2 EL"), I("zwiebeln", "1"), BASIS("Salbei, Salz")],
+    steps=["Ofen 210 °C. Kürbis mit Schale würfeln, mit Gnocchi, Zwiebel, Butterflocken, Salbei, Salz in die Form.", "20 Min. backen, Spinat-Nocken dazwischen, 10 Min. weiter.", "Parmesan und Walnüsse drüber."])
+
+rec(id="aloo_gobi", t="Kartoffel-Blumenkohl-Curry (Aloo Gobi) mit Erbsen & Joghurt", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=1,
+    cuisine="indisch", protein="Erbsen & Joghurt", carb="Kartoffeln", base="Gewürz-Tomate", veg=["Blumenkohl", "Kartoffeln", "Erbsen", "Tomate"], h=["gruen"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, Joghurt frisch drauf.", note="Würzig geröstet statt gekocht.",
+    ing=[I("blumenkohl", "1 Kopf", "Blumenkohl", OG, all=True, fresh=True), I("kartoffeln", "500 g", "Kartoffeln", OG), I("tk_erbsen", "200 g", "TK-Erbsen", TK),
+         I("passata", "250 g", "Passierte Tomaten", VS, use=1), I("naturjoghurt", "200 g", "Naturjoghurt", KS, all=True), I("ingwer", "1 Stück", "Ingwer", OG),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "3 EL"), BASIS("Curry, Kurkuma, Kreuzkümmel, Garam Masala")],
+    steps=["Ofen 220 °C. Blumenkohlröschen und Kartoffelwürfel mit Öl und Gewürzen 25 Min. rösten.", "Passierte Tomaten mit Ingwer, Knoblauch, Zwiebel verrühren, mit den Erbsen untermischen.",
+           "15 Min. weiter backen. Mit Joghurt servieren."])
+
+rec(id="teriyaki_tofu", t="Teriyaki-Tofu-Blech mit Brokkoli, Karotten & Sesamreis", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="japanisch", protein="Tofu", carb="Reis", base="Teriyaki", veg=["Brokkoli", "Karotten", "Frühlingszwiebel"], h=["gruen", "soja", "huelsen"],
+    serv="2–3 Portionen", rest="Tag 2: kalt als Bowl mit Gurke.", note="Süß-salzig, knusprig.",
+    ing=[I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("tk_brokkoli", "300 g", "TK-Brokkoli", TK), I("karotten", "2", "Karotten", OG, all=True),
+         I("sojasauce", "4 EL", "Sojasauce", VS), I("sesam", "1 EL", "Sesam", VS), I("reis", "200 g"), I("bruehe", "450 ml"), I("staerke", "1 EL", "Speisestärke", VS),
+         I("ingwer", "1 Stück", "Ingwer", OG), I("knoblauch", "1 Zehe"), I("zucker", "1 EL")],
+    steps=["Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.", "Tofu würfeln, mit Stärke mischen, mit Brokkoli und Karotten auf ein Blech, 20 Min. rösten.",
+           "Sojasauce, Zucker, Ingwer, Knoblauch, 3 EL Wasser verrühren, über Tofu und Gemüse, 5 Min. weiter. Mit Sesam auf dem Reis."])
+
+rec(id="linseneintopf", t="Schwäbischer Linseneintopf mit Karotten, Kartoffeln & Würstchen", type="onepot", time="15 Min. Arbeit · 50 Min. Ofen", cost=1,
+    cuisine="schwäbisch", protein="Linsen & Würstchen", carb="Kartoffeln", base="Essig-Brühe", veg=["Karotten", "Lauch", "Kartoffeln"], h=["huelsen", "gruen"],
+    serv="3–4 Portionen", rest="Tag 2–3: wird jeden Tag besser.", note="Hausmannskost, viel Ballaststoff.",
+    ing=[I("linsen", "200 g", "Linsen (grün/braun)", VS), I("karotten", "2", "Karotten", OG, all=True), I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True),
+         I("kartoffeln", "400 g", "Kartoffeln", OG), I("wiener", "2–4", "Wiener Würstchen (oder vegan)", KS, all=True), I("essig", "2 EL", "Essig", VS),
+         I("bruehe", "1,2 l"), I("zwiebeln", "1"), BASIS("Lorbeer, Majoran, Salz")],
+    steps=["Ofen 200 °C (oder Herd). Gemüse würfeln, mit Linsen, Lorbeer, Majoran in einen Bräter.", "1,2 l kochende Brühe dazu, abgedeckt 45 Min. garen.",
+           "Würstchen in Scheiben die letzten 10 Min. mitgaren, mit Essig und Salz abschmecken."])
+
+rec(id="fisch_gratin", t="Ofen-Fischgratin mit Spinat, Tomate & Kartoffeln", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="deutsch", protein="Seelachs", carb="Kartoffeln", base="Tomate-Sahne", veg=["Spinat", "Tomate", "Kartoffeln"], h=["fisch", "gruen"],
+    serv="2 Portionen", rest="Tag 2: abgedeckt bei 160 °C erwärmen.", note="Wie Schlemmerfilet – nur selbst gemacht.",
+    ing=[I("seelachs_tk", "2 Filets", "TK-Seelachsfilets", TK, all=True), I("kartoffeln", "500 g", "Kartoffeln", OG), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK),
+         I("passata", "250 g", "Passierte Tomaten", VS, use=1), I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("knoblauch", "1 Zehe"), BASIS()],
+    steps=["Ofen 200 °C. Kartoffeln dünn schneiden, mit Salz in die Form, 20 Min. vorbacken.", "Spinat und gefrorenen Fisch darauf, salzen.",
+           "Passierte Tomaten mit Kochcreme, Knoblauch verrühren, drübergießen, Käse drauf, 20 Min. backen."])
+
+rec(id="quinoa_bowl", t="Ofengemüse-Quinoa-Bowl mit Kichererbsen & Hummus", type="onepot", time="15 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="orientalisch", protein="Kichererbsen & Hummus", carb="Quinoa", base="Hummus-Zitrone", veg=["Süßkartoffel", "Brokkoli", "Rotkohl"], h=["huelsen", "gruen", "orange"],
+    serv="2 Portionen", rest="Tag 2: kalt als Lunch-Bowl.", note="Bunte Bowl, viel Ballaststoff.",
+    ing=[I("quinoa", "150 g", "Quinoa", VS), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("suesskartoffel", "1", "Süßkartoffel", OG, all=True),
+         I("tk_brokkoli", "200 g", "TK-Brokkoli", TK), I("hummus", "1 Becher", "Hummus", KS, all=True), I("zitrone", "1", "Zitrone", OG, all=True), I("olivenoel", "2 EL"), BASIS("Paprika, Kreuzkümmel, Salz")],
+    steps=["Ofen 210 °C. Süßkartoffelwürfel und Kichererbsen mit Öl und Gewürzen 15 Min. rösten, Brokkoli dazu, 15 Min. weiter.",
+           "Quinoa abspülen, mit doppelter Menge Wasser 15 Min. köcheln.", "In Schalen anrichten, Hummus mit Zitronensaft verdünnt drüber."])
+
+rec(id="vollkorn_pizza", t="Vollkorn-Blechpizza mit Gemüse & Mozzarella", type="weekend", time="30 Min. Arbeit · 20 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Mozzarella", carb="Pizzateig", base="Tomate", veg=["Paprika", "Champignons", "Spinat", "Tomate"], h=["gruen", "rot"],
+    serv="2–3 Portionen", rest="Tag 2: kalt oder 5 Min. in der heißen Pfanne – knusprig.", note="Pizzaabend mit viel Gemüse.",
+    ing=[I("pizzateig", "1 Rolle", "Pizzateig (Vollkorn, Kühlregal)", KS, all=True), I("passata", "250 g", "Passierte Tomaten", VS, use=1), I("mozzarella", "2 Kugeln", "Mozzarella", KS, all=True),
+         I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("champignons", "200 g", "Champignons", OG, all=True, fresh=True), I("tk_spinat", "3 Nocken", "TK-Blattspinat", TK),
+         I("olivenoel", "1 EL"), BASIS("Oregano, Salz")],
+    steps=["Ofen 230 °C. Teig aufs Blech, passierte Tomaten mit Oregano und Salz drauf.", "Gemüse in Scheiben, angetauten Spinat, Mozzarella verteilen.", "15–20 Min. backen."])
+
+rec(id="lauch_bohnen_gratin", t="Lauch-Bohnen-Gratin mit Zitrone & Parmesan-Bröseln", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=1,
+    cuisine="französisch", protein="Weiße Bohnen", carb="Brot", base="Sahne-Zitrone", veg=["Lauch", "Spinat", "Zitrone"], h=["huelsen", "gruen"],
+    serv="2–3 Portionen", rest="Tag 2: aufwärmen, Brot frisch dazu.", note="Cremig, grün, schnell.",
+    ing=[I("lauch", "2 Stangen", "Lauch", OG, all=True, fresh=True), I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True), I("tk_spinat", "3 Nocken", "TK-Blattspinat", TK),
+         I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("parmesan", "30 g", "Parmesan/Hartkäse", KS), I("zitrone", "1", "Zitrone", OG, all=True),
+         I("schwarzbrot", "2 Scheiben", "Brot (für Brösel + dazu)", KS), I("knoblauch", "2 Zehen"), BASIS()],
+    steps=["Ofen 200 °C. Lauch in Ringe, mit Bohnen, Spinat, Knoblauch in die Form.", "Kochcreme mit Zitronenabrieb, Salz, Pfeffer drüber.",
+           "Brot zerbröseln, mit Parmesan drüberstreuen, 25–30 Min. backen. Zitronensaft drüber."])
+
+
+# ---------- Klassiker statt Bestands-Kombinationen (ersetzen gleichnamige IDs) ----------
+def replace(**r):
+    for n, old in enumerate(R):
+        if old["id"] == r["id"]:
+            R[n] = r
+            return
+    raise KeyError(r["id"])
+
+replace(id="tofu_ofenreis", t="Brokkoli-Reis-Auflauf mit Tofu, Feta & Zitronen-Dill-Sahne", type="onepot", time="15 Min. Arbeit · 50 Min. Ofen", cost=2,
+    cuisine="griechisch", protein="Tofu & Feta", carb="Reis", base="Sahne", veg=["Brokkoli", "Erbsen", "Zwiebel"], h=["gruen", "soja", "huelsen"],
+    serv="2–3 Portionen", rest="Tag 2: mit 2 EL Wasser abgedeckt erwärmen.", note="Klassischer Gemüse-Reis-Auflauf, frisch durch Zitrone und Dill.",
+    ing=[I("reis", "150 g"), I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("brokkoli", "1 Kopf", "Brokkoli", OG, all=True, fresh=True),
+         I("tk_erbsen", "150 g", "TK-Erbsen", TK), I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("feta", "100 g", "Feta/Hirtenkäse", KS, all=True),
+         I("dill", "2 EL", "TK-Dill", TK), I("zitrone", "½", "Zitrone", OG), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("bruehe", "400 ml"), I("olivenoel", "1 EL")],
+    steps=["Ofen 200 °C. Reis, Zwiebelwürfel und 400 ml kochende Brühe in die Form, fest abdecken, 25 Min. backen.",
+           "Tofu würfeln, mit Öl, Salz, Paprika mischen. Brokkoliröschen und Erbsen unter den Reis, Tofu obenauf.",
+           "Kochcreme mit Dill, Zitronenabrieb, Knoblauch, Salz verrühren, drübergießen, Feta drüberbröseln.", "10 Min. abgedeckt, dann 10–15 Min. offen backen."])
+
+replace(id="schupfnudel_auflauf", t="Schupfnudel-Sauerkraut-Pfanne aus dem Ofen mit Würstchen", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=1,
+    cuisine="schwäbisch", protein="Würstchen", carb="Schupfnudeln", base="Sauerkraut", veg=["Sauerkraut", "Zwiebel", "Apfel"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: in der Pfanne knusprig braten.", note="Der schwäbische Klassiker – Sauerkraut bringt Vitamin C und gute Bakterien.",
+    ing=[I("schupfnudeln", "500 g", "Schupfnudeln", KS, all=True), I("sauerkraut", "1 Dose/Beutel (500 g)", "Sauerkraut", VS, all=True),
+         I("wiener", "1 Packung", "Wiener Würstchen (oder vegan)", KS, all=True), I("apfel", "1", "Apfel", OG, all=True), I("zwiebeln", "1"),
+         I("butter", "1 EL"), I("olivenoel", "1 EL"), BASIS("Kümmel, Paprika, Salz")],
+    steps=["Ofen 210 °C. Sauerkraut abtropfen, mit Zwiebelstreifen, Apfelwürfeln und Kümmel mischen.",
+           "Mit Schupfnudeln und Würstchenscheiben in die Form, Öl und Butterflöckchen drüber.", "25–30 Min. backen, nach 15 Min. umrühren, bis die Schupfnudeln goldbraun sind."])
+
+replace(id="kaesspatzen_brokkoli", t="Kässpatzen mit Röstzwiebeln & Feldsalat", type="onepot", time="10 Min. Arbeit · 20 Min. Ofen", cost=2,
+    cuisine="schwäbisch", protein="Käse", carb="Spätzle", base="Käse", veg=["Feldsalat", "Zwiebel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne mit etwas Butter aufbraten, Salat frisch.", note="Klassiker – der Salat sorgt für das Grün.",
+    ing=[I("kaesspatzen", "1 Packung", "Kässpatzen (Kühlregal)", KS, all=True), I("feldsalat", "150 g", "Feldsalat", OG, all=True, fresh=True),
+         I("zwiebeln", "2"), I("butter", "1 EL"), I("essig", "1 EL", "Essig", VS), I("olivenoel", "2 EL")],
+    opt=[I("senf", "1 TL", "Senf", VS), I("walnuesse", "1 Handvoll", "Walnüsse", VS)],
+    steps=["Ofen 200 °C. Zwiebelringe in Butter goldbraun braten.", "Kässpatzen in die Form, Röstzwiebeln drauf, 15–20 Min. backen.",
+           "Feldsalat mit Vinaigrette (Essig, Öl, Salz, Prise Zucker, optional Senf) anmachen."])
+
+replace(id="spaetzle_pfanne", t="Krautspätzle mit Spitzkohl & Röstzwiebeln", type="onepot", time="15 Min. Arbeit · 25 Min. Ofen", cost=1,
+    cuisine="schwäbisch", protein="Ei & Käse", carb="Spätzle", base="Butter-Kümmel", veg=["Spitzkohl", "Zwiebel"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: in der Pfanne anbraten.", note="Schwäbisches Arme-Leute-Essen, herrlich einfach.", prep="Spätzle heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+    ing=[I("spaetzle", "500 g", "Spätzle", TK, all=True), I("weisskohl", "½ Kopf", "Spitzkohl/Weißkohl", OG, all=True), I("eier", "2", "Eier", KS, use=2),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "2"), I("butter", "2 EL"), BASIS("Kümmel, Salz, Pfeffer")],
+    steps=["Ofen 200 °C. Kohl in feine Streifen, mit Zwiebelringen, Butterflöckchen, Kümmel und Salz in der Form 15 Min. backen.",
+           "Aufgetaute Spätzle untermischen, Eier verquirlt drübergießen, Käse drauf.", "10 Min. backen, bis alles goldbraun ist."])
+
+replace(id="mex_ofentopf", t="Mexikanischer Reis-Bohnen-Auflauf mit Süßkartoffel & Käse", type="onepot", time="15 Min. Arbeit · 50 Min. Ofen", cost=1,
+    cuisine="mexikanisch", protein="Bohnen", carb="Reis", base="Tomate", veg=["Süßkartoffel", "Paprika", "Mais", "Tomate"], h=["huelsen", "rot", "orange"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, Schmand frisch drauf.", note="Günstig, ballaststoffreich, wärmt.",
+    ing=[I("suesskartoffel", "1", "Süßkartoffel", OG, all=True), I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("reis", "200 g"),
+         I("schwarze_bohnen", "1 Dose", "Schwarze Bohnen", VS, use=1), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1), I("mais", "1 Dose", "Mais", VS, use=1),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("tomatenmark", "2 EL", "Tomatenmark", VS), I("chili", "1–2 TL", "Chili-Gewürz", VS),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("schmand", "1 Becher", "Schmand", KS, all=True), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "500 ml")],
+    opt=[I("limette", "1", "Limette", OG), I("koriander", "1 Bund", "Koriander", OG, fresh=True)],
+    steps=["Ofen 200 °C. Süßkartoffel und Paprika würfeln, mit Reis, Bohnen, Mais, Zwiebel, Knoblauch in die Form.",
+           "Passierte Tomaten, Tomatenmark, Brühe, Chili, Kreuzkümmel, Salz verrühren, dazugießen.",
+           "40 Min. abgedeckt backen, umrühren, Käse drüber, 10 Min. offen.", "Mit Schmand, optional Limette und Koriander servieren."])
+
+# ---------- Neue Klassiker ----------
+rec(id="feta_pasta", t="Ofen-Feta-Pasta mit Kirschtomaten & Spinat", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="griechisch", protein="Feta", carb="Nudeln", base="Tomate-Feta", veg=["Kirschtomaten", "Spinat", "Knoblauch"], h=["gruen", "rot"],
+    serv="2–3 Portionen", rest="Tag 2: mit einem Schuss Wasser aufwärmen.", note="Der Klassiker aus dem Ofen – Feta schmilzt zur Soße.",
+    ing=[I("feta", "200 g", "Feta (Block)", KS, all=True), I("kirschtomaten", "400 g", "Kirschtomaten", OG, all=True, fresh=True), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK),
+         I("vollkornnudeln", "250 g", "Vollkorn-Nudeln", VS), I("knoblauch", "3 Zehen"), I("olivenoel", "4 EL"), BASIS("Oregano, Chili, Salz")],
+    steps=["Ofen 200 °C. Feta in die Mitte der Form, Kirschtomaten und Knoblauch drumherum, mit Öl, Oregano, Chili beträufeln, 30 Min. backen.",
+           "Nudeln kochen, Spinat die letzten 2 Min. mitkochen.", "Feta und Tomaten zerdrücken, mit Nudeln, Spinat und etwas Nudelwasser mischen."])
+
+rec(id="kartoffel_lauch_suppe", t="Kartoffel-Lauch-Suppe mit Würstchen oder Räuchertofu", type="onepot", time="15 Min. Arbeit · 25 Min. Topf", cost=1,
+    cuisine="deutsch", protein="Würstchen/Räuchertofu", carb="Kartoffeln", base="Suppe", veg=["Lauch", "Kartoffeln", "Karotten"], h=["gruen"],
+    serv="3–4 Portionen", rest="Tag 2–3: wird jeden Tag besser.", note="Omas Suppe – ein Topf, wenig Arbeit.",
+    ing=[I("kartoffeln", "600 g", "Kartoffeln", OG), I("lauch", "2 Stangen", "Lauch", OG, all=True, fresh=True), I("karotten", "2", "Karotten", OG, all=True),
+         I("raeuchertofu", "200 g", "Räuchertofu oder Würstchen", KS, all=True), I("kochcreme", "100 ml", "Kochcreme", KS, all=True), I("bruehe", "1 l"), I("butter", "1 EL"), BASIS("Majoran, Muskat, Salz")],
+    steps=["Lauch in Ringe, Kartoffeln und Karotten würfeln, in Butter 5 Min. andünsten.", "1 l Brühe dazu, 20 Min. köcheln, die Hälfte pürieren.",
+           "Räuchertofu- oder Würstchenwürfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."])
+
+rec(id="erbsensuppe", t="Erbseneintopf mit Kartoffeln, Karotten & Würstchen", type="onepot", time="15 Min. Arbeit · 60 Min. Topf", cost=1,
+    cuisine="norddeutsch", protein="Erbsen & Würstchen", carb="Kartoffeln", base="Eintopf", veg=["Erbsen", "Karotten", "Lauch"], h=["huelsen", "gruen"],
+    serv="4 Portionen", rest="Tag 2–3: aufwärmen, ggf. Wasser dazu – lässt sich einfrieren.", note="Deftiger Klassiker, sehr eiweiß- und ballaststoffreich.",
+    ing=[I("schaelerbsen", "250 g", "Getrocknete Schälerbsen", VS), I("kartoffeln", "400 g", "Kartoffeln", OG), I("karotten", "2", "Karotten", OG, all=True),
+         I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True), I("wiener", "4", "Wiener Würstchen (oder vegan)", KS, all=True), I("bruehe", "1,5 l"), I("zwiebeln", "1"), BASIS("Majoran, Lorbeer, Salz")],
+    steps=["Schälerbsen abspülen, mit Zwiebel, Lorbeer und 1,5 l Brühe 40 Min. köcheln.", "Kartoffeln, Karotten, Lauch klein schneiden, dazu, 20 Min. weiter.",
+           "Würstchen in Scheiben 5 Min. erhitzen, mit Majoran und Salz abschmecken."])
+
+rec(id="kuerbissuppe", t="Kürbissuppe mit Ingwer, Kokos & Kürbiskernen", type="onepot", time="15 Min. Arbeit · 25 Min. Topf", cost=1,
+    cuisine="europäisch", protein="Kürbiskerne & Kichererbsen", carb="Brot", base="Kokos", veg=["Hokkaido", "Karotten", "Ingwer"], h=["orange", "huelsen", "nuesse"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, Kerne frisch rösten.", note="Herbst-Winter-Klassiker, Hokkaido muss nicht geschält werden.",
+    ing=[I("hokkaido", "1 kleiner", "Hokkaido-Kürbis", OG, all=True), I("karotten", "2", "Karotten", OG, all=True), I("kokosmilch", "400 ml", "Kokosmilch", VS, all=True),
+         I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("ingwer", "1 Stück", "Ingwer", OG), I("kuerbiskerne", "2 EL", "Kürbiskerne", VS),
+         I("schwarzbrot", "2 Scheiben", "Vollkornbrot", KS), I("bruehe", "600 ml"), I("zwiebeln", "1"), BASIS("Curry, Salz")],
+    steps=["Kürbis entkernen, mit Karotten, Zwiebel, Ingwer würfeln, mit Curry kurz anschwitzen.", "Brühe dazu, 20 Min. köcheln, Kokosmilch dazu, fein pürieren.",
+           "Kichererbsen mit etwas Öl und Salz in der Pfanne knusprig rösten, mit Kürbiskernen auf die Suppe."])
+
+rec(id="tomatensuppe_bohnen", t="Ofen-Tomatensuppe mit weißen Bohnen & Basilikum", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="italienisch", protein="Weiße Bohnen", carb="Brot", base="Tomate", veg=["Tomate", "Paprika", "Zwiebel"], h=["huelsen", "rot"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, Brot frisch rösten.", note="Geröstet schmeckt Tomatensuppe viel tiefer.",
+    ing=[I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("paprika", "2", "Paprika", OG, all=True, fresh=True), I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True),
+         I("schwarzbrot", "4 Scheiben", "Brot", KS), I("zwiebeln", "1"), I("knoblauch", "3 Zehen"), I("olivenoel", "3 EL"), I("bruehe", "400 ml"), BASIS("Basilikum, Oregano, Zucker, Salz")],
+    opt=[I("parmesan", "zum Bestreuen", "Parmesan/Hartkäse", KS)],
+    steps=["Ofen 220 °C. Paprika, Zwiebel, Knoblauch grob schneiden, mit Öl 20 Min. rösten.", "Mit passierten Tomaten, Bohnen (die Hälfte) und Brühe pürieren, aufkochen.",
+           "Restliche Bohnen dazu, mit Basilikum, Prise Zucker, Salz abschmecken, mit geröstetem Brot."])
+
+rec(id="haehnchen_curry", t="Hähnchen-Curry mit Paprika, Erbsen & Reis", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="indisch", protein="Hähnchen", carb="Reis", base="Kokos-Curry", veg=["Paprika", "Erbsen", "Zwiebel"], h=["gruen", "rot"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, ggf. Wasser dazu.", note="Mildes Curry, alles in einer Form.",
+    ing=[I("haehnchen", "400 g", "Hähnchenbrust", KS, all=True, fresh=True), I("kokosmilch", "400 ml", "Kokosmilch", VS, all=True), I("paprika", "1", "Paprika", OG, all=True, fresh=True),
+         I("tk_erbsen", "150 g", "TK-Erbsen", TK), I("reis", "200 g"), I("bruehe", "400 ml"), I("ingwer", "1 Stück", "Ingwer", OG), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), BASIS("Currypulver, Kurkuma, Salz")],
+    steps=["Ofen 200 °C. Reis, Zwiebel, Ingwer, Knoblauch, Currypulver und 400 ml kochende Brühe in die Form, abgedeckt 20 Min.",
+           "Hähnchenwürfel, Paprika, Erbsen unterheben, Kokosmilch drüber.", "Abgedeckt 15 Min., offen 5 Min., bis das Hähnchen durch ist."])
+
+rec(id="fajitas_blech", t="Hähnchen-Fajitas vom Blech mit Paprika & Joghurt-Dip", type="weekend", time="20 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="texmex", protein="Hähnchen", carb="Wraps", base="Joghurt", veg=["Paprika", "Zwiebel", "Avocado"], h=["rot", "gruen"],
+    serv="2 Portionen", rest="Tag 2: Füllung kalt im Wrap mitnehmen.", note="Gemeinsam am Tisch selbst füllen.",
+    ing=[I("haehnchen", "400 g", "Hähnchenbrust", KS, all=True, fresh=True), I("paprika", "3", "Paprika (bunt)", OG, all=True, fresh=True), I("wraps", "6", "Wraps", VS),
+         I("naturjoghurt", "200 g", "Naturjoghurt", KS, all=True), I("avocado", "1", "Avocado", OG, all=True, fresh=True), I("limette", "1", "Limette", OG, all=True),
+         I("zwiebeln", "1 rote"), I("olivenoel", "2 EL"), BASIS("Paprika, Kreuzkümmel, Chili, Salz")],
+    steps=["Ofen 220 °C. Hähnchen und Paprika in Streifen, Zwiebel in Spalten, mit Öl und Gewürzen aufs Blech, 20–25 Min.",
+           "Avocado mit Limette und Salz zerdrücken, Joghurt mit Salz und Limettenabrieb verrühren.", "Wraps kurz erwärmen, am Tisch füllen."])
+
+rec(id="cannelloni", t="Spinat-Ricotta-Cannelloni in Tomatensoße", type="weekend", time="30 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Ricotta & Käse", carb="Cannelloni", base="Tomate", veg=["Spinat", "Tomate", "Zwiebel"], h=["gruen"],
+    serv="3–4 Portionen", rest="Tag 2–3: abgedeckt aufwärmen, lässt sich einfrieren.", note="Wochenend-Klassiker zum Füllen.",
+    ing=[I("cannelloni", "250 g", "Cannelloni", VS), I("ricotta", "250 g", "Ricotta", KS, all=True), I("tk_spinat", "8 Nocken", "TK-Blattspinat", TK),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kaese", "100 g", "Geriebener Käse/Mozzarella", KS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), BASIS("Muskat, Oregano, Salz")],
+    steps=["Spinat auftauen, gut ausdrücken, hacken, mit Ricotta, Muskat, Salz mischen.", "Passierte Tomaten mit Zwiebel, Knoblauch, Oregano würzen, die Hälfte in die Form.",
+           "Cannelloni füllen, in die Form legen, restliche Soße und Käse drüber.", "Abgedeckt 25 Min., offen 10 Min. bei 190 °C backen."])
+
+rec(id="gemuese_paella", t="Gemüse-Paella aus dem Ofen mit Erbsen & Paprika", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="spanisch", protein="Kichererbsen", carb="Reis", base="Tomate-Paprika", veg=["Paprika", "Erbsen", "Tomate"], h=["huelsen", "gruen", "rot"],
+    serv="3 Portionen", rest="Tag 2: in der Pfanne mit etwas Öl knusprig braten.", note="Spanischer Klassiker ohne Rühren.",
+    ing=[I("risottoreis", "250 g", "Paella-/Risottoreis", VS), I("paprika", "2", "Paprika", OG, all=True, fresh=True), I("tk_erbsen", "150 g", "TK-Erbsen", TK),
+         I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("passata", "250 g", "Passierte Tomaten", VS, use=1), I("zitrone", "1", "Zitrone", OG, all=True),
+         I("bruehe", "700 ml"), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "3 EL"), BASIS("Paprika edelsüß, Kurkuma, Salz")],
+    steps=["Ofen 200 °C. Zwiebel, Knoblauch, Paprikastreifen, Reis, Gewürze mit Öl in die Form.", "Passierte Tomaten, Kichererbsen, 700 ml kochende Brühe dazu, abgedeckt 25 Min.",
+           "Erbsen drüber, offen 10–15 Min. backen. Mit Zitronenspalten servieren."])
+
+rec(id="pilzrahm_nudeln", t="Champignon-Rahm mit Bandnudeln & Petersilie", type="onepot", time="25 Min. im Topf", cost=1,
+    cuisine="deutsch", protein="Käse", carb="Bandnudeln", base="Sahne", veg=["Champignons", "Zwiebel", "Petersilie"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: mit einem Schuss Milch/Wasser aufwärmen.", note="Schnell, cremig, Kindheitsessen.",
+    ing=[I("champignons", "400 g", "Champignons", OG, all=True, fresh=True), I("bandnudeln", "250 g", "Bandnudeln (Vollkorn)", VS), I("kochcreme", "200 ml", "Kochcreme", KS, all=True),
+         I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("parmesan", "30 g", "Parmesan/Hartkäse", KS), I("zwiebeln", "1"), I("butter", "1 EL"), BASIS()],
+    steps=["Nudeln kochen.", "Pilze in Scheiben in Butter scharf anbraten, Zwiebel dazu, salzen.", "Kochcreme angießen, 3 Min. köcheln, mit Nudeln, Parmesan, Petersilie mischen."])
+
+rec(id="bauernauflauf", t="Bauernfrühstück-Auflauf mit Kartoffeln, Lauch & Ei", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Ei", carb="Kartoffeln", base="Ei", veg=["Lauch", "Kartoffeln", "Gurke"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: in Stücken in der Pfanne aufbraten.", note="Deftig, günstig, mit Gewürzgurke klassisch.",
+    ing=[I("kartoffeln", "700 g", "Kartoffeln (festkochend)", OG), I("eier", "5", "Eier", KS, use=5), I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("gewuerzgurken", "3", "Gewürzgurken", VS), I("zwiebeln", "1"), I("olivenoel", "2 EL"), BASIS("Majoran, Salz, Pfeffer")],
+    steps=["Ofen 210 °C. Kartoffeln in dünnen Scheiben mit Öl und Salz 20 Min. backen.", "Lauch und Zwiebel in Ringen dazu, 5 Min.",
+           "Eier mit Majoran, Salz verquirlen, drübergießen, Käse drauf, 10 Min. stocken lassen. Gewürzgurken dazu."])
+
+rec(id="moussaka", t="Linsen-Moussaka mit Aubergine & Kartoffeln", type="weekend", time="40 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="griechisch", protein="Linsen", carb="Kartoffeln", base="Tomate-Béchamel", veg=["Aubergine", "Tomate", "Zwiebel"], h=["huelsen", "gruen"],
+    serv="4 Portionen", rest="Tag 2–3: Stücke aufwärmen – schmeckt durchgezogen am besten.", note="Wochenend-Projekt, reicht lange.",
+    ing=[I("aubergine", "2", "Aubergine", OG, all=True, fresh=True), I("linsen", "150 g", "Linsen (grün/braun)", VS), I("kartoffeln", "400 g", "Kartoffeln", OG),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kochcreme", "400 ml", "Kochcreme/Milch", KS, all=True), I("kaese", "80 g", "Geriebener Käse", KS),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "4 EL"), BASIS("Zimt, Oregano, Muskat, Salz")],
+    steps=["Ofen 220 °C. Aubergine und Kartoffeln in Scheiben mit Öl 20 Min. rösten.", "Linsen mit Zwiebel, Knoblauch, passierten Tomaten, Zimt, Oregano 25 Min. köcheln.",
+           "Schichten: Kartoffeln, Linsensoße, Aubergine. Kochcreme mit Muskat drüber, Käse drauf.", "Bei 190 °C 35–40 Min. backen, 10 Min. ruhen lassen."])
+
+rec(id="fisch_curry", t="Fisch-Curry mit Kokos, Spinat & Reis", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="thailändisch", protein="Seelachs", carb="Reis", base="Kokos-Curry", veg=["Spinat", "Paprika", "Ingwer"], h=["fisch", "gruen"],
+    serv="2–3 Portionen", rest="Tag 2: vorsichtig erwärmen.", note="Günstiger Fisch, mildes Curry.",
+    ing=[I("seelachs_tk", "2 Filets", "TK-Seelachsfilets", TK, all=True), I("kokosmilch", "400 ml", "Kokosmilch", VS, all=True), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK),
+         I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("reis", "200 g"), I("currypaste", "1 EL", "Rote Currypaste", VS), I("ingwer", "1 Stück", "Ingwer", OG), I("bruehe", "400 ml"), I("knoblauch", "1 Zehe")],
+    opt=[I("limette", "1", "Limette", OG)],
+    steps=["Ofen 200 °C. Reis mit 400 ml kochender Brühe abgedeckt 20 Min. backen.", "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Spinat, Paprikastreifen und gefrorenen Fisch auf den Reis, Soße drüber.",
+           "Abgedeckt 15–18 Min., bis der Fisch zerfällt. Mit Limette servieren."])
+
+rec(id="hack_lauch_auflauf", t="Hackfleisch-Lauch-Auflauf mit Kartoffeln", type="onepot", time="20 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="deutsch", protein="Hackfleisch", carb="Kartoffeln", base="Käse-Sahne", veg=["Lauch", "Kartoffeln", "Zwiebel"], h=["gruen"],
+    serv="3 Portionen", rest="Tag 2: abgedeckt aufwärmen.", note="Klassischer Familienauflauf (geht auch mit Soja-Hack).",
+    ing=[I("hack", "400 g", "Rinderhack (oder Soja-Hack)", KS, all=True, fresh=True), I("lauch", "2 Stangen", "Lauch", OG, all=True, fresh=True), I("kartoffeln", "600 g", "Kartoffeln", OG),
+         I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("kaese", "100 g", "Geriebener Käse", KS), I("zwiebeln", "1"), I("olivenoel", "1 EL"), BASIS("Paprika, Muskat, Salz")],
+    steps=["Ofen 200 °C. Hack mit Zwiebel krümelig braten, würzen.", "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit Hack in die Form schichten.",
+           "Kochcreme mit Muskat, Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."])
+
+rec(id="flammkuchen", t="Flammkuchen mit Lauch, Feta & Feldsalat", type="onepot", time="15 Min. Arbeit · 15 Min. Ofen", cost=1,
+    cuisine="elsässisch", protein="Feta & Schmand", carb="Flammkuchenteig", base="Schmand", veg=["Lauch", "Zwiebel", "Feldsalat"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: kalt oder 5 Min. in der heißen Pfanne.", note="In 30 Min. fertig, Salat dazu.",
+    ing=[I("flammkuchenteig", "1 Rolle", "Flammkuchenteig (Kühlregal)", KS, all=True), I("schmand", "1 Becher", "Schmand/Crème fraîche", KS, all=True),
+         I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True), I("feta", "100 g", "Feta", KS, all=True), I("feldsalat", "100 g", "Feldsalat", OG, all=True, fresh=True),
+         I("zwiebeln", "1 rote"), I("olivenoel", "2 EL"), I("essig", "1 EL", "Essig", VS), BASIS("Muskat, Salz")],
+    steps=["Ofen 230 °C. Teig aufs Blech, mit gewürztem Schmand bestreichen.", "Lauch und Zwiebel in feinen Ringen, Feta drüber.", "12–15 Min. backen. Feldsalat mit Essig und Öl dazu."])
+
+rec(id="pasta_fagioli", t="Pasta e Fagioli – italienischer Bohnen-Nudel-Eintopf", type="onepot", time="10 Min. Arbeit · 25 Min. Topf", cost=1,
+    cuisine="italienisch", protein="Borlotti-/Kidneybohnen", carb="Nudeln", base="Tomate-Brühe", veg=["Karotten", "Sellerie", "Tomate"], h=["huelsen", "orange"],
+    serv="3 Portionen", rest="Tag 2: Nudeln ziehen nach – mit Brühe verlängern.", note="Italienisches Arme-Leute-Essen, sehr sättigend.",
+    ing=[I("kidney", "1 Dose", "Borlotti- oder Kidneybohnen", VS, use=1), I("vollkornnudeln", "150 g", "Kleine Nudeln", VS), I("passata", "250 g", "Passierte Tomaten", VS, use=1),
+         I("karotten", "2", "Karotten", OG, all=True), I("sellerie", "2 Stangen", "Staudensellerie", OG, all=True, fresh=True), I("bruehe", "1 l"), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "2 EL"), BASIS("Rosmarin, Salz")],
+    opt=[I("parmesan", "zum Bestreuen", "Parmesan/Hartkäse", KS)],
+    steps=["Zwiebel, Karotten, Sellerie, Knoblauch fein würfeln, in Öl 5 Min. andünsten.", "Passierte Tomaten, Bohnen, Rosmarin, Brühe dazu, 10 Min. köcheln, ein Viertel zerdrücken.",
+           "Nudeln einrühren, 10 Min. garen, mit Olivenöl und Parmesan servieren."])
+
+rec(id="ofen_gemuese_halloumi", t="Ofengemüse mit Halloumi, Kartoffeln & Kräuterjoghurt", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="mediterran", protein="Halloumi", carb="Kartoffeln", base="Joghurt", veg=["Brokkoli", "Rote Zwiebel", "Karotten"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: kalt als Salat oder kurz aufbacken.", note="Ein Blech, viel Gemüse.",
+    ing=[I("halloumi", "250 g", "Halloumi", KS, all=True), I("kartoffeln", "500 g", "Kartoffeln", OG), I("tk_brokkoli", "300 g", "TK-Brokkoli", TK),
+         I("karotten", "3", "Karotten", OG, all=True), I("naturjoghurt", "150 g", "Naturjoghurt", KS, all=True), I("dill", "1 EL", "TK-Kräuter", TK),
+         I("zwiebeln", "1 rote"), I("olivenoel", "3 EL"), BASIS("Rosmarin, Paprika, Salz")],
+    steps=["Ofen 220 °C. Kartoffeln und Karotten in Spalten mit Öl und Gewürzen 20 Min. rösten.", "Brokkoli, Zwiebelspalten und Halloumi-Scheiben dazu, 15 Min. weiter.", "Joghurt mit Kräutern, Salz verrühren, dazu servieren."])
+
+
+# ---------- Mehr Vielfalt: Spinat, Tomate, Karotte, Paprika nur dort, wo sie zum Gericht gehören ----------
+def get(rid):
+    return next(r for r in R if r["id"] == rid)
+def swap(rid, old_k, new=None, **fields):
+    r = get(rid)
+    r["ing"] = [x for x in r["ing"] if x["k"] != old_k] if new is None else [new if x["k"] == old_k else x for x in r["ing"]]
+    r.update(fields)
+
+swap("feta_pasta", "tk_spinat", I("rucola", "1 Handvoll", "Rucola", OG, all=True, fresh=True),
+     t="Ofen-Feta-Pasta mit Kirschtomaten, Basilikum & Rucola", veg=["Kirschtomaten", "Rucola", "Knoblauch"],
+     steps=["Ofen 200 °C. Feta in die Mitte der Form, Kirschtomaten und Knoblauch drumherum, mit Öl, Oregano, Chili beträufeln, 30 Min. backen.",
+            "Nudeln kochen.", "Feta und Tomaten zerdrücken, mit Nudeln und etwas Nudelwasser mischen, Basilikum und Rucola unterheben."])
+swap("vollkorn_pizza", "tk_spinat", I("rucola", "1 Handvoll", "Rucola", OG, all=True, fresh=True), veg=["Champignons", "Zwiebel", "Rucola", "Tomate"])
+swap("vollkorn_pizza", "paprika", I("zwiebeln", "1 rote"), steps=["Ofen 230 °C. Teig aufs Blech, passierte Tomaten mit Oregano und Salz drauf.",
+     "Champignons und rote Zwiebel in Scheiben, Mozzarella verteilen.", "15–20 Min. backen, Rucola frisch drüber."])
+swap("ofen_frittata", "tk_spinat", I("tk_erbsen", "150 g", "TK-Erbsen", TK))
+swap("ofen_frittata", "paprika", I("kartoffeln", "300 g", "Kartoffeln (gekocht vom Vortag ideal)", OG),
+     t="Spanische Ofen-Tortilla mit Kartoffeln, Erbsen & Feta", cuisine="spanisch", carb="Kartoffeln", veg=["Kartoffeln", "Erbsen", "Zwiebel"], h=["gruen"],
+     steps=["Ofen 190 °C. Kartoffeln in dünnen Scheiben mit Zwiebel in Öl 10 Min. weich braten.", "Eier verquirlen, salzen, Kartoffeln, Erbsen und Feta unterheben, in eine geölte Form.",
+            "20–25 Min. backen, bis die Mitte gestockt ist. Mit Brot servieren."])
+swap("gemuese_lasagne", "tk_spinat", I("champignons", "250 g", "Champignons", OG, all=True, fresh=True), t="Gemüse-Linsen-Lasagne mit Zucchini & Pilzen", veg=["Zucchini", "Champignons", "Karotten", "Tomate"])
+get("gemuese_lasagne")["steps"][2] = "Abwechselnd Soße, Platten, Pilzscheiben, Creme schichten, oben Creme und Käse."
+get("gemuese_lasagne")["steps"][1] = "Ofen 190 °C. Kochcreme mit Muskat, Salz würzen (schnelle Béchamel)."
+swap("kuerbis_gnocchi", "tk_spinat", I("rosenkohl", "250 g", "Rosenkohl", OG, all=True, fresh=True), t="Kürbis-Gnocchi aus dem Ofen mit Salbei, Rosenkohl & Parmesan", veg=["Hokkaido", "Rosenkohl", "Zwiebel"])
+get("kuerbis_gnocchi")["steps"][1] = "Rosenkohl halbieren, dazu, 20 Min. backen, einmal wenden."
+swap("lauch_bohnen_gratin", "tk_spinat", None, veg=["Lauch", "Petersilie", "Zitrone"])
+swap("lauch_bohnen_gratin", "zitrone", I("zitrone", "1", "Zitrone", OG, all=True))
+get("lauch_bohnen_gratin")["ing"].append(I("petersilie", "½ Bund", "Petersilie", OG, fresh=True))
+get("lauch_bohnen_gratin")["steps"][0] = "Ofen 200 °C. Lauch in Ringe, mit Bohnen und Knoblauch in die Form."
+swap("fisch_gratin", "tk_spinat", I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True))
+swap("fisch_gratin", "passata", I("schwarzbrot", "1 Scheibe", "Brot für die Kräuterkruste", KS),
+     t="Fischfilet mit Kräuterkruste auf Lauch-Kartoffeln", base="Kräuter-Senf", veg=["Lauch", "Kartoffeln", "Petersilie"],
+     steps=["Ofen 200 °C. Kartoffeln dünn schneiden, mit Lauchringen, Salz und Öl in die Form, 20 Min. vorbacken.",
+            "Gefrorenen Fisch salzen und drauflegen, Kochcreme drumherum gießen.", "Brot zerbröseln, mit Käse, Petersilie, etwas Butter mischen, auf den Fisch drücken, 20 Min. backen."])
+get("fisch_gratin")["ing"].append(I("petersilie", "½ Bund", "Petersilie", OG, fresh=True))
+swap("fisch_curry", "tk_spinat", I("zuckerschoten", "150 g", "TK-Zuckerschoten", TK))
+swap("fisch_curry", "paprika", I("tk_brokkoli", "200 g", "TK-Brokkoli", TK), veg=["Zuckerschoten", "Brokkoli", "Ingwer"])
+get("fisch_curry")["steps"][1] = "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Zuckerschoten, Brokkoli und gefrorenen Fisch auf den Reis, Soße drüber."
+swap("bulgur_aubergine", "passata", I("tomatenmark", "2 EL", "Tomatenmark (oder Paprikamark)", VS), base="Tomatenmark-Joghurt")
+get("bulgur_aubergine")["steps"][1] = "Bulgur, 2 EL Tomatenmark, Zwiebel, Knoblauch, 450 ml heiße Brühe unterrühren, abgedeckt 20 Min."
+swap("gemuese_paella", "passata", I("tomatenmark", "1 EL", "Tomatenmark", VS))
+get("gemuese_paella")["steps"][1] = "1 EL Tomatenmark, Kichererbsen, 750 ml kochende Brühe dazu, abgedeckt 25 Min."
+swap("haehnchen_curry", "paprika", I("blumenkohl", "½ Kopf", "Blumenkohl", OG, all=True, fresh=True), t="Hähnchen-Curry mit Blumenkohl, Erbsen & Reis", veg=["Blumenkohl", "Erbsen", "Zwiebel"])
+get("haehnchen_curry")["steps"][1] = "Hähnchenwürfel, Blumenkohlröschen, Erbsen unterheben, Kokosmilch drüber."
+swap("haehnchen_blech", "paprika", I("fenchel", "1 Knolle", "Fenchel", OG, all=True, fresh=True), t="Zitronen-Hähnchen vom Blech mit Kartoffeln, Fenchel & Zucchini", veg=["Fenchel", "Zucchini", "Zwiebel"])
+get("haehnchen_blech")["steps"][1] = "Hähnchen, Fenchelspalten, Zucchini, Zwiebel mit Öl, Knoblauch, Oregano, Zitronenabrieb mischen, dazulegen."
+swap("thai_curry_tofu", "karotten", I("zuckerschoten", "150 g", "TK-Zuckerschoten", TK), veg=["Paprika", "Brokkoli", "Zuckerschoten"])
+get("thai_curry_tofu")["steps"][1] = "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Tofu, Paprika, Zuckerschoten und Brokkoli auf den Reis, Soße drüber."
+swap("teriyaki_tofu", "karotten", I("pak_choi", "2", "Pak Choi (oder Spitzkohl)", OG, all=True, fresh=True), veg=["Brokkoli", "Pak Choi", "Frühlingszwiebel"])
+get("teriyaki_tofu")["steps"][1] = "Tofu würfeln, mit Stärke mischen, mit Brokkoli aufs Blech, 15 Min. rösten, Pak Choi halbiert dazu, 5 Min. weiter."
+swap("ofen_gemuese_halloumi", "karotten", I("rote_bete", "3", "Rote Bete (roh)", OG, all=True), t="Ofengemüse mit Halloumi, Roter Bete & Kräuterjoghurt", veg=["Rote Bete", "Brokkoli", "Rote Zwiebel"])
+get("ofen_gemuese_halloumi")["steps"][0] = "Ofen 220 °C. Kartoffeln und Rote Bete in Spalten mit Öl und Gewürzen 20 Min. rösten."
+swap("bratlinge", "karotten", I("rotkohl", "¼ Kopf", "Rotkohl", OG, all=True), veg=["Rotkohl", "Gurke", "Petersilie"])
+get("bratlinge")["steps"][2] = "Rotkohl fein hobeln, mit Essig, Öl, Salz kräftig kneten. Joghurt mit Gurke und Salz als Dip."
+swap("wirsing_gnocchi", "karotten", None, veg=["Wirsing", "Zwiebel"])
+get("wirsing_gnocchi")["steps"][0] = "Ofen 200 °C. Wirsing in Streifen, Räuchertofu würfeln."
+swap("kuerbissuppe", "karotten", None, veg=["Hokkaido", "Ingwer", "Zwiebel"])
+get("kuerbissuppe")["steps"][0] = "Kürbis entkernen, mit Zwiebel und Ingwer würfeln, mit Curry kurz anschwitzen."
+
+swap("flammkuchen", "feta", I("speckwuerfel", "100 g", "(Vegane) Speckwürfel", KS, all=True),
+     t="Flammkuchen mit Lauch, Zwiebeln & Speckwürfeln", protein="Speck & Schmand")
+swap("lauch_quiche", "feta", I("kaese", "100 g", "Bergkäse/Gouda gerieben", KS), t="Lauch-Käse-Quiche mit Feldsalat", protein="Ei & Bergkäse")
+get("lauch_quiche")["steps"][1] = "Eier mit Kochcreme, Muskat, Salz verquirlen, drübergießen, Käse drüber."
+swap("ofen_frittata", "feta", None, protein="Ei")
+
+get("ofen_frittata").update(t="Spanische Ofen-Tortilla mit Kartoffeln & Erbsen")
+get("ofen_frittata")["steps"][1] = "Eier verquirlen, salzen, Kartoffeln und Erbsen unterheben, in eine geölte Form."
+get("wirsing_gnocchi").update(t="Wirsing-Gnocchi-Ofen mit Räuchertofu")
+get("teriyaki_tofu").update(t="Teriyaki-Tofu-Blech mit Brokkoli, Pak Choi & Sesamreis")
+get("fisch_curry").update(t="Fisch-Curry mit Kokos, Zuckerschoten, Brokkoli & Reis")
+get("bratlinge").update(t="Kichererbsen-Bratlinge mit Joghurt-Dip & Rotkohl-Salat")
+
+get("flammkuchen")["steps"][1] = "Lauch und Zwiebel in feinen Ringen, Speckwürfel drüber."
+get("tofu_ofenreis")["steps"][1] = "Tofu würfeln, mit Öl, Salz, Paprikapulver mischen. Brokkoliröschen und Erbsen unter den Reis, Tofu obenauf."
+
+# Butter nur, wo sie zum Gericht gehört – sonst Öl
+for rid in ("schupfnudel_auflauf", "pilzrahm_nudeln", "kartoffel_lauch_suppe", "lauch_quiche"):
+    r = get(rid)
+    had_oil = any(i["k"] == "olivenoel" for i in r["ing"])
+    r["ing"] = [i for i in r["ing"] if i["k"] != "butter"] if had_oil else [I("olivenoel", "1–2 EL") if i["k"] == "butter" else i for i in r["ing"]]
+    r["steps"] = [st.replace("Butterflöckchen", "etwas Öl").replace("in Butter", "in Öl").replace("Öl und Butterflöckchen", "Öl") for st in r["steps"]]
+
+# ---------- Inhaltliche Durchsicht: jedes Rezept in sich stimmig ----------
+g = get("gnocchi_spinat"); g["ing"] = [I("kaese", "1 Handvoll", "Geriebener Käse (Mozzarella/Gouda)", KS) if i["k"] == "feta" else i for i in g["ing"]]
+g["protein"] = "Käse"
+g = get("tofu_ofenreis")
+g.update(t="Brokkoli-Reis-Auflauf mit Feta, Erbsen & Zitronen-Dill", protein="Feta & Erbsen", h=["gruen", "huelsen"], cuisine="griechisch",
+         note="Klassischer Gemüse-Reis-Auflauf, frisch durch Zitrone und Dill.")
+g["ing"] = [i for i in g["ing"] if i["k"] != "tofu"]
+g["steps"][1] = "Brokkoliröschen und Erbsen unter den Reis heben."
+get("schupfnudel_auflauf")["steps"][1] = "Mit Schupfnudeln und Würstchenscheiben in die Form, etwas Öl drüber."
+g = get("spaetzle_pfanne")
+g["ing"] = [i for i in g["ing"] if i["k"] not in ("eier", "kaese")] + [I("speckwuerfel", "100 g", "(Vegane) Speckwürfel", KS, all=True)]
+g.update(protein="Speck", steps=["Spätzle über Nacht im Kühlschrank auftauen. Ofen 200 °C.",
+         "Kohl in feine Streifen, mit Zwiebelringen, Speckwürfeln, Butterflöckchen, Kümmel und Salz in der Form 15 Min. backen.",
+         "Spätzle untermischen, 10–12 Min. backen, bis sie an den Rändern goldbraun sind. Pfeffern."])
+g = get("rotkohl_linsen")
+g["ing"] = [I("schwarzbrot", "2–4 Scheiben", "Vollkornbrot", KS) if i["k"] == "kartoffeln" else i for i in g["ing"]]
+g.update(t="Warmer Rotkohl-Linsen-Salat mit Apfel, Feta & Walnüssen", carb="Brot",
+         steps=["Ofen 210 °C. Rotkohl in dünne Streifen, Zwiebel in Spalten, mit Öl, 1 EL Essig, Prise Zimt und Salz aufs Blech, 20 Min. rösten.",
+                "Apfelspalten und abgespülte Linsen untermischen, 10 Min. weiter.", "Mit restlichem Essig und Öl abschmecken, Feta und Walnüsse drüber, mit Brot servieren."])
+g = get("kokos_curry")
+g["ing"] = [I("reis", "150 g") if i["k"] == "couscous" else i for i in g["ing"]]
+g.update(t="Kokos-Kichererbsen-Curry mit Spinat & Ingwer (Chana Saag) mit Reis", carb="Reis")
+g["steps"][3] = "Reis nach Packung kochen und dazu servieren."
+get("linseneintopf").update(t="Linseneintopf mit Karotten, Kartoffeln & Würstchen", cuisine="deutsch")
+g = get("fisch_gratin"); g["ing"].append(I("olivenoel", "1 EL"))
+g["steps"][2] = "Brot zerbröseln, mit Käse, Petersilie und etwas Öl mischen, auf den Fisch drücken, 20 Min. backen."
+get("kuerbissuppe")["ing"].append(I("olivenoel", "1 EL"))
+get("feta_pasta")["ing"].append(I("basilikum", "½ Bund", "Basilikum", OG, all=True, fresh=True))
+g = get("bratlinge"); g["ing"].append(I("essig", "1 EL", "Essig", VS))
+g["steps"].append("Bratlinge mit Salat und Dip im warmen Fladenbrot servieren.")
+g = get("bulgur_aubergine"); g["ing"] = [dict(i, a="450 ml") if i["k"] == "bruehe" else i for i in g["ing"]]
+g = get("gemuese_paella"); g["ing"] = [dict(i, a="750 ml") if i["k"] == "bruehe" else i for i in g["ing"]]
+
+# deftig = verarbeitetes Fleisch, viel Käse oder Speck: höchstens eins in vier Gerichten
+for rid in ("schupfnudel_auflauf", "kaesspatzen_brokkoli", "spaetzle_pfanne", "flammkuchen", "hack_lauch_auflauf", "erbsensuppe", "linseneintopf", "kartoffel_lauch_suppe", "gnocchi_spinat", "bauernauflauf"):
+    get(rid)["h"] = list(dict.fromkeys(get(rid)["h"] + ["deftig"]))
+
+# Gerichtsfamilien: ähnliche Gerichte nicht kurz hintereinander
+FAM = {"cremesuppe": ["kuerbissuppe", "pastinaken_suppe", "tomatensuppe_bohnen"],
+       "eintopf": ["erbsensuppe", "linseneintopf", "kartoffel_lauch_suppe", "ofen_minestrone", "pasta_fagioli"],
+       "curry": ["kokos_curry", "rote_linsen_dal", "thai_curry_tofu", "haehnchen_curry", "fisch_curry", "aloo_gobi"],
+       "gnocchi": ["gnocchi_spinat", "wirsing_gnocchi", "kuerbis_gnocchi"],
+       "spaetzle": ["kaesspatzen_brokkoli", "spaetzle_pfanne", "schupfnudel_auflauf"],
+       "kartoffelauflauf": ["hack_lauch_auflauf", "bauernauflauf", "fisch_gratin", "seelachs_kartoffeln", "ofen_frittata"],
+       "ofenpasta": ["linsen_bolo_pasta", "feta_pasta", "pilzrahm_nudeln", "gemuese_lasagne", "cannelloni"],
+       "reisauflauf": ["tofu_ofenreis", "mex_ofentopf", "gemuese_paella", "pilz_risotto"],
+       "blech": ["ofengemuese_couscous", "ofen_gemuese_halloumi", "haehnchen_blech", "ofenkartoffeln_quark", "kuerbis_kichererbsen", "quinoa_bowl", "rotkohl_linsen"],
+       "teig": ["flammkuchen", "vollkorn_pizza", "lauch_quiche"],
+       "bohnenofen": ["gigantes", "lauch_bohnen_gratin", "ofen_ratatouille", "chili_sin_carne"]}
+for fam, ids in FAM.items():
+    for rid in ids:
+        get(rid)["fam"] = fam
+
+g = get("tofu_ofenreis"); g["ing"] = [i for i in g["ing"] if i["k"] != "zitrone"]; g["opt"] = [I("zitrone", "½ (Abrieb)", "Zitrone", OG)]
+g["steps"][2] = "Kochcreme mit Dill, Knoblauch, Salz (und optional Zitronenabrieb) verrühren, drübergießen, Feta drüberbröseln."
+
+g = get("tofu_ofenreis"); g["ing"] = [i for i in g["ing"] if i["k"] != "tk_erbsen"]; g["opt"] = [I("tk_erbsen", "150 g", "TK-Erbsen", TK)] + g["opt"]
+g.update(t="Brokkoli-Reis-Auflauf mit Feta & Dill-Sahne", protein="Feta", h=["gruen"], veg=["Brokkoli", "Zwiebel", "Dill"])
+g["steps"][1] = "Brokkoliröschen (optional Erbsen) unter den Reis heben."
+
+# Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
+import re as _re
+for _r in R:
+    _n = int(_re.match(r"\d+", _r["serv"]).group())
+    _r["days"] = max(2, min(3, _n))

@@ -1,0 +1,6794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f4d36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vorrat">
+<title>Mein Vorrat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  FÜR CLAUDE – ARBEITSPROTOKOLL (bei JEDER neuen Info im Chat komplett durchlaufen)
+  Werkzeuge: build.py (prüfen + bauen, --apply events.json, --extract index.html) und check.js (Planer-Szenarien) liegen
+  als tools/build.py.txt und tools/check.js.txt im Artefakt. Daten = JSON in <script id="db">.
+  0. Klicks holen: db_list 'events' (type cooked|gone, ref, date). Als Liste in events.json speichern, build.py --apply events.json,
+     danach Events per db_write delete löschen (ifVersion aus db_list). Event-IDs stehen in meta.applied.
+  1. Gekocht (Chat): Rezept-ID als Event behandeln (build.py --apply mit selbst geschriebenem Event) – verbraucht Zutaten per Schlüssel k.
+  2. Kassenzettel/Einkauf: jeden Posten als stock-Eintrag (id, n, o, q, b=Kaufdatum, d=Tage geschätzt; MHD bekannt -> b=MHD, d=0, mhd:true, p=Puffer;
+     zählbar -> c; Gruppenschlüssel k, wenn ein Rezept den allgemeinen Begriff nutzt, z. B. k:'feta' für Hirtenkäse). Basics: basic:true.
+  3. "leer/gegessen" -> Eintrag entfernen; "noch da" -> mit neuem b/d wieder eintragen.
+  4. Gerichte plant die SEITE selbst aus recipes (Planer: Bestand, Haltbarkeit, Kosten, Abwechslung, Fisch alle meta.fishEveryDays,
+     Wochenende, Takt). Claude pflegt nur die Bibliothek: neue Rezepte gesund, gemüsereich (veg>=2), geschmacklich stimmig,
+     unter der Woche One-Pot Ofen (type onepot), aufwendiger = weekend. Wunschgericht zuerst: meta.pin = [rezept-id]; pausiert: meta.skip = {rezept-id: 'bis-Datum'}.
+     Events pin/skip (Knöpfe) übernimmt build.py --apply genauso.
+  5. python3 build.py && node check.js – nur bei "OK" und "CHECK OK" veröffentlichen; log-Eintrag oben anfügen.
+-->
+<style>
+/* VOICE: freundlich-praktisch, ein gut geführter Küchenzettel
+   IDEA: die Kühlschranktür – Plan, Einkaufszettel und Etiketten mit Verbrauchsdatum, die von selbst altern
+   PICTURE: oben „nächstes Gericht“ mit Status + Frische-Leiste; darunter der Plan als Karten
+   COLOUR and TYPE: Weiß, tiefes Kräutergrün als Fläche, Tomatenrot als Akzent; Fraunces + Inter
+   LAYOUT: Kopf → Kochplan → Einkaufsliste → Bestand → Info, Gekocht, Verlauf */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10140f);--ink:light-dark(#16201a,#e9efe8);--mute:light-dark(#5b6a60,#9fb0a4);--line:light-dark(#e3e9e4,#253028);--card:light-dark(#f5f8f5,#171d18);--green:light-dark(#1f4d36,#173a29);--on:#f2f7f1;--red:#d6402b;--amber:#c97f12;--ok:light-dark(#2f7d4f,#5fb07f);--okbg:light-dark(#e6f2ea,#1b2c21);--buybg:light-dark(#fbf0dd,#2e2414);--missbg:light-dark(#fbe4e0,#331b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-size:21px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.top{background:var(--green);color:var(--on)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stand{color:#c4d8c9;margin:10px 0 0;font-size:15px}
+.progress{margin-top:16px;max-width:420px;background:rgba(255,255,255,.18);border-radius:4px;position:relative;height:8px}
+.progress>div{height:8px;border-radius:4px;background:#e9f2ea;width:0}
+.progress span{position:absolute;top:12px;left:0;font-size:14px;color:#c4d8c9;white-space:nowrap}
+.today{margin:40px 0 0;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.5}
+.next{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px 22px;margin-top:14px}
+.next small{color:var(--red);font-weight:600;font-size:14px}
+.next h3{margin:6px 0 8px}.next p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.fresh{background:var(--bg);color:var(--ink);border-radius:14px;padding:18px 20px}
+.fresh h3{margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(48px,1fr) 5.6em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.row>span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.row b{font-weight:500;text-align:right;white-space:nowrap;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px}
+.box h3{font-size:19px;margin-bottom:10px}
+.box ul{list-style:none;margin:0;padding:0}
+.box li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.box li:first-child{border-top:0}
+.box ol li{display:list-item;border-top:0;padding:2px 0}
+.box li>span:last-child{color:var(--mute);text-align:right;font-size:14px}
+.plan{display:grid;gap:16px}
+.dish{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--card);border-radius:14px;padding:20px 22px}
+.day{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--mute);line-height:1.25}
+.day strong{display:block;font-size:30px;color:var(--ink)}
+.dish h3{margin-bottom:6px}.why{color:var(--mute);font-size:15px;margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.badge.oven{background:var(--green);color:var(--on);border-color:var(--green)}
+.badge.we{background:var(--red);color:#fff;border-color:var(--red)}
+.status{font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;margin:0 0 10px}
+.status.ok{background:var(--okbg);color:var(--ok)}.status.buy{background:var(--buybg);color:var(--amber)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.tag.ok{border-color:light-dark(#b9d9c4,#2d5a3e)}
+.tag.buy{background:var(--buybg);border-color:var(--amber);color:var(--amber);font-weight:600}
+.tag.miss,.tag.exp{background:var(--missbg);border-color:var(--red);color:var(--red);font-weight:600}
+.tag.opt{border-style:dashed;color:var(--mute)}
+.dish ol{margin:0;padding-left:1.2em;font-size:15px}.dish li{margin-bottom:4px}
+.first{outline:2px solid var(--red)}
+.pack{margin:10px 0 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.pack b{color:var(--ink)}
+.isdone{opacity:.6}.isdone h3{text-decoration:line-through}
+.shop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.shop label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.shop label:first-of-type{border-top:0}
+.shop input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.shop .w{flex:1}.shop .w small{display:block;color:var(--mute);font-size:13px}
+.shop label.got .w>span{text-decoration:line-through;color:var(--mute)}
+.shop h4{margin:14px 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+.shop h4:first-child{margin-top:0}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--green);color:var(--on);cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.shop input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.empty{color:var(--mute);font-size:15px;margin:0}
+.off,.mhd,.au,.for{font-style:normal;font-size:11px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.off{background:var(--ink);color:var(--bg)}
+.mhd{border:1px solid var(--mute);color:var(--mute)}
+.au{border:1px dashed var(--mute);color:var(--mute)}
+.for{background:var(--okbg);color:var(--ok)}
+.cnt{font-family:Inter,sans-serif;font-size:13px;color:var(--mute);font-weight:500}
+.cmd li>span:first-child{font-weight:600}
+.log{border-left:3px solid var(--green);padding-left:16px}
+.log p{margin:0 0 10px;font-size:15px}.log time{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.leer{font:inherit;font-size:12px;font-weight:600;min-height:32px;padding:0 10px;margin-left:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.leer:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.armed{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.log summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.takt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute)}.takt span{margin-right:4px}
+.tk{font:inherit;font-size:14px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.tk.on{background:var(--green);color:var(--on);border-color:var(--green)}
+.tk:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 20px}
+.bal div{background:var(--card);border-radius:12px;padding:12px 14px}
+.bal b{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.1}
+.bal span{font-size:13px;color:var(--mute)}
+.bal .good b{color:var(--ok)}.bal .low b{color:var(--amber)}
+.nut{font-size:14px;margin:0 0 10px;color:var(--ink)}.nut span{color:var(--mute)}
+.snk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.snk .box p{margin:6px 0 0;font-size:15px}.snk small{font-size:13px;color:var(--mute);font-weight:600}
+.sst{margin:0;padding-left:1.2em;font-size:15px}.sst li{margin-bottom:4px}
+.snk .st{font-size:13px;font-weight:600;margin-top:8px}.snk .st.ok{color:var(--ok)}.snk .st.buy{color:var(--amber)}
+@media(max-width:860px){.top .wrap,.shop{grid-template-columns:minmax(0,1fr)}.dish{grid-template-columns:minmax(0,1fr)}.day strong{display:inline;font-size:24px;margin-right:8px}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 5em;font-size:14px}}
+.libbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:6px}
+.libbar input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
+.libbar input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--green)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+.rc summary{cursor:pointer;list-style:none;display:grid;gap:6px}.rc summary::-webkit-details-marker{display:none}
+.rc .rt{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.15}.rc .meta{margin:0}.rc .st{font-size:13px;font-weight:600}.rc .st.ok{color:var(--ok)}.rc .st.buy{color:var(--amber)}
+.rc[open] summary{margin-bottom:10px}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.fl{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.fl input,.fl select,.fl textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
+.fl textarea{min-height:0;resize:vertical}
+.fl input:focus-visible,.fl select:focus-visible,.fl textarea:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.other{margin-top:16px}.other select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Mein Vorrat</h1>
+    <p class="stand" id="stand"></p>
+    <p class="stand" id="syncmsg" role="status"></p>
+    <div class="progress"><div id="prog"></div><span id="progtxt"></span></div>
+    <p class="today" id="today" hidden></p>
+    <div class="next" id="next"></div>
+  </div>
+  <div class="fresh">
+    <h3>Zuerst verbrauchen</h3>
+    <div id="fresh"></div>
+    <p class="note" id="waste" hidden style="margin:10px 0 0"></p>
+    <div class="legend"><span><i class="dot" style="background:var(--red)"></i>≤ 2 Tage</span><span><i class="dot" style="background:var(--amber)"></i>3–5 Tage</span><span><i class="dot" style="background:var(--ok)"></i>länger</span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Kochplan</h2>
+  <p class="sub">Wird bei jedem Öffnen automatisch aus <span id="libn"></span> bewährten Rezepten ausgewählt: was da ist und bald abläuft zuerst, Saisongemüse leicht bevorzugt, wenig Einkauf, abwechslungsreich, Fisch höchstens alle 2 Wochen, unter der Woche One-Pot aus dem Ofen, am Wochenende darf's aufwendiger sein.</p>
+  <div class="bal" id="balance"></div>
+  <div class="plan" id="plan"></div>
+  <div class="box other" id="otherbox" hidden>
+    <h3>Etwas anderes aus der Bibliothek gekocht?</h3>
+    <div class="acts"><label class="sr" for="other">Rezept</label><select id="other"></select><button type="button" class="btn ck" id="otherbtn" data-k="">✓ Heute gekocht</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Rezept-Bibliothek</h2>
+  <p class="sub">Alle Rezepte, sortiert nach dem, was du gerade da hast. „Als Nächstes kochen“ setzt ein Gericht im Plan nach vorne.</p>
+  <div class="libbar"><label class="sr" for="libq">Rezepte durchsuchen</label><input id="libq" type="search" placeholder="Suchen: Linsen, Kürbis, Curry …" autocomplete="off"><label class="chk"><input type="checkbox" id="libnow"> nur ohne Einkauf</label><label class="chk"><input type="checkbox" id="libwe"> nur Wochenende</label></div>
+  <p class="note" id="libcount"></p>
+  <div class="lib" id="lib"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Frühstück &amp; gesund zwischendurch</h2>
+  <p class="sub">Ideen aus deinem Bestand – die Zutaten laufen weiter automatisch aus.</p>
+  <div class="snk" id="snacks"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Einkaufsliste</h2>
+  <p class="sub" id="shopsub"></p>
+  <div class="shop">
+    <div class="box"><h3>Brauchst du für den Plan</h3><div id="shopreq"></div><h3 style="margin-top:22px">Später frisch kaufen</h3><div id="shoplater"></div></div>
+    <div class="box"><h3>Optional – macht's besser</h3><div id="shopopt"></div><h3 style="margin-top:22px">Gesunder Grundvorrat</h3><p class="note" style="margin:0 0 6px">Hält lange, macht Frühstück und Snacks gesünder.</p><div id="shopstap"></div></div>
+  </div>
+  <div class="actions"><button class="btn" id="bought" type="button">✓ Abgehakte als gekauft eintragen</button><button class="btn sec" id="copy" type="button">Liste kopieren</button><button class="btn sec" id="reset" type="button">Häkchen zurücksetzen</button><span id="copied" class="sub" style="margin:auto 0" role="status"></span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Eingekauft? Hier eintragen</h2>
+  <p class="sub">Ort, Haltbarkeit und Rezept-Zuordnung werden automatisch vorgeschlagen – der Plan rechnet danach sofort neu. Vertippt? Im Bestand auf „leer“ oder unten bei „Deine Klicks“ rückgängig.</p>
+  <div class="addgrid">
+  <form class="box" id="addform" autocomplete="off">
+    <h3>Ein Artikel</h3>
+    <label class="fl">Was?<input id="f_n" list="catalog" required maxlength="80" placeholder="z. B. Paprika, Feta, Eier"></label>
+    <div class="frow"><label class="fl">Menge<input id="f_q" maxlength="40" placeholder="z. B. 500 g, 1 Bund"></label><label class="fl">Anzahl<input id="f_c" type="number" min="1" max="99" inputmode="numeric" placeholder="bei Dosen, Eiern"></label></div>
+    <div class="frow"><label class="fl">Wo?<select id="f_o"><option>Obst &amp; Gemüse</option><option>Kühlschrank</option><option>Tiefkühler</option><option>Vorratsschrank</option></select></label><label class="fl">Gekauft am<input id="f_b" type="date"></label></div>
+    <div class="frow"><label class="fl">Hält ca. (Tage)<input id="f_d" type="number" min="0" max="999" inputmode="numeric" placeholder="leer = lange"></label><label class="fl">oder MHD<input id="f_m" type="date"></label></div>
+    <button class="btn" type="submit">+ In den Bestand</button>
+    <p class="note" id="addmsg" role="status"></p>
+  </form>
+  <div class="box">
+    <h3>Ganzer Einkauf auf einmal</h3>
+    <label class="fl">Eine Zeile pro Artikel, Zahl dahinter = Anzahl<textarea id="bulk" rows="7" placeholder="Paprika 2&#10;Passierte Tomaten 3&#10;Feta&#10;Eier 10&#10;Feldsalat"></textarea></label>
+    <div class="actions"><button class="btn" type="button" id="bulkbtn">Alle eintragen</button></div>
+    <p class="note" id="bulkmsg" role="status"></p>
+  </div>
+  </div>
+  <datalist id="catalog"></datalist>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Bestand</h2>
+  <p class="sub" id="stocksub"></p>
+  <div class="grid" id="stock"></div>
+  <p class="note"><em class="for">Nr. 2</em> = im Plan für Gericht Nr. 2 · <em class="mhd">MHD</em> = Mindesthaltbarkeit, Puffer eingerechnet · <em class="off">offen</em> = angebrochen · Alles mit Datum verschwindet 3 Tage nach Ablauf von selbst; Basics (Gewürze, Öl, Reis …) bleiben. Haltbarkeiten ohne MHD sind Schätzungen ab Kaufdatum.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+  <div class="box" id="clicks" hidden>
+    <h3>Deine Klicks &amp; Einträge</h3>
+    <ul id="clicklist"></ul>
+    <p class="note" id="savednote">Schon eingerechnet und auf diesem Gerät gespeichert.</p>
+  </div>
+  <div class="box cmd">
+    <h3>So hältst du alles aktuell</h3>
+    <ul>
+      <li><span>„✓ Heute gekocht“ am Gericht</span><span>Zutaten raus, Plan neu</span></li>
+      <li><span>„leer“ im Bestand</span><span>sofort raus</span></li>
+      <li><span>Eingekauft: Formular oder „Ganzer Einkauf“</span><span>Bestand rein, Plan neu</span></li>
+      <li><span>Einkaufsliste abhaken → „als gekauft eintragen“</span><span>in einem Rutsch</span></li>
+      <li><span>„Ich koche gerade …“ oben</span><span>Kochtage neu</span></li>
+      <li><span>Bibliothek: „Als Nächstes kochen“</span><span>kommt zuerst</span></li>
+      <li><span>„↷ Anderes Gericht“</span><span>2 Wochen Pause</span></li>
+    </ul>
+    <p class="note">Obst, Gemüse, Brot und Frühstückssachen musst du nicht melden – sie verschwinden 3 Tage nach Ablauf von selbst.</p>
+  </div>
+  <div class="box">
+    <h3>Automatisch ausgetragen <span class="cnt" id="gonecnt"></span></h3>
+    <ul id="gone"></ul>
+    <p class="note">Doch noch da? Einfach oben bei „Eingekauft“ neu eintragen.</p>
+  </div>
+  <div class="box">
+    <h3>MHD oder Verbrauchsdatum?</h3>
+    <ul>
+      <li><span><b>Mindestens haltbar bis</b>: danach anschauen, riechen, probieren</span><span>flexibel</span></li>
+      <li><span><b>Zu verbrauchen bis</b>: rohes Fleisch, Hack, frischer Fisch</span><span>streng</span></li>
+      <li><span>Packung aufgebläht oder säuerlich</span><span>weg</span></li>
+      <li><span>Geöffnet zählt „nach dem Öffnen x Tage“</span><span>offen</span></li>
+    </ul>
+  </div>
+  <div class="box"><h3>Schon gekocht</h3><ul id="done"></ul></div>
+  <div class="box">
+    <h3>Daten sichern</h3>
+    <p class="note" style="margin-top:0">Deine Einträge liegen auf diesem Gerät (in Claude zusätzlich im Konto). Zur Sicherheit ab und zu kopieren und z. B. in eine Notiz einfügen – damit ziehst du auch zwischen Claude-Seite und App um.</p>
+    <div class="actions"><button class="btn sec" type="button" id="bk_copy">Sicherung kopieren</button></div>
+    <label class="fl" style="margin-top:10px">Sicherung wiederherstellen<textarea id="bk_in" rows="3" placeholder="Hier eine kopierte Sicherung einfügen"></textarea></label>
+    <div class="actions"><button class="btn sec" type="button" id="bk_load">Wiederherstellen</button></div>
+    <p class="note" id="bk_msg" role="status"></p>
+  </div>
+  <div class="box"><h3>Verlauf</h3><div class="log" id="log"></div></div>
+</div></section>
+
+<script type="application/json" id="db">{
+ "meta": {
+  "updated": "2026-12-07",
+  "lastCooked": "2026-12-06",
+  "rhythmDays": 2,
+  "graceDays": 3,
+  "note": "Haltbarkeiten (d) sind Schätzungen ab Kaufdatum b, außer bei mhd:true (dann ist b das MHD-Datum und d=0).",
+  "fishEveryDays": 14,
+  "applied": [],
+  "horizon": 7,
+  "pin": []
+ },
+ "stock": [
+  {
+   "id": "brokkoli",
+   "n": "Brokkoli",
+   "o": "Obst & Gemüse",
+   "q": "1 Kopf",
+   "b": "2026-12-05",
+   "d": 5
+  },
+  {
+   "id": "gurke",
+   "n": "Gurke",
+   "o": "Obst & Gemüse",
+   "q": "1 Stück",
+   "b": "2026-12-05",
+   "d": 4
+  },
+  {
+   "id": "bananen",
+   "n": "Bananen",
+   "o": "Obst & Gemüse",
+   "q": "ca. 0,5 kg",
+   "b": "2026-12-05",
+   "d": 6
+  },
+  {
+   "id": "orangen",
+   "n": "Orangen",
+   "o": "Obst & Gemüse",
+   "q": "ca. 3 (kühl lagern)",
+   "b": "2026-11-29",
+   "d": 18
+  },
+  {
+   "id": "ingwer",
+   "n": "Ingwer",
+   "o": "Obst & Gemüse",
+   "q": "1 Knolle",
+   "b": "2026-12-05",
+   "d": 21
+  },
+  {
+   "id": "suesskartoffel_alt",
+   "n": "Süßkartoffel (ältere)",
+   "o": "Obst & Gemüse",
+   "q": "1 Stück, 2–3 Wochen alt",
+   "b": "2026-11-15",
+   "d": 28,
+   "k": "suesskartoffel"
+  },
+  {
+   "id": "suesskartoffel",
+   "n": "Süßkartoffel",
+   "o": "Obst & Gemüse",
+   "q": "1 Stück, seit 28.11.",
+   "b": "2026-11-28",
+   "d": 28
+  },
+  {
+   "id": "zwiebeln",
+   "n": "Zwiebeln",
+   "o": "Obst & Gemüse",
+   "q": "Basis",
+   "basic": true
+  },
+  {
+   "id": "knoblauch",
+   "n": "Knoblauch",
+   "o": "Obst & Gemüse",
+   "q": "Basis",
+   "basic": true
+  },
+  {
+   "id": "hirtenkaese",
+   "n": "Hirtenkäse",
+   "o": "Kühlschrank",
+   "q": "½ in Lake",
+   "b": "2026-12-06",
+   "d": 4,
+   "open": true,
+   "k": "feta"
+  },
+  {
+   "id": "tofu",
+   "n": "Tofu (Bio)",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-05",
+   "d": 30
+  },
+  {
+   "id": "kochcreme15",
+   "n": "Kochcreme 15 %",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-05",
+   "d": 60,
+   "k": "kochcreme"
+  },
+  {
+   "id": "kochcreme7",
+   "n": "Kochcreme 7 %",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-05",
+   "d": 60,
+   "k": "kochcreme"
+  },
+  {
+   "id": "schupfnudeln",
+   "n": "Schupfnudeln",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-14",
+   "d": 0,
+   "mhd": true,
+   "p": 5
+  },
+  {
+   "id": "wiener",
+   "n": "Wiener Würstchen",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-14",
+   "d": 0,
+   "mhd": true,
+   "p": 3
+  },
+  {
+   "id": "kaesspatzen",
+   "n": "Kässpatzen",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-14",
+   "d": 0,
+   "mhd": true,
+   "p": 3
+  },
+  {
+   "id": "kaese",
+   "n": "Geriebener Käse",
+   "o": "Kühlschrank",
+   "q": "1 Beutel",
+   "b": "2027-01-19",
+   "d": 0,
+   "mhd": true,
+   "p": 14
+  },
+  {
+   "id": "eier",
+   "n": "Eier",
+   "o": "Kühlschrank",
+   "q": "Stück",
+   "c": 2
+  },
+  {
+   "id": "schmand",
+   "n": "Schmand",
+   "o": "Kühlschrank",
+   "q": "1 Becher (MHD unbekannt – geschätzt)",
+   "b": "2026-12-05",
+   "d": 21
+  },
+  {
+   "id": "butter",
+   "n": "Butter",
+   "o": "Kühlschrank",
+   "q": "vorhanden",
+   "basic": true
+  },
+  {
+   "id": "joghurt_honig",
+   "n": "Joghurt mit Honig",
+   "o": "Kühlschrank",
+   "q": "1 Becher",
+   "b": "2026-12-05",
+   "d": 21
+  },
+  {
+   "id": "buko",
+   "n": "Buko Frischkäse",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-05",
+   "d": 30,
+   "k": "frischkaese"
+  },
+  {
+   "id": "philadelphia",
+   "n": "Philadelphia mit Joghurt",
+   "o": "Kühlschrank",
+   "q": "1 Becher",
+   "b": "2026-12-05",
+   "d": 30
+  },
+  {
+   "id": "streichcreme",
+   "n": "Vegane Streichcreme",
+   "o": "Kühlschrank",
+   "q": "1 Becher",
+   "b": "2026-12-05",
+   "d": 14
+  },
+  {
+   "id": "lyoner",
+   "n": "Vegane Lyoner",
+   "o": "Kühlschrank",
+   "q": "2 Packungen",
+   "b": "2026-12-05",
+   "d": 14
+  },
+  {
+   "id": "salami",
+   "n": "Vegane Salami",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-05",
+   "d": 14
+  },
+  {
+   "id": "schwarzbrot",
+   "n": "Schwarzbrot",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-05",
+   "d": 14
+  },
+  {
+   "id": "antipasti",
+   "n": "Marinierte Antipasti (?)",
+   "o": "Kühlschrank",
+   "q": "1 Schale",
+   "b": "2026-12-05",
+   "d": 10
+  },
+  {
+   "id": "dill",
+   "n": "Dill",
+   "o": "Tiefkühler",
+   "q": "1 Packung"
+  },
+  {
+   "id": "minilaugen",
+   "n": "Mini-Laugen",
+   "o": "Tiefkühler",
+   "q": "1 Packung"
+  },
+  {
+   "id": "spaetzle",
+   "n": "Spätzle",
+   "o": "Tiefkühler",
+   "q": "eingefroren 06.12."
+  },
+  {
+   "id": "wraps",
+   "n": "Dürüm-Wraps",
+   "o": "Vorratsschrank",
+   "q": "8 Stück"
+  },
+  {
+   "id": "toast",
+   "n": "Toast & Brötchen",
+   "o": "Vorratsschrank",
+   "q": "je 1 Packung",
+   "b": "2026-12-05",
+   "d": 7
+  },
+  {
+   "id": "brechbohnen",
+   "n": "Brechbohnen",
+   "o": "Vorratsschrank",
+   "q": "1 Dose",
+   "c": 1
+  },
+  {
+   "id": "erbsen_karotten",
+   "n": "Erbsen & Karotten",
+   "o": "Vorratsschrank",
+   "q": "1 Glas",
+   "c": 1
+  },
+  {
+   "id": "schwarze_bohnen",
+   "n": "Schwarze Bohnen",
+   "o": "Vorratsschrank",
+   "q": "1 Dose",
+   "c": 1
+  },
+  {
+   "id": "kidney",
+   "n": "Kidneybohnen",
+   "o": "Vorratsschrank",
+   "q": "1 Dose",
+   "c": 1
+  },
+  {
+   "id": "mais",
+   "n": "Mais",
+   "o": "Vorratsschrank",
+   "q": "1 Dose",
+   "c": 1
+  },
+  {
+   "id": "passata",
+   "n": "Passierte Tomaten",
+   "o": "Vorratsschrank",
+   "q": "500-g-Packungen",
+   "c": 3
+  },
+  {
+   "id": "kichererbsen",
+   "n": "Kichererbsen",
+   "o": "Vorratsschrank",
+   "q": "1 Dose",
+   "c": 1
+  },
+  {
+   "id": "couscous",
+   "n": "Couscous",
+   "o": "Vorratsschrank",
+   "q": "1 Beutel"
+  },
+  {
+   "id": "linsen",
+   "n": "Linsen (grün/braun)",
+   "o": "Vorratsschrank",
+   "q": "1 Beutel"
+  },
+  {
+   "id": "pesto",
+   "n": "Pesto rosso",
+   "o": "Vorratsschrank",
+   "q": "1 Glas, 190 g"
+  },
+  {
+   "id": "kapern",
+   "n": "Kapern",
+   "o": "Vorratsschrank",
+   "q": "1 Glas"
+  },
+  {
+   "id": "spaghetti_box",
+   "n": "Spaghetti-Fertiggericht",
+   "o": "Vorratsschrank",
+   "q": "1 Box"
+  },
+  {
+   "id": "hafer_drink",
+   "n": "Hafer-Mandel-Drink",
+   "o": "Vorratsschrank",
+   "q": "1 l"
+  },
+  {
+   "id": "knaecke",
+   "n": "Knäckebrot/Haferkräcker (?)",
+   "o": "Vorratsschrank",
+   "q": "1 Packung"
+  },
+  {
+   "id": "oats",
+   "n": "Overnight Oats Beeren (?)",
+   "o": "Vorratsschrank",
+   "q": "1 Beutel",
+   "k": "overnight_oats"
+  },
+  {
+   "id": "dosenwurst",
+   "n": "Dosenwurst",
+   "o": "Vorratsschrank",
+   "q": "1 Dose"
+  },
+  {
+   "id": "kokosmakronen",
+   "n": "Kokosmakronen",
+   "o": "Vorratsschrank",
+   "q": "1 Packung"
+  },
+  {
+   "id": "tomatenmark",
+   "n": "Tomatenmark",
+   "o": "Vorratsschrank",
+   "q": "1 Tube"
+  },
+  {
+   "id": "staerke",
+   "n": "Speisestärke",
+   "o": "Vorratsschrank",
+   "q": "vorhanden"
+  },
+  {
+   "id": "chili",
+   "n": "Chili-Gewürzmix",
+   "o": "Vorratsschrank",
+   "q": "vorhanden"
+  },
+  {
+   "id": "essig",
+   "n": "Tafelessig",
+   "o": "Vorratsschrank",
+   "q": "1 Flasche"
+  },
+  {
+   "id": "reis",
+   "n": "Reis",
+   "o": "Vorratsschrank",
+   "q": "Basis",
+   "basic": true
+  },
+  {
+   "id": "bruehe",
+   "n": "Gemüsebrühe",
+   "o": "Vorratsschrank",
+   "q": "Basis",
+   "basic": true
+  },
+  {
+   "id": "olivenoel",
+   "n": "Olivenöl",
+   "o": "Vorratsschrank",
+   "q": "vorhanden",
+   "basic": true
+  },
+  {
+   "id": "zucker",
+   "n": "Rohrzucker & Kandis",
+   "o": "Vorratsschrank",
+   "q": "vorhanden",
+   "basic": true
+  },
+  {
+   "id": "gewuerze",
+   "n": "Gewürze (Salz, Pfeffer, Paprika, Kreuzkümmel, Curry …)",
+   "o": "Vorratsschrank",
+   "q": "Basis",
+   "basic": true
+  },
+  {
+   "id": "tk_spinat",
+   "n": "TK-Blattspinat",
+   "o": "Tiefkühler",
+   "q": "1 Packung"
+  }
+ ],
+ "done": [
+  {
+   "id": "gnocchi_spinat",
+   "t": "Ofen-Gnocchi mit Rahmspinat & Champignons",
+   "date": "2026-12-06",
+   "used": "Gnocchi, Rahmspinat, Champignons, Crème légère, Tomaten, ½ Hirtenkäse",
+   "h": [
+    "gruen"
+   ]
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-07",
+   "t": "Haltbarkeits-Schätzungen realistischer: Kochcreme ~2 Monate, Tofu ~4 Wochen, Schmand/Joghurt ~3 Wochen (ungeöffnet). Planer hat einen Rettungsdurchgang gegen Verschwendung."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Alle 56 Rezepte inhaltlich geprüft: unstimmige Kombinationen vereinfacht (Brokkoli-Reis-Auflauf, Krautspätzle, Rotkohl-Linsen-Salat, Chana Saag mit Reis), Zutatenlisten und Schritte abgeglichen."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Vielfalt im Plan: Zutaten aus den letzten 4 Gerichten (auch Käse, Butter, Sahne, Reis, Tomate) werden gemieden; lang haltbare Vorräte drängen sich nicht mehr vor. Butter nur noch, wo sie zum Gericht gehört."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Mehr Vielfalt: Spinat, Feta, Tomate, Karotte und Paprika nur noch, wo sie zum Gericht gehören; neu u. a. Rote Bete, Fenchel, Zuckerschoten, Rucola, Pak Choi, Rotkohl-Salat. 101 verschiedene Zutaten."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Bibliothek auf 56 bewährte Rezepte erweitert, zusammengewürfelte Gerichte durch Klassiker ersetzt (z. B. Schupfnudel-Sauerkraut-Pfanne, Krautspätzle, Kässpatzen mit Feldsalat). Saisongemüse wird leicht bevorzugt."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Bibliothek auf 39 Rezepte erweitert (Rotkohl, Pastinaken, Wirsing, Kürbis, Blumenkohl, Chili sin Carne, Gigantes, Lasagne, Pizza …). Neu: Takt „nach Portionen“ – der nächste Kochtag richtet sich danach, wie lange das Gericht reicht. Basics haben jetzt auch einen „leer“-Knopf."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Senf doch nicht da – ausgetragen, steht für den Lachs (Nr. 7) auf der Einkaufsliste."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Neu: Rezept-Bibliothek (22 Rezepte) + automatischer Planer – Gerichte werden bei jedem Öffnen passend zu Bestand, Haltbarkeit, Abwechslung, Fisch-Regel, Wochenende und Takt ausgewählt. TK-Spinat (1 Packung) und Senf ergänzt, 3× passierte Tomaten bestätigt."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Eier gezählt: 2 Stück – reicht für den Mexikanischen Ofentopf, für die Shakshuka fehlen 4 (steht auf der Einkaufsliste). Schmand-MHD unbekannt: auf ca. 19.12. geschätzt, Prüf-Erinnerung vor G6."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Gerichte geschärft: Curry (G7) jetzt mit Kokos statt Tomate – nicht mehr drei Tomatengerichte hintereinander, und die 3 Packungen passierte Tomaten reichen. Schupfnudel-Auflauf (G3) ohne Kapern, mit Paprika & Oregano."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Gesamtprüfung: Ofenreis-Garzeit verlängert (Reis sicher weich), Shakshuka mit Zucchini statt Spinat (kein Spinat zweimal hintereinander), Verlauf/Gekocht-Anzeige gekürzt, alte Austragungen werden automatisch bereinigt."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Fisch höchstens alle 2 Wochen: Ofen-Seelachs (G7) ersetzt durch Ofen-Kichererbsen-Curry mit Spinat & Ingwer. Lachs (G4) bleibt."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Fisch höchstens 1× pro Kalenderwoche (in jedem Takt). Rezepte mit Mengen für Frühstück & Snacks, Portionen und Reste-Tipp für jedes Gericht."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Avocado gegessen. Plan ist jetzt flexibel: Kochtage rechnen sich aus letztem Kochtag, heute und deinem Takt (täglich / alle 2 / alle 3 Tage); dringende Zutaten rücken automatisch vor."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Plan gesünder & abwechslungsreicher: jede Woche Fisch (Sa Lachs auf Linsen, Fr Ofen-Seelachs), mind. 2× Hülsenfrüchte pro Woche, Spinat/Brokkoli/Rosenkohl ergänzt, Nüsse im Plan, keine Eiweißquelle oder Beilage zweimal hintereinander. Frühstücks-/Snackideen und gesunder Grundvorrat neu."
+  },
+  {
+   "d": "2026-12-07",
+   "t": "Artefakt neu aufgebaut: Einkaufsliste und Gerichts-Status werden automatisch aus Plan + Bestand berechnet; Plan bis 18.12. (jeden 2. Tag, Wochenende ohne One-Pot-Pflicht)."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "Automatisches Austragen: Sachen ohne geplantes Gericht verschwinden 3 Tage nach Ablauf."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "MHD-Sachen mit Puffer bewertet. Wiener Würstchen: MHD (kein Verbrauchsdatum)."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "Süßkartoffeln datiert (eine 2–3 Wochen, eine seit 28.11.). Spätzle eingefroren."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "MHD eingetragen: Schupfnudeln, Kässpatzen, Würstchen 14.12., geriebener Käse 19.01."
+  },
+  {
+   "d": "2026-12-06",
+   "t": "Gericht 1 gekocht (Ofen-Gnocchi). Tomaten und Gnocchi leer, Speckwürfel leer."
+  },
+  {
+   "d": "2026-12-05",
+   "t": "Vorrat per Fotos erfasst, Basics ergänzt, EDEKA-Bon eingetragen (30 Posten, 41,22 €)."
+  }
+ ],
+ "snacks": [
+  {
+   "t": "Overnight Oats mit Banane, Walnüssen & Zimt",
+   "w": "Frühstück · 5 Min. am Vorabend",
+   "ing": [
+    {
+     "a": "50 g",
+     "k": "overnight_oats"
+    },
+    {
+     "a": "150 ml",
+     "k": "hafer_drink"
+    },
+    {
+     "a": "½",
+     "k": "bananen"
+    },
+    {
+     "a": "1 EL",
+     "n": "Walnüsse",
+     "k": "walnuesse"
+    },
+    {
+     "a": "1 Prise Zimt",
+     "k": "gewuerze"
+    }
+   ],
+   "steps": [
+    "Abends Haferflocken, Hafer-Mandel-Drink und Zimt in einem Glas verrühren, abgedeckt in den Kühlschrank.",
+    "Morgens umrühren (bei Bedarf 1 Schuss Drink dazu), Banane in Scheiben und gehackte Walnüsse drauf."
+   ]
+  },
+  {
+   "t": "Joghurt-Bowl mit TK-Beeren & Leinsamen",
+   "w": "Frühstück · 3 Min.",
+   "ing": [
+    {
+     "a": "1 Becher",
+     "k": "joghurt_honig"
+    },
+    {
+     "a": "1 Handvoll",
+     "n": "TK-Beeren",
+     "k": "tk_beeren"
+    },
+    {
+     "a": "1 EL",
+     "n": "Leinsamen (geschrotet)",
+     "k": "leinsamen"
+    }
+   ],
+   "steps": [
+    "Beeren abends in eine Schale geben und im Kühlschrank antauen lassen (oder 1 Min. Mikrowelle).",
+    "Joghurt drauf, Leinsamen drüberstreuen – der Beerensaft ersetzt zusätzlichen Zucker."
+   ]
+  },
+  {
+   "t": "Schwarzbrot mit Avocado & Ei",
+   "w": "Frühstück / Abendbrot · 10 Min.",
+   "ing": [
+    {
+     "a": "2 Scheiben",
+     "k": "schwarzbrot"
+    },
+    {
+     "a": "½",
+     "n": "Avocado",
+     "k": "avocado"
+    },
+    {
+     "a": "1",
+     "k": "eier"
+    },
+    {
+     "a": "1 Prise",
+     "k": "chili"
+    }
+   ],
+   "steps": [
+    "Ei 8 Min. kochen, abschrecken, pellen.",
+    "Avocado mit Gabel zerdrücken, salzen, aufs Brot streichen.",
+    "Ei in Scheiben drauf, Chili und Pfeffer drüber."
+   ]
+  },
+  {
+   "t": "Schwarzbrot mit Philadelphia, Gurke & Kresse",
+   "w": "Abendbrot · 5 Min.",
+   "ing": [
+    {
+     "a": "2 Scheiben",
+     "k": "schwarzbrot"
+    },
+    {
+     "a": "2 EL",
+     "k": "philadelphia"
+    },
+    {
+     "a": "¼",
+     "n": "Gurke",
+     "k": "gurke"
+    },
+    {
+     "a": "1 Schale (optional)",
+     "n": "Kresse",
+     "k": "kresse"
+    }
+   ],
+   "steps": [
+    "Brot dick mit Frischkäse bestreichen.",
+    "Gurke in dünne Scheiben, auflegen, pfeffern, Kresse drüber."
+   ]
+  },
+  {
+   "t": "Orange mit Walnüssen & Zimt",
+   "w": "Snack · 3 Min.",
+   "ing": [
+    {
+     "a": "1",
+     "k": "orangen"
+    },
+    {
+     "a": "1 Handvoll",
+     "n": "Walnüsse",
+     "k": "walnuesse"
+    },
+    {
+     "a": "1 Prise Zimt",
+     "k": "gewuerze"
+    }
+   ],
+   "steps": [
+    "Orange schälen, in Scheiben schneiden, auf einen Teller legen.",
+    "Walnüsse grob hacken und drüberstreuen, Prise Zimt – Vitamin C plus gesunde Fette."
+   ]
+  },
+  {
+   "t": "Banane mit Mandelmus & Kürbiskernen",
+   "w": "Snack · 2 Min.",
+   "ing": [
+    {
+     "a": "1",
+     "k": "bananen"
+    },
+    {
+     "a": "1 TL",
+     "n": "Mandelmus",
+     "k": "mandelmus"
+    },
+    {
+     "a": "1 TL",
+     "n": "Kürbiskerne",
+     "k": "kuerbiskerne"
+    }
+   ],
+   "steps": [
+    "Banane längs halbieren.",
+    "Mandelmus drauf verstreichen, Kürbiskerne drüber – gut vor dem Sport oder am Nachmittag."
+   ]
+  }
+ ],
+ "staples": [
+  {
+   "buy": "TK-Beeren",
+   "o": "Tiefkühler",
+   "a": "1 Beutel",
+   "why": "Frühstück, Vitamine im Winter",
+   "k": "tk_beeren"
+  },
+  {
+   "buy": "Leinsamen (geschrotet)",
+   "o": "Vorratsschrank",
+   "a": "1 Packung",
+   "why": "Omega-3 & Ballaststoffe – über Joghurt, Oats, Salat",
+   "k": "leinsamen"
+  },
+  {
+   "buy": "Mandelmus",
+   "o": "Vorratsschrank",
+   "a": "1 Glas",
+   "why": "Snack mit Banane, in Oats",
+   "k": "mandelmus"
+  },
+  {
+   "buy": "Naturjoghurt oder Skyr",
+   "o": "Kühlschrank",
+   "a": "500 g",
+   "why": "Eiweiß, Dips (G7, G8), Frühstück ohne Zucker",
+   "k": "naturjoghurt"
+  },
+  {
+   "buy": "Kürbiskerne",
+   "o": "Vorratsschrank",
+   "a": "1 Packung",
+   "why": "Topping für Salate und Ofengerichte, Eisen & Magnesium",
+   "k": "kuerbiskerne"
+  },
+  {
+   "buy": "Haferflocken",
+   "o": "Vorratsschrank",
+   "a": "500 g",
+   "why": "Basis für Overnight Oats, falls die Beeren-Oats leer sind",
+   "k": "haferflocken"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "gnocchi_spinat",
+   "t": "Ofen-Gnocchi mit Rahmspinat & Champignons",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 30 Min. Ofen",
+   "cost": 2,
+   "cuisine": "italienisch",
+   "protein": "Käse",
+   "carb": "Gnocchi",
+   "base": "Sahne",
+   "veg": [
+    "Spinat",
+    "Champignons",
+    "Tomate"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: mit 2 EL Wasser abgedeckt aufwärmen.",
+   "note": "Cremig, schnell, viel Grün.",
+   "ing": [
+    {
+     "k": "gnocchi",
+     "a": "500 g",
+     "n": "Gnocchi (Kühlregal)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "tk_rahmspinat",
+     "a": "450 g",
+     "n": "TK-Rahmspinat",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "champignons",
+     "a": "250 g",
+     "n": "Champignons",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "tomaten",
+     "a": "3",
+     "n": "Tomaten",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse (Mozzarella/Gouda)",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "50 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer, Muskat",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C, Rahmspinat antauen lassen.",
+    "Gnocchi roh mit Champignonscheiben, Tomatenwürfeln, Zwiebel und Knoblauch in die Form.",
+    "Rahmspinat mit Brühe, Salz, Pfeffer, Muskat verrühren, unterheben.",
+    "Käse drüberbröseln, 25–30 Min. backen."
+   ],
+   "fam": "gnocchi",
+   "days": 2
+  },
+  {
+   "id": "tofu_ofenreis",
+   "t": "Brokkoli-Reis-Auflauf mit Feta & Dill-Sahne",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 50 Min. Ofen",
+   "cost": 2,
+   "cuisine": "griechisch",
+   "protein": "Feta",
+   "carb": "Reis",
+   "base": "Sahne",
+   "veg": [
+    "Brokkoli",
+    "Zwiebel",
+    "Dill"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: mit 2 EL Wasser abgedeckt erwärmen.",
+   "note": "Klassischer Gemüse-Reis-Auflauf, frisch durch Zitrone und Dill.",
+   "ing": [
+    {
+     "k": "reis",
+     "a": "150 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "brokkoli",
+     "a": "1 Kopf",
+     "n": "Brokkoli",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "feta",
+     "a": "100 g",
+     "n": "Feta/Hirtenkäse",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "dill",
+     "a": "2 EL",
+     "n": "TK-Dill",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "400 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Reis, Zwiebelwürfel und 400 ml kochende Brühe in die Form, fest abdecken, 25 Min. backen.",
+    "Brokkoliröschen (optional Erbsen) unter den Reis heben.",
+    "Kochcreme mit Dill, Knoblauch, Salz (und optional Zitronenabrieb) verrühren, drübergießen, Feta drüberbröseln.",
+    "10 Min. abgedeckt, dann 10–15 Min. offen backen."
+   ],
+   "fam": "reisauflauf",
+   "opt": [
+    {
+     "k": "tk_erbsen",
+     "a": "150 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "zitrone",
+     "a": "½ (Abrieb)",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse"
+    }
+   ],
+   "days": 2
+  },
+  {
+   "id": "schupfnudel_auflauf",
+   "t": "Schupfnudel-Sauerkraut-Pfanne aus dem Ofen mit Würstchen",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 30 Min. Ofen",
+   "cost": 1,
+   "cuisine": "schwäbisch",
+   "protein": "Würstchen",
+   "carb": "Schupfnudeln",
+   "base": "Sauerkraut",
+   "veg": [
+    "Sauerkraut",
+    "Zwiebel",
+    "Apfel"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: in der Pfanne knusprig braten.",
+   "note": "Der schwäbische Klassiker – Sauerkraut bringt Vitamin C und gute Bakterien.",
+   "ing": [
+    {
+     "k": "schupfnudeln",
+     "a": "500 g",
+     "n": "Schupfnudeln",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "sauerkraut",
+     "a": "1 Dose/Beutel (500 g)",
+     "n": "Sauerkraut",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "wiener",
+     "a": "1 Packung",
+     "n": "Wiener Würstchen (oder vegan)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "apfel",
+     "a": "1",
+     "n": "Apfel",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kümmel, Paprika, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Sauerkraut abtropfen, mit Zwiebelstreifen, Apfelwürfeln und Kümmel mischen.",
+    "Mit Schupfnudeln und Würstchenscheiben in die Form, etwas Öl drüber.",
+    "25–30 Min. backen, nach 15 Min. umrühren, bis die Schupfnudeln goldbraun sind."
+   ],
+   "fam": "spaetzle",
+   "days": 2
+  },
+  {
+   "id": "lachs_linsen",
+   "t": "Lachs mit Walnusskruste auf Senf-Linsen & Ofen-Rosenkohl",
+   "type": "weekend",
+   "time": "30 Min. Arbeit · 25 Min. Ofen",
+   "cost": 3,
+   "cuisine": "französisch",
+   "protein": "Lachs",
+   "carb": "Linsen",
+   "base": "Vinaigrette",
+   "veg": [
+    "Rosenkohl",
+    "Petersilie",
+    "Zwiebel"
+   ],
+   "h": [
+    "fisch",
+    "omega3",
+    "huelsen",
+    "gruen",
+    "nuesse"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: Linsensalat kalt mit zerpflücktem Lachs als Bowl.",
+   "note": "Wochenend-Klassiker mit Omega-3.",
+   "prep": "Lachs heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+   "ing": [
+    {
+     "k": "lachs_tk",
+     "a": "2 Filets",
+     "n": "TK-Lachsfilets",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "linsen",
+     "a": "150 g",
+     "n": "Linsen (grün/braun)",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "rosenkohl",
+     "a": "400 g",
+     "n": "Rosenkohl",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "walnuesse",
+     "a": "30 g",
+     "n": "Walnüsse",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "petersilie",
+     "a": "1 Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "zitrone",
+     "a": "1",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "senf",
+     "a": "2 TL",
+     "n": "Senf",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "butter",
+     "a": "1 EL",
+     "n": "Butter",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "essig",
+     "a": "1 EL",
+     "n": "Essig",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "4 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Lorbeer, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Linsen mit Lorbeer 20–25 Min. bissfest kochen.",
+    "Rosenkohl halbieren, mit Öl und Salz aufs Blech, 10 Min. rösten.",
+    "Walnüsse, Petersilie, Knoblauch, Zitronenabrieb hacken, mit Butter und Senf verkneten, auf den gesalzenen Lachs drücken, zum Rosenkohl, 12–15 Min. backen.",
+    "Linsen warm mit Zwiebel, Senf, Essig, Öl, Salz und restlicher Petersilie mischen. Mit Zitrone servieren."
+   ],
+   "days": 2
+  },
+  {
+   "id": "kaesspatzen_brokkoli",
+   "t": "Kässpatzen mit Röstzwiebeln & Feldsalat",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 20 Min. Ofen",
+   "cost": 2,
+   "cuisine": "schwäbisch",
+   "protein": "Käse",
+   "carb": "Spätzle",
+   "base": "Käse",
+   "veg": [
+    "Feldsalat",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: in der Pfanne mit etwas Butter aufbraten, Salat frisch.",
+   "note": "Klassiker – der Salat sorgt für das Grün.",
+   "ing": [
+    {
+     "k": "kaesspatzen",
+     "a": "1 Packung",
+     "n": "Kässpatzen (Kühlregal)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "feldsalat",
+     "a": "150 g",
+     "n": "Feldsalat",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "2",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "butter",
+     "a": "1 EL",
+     "n": "Butter",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "essig",
+     "a": "1 EL",
+     "n": "Essig",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "senf",
+     "a": "1 TL",
+     "n": "Senf",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "walnuesse",
+     "a": "1 Handvoll",
+     "n": "Walnüsse",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Zwiebelringe in Butter goldbraun braten.",
+    "Kässpatzen in die Form, Röstzwiebeln drauf, 15–20 Min. backen.",
+    "Feldsalat mit Vinaigrette (Essig, Öl, Salz, Prise Zucker, optional Senf) anmachen."
+   ],
+   "fam": "spaetzle",
+   "days": 2
+  },
+  {
+   "id": "mex_ofentopf",
+   "t": "Mexikanischer Reis-Bohnen-Auflauf mit Süßkartoffel & Käse",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 50 Min. Ofen",
+   "cost": 1,
+   "cuisine": "mexikanisch",
+   "protein": "Bohnen",
+   "carb": "Reis",
+   "base": "Tomate",
+   "veg": [
+    "Süßkartoffel",
+    "Paprika",
+    "Mais",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "rot",
+    "orange"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, Schmand frisch drauf.",
+   "note": "Günstig, ballaststoffreich, wärmt.",
+   "ing": [
+    {
+     "k": "suesskartoffel",
+     "a": "1",
+     "n": "Süßkartoffel",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "paprika",
+     "a": "1",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "reis",
+     "a": "200 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "schwarze_bohnen",
+     "a": "1 Dose",
+     "n": "Schwarze Bohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kidney",
+     "a": "1 Dose",
+     "n": "Kidneybohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "mais",
+     "a": "1 Dose",
+     "n": "Mais",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "tomatenmark",
+     "a": "2 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "chili",
+     "a": "1–2 TL",
+     "n": "Chili-Gewürz",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "schmand",
+     "a": "1 Becher",
+     "n": "Schmand",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "500 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "limette",
+     "a": "1",
+     "n": "Limette",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "koriander",
+     "a": "1 Bund",
+     "n": "Koriander",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Süßkartoffel und Paprika würfeln, mit Reis, Bohnen, Mais, Zwiebel, Knoblauch in die Form.",
+    "Passierte Tomaten, Tomatenmark, Brühe, Chili, Kreuzkümmel, Salz verrühren, dazugießen.",
+    "40 Min. abgedeckt backen, umrühren, Käse drüber, 10 Min. offen.",
+    "Mit Schmand, optional Limette und Koriander servieren."
+   ],
+   "fam": "reisauflauf",
+   "days": 3
+  },
+  {
+   "id": "kokos_curry",
+   "t": "Kokos-Kichererbsen-Curry mit Spinat & Ingwer (Chana Saag) mit Reis",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "indisch",
+   "protein": "Kichererbsen",
+   "carb": "Reis",
+   "base": "Kokos",
+   "veg": [
+    "Spinat",
+    "Ingwer",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: Curry aufwärmen, Couscous frisch übergießen.",
+   "note": "Nach Art Chana Saag – cremig, vegan möglich.",
+   "ing": [
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kokosmilch",
+     "a": "400 ml",
+     "n": "Kokosmilch",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "tk_spinat",
+     "a": "6 Nocken",
+     "n": "TK-Blattspinat",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "reis",
+     "a": "150 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "tomatenmark",
+     "a": "1 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "250 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Curry, Kreuzkümmel, Kurkuma",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "naturjoghurt",
+     "a": "zum Topping",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "kuerbiskerne",
+     "a": "1 EL",
+     "n": "Kürbiskerne",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Zwiebel, Ingwer, Knoblauch mit Öl, Tomatenmark und Gewürzen in der Form mischen.",
+    "Kichererbsen, Kokosmilch, gefrorenen Spinat dazu, salzen.",
+    "30–35 Min. offen backen, nach 15 Min. umrühren.",
+    "Reis nach Packung kochen und dazu servieren."
+   ],
+   "fam": "curry",
+   "days": 2
+  },
+  {
+   "id": "shakshuka",
+   "t": "Shakshuka mit Paprika, Zucchini & Feta",
+   "type": "weekend",
+   "time": "35 Min. in der Pfanne",
+   "cost": 1,
+   "cuisine": "orientalisch",
+   "protein": "Ei & Feta",
+   "carb": "Fladenbrot",
+   "base": "Tomate",
+   "veg": [
+    "Paprika",
+    "Zucchini",
+    "Tomate"
+   ],
+   "h": [
+    "gruen",
+    "rot"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: Soße ohne Eier aufheben, aufkochen, frische Eier darin stocken lassen.",
+   "note": "Brunch-tauglich, viel Gemüse.",
+   "ing": [
+    {
+     "k": "eier",
+     "a": "4",
+     "n": "Eier",
+     "o": "Kühlschrank",
+     "use": 4
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "paprika",
+     "a": "2",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "feta",
+     "a": "150 g",
+     "n": "Feta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "wraps",
+     "a": "3",
+     "n": "Wraps/Fladenbrot",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "chili",
+     "a": "1 TL",
+     "n": "Chili-Gewürz",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Paprika",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    }
+   ],
+   "steps": [
+    "Zwiebel, Paprika, Zucchini in Öl 8–10 Min. weich braten, Knoblauch und Gewürze 1 Min. mitrösten.",
+    "Passierte Tomaten dazu, salzen, 10 Min. köcheln.",
+    "Mulden drücken, Eier hinein, Deckel drauf, 6–8 Min. stocken lassen.",
+    "Feta drüber, mit gerösteten Fladen servieren."
+   ],
+   "days": 2
+  },
+  {
+   "id": "linsen_bolo_pasta",
+   "t": "Ofen-Pasta mit Linsen-Bolognese & Karotten",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 30 Min. Ofen",
+   "cost": 1,
+   "cuisine": "italienisch",
+   "protein": "Rote Linsen",
+   "carb": "Vollkornnudeln",
+   "base": "Tomate",
+   "veg": [
+    "Karotten",
+    "Zucchini",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "vollkorn",
+    "orange"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: mit einem Schuss Wasser aufwärmen – zieht gut durch.",
+   "note": "Nudeln garen roh in der Soße – kein Topf nötig.",
+   "ing": [
+    {
+     "k": "vollkornnudeln",
+     "a": "250 g",
+     "n": "Vollkorn-Penne",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "rote_linsen",
+     "a": "100 g",
+     "n": "Rote Linsen",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "tomatenmark",
+     "a": "2 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "600 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Karotten und Zucchini klein würfeln, mit Zwiebel und Knoblauch in die Form.",
+    "Nudeln roh und Linsen dazu, passierte Tomaten, Tomatenmark, 600 ml heiße Brühe, Oregano, Salz unterrühren (alles muss bedeckt sein).",
+    "Abgedeckt 20 Min. backen, umrühren, Käse drüber, offen 10 Min."
+   ],
+   "fam": "ofenpasta",
+   "days": 3
+  },
+  {
+   "id": "ofengemuese_couscous",
+   "t": "Ofengemüse mit Kichererbsen, Feta & Zitronen-Couscous",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 30 Min. Ofen",
+   "cost": 2,
+   "cuisine": "mediterran",
+   "protein": "Kichererbsen & Feta",
+   "carb": "Couscous",
+   "base": "Zitrone-Öl",
+   "veg": [
+    "Paprika",
+    "Zucchini",
+    "Zwiebel",
+    "Petersilie"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "rot"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: kalt als Salat mit einem Spritzer Zitrone – ideal zum Mitnehmen.",
+   "note": "Bunt, frisch, kalt wie warm gut.",
+   "ing": [
+    {
+     "k": "couscous",
+     "a": "200 g",
+     "n": "Couscous",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "paprika",
+     "a": "2",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "feta",
+     "a": "150 g",
+     "n": "Feta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "zitrone",
+     "a": "1",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "4 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "250 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Paprika, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Paprika, Zucchini, Zwiebel und Kichererbsen mit Öl und Gewürzen aufs Blech, 20 Min. rösten.",
+    "Feta drüberbröseln, 10 Min. weiter.",
+    "Couscous mit kochender Brühe übergießen, mit Zitronensaft, Öl und Petersilie mischen, Gemüse drauf."
+   ],
+   "fam": "blech",
+   "days": 2
+  },
+  {
+   "id": "ofenkartoffeln_quark",
+   "t": "Ofenkartoffeln & Brokkoli mit Kräuterquark",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "deutsch",
+   "protein": "Quark",
+   "carb": "Kartoffeln",
+   "base": "Quark",
+   "veg": [
+    "Brokkoli",
+    "Kartoffeln",
+    "Gurke"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: Kartoffeln in der Pfanne anbraten, Quark kalt dazu.",
+   "note": "Günstig, eiweißreich, ein Blech.",
+   "ing": [
+    {
+     "k": "kartoffeln",
+     "a": "800 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "tk_brokkoli",
+     "a": "400 g",
+     "n": "TK-Brokkoli",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "quark",
+     "a": "500 g",
+     "n": "Magerquark",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "gurke",
+     "a": "½",
+     "n": "Gurke",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "dill",
+     "a": "2 EL",
+     "n": "TK-Kräuter",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "leinsamen",
+     "a": "1 EL",
+     "n": "Leinsamen",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Rosmarin, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Kartoffeln vierteln, mit Öl, Rosmarin, Salz aufs Blech, 20 Min.",
+    "Gefrorenen Brokkoli dazu, 15 Min. weiter.",
+    "Quark mit Wasser glatt rühren, mit geriebener Gurke, Kräutern, Knoblauch, Salz und Leinsamen mischen."
+   ],
+   "fam": "blech",
+   "days": 2
+  },
+  {
+   "id": "thai_curry_tofu",
+   "t": "Rotes Thai-Curry mit Tofu, Paprika & Brokkoli",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "thailändisch",
+   "protein": "Tofu",
+   "carb": "Reis",
+   "base": "Kokos",
+   "veg": [
+    "Paprika",
+    "Brokkoli",
+    "Zuckerschoten"
+   ],
+   "h": [
+    "gruen",
+    "huelsen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, Limettensaft frisch drüber.",
+   "note": "Aromatisch, schnell, viel Gemüse.",
+   "ing": [
+    {
+     "k": "tofu",
+     "a": "1 Packung",
+     "n": "Tofu natur",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kokosmilch",
+     "a": "400 ml",
+     "n": "Kokosmilch",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "currypaste",
+     "a": "2 EL",
+     "n": "Rote Currypaste",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "paprika",
+     "a": "1",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "tk_brokkoli",
+     "a": "300 g",
+     "n": "TK-Brokkoli",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "zuckerschoten",
+     "a": "150 g",
+     "n": "TK-Zuckerschoten",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "reis",
+     "a": "200 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "450 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    }
+   ],
+   "opt": [
+    {
+     "k": "limette",
+     "a": "1",
+     "n": "Limette",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "koriander",
+     "a": "1 Bund",
+     "n": "Koriander",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
+    "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Tofu, Paprika, Zuckerschoten und Brokkoli auf den Reis, Soße drüber.",
+    "Offen 15 Min. backen, mit Limette servieren."
+   ],
+   "fam": "curry",
+   "days": 3
+  },
+  {
+   "id": "ofen_minestrone",
+   "t": "Ofen-Minestrone mit weißen Bohnen & Pesto",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 1,
+   "cuisine": "italienisch",
+   "protein": "Weiße Bohnen",
+   "carb": "Nudeln",
+   "base": "Brühe",
+   "veg": [
+    "Karotten",
+    "Zucchini",
+    "Lauch",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "3–4 Portionen",
+   "rest": "Tag 2: aufwärmen, schmeckt noch besser; Pesto frisch drauf.",
+   "note": "Wärmende Suppe aus einer Form.",
+   "ing": [
+    {
+     "k": "weisse_bohnen",
+     "a": "1 Dose",
+     "n": "Weiße Bohnen",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "lauch",
+     "a": "1 Stange",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "vollkornnudeln",
+     "a": "100 g",
+     "n": "Suppennudeln/Vollkorn",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "pesto",
+     "a": "2 EL",
+     "n": "Pesto",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "800 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Gemüse klein schneiden, mit Bohnen, Knoblauch und passierten Tomaten in eine große Form.",
+    "800 ml kochende Brühe dazu, abgedeckt 25 Min. backen.",
+    "Nudeln einrühren, 12–15 Min. weiter. Mit Pesto servieren."
+   ],
+   "fam": "eintopf",
+   "days": 3
+  },
+  {
+   "id": "seelachs_kartoffeln",
+   "t": "Ofen-Seelachs mit Kartoffeln, Karotten & Senf-Dill-Soße",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "norddeutsch",
+   "protein": "Seelachs",
+   "carb": "Kartoffeln",
+   "base": "Senf-Dill",
+   "veg": [
+    "Kartoffeln",
+    "Karotten",
+    "Erbsen"
+   ],
+   "h": [
+    "fisch",
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: Fisch und Gemüse abgedeckt bei 160 °C erwärmen.",
+   "note": "Fisch unter der Woche ohne Aufwand.",
+   "ing": [
+    {
+     "k": "seelachs_tk",
+     "a": "2 Filets",
+     "n": "TK-Seelachsfilets",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "600 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "karotten",
+     "a": "3",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "tk_erbsen",
+     "a": "150 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "senf",
+     "a": "1 EL",
+     "n": "Senf",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "dill",
+     "a": "2 EL",
+     "n": "TK-Dill",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Kartoffeln und Karotten in Scheiben mit Öl und Salz in die Form, 25 Min.",
+    "Erbsen dazu, gefrorenen Fisch salzen und drauflegen.",
+    "Kochcreme mit Senf, Dill, Salz verrühren, drübergießen, 15–18 Min. backen."
+   ],
+   "fam": "kartoffelauflauf",
+   "days": 2
+  },
+  {
+   "id": "rote_linsen_dal",
+   "t": "Rote-Linsen-Dal mit Spinat & Reis",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "indisch",
+   "protein": "Rote Linsen",
+   "carb": "Reis",
+   "base": "Tomate-Kokos",
+   "veg": [
+    "Spinat",
+    "Tomate",
+    "Ingwer"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: mit Wasser verdünnt aufwärmen, Joghurt drauf.",
+   "note": "Eisen, Eiweiß, sehr günstig.",
+   "ing": [
+    {
+     "k": "rote_linsen",
+     "a": "200 g",
+     "n": "Rote Linsen",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "tk_spinat",
+     "a": "6 Nocken",
+     "n": "TK-Blattspinat",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "passata",
+     "a": "250 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "reis",
+     "a": "150 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "900 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Curry, Kurkuma, Kreuzkümmel",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "naturjoghurt",
+     "a": "zum Topping",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zitrone",
+     "a": "½",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Linsen und Reis abspülen, mit Zwiebel, Ingwer, Knoblauch, Gewürzen in die Form.",
+    "Passierte Tomaten, gefrorenen Spinat und 900 ml kochende Brühe dazu.",
+    "Abgedeckt 30–35 Min. backen, einmal umrühren."
+   ],
+   "fam": "curry",
+   "days": 3
+  },
+  {
+   "id": "pilz_risotto",
+   "t": "Ofen-Risotto mit Champignons, Erbsen & Parmesan",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "italienisch",
+   "protein": "Parmesan",
+   "carb": "Risottoreis",
+   "base": "Brühe-Käse",
+   "veg": [
+    "Champignons",
+    "Erbsen",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: zu Risotto-Bratlingen formen und anbraten.",
+   "note": "Risotto ohne Rühren.",
+   "ing": [
+    {
+     "k": "risottoreis",
+     "a": "250 g",
+     "n": "Risottoreis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "champignons",
+     "a": "250 g",
+     "n": "Champignons",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "tk_erbsen",
+     "a": "200 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "parmesan",
+     "a": "50 g",
+     "n": "Parmesan/Hartkäse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "750 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "butter",
+     "a": "1 EL",
+     "n": "Butter",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Reis, Pilzscheiben, Zwiebel, Knoblauch in die Form, 750 ml kochende Brühe dazu.",
+    "Abgedeckt 25 Min. backen.",
+    "Erbsen, Butter, Parmesan unterrühren, 8–10 Min. offen."
+   ],
+   "fam": "reisauflauf",
+   "days": 2
+  },
+  {
+   "id": "kuerbis_kichererbsen",
+   "t": "Ofen-Hokkaido mit Kichererbsen, Feta & Walnüssen",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 30 Min. Ofen",
+   "cost": 2,
+   "cuisine": "mediterran",
+   "protein": "Kichererbsen & Feta",
+   "carb": "Kürbis",
+   "base": "Honig-Senf",
+   "veg": [
+    "Hokkaido",
+    "Feldsalat",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "orange",
+    "nuesse"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: kalt auf Feldsalat als Salat.",
+   "note": "Saisonal, süß-salzig, mit Nüssen.",
+   "ing": [
+    {
+     "k": "hokkaido",
+     "a": "1 kleiner",
+     "n": "Hokkaido-Kürbis",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "feta",
+     "a": "150 g",
+     "n": "Feta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "walnuesse",
+     "a": "1 Handvoll",
+     "n": "Walnüsse",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "feldsalat",
+     "a": "100 g",
+     "n": "Feldsalat",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "senf",
+     "a": "1 TL",
+     "n": "Senf",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Rosmarin, Salz, Honig",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Kürbis entkernen, mit Schale in Spalten, mit Kichererbsen, Zwiebel, Öl, Rosmarin, Salz aufs Blech, 20 Min.",
+    "Feta und Walnüsse drüber, 10 Min. weiter.",
+    "Auf Feldsalat mit Honig-Senf-Dressing servieren."
+   ],
+   "fam": "blech",
+   "days": 2
+  },
+  {
+   "id": "gefuellte_paprika",
+   "t": "Gefüllte Paprika mit Couscous, Bohnen & Käse",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "mediterran",
+   "protein": "Kidneybohnen & Käse",
+   "carb": "Couscous",
+   "base": "Tomate",
+   "veg": [
+    "Paprika",
+    "Mais",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "rot"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: in der Form abgedeckt aufwärmen.",
+   "note": "Die Paprika ist der Topf.",
+   "ing": [
+    {
+     "k": "paprika",
+     "a": "4",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "couscous",
+     "a": "120 g",
+     "n": "Couscous",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kidney",
+     "a": "1 Dose",
+     "n": "Kidneybohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "mais",
+     "a": "1 Dose",
+     "n": "Mais",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprika, Kreuzkümmel, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Couscous mit 150 ml kochendem Wasser 5 Min. quellen lassen, mit Bohnen, Mais, Gewürzen mischen.",
+    "Paprika halbieren, füllen, in die Form auf die gewürzten passierten Tomaten setzen.",
+    "Abgedeckt 25 Min., Käse drauf, offen 10 Min."
+   ],
+   "days": 2
+  },
+  {
+   "id": "lauch_quiche",
+   "t": "Lauch-Käse-Quiche mit Feldsalat",
+   "type": "weekend",
+   "time": "25 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "französisch",
+   "protein": "Ei & Bergkäse",
+   "carb": "Quicheteig",
+   "base": "Ei-Sahne",
+   "veg": [
+    "Lauch",
+    "Feldsalat",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "4 Stücke",
+   "rest": "Tag 2: kalt oder 10 Min. bei 160 °C – perfekt zum Mitnehmen.",
+   "note": "Wochenend-Backen, hält zwei Tage.",
+   "ing": [
+    {
+     "k": "quicheteig",
+     "a": "1 Rolle",
+     "n": "Quiche-/Mürbeteig",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "lauch",
+     "a": "2 Stangen",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "eier",
+     "a": "3",
+     "n": "Eier",
+     "o": "Kühlschrank",
+     "use": 3
+    },
+    {
+     "k": "kaese",
+     "a": "100 g",
+     "n": "Bergkäse/Gouda gerieben",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "feldsalat",
+     "a": "100 g",
+     "n": "Feldsalat",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "olivenoel",
+     "a": "1–2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Muskat, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 190 °C. Teig in die Form, Lauchringe in Öl 5 Min. dünsten, auf dem Teig verteilen.",
+    "Eier mit Kochcreme, Muskat, Salz verquirlen, drübergießen, Käse drüber.",
+    "35 Min. backen. Mit Feldsalat servieren."
+   ],
+   "fam": "teig",
+   "days": 3
+  },
+  {
+   "id": "bratlinge",
+   "t": "Kichererbsen-Bratlinge mit Joghurt-Dip & Rotkohl-Salat",
+   "type": "weekend",
+   "time": "40 Min.",
+   "cost": 1,
+   "cuisine": "orientalisch",
+   "protein": "Kichererbsen",
+   "carb": "Fladenbrot",
+   "base": "Joghurt",
+   "veg": [
+    "Rotkohl",
+    "Gurke",
+    "Petersilie"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "2 Portionen (8 Bratlinge)",
+   "rest": "Tag 2: Bratlinge kalt im Wrap mit Dip.",
+   "note": "Falafel-Art, ohne Frittieren.",
+   "ing": [
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "haferflocken",
+     "a": "40 g",
+     "n": "Haferflocken",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "eier",
+     "a": "1",
+     "n": "Eier",
+     "o": "Kühlschrank",
+     "use": 1
+    },
+    {
+     "k": "rotkohl",
+     "a": "¼ Kopf",
+     "n": "Rotkohl",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "gurke",
+     "a": "½",
+     "n": "Gurke",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "200 g",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "wraps",
+     "a": "2",
+     "n": "Wraps/Fladenbrot",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "essig",
+     "a": "1 EL",
+     "n": "Essig",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Kichererbsen mit Haferflocken, Ei, Knoblauch, Petersilie, Kreuzkümmel, Salz grob pürieren/zerdrücken, 8 Bratlinge formen.",
+    "In Öl je Seite 3–4 Min. goldbraun braten.",
+    "Rotkohl fein hobeln, mit Essig, Öl, Salz kräftig kneten. Joghurt mit Gurke und Salz als Dip.",
+    "Bratlinge mit Salat und Dip im warmen Fladenbrot servieren."
+   ],
+   "days": 2
+  },
+  {
+   "id": "spaetzle_pfanne",
+   "t": "Krautspätzle mit Spitzkohl & Röstzwiebeln",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 25 Min. Ofen",
+   "cost": 1,
+   "cuisine": "schwäbisch",
+   "protein": "Speck",
+   "carb": "Spätzle",
+   "base": "Butter-Kümmel",
+   "veg": [
+    "Spitzkohl",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: in der Pfanne anbraten.",
+   "note": "Schwäbisches Arme-Leute-Essen, herrlich einfach.",
+   "prep": "Spätzle heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+   "ing": [
+    {
+     "k": "spaetzle",
+     "a": "500 g",
+     "n": "Spätzle",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "weisskohl",
+     "a": "½ Kopf",
+     "n": "Spitzkohl/Weißkohl",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "2",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "butter",
+     "a": "2 EL",
+     "n": "Butter",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kümmel, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "speckwuerfel",
+     "a": "100 g",
+     "n": "(Vegane) Speckwürfel",
+     "o": "Kühlschrank",
+     "all": true
+    }
+   ],
+   "steps": [
+    "Spätzle über Nacht im Kühlschrank auftauen. Ofen 200 °C.",
+    "Kohl in feine Streifen, mit Zwiebelringen, Speckwürfeln, Butterflöckchen, Kümmel und Salz in der Form 15 Min. backen.",
+    "Spätzle untermischen, 10–12 Min. backen, bis sie an den Rändern goldbraun sind. Pfeffern."
+   ],
+   "fam": "spaetzle",
+   "days": 2
+  },
+  {
+   "id": "ofen_ratatouille",
+   "t": "Ofen-Ratatouille mit weißen Bohnen & Baguette",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 1,
+   "cuisine": "französisch",
+   "protein": "Weiße Bohnen",
+   "carb": "Baguette",
+   "base": "Tomate",
+   "veg": [
+    "Zucchini",
+    "Paprika",
+    "Aubergine",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: kalt mit Feta oder warm mit Ei obendrauf.",
+   "note": "Viel Gemüse, wenig Aufwand.",
+   "ing": [
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "paprika",
+     "a": "2",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "aubergine",
+     "a": "1",
+     "n": "Aubergine",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "weisse_bohnen",
+     "a": "1 Dose",
+     "n": "Weiße Bohnen",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "baguette",
+     "a": "1",
+     "n": "Baguette (zum Aufbacken)",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "3 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kräuter der Provence, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Gemüse würfeln, mit Zwiebel, Knoblauch, Öl, Kräutern, Salz in die Form, 25 Min.",
+    "Passierte Tomaten und Bohnen unterrühren, 15 Min. weiter.",
+    "Baguette die letzten 8 Min. mit aufbacken."
+   ],
+   "fam": "bohnenofen",
+   "days": 3
+  },
+  {
+   "id": "rotkohl_linsen",
+   "t": "Warmer Rotkohl-Linsen-Salat mit Apfel, Feta & Walnüssen",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "deutsch",
+   "protein": "Linsen & Feta",
+   "carb": "Brot",
+   "base": "Balsamico",
+   "veg": [
+    "Rotkohl",
+    "Apfel",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen",
+    "nuesse"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: kalt als Salat oder kurz in der Pfanne erwärmen.",
+   "note": "Winterlich, süß-säuerlich, sehr günstig.",
+   "ing": [
+    {
+     "k": "rotkohl",
+     "a": "½ Kopf",
+     "n": "Rotkohl",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "apfel",
+     "a": "2",
+     "n": "Äpfel",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "linsen_dose",
+     "a": "1 Dose",
+     "n": "Linsen (Dose)",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "2–4 Scheiben",
+     "n": "Vollkornbrot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "feta",
+     "a": "150 g",
+     "n": "Feta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "walnuesse",
+     "a": "1 Handvoll",
+     "n": "Walnüsse",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "essig",
+     "a": "2 EL",
+     "n": "Essig",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Zimt, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Rotkohl in dünne Streifen, Zwiebel in Spalten, mit Öl, 1 EL Essig, Prise Zimt und Salz aufs Blech, 20 Min. rösten.",
+    "Apfelspalten und abgespülte Linsen untermischen, 10 Min. weiter.",
+    "Mit restlichem Essig und Öl abschmecken, Feta und Walnüsse drüber, mit Brot servieren."
+   ],
+   "fam": "blech",
+   "days": 3
+  },
+  {
+   "id": "pastinaken_suppe",
+   "t": "Geröstete Pastinaken-Karotten-Suppe mit Ingwer & weißen Bohnen",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "europäisch",
+   "protein": "Weiße Bohnen",
+   "carb": "Brot",
+   "base": "Suppe",
+   "veg": [
+    "Pastinaken",
+    "Karotten",
+    "Ingwer"
+   ],
+   "h": [
+    "huelsen",
+    "orange"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, mit Kürbiskernen und Joghurt toppen.",
+   "note": "Rösten gibt Tiefe – Pürierstab genügt.",
+   "ing": [
+    {
+     "k": "pastinaken",
+     "a": "400 g",
+     "n": "Pastinaken",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "karotten",
+     "a": "3",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "weisse_bohnen",
+     "a": "1 Dose",
+     "n": "Weiße Bohnen",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "800 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kuerbiskerne",
+     "a": "2 EL",
+     "n": "Kürbiskerne",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "2 Scheiben",
+     "n": "Vollkornbrot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Curry, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Pastinaken, Karotten, Zwiebel grob würfeln, mit Öl und Curry 30 Min. rösten.",
+    "In einen Topf mit Bohnen, Ingwer und Brühe, 5 Min. köcheln, fein pürieren.",
+    "Mit gerösteten Kürbiskernen und Vollkornbrot servieren."
+   ],
+   "fam": "cremesuppe",
+   "days": 3
+  },
+  {
+   "id": "wirsing_gnocchi",
+   "t": "Wirsing-Gnocchi-Ofen mit Räuchertofu",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 25 Min. Ofen",
+   "cost": 2,
+   "cuisine": "deutsch",
+   "protein": "Räuchertofu",
+   "carb": "Gnocchi",
+   "base": "Sahne",
+   "veg": [
+    "Wirsing",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "soja"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: in der Pfanne anbraten.",
+   "note": "Rauchig-cremig, Wintergemüse.",
+   "ing": [
+    {
+     "k": "wirsing",
+     "a": "½ Kopf",
+     "n": "Wirsing",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "gnocchi",
+     "a": "500 g",
+     "n": "Gnocchi (Kühlregal)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "raeuchertofu",
+     "a": "200 g",
+     "n": "Räuchertofu",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Muskat, Kümmel, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Wirsing in Streifen, Räuchertofu würfeln.",
+    "Mit Gnocchi und Zwiebel in die Form, Kochcreme mit Muskat, Prise Kümmel, Salz drüber.",
+    "Abgedeckt 15 Min., Käse drauf, offen 10 Min."
+   ],
+   "fam": "gnocchi",
+   "days": 3
+  },
+  {
+   "id": "chili_sin_carne",
+   "t": "Chili sin Carne aus dem Ofen mit Sojageschnetzeltem & Bulgur",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 45 Min. Ofen",
+   "cost": 1,
+   "cuisine": "texmex",
+   "protein": "Soja",
+   "carb": "Bulgur",
+   "base": "Tomate-Chili",
+   "veg": [
+    "Paprika",
+    "Karotten",
+    "Mais"
+   ],
+   "h": [
+    "huelsen",
+    "soja",
+    "rot"
+   ],
+   "serv": "3–4 Portionen",
+   "rest": "Tag 2: schmeckt durchgezogen besser – mit Joghurt.",
+   "note": "Eiweißreich, günstig, gut zum Vorkochen.",
+   "ing": [
+    {
+     "k": "soja",
+     "a": "80 g",
+     "n": "Sojageschnetzeltes",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "kidney",
+     "a": "1 Dose",
+     "n": "Kidneybohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "bulgur",
+     "a": "150 g",
+     "n": "Bulgur",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "paprika",
+     "a": "1",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "mais",
+     "a": "1 Dose",
+     "n": "Mais",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "chili",
+     "a": "2 TL",
+     "n": "Chili-Gewürz",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "tomatenmark",
+     "a": "2 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "600 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "naturjoghurt",
+     "a": "zum Topping",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank"
+    }
+   ],
+   "steps": [
+    "Soja 10 Min. in heißer Brühe einweichen, ausdrücken.",
+    "Ofen 200 °C. Soja, Gemüsewürfel, Bohnen, Mais, Bulgur, Zwiebel, Knoblauch in die Form.",
+    "Passierte Tomaten, Tomatenmark, Chili und 600 ml heiße Brühe drüber, abgedeckt 40–45 Min. backen, einmal umrühren."
+   ],
+   "fam": "bohnenofen",
+   "days": 3
+  },
+  {
+   "id": "bulgur_aubergine",
+   "t": "Türkischer Bulgur-Ofen mit Aubergine, Tomate & Minz-Joghurt",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 1,
+   "cuisine": "türkisch",
+   "protein": "Joghurt & Feta",
+   "carb": "Bulgur",
+   "base": "Tomatenmark-Joghurt",
+   "veg": [
+    "Aubergine",
+    "Paprika",
+    "Tomate"
+   ],
+   "h": [
+    "gruen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: kalt mit Zitrone als Salat.",
+   "note": "Würzig, frisch, vegetarisch.",
+   "ing": [
+    {
+     "k": "aubergine",
+     "a": "1",
+     "n": "Aubergine",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "paprika",
+     "a": "1",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "bulgur",
+     "a": "200 g",
+     "n": "Bulgur",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "tomatenmark",
+     "a": "2 EL",
+     "n": "Tomatenmark (oder Paprikamark)",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "200 g",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "feta",
+     "a": "100 g",
+     "n": "Feta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie/Minze",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "bruehe",
+     "a": "450 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprikapulver, Kreuzkümmel, Minze",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Aubergine und Paprika würfeln, mit Öl und Gewürzen 15 Min. rösten.",
+    "Bulgur, 2 EL Tomatenmark, Zwiebel, Knoblauch, 450 ml heiße Brühe unterrühren, abgedeckt 20 Min.",
+    "Feta drüber, 5 Min. offen. Joghurt mit Knoblauch, Minze, Salz als Dip, Kräuter drüber."
+   ],
+   "days": 3
+  },
+  {
+   "id": "haehnchen_blech",
+   "t": "Zitronen-Hähnchen vom Blech mit Kartoffeln, Fenchel & Zucchini",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "mediterran",
+   "protein": "Hähnchen",
+   "carb": "Kartoffeln",
+   "base": "Zitrone-Joghurt",
+   "veg": [
+    "Fenchel",
+    "Zucchini",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "rot"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: Hähnchen in Streifen in einen Wrap mit dem Gemüse.",
+   "note": "Ein Blech, alles gart zusammen.",
+   "ing": [
+    {
+     "k": "haehnchen",
+     "a": "400 g",
+     "n": "Hähnchenschenkel oder -brust",
+     "o": "Kühlschrank",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "600 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "fenchel",
+     "a": "1 Knolle",
+     "n": "Fenchel",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "150 g",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "zitrone",
+     "a": "1",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "3 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprika, Oregano, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Kartoffeln in Spalten mit Öl, Salz 15 Min. vorbacken.",
+    "Hähnchen, Fenchelspalten, Zucchini, Zwiebel mit Öl, Knoblauch, Oregano, Zitronenabrieb mischen, dazulegen.",
+    "25 Min. backen, bis das Hähnchen durch ist (kein rosa Saft). Joghurt mit Zitronensaft und Salz als Dip."
+   ],
+   "fam": "blech",
+   "days": 2
+  },
+  {
+   "id": "ofen_frittata",
+   "t": "Spanische Ofen-Tortilla mit Kartoffeln & Erbsen",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 25 Min. Ofen",
+   "cost": 1,
+   "cuisine": "spanisch",
+   "protein": "Ei",
+   "carb": "Kartoffeln",
+   "base": "Ei",
+   "veg": [
+    "Kartoffeln",
+    "Erbsen",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: kalt in Stücken – perfekt zum Mitnehmen.",
+   "note": "In 35 Min. fertig, eiweißreich.",
+   "ing": [
+    {
+     "k": "eier",
+     "a": "6",
+     "n": "Eier",
+     "o": "Kühlschrank",
+     "use": 6
+    },
+    {
+     "k": "tk_erbsen",
+     "a": "150 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "kartoffeln",
+     "a": "300 g",
+     "n": "Kartoffeln (gekocht vom Vortag ideal)",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "2–4 Scheiben",
+     "n": "Vollkornbrot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer, Chili",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 190 °C. Kartoffeln in dünnen Scheiben mit Zwiebel in Öl 10 Min. weich braten.",
+    "Eier verquirlen, salzen, Kartoffeln und Erbsen unterheben, in eine geölte Form.",
+    "20–25 Min. backen, bis die Mitte gestockt ist. Mit Brot servieren."
+   ],
+   "fam": "kartoffelauflauf",
+   "days": 2
+  },
+  {
+   "id": "gemuese_lasagne",
+   "t": "Gemüse-Linsen-Lasagne mit Zucchini & Pilzen",
+   "type": "weekend",
+   "time": "35 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "italienisch",
+   "protein": "Linsen & Käse",
+   "carb": "Lasagne",
+   "base": "Tomate-Béchamel",
+   "veg": [
+    "Zucchini",
+    "Champignons",
+    "Karotten",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "vollkorn"
+   ],
+   "serv": "4 Portionen",
+   "rest": "Tag 2–3: Stücke abgedeckt aufwärmen – lässt sich gut einfrieren.",
+   "note": "Wochenend-Projekt, reicht lange.",
+   "ing": [
+    {
+     "k": "lasagneplatten",
+     "a": "250 g",
+     "n": "Vollkorn-Lasagneplatten",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "rote_linsen",
+     "a": "150 g",
+     "n": "Rote Linsen",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "zucchini",
+     "a": "1",
+     "n": "Zucchini",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "champignons",
+     "a": "250 g",
+     "n": "Champignons",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kochcreme",
+     "a": "400 ml",
+     "n": "Kochcreme/Milch für Béchamel",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kaese",
+     "a": "100 g",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "300 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Muskat",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Zwiebel, Karotten, Zucchini fein würfeln, 5 Min. anbraten, Linsen, passierte Tomaten, Brühe dazu, 15 Min. köcheln.",
+    "Ofen 190 °C. Kochcreme mit Muskat, Salz würzen (schnelle Béchamel).",
+    "Abwechselnd Soße, Platten, Pilzscheiben, Creme schichten, oben Creme und Käse.",
+    "40 Min. backen, 10 Min. ruhen lassen."
+   ],
+   "fam": "ofenpasta",
+   "days": 3
+  },
+  {
+   "id": "gigantes",
+   "t": "Griechische Ofenbohnen (Gigantes) mit Feta & Brot",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 40 Min. Ofen",
+   "cost": 1,
+   "cuisine": "griechisch",
+   "protein": "Weiße Bohnen & Feta",
+   "carb": "Brot",
+   "base": "Tomate-Dill",
+   "veg": [
+    "Tomate",
+    "Karotten",
+    "Petersilie"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: lauwarm mit Brot – noch besser.",
+   "note": "Griechischer Klassiker, minimaler Aufwand.",
+   "ing": [
+    {
+     "k": "weisse_bohnen",
+     "a": "2 Dosen",
+     "n": "Weiße Riesenbohnen",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "feta",
+     "a": "150 g",
+     "n": "Feta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "dill",
+     "a": "2 EL",
+     "n": "TK-Dill",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "4 Scheiben",
+     "n": "Brot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "3 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "4 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Zimt, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 190 °C. Zwiebel, Karotten fein würfeln, mit Knoblauch, Öl in die Form.",
+    "Bohnen, passierte Tomaten, Dill, Oregano, Prise Zimt, Salz unterrühren.",
+    "35–40 Min. backen, bis es sämig ist. Feta drüberbröseln, mit Brot servieren."
+   ],
+   "fam": "bohnenofen",
+   "days": 3
+  },
+  {
+   "id": "kuerbis_gnocchi",
+   "t": "Kürbis-Gnocchi aus dem Ofen mit Salbei, Rosenkohl & Parmesan",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 30 Min. Ofen",
+   "cost": 2,
+   "cuisine": "italienisch",
+   "protein": "Parmesan",
+   "carb": "Gnocchi",
+   "base": "Butter-Salbei",
+   "veg": [
+    "Hokkaido",
+    "Rosenkohl",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "orange",
+    "nuesse"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: in der Pfanne knusprig braten.",
+   "note": "Herbst-Winter-Liebling.",
+   "ing": [
+    {
+     "k": "hokkaido",
+     "a": "½",
+     "n": "Hokkaido-Kürbis",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "gnocchi",
+     "a": "500 g",
+     "n": "Gnocchi (Kühlregal)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "rosenkohl",
+     "a": "250 g",
+     "n": "Rosenkohl",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "parmesan",
+     "a": "40 g",
+     "n": "Parmesan/Hartkäse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "walnuesse",
+     "a": "1 Handvoll",
+     "n": "Walnüsse",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "butter",
+     "a": "2 EL",
+     "n": "Butter",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salbei, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Kürbis mit Schale würfeln, mit Gnocchi, Zwiebel, Butterflocken, Salbei, Salz in die Form.",
+    "Rosenkohl halbieren, dazu, 20 Min. backen, einmal wenden.",
+    "Parmesan und Walnüsse drüber."
+   ],
+   "fam": "gnocchi",
+   "days": 2
+  },
+  {
+   "id": "aloo_gobi",
+   "t": "Kartoffel-Blumenkohl-Curry (Aloo Gobi) mit Erbsen & Joghurt",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 1,
+   "cuisine": "indisch",
+   "protein": "Erbsen & Joghurt",
+   "carb": "Kartoffeln",
+   "base": "Gewürz-Tomate",
+   "veg": [
+    "Blumenkohl",
+    "Kartoffeln",
+    "Erbsen",
+    "Tomate"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, Joghurt frisch drauf.",
+   "note": "Würzig geröstet statt gekocht.",
+   "ing": [
+    {
+     "k": "blumenkohl",
+     "a": "1 Kopf",
+     "n": "Blumenkohl",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "500 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "tk_erbsen",
+     "a": "200 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "passata",
+     "a": "250 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "200 g",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Curry, Kurkuma, Kreuzkümmel, Garam Masala",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Blumenkohlröschen und Kartoffelwürfel mit Öl und Gewürzen 25 Min. rösten.",
+    "Passierte Tomaten mit Ingwer, Knoblauch, Zwiebel verrühren, mit den Erbsen untermischen.",
+    "15 Min. weiter backen. Mit Joghurt servieren."
+   ],
+   "fam": "curry",
+   "days": 3
+  },
+  {
+   "id": "teriyaki_tofu",
+   "t": "Teriyaki-Tofu-Blech mit Brokkoli, Pak Choi & Sesamreis",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "japanisch",
+   "protein": "Tofu",
+   "carb": "Reis",
+   "base": "Teriyaki",
+   "veg": [
+    "Brokkoli",
+    "Pak Choi",
+    "Frühlingszwiebel"
+   ],
+   "h": [
+    "gruen",
+    "soja",
+    "huelsen"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: kalt als Bowl mit Gurke.",
+   "note": "Süß-salzig, knusprig.",
+   "ing": [
+    {
+     "k": "tofu",
+     "a": "1 Packung",
+     "n": "Tofu natur",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "tk_brokkoli",
+     "a": "300 g",
+     "n": "TK-Brokkoli",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "pak_choi",
+     "a": "2",
+     "n": "Pak Choi (oder Spitzkohl)",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "sojasauce",
+     "a": "4 EL",
+     "n": "Sojasauce",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "sesam",
+     "a": "1 EL",
+     "n": "Sesam",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "reis",
+     "a": "200 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "450 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "staerke",
+     "a": "1 EL",
+     "n": "Speisestärke",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "zucker",
+     "a": "1 EL",
+     "n": "Zucker",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
+    "Tofu würfeln, mit Stärke mischen, mit Brokkoli aufs Blech, 15 Min. rösten, Pak Choi halbiert dazu, 5 Min. weiter.",
+    "Sojasauce, Zucker, Ingwer, Knoblauch, 3 EL Wasser verrühren, über Tofu und Gemüse, 5 Min. weiter. Mit Sesam auf dem Reis."
+   ],
+   "days": 2
+  },
+  {
+   "id": "linseneintopf",
+   "t": "Linseneintopf mit Karotten, Kartoffeln & Würstchen",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 50 Min. Ofen",
+   "cost": 1,
+   "cuisine": "deutsch",
+   "protein": "Linsen & Würstchen",
+   "carb": "Kartoffeln",
+   "base": "Essig-Brühe",
+   "veg": [
+    "Karotten",
+    "Lauch",
+    "Kartoffeln"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "deftig"
+   ],
+   "serv": "3–4 Portionen",
+   "rest": "Tag 2–3: wird jeden Tag besser.",
+   "note": "Hausmannskost, viel Ballaststoff.",
+   "ing": [
+    {
+     "k": "linsen",
+     "a": "200 g",
+     "n": "Linsen (grün/braun)",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "lauch",
+     "a": "1 Stange",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "400 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "wiener",
+     "a": "2–4",
+     "n": "Wiener Würstchen (oder vegan)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "essig",
+     "a": "2 EL",
+     "n": "Essig",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "1,2 l",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Lorbeer, Majoran, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C (oder Herd). Gemüse würfeln, mit Linsen, Lorbeer, Majoran in einen Bräter.",
+    "1,2 l kochende Brühe dazu, abgedeckt 45 Min. garen.",
+    "Würstchen in Scheiben die letzten 10 Min. mitgaren, mit Essig und Salz abschmecken."
+   ],
+   "fam": "eintopf",
+   "days": 3
+  },
+  {
+   "id": "fisch_gratin",
+   "t": "Fischfilet mit Kräuterkruste auf Lauch-Kartoffeln",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "deutsch",
+   "protein": "Seelachs",
+   "carb": "Kartoffeln",
+   "base": "Kräuter-Senf",
+   "veg": [
+    "Lauch",
+    "Kartoffeln",
+    "Petersilie"
+   ],
+   "h": [
+    "fisch",
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: abgedeckt bei 160 °C erwärmen.",
+   "note": "Wie Schlemmerfilet – nur selbst gemacht.",
+   "ing": [
+    {
+     "k": "seelachs_tk",
+     "a": "2 Filets",
+     "n": "TK-Seelachsfilets",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "500 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "lauch",
+     "a": "1 Stange",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "1 Scheibe",
+     "n": "Brot für die Kräuterkruste",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Kartoffeln dünn schneiden, mit Lauchringen, Salz und Öl in die Form, 20 Min. vorbacken.",
+    "Gefrorenen Fisch salzen und drauflegen, Kochcreme drumherum gießen.",
+    "Brot zerbröseln, mit Käse, Petersilie und etwas Öl mischen, auf den Fisch drücken, 20 Min. backen."
+   ],
+   "fam": "kartoffelauflauf",
+   "days": 2
+  },
+  {
+   "id": "quinoa_bowl",
+   "t": "Ofengemüse-Quinoa-Bowl mit Kichererbsen & Hummus",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 30 Min. Ofen",
+   "cost": 2,
+   "cuisine": "orientalisch",
+   "protein": "Kichererbsen & Hummus",
+   "carb": "Quinoa",
+   "base": "Hummus-Zitrone",
+   "veg": [
+    "Süßkartoffel",
+    "Brokkoli",
+    "Rotkohl"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "orange"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: kalt als Lunch-Bowl.",
+   "note": "Bunte Bowl, viel Ballaststoff.",
+   "ing": [
+    {
+     "k": "quinoa",
+     "a": "150 g",
+     "n": "Quinoa",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "suesskartoffel",
+     "a": "1",
+     "n": "Süßkartoffel",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "tk_brokkoli",
+     "a": "200 g",
+     "n": "TK-Brokkoli",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "hummus",
+     "a": "1 Becher",
+     "n": "Hummus",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "zitrone",
+     "a": "1",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprika, Kreuzkümmel, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Süßkartoffelwürfel und Kichererbsen mit Öl und Gewürzen 15 Min. rösten, Brokkoli dazu, 15 Min. weiter.",
+    "Quinoa abspülen, mit doppelter Menge Wasser 15 Min. köcheln.",
+    "In Schalen anrichten, Hummus mit Zitronensaft verdünnt drüber."
+   ],
+   "fam": "blech",
+   "days": 2
+  },
+  {
+   "id": "vollkorn_pizza",
+   "t": "Vollkorn-Blechpizza mit Gemüse & Mozzarella",
+   "type": "weekend",
+   "time": "30 Min. Arbeit · 20 Min. Ofen",
+   "cost": 2,
+   "cuisine": "italienisch",
+   "protein": "Mozzarella",
+   "carb": "Pizzateig",
+   "base": "Tomate",
+   "veg": [
+    "Champignons",
+    "Zwiebel",
+    "Rucola",
+    "Tomate"
+   ],
+   "h": [
+    "gruen",
+    "rot"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: kalt oder 5 Min. in der heißen Pfanne – knusprig.",
+   "note": "Pizzaabend mit viel Gemüse.",
+   "ing": [
+    {
+     "k": "pizzateig",
+     "a": "1 Rolle",
+     "n": "Pizzateig (Vollkorn, Kühlregal)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "passata",
+     "a": "250 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "mozzarella",
+     "a": "2 Kugeln",
+     "n": "Mozzarella",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "champignons",
+     "a": "200 g",
+     "n": "Champignons",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "rucola",
+     "a": "1 Handvoll",
+     "n": "Rucola",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 230 °C. Teig aufs Blech, passierte Tomaten mit Oregano und Salz drauf.",
+    "Champignons und rote Zwiebel in Scheiben, Mozzarella verteilen.",
+    "15–20 Min. backen, Rucola frisch drüber."
+   ],
+   "fam": "teig",
+   "days": 2
+  },
+  {
+   "id": "lauch_bohnen_gratin",
+   "t": "Lauch-Bohnen-Gratin mit Zitrone & Parmesan-Bröseln",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 30 Min. Ofen",
+   "cost": 1,
+   "cuisine": "französisch",
+   "protein": "Weiße Bohnen",
+   "carb": "Brot",
+   "base": "Sahne-Zitrone",
+   "veg": [
+    "Lauch",
+    "Petersilie",
+    "Zitrone"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: aufwärmen, Brot frisch dazu.",
+   "note": "Cremig, grün, schnell.",
+   "ing": [
+    {
+     "k": "lauch",
+     "a": "2 Stangen",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "weisse_bohnen",
+     "a": "1 Dose",
+     "n": "Weiße Bohnen",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "parmesan",
+     "a": "30 g",
+     "n": "Parmesan/Hartkäse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zitrone",
+     "a": "1",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "2 Scheiben",
+     "n": "Brot (für Brösel + dazu)",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Lauch in Ringe, mit Bohnen und Knoblauch in die Form.",
+    "Kochcreme mit Zitronenabrieb, Salz, Pfeffer drüber.",
+    "Brot zerbröseln, mit Parmesan drüberstreuen, 25–30 Min. backen. Zitronensaft drüber."
+   ],
+   "fam": "bohnenofen",
+   "days": 2
+  },
+  {
+   "id": "feta_pasta",
+   "t": "Ofen-Feta-Pasta mit Kirschtomaten, Basilikum & Rucola",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 30 Min. Ofen",
+   "cost": 2,
+   "cuisine": "griechisch",
+   "protein": "Feta",
+   "carb": "Nudeln",
+   "base": "Tomate-Feta",
+   "veg": [
+    "Kirschtomaten",
+    "Rucola",
+    "Knoblauch"
+   ],
+   "h": [
+    "gruen",
+    "rot"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: mit einem Schuss Wasser aufwärmen.",
+   "note": "Der Klassiker aus dem Ofen – Feta schmilzt zur Soße.",
+   "ing": [
+    {
+     "k": "feta",
+     "a": "200 g",
+     "n": "Feta (Block)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kirschtomaten",
+     "a": "400 g",
+     "n": "Kirschtomaten",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "rucola",
+     "a": "1 Handvoll",
+     "n": "Rucola",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "vollkornnudeln",
+     "a": "250 g",
+     "n": "Vollkorn-Nudeln",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "3 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "4 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Chili, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "basilikum",
+     "a": "½ Bund",
+     "n": "Basilikum",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Feta in die Mitte der Form, Kirschtomaten und Knoblauch drumherum, mit Öl, Oregano, Chili beträufeln, 30 Min. backen.",
+    "Nudeln kochen.",
+    "Feta und Tomaten zerdrücken, mit Nudeln und etwas Nudelwasser mischen, Basilikum und Rucola unterheben."
+   ],
+   "fam": "ofenpasta",
+   "days": 2
+  },
+  {
+   "id": "kartoffel_lauch_suppe",
+   "t": "Kartoffel-Lauch-Suppe mit Würstchen oder Räuchertofu",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 25 Min. Topf",
+   "cost": 1,
+   "cuisine": "deutsch",
+   "protein": "Würstchen/Räuchertofu",
+   "carb": "Kartoffeln",
+   "base": "Suppe",
+   "veg": [
+    "Lauch",
+    "Kartoffeln",
+    "Karotten"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "3–4 Portionen",
+   "rest": "Tag 2–3: wird jeden Tag besser.",
+   "note": "Omas Suppe – ein Topf, wenig Arbeit.",
+   "ing": [
+    {
+     "k": "kartoffeln",
+     "a": "600 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "lauch",
+     "a": "2 Stangen",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "raeuchertofu",
+     "a": "200 g",
+     "n": "Räuchertofu oder Würstchen",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kochcreme",
+     "a": "100 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "bruehe",
+     "a": "1 l",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1–2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Majoran, Muskat, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Lauch in Ringe, Kartoffeln und Karotten würfeln, in Öl 5 Min. andünsten.",
+    "1 l Brühe dazu, 20 Min. köcheln, die Hälfte pürieren.",
+    "Räuchertofu- oder Würstchenwürfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
+   ],
+   "fam": "eintopf",
+   "days": 3
+  },
+  {
+   "id": "erbsensuppe",
+   "t": "Erbseneintopf mit Kartoffeln, Karotten & Würstchen",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 60 Min. Topf",
+   "cost": 1,
+   "cuisine": "norddeutsch",
+   "protein": "Erbsen & Würstchen",
+   "carb": "Kartoffeln",
+   "base": "Eintopf",
+   "veg": [
+    "Erbsen",
+    "Karotten",
+    "Lauch"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "deftig"
+   ],
+   "serv": "4 Portionen",
+   "rest": "Tag 2–3: aufwärmen, ggf. Wasser dazu – lässt sich einfrieren.",
+   "note": "Deftiger Klassiker, sehr eiweiß- und ballaststoffreich.",
+   "ing": [
+    {
+     "k": "schaelerbsen",
+     "a": "250 g",
+     "n": "Getrocknete Schälerbsen",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kartoffeln",
+     "a": "400 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "lauch",
+     "a": "1 Stange",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "wiener",
+     "a": "4",
+     "n": "Wiener Würstchen (oder vegan)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "bruehe",
+     "a": "1,5 l",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Majoran, Lorbeer, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Schälerbsen abspülen, mit Zwiebel, Lorbeer und 1,5 l Brühe 40 Min. köcheln.",
+    "Kartoffeln, Karotten, Lauch klein schneiden, dazu, 20 Min. weiter.",
+    "Würstchen in Scheiben 5 Min. erhitzen, mit Majoran und Salz abschmecken."
+   ],
+   "fam": "eintopf",
+   "days": 3
+  },
+  {
+   "id": "kuerbissuppe",
+   "t": "Kürbissuppe mit Ingwer, Kokos & Kürbiskernen",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 25 Min. Topf",
+   "cost": 1,
+   "cuisine": "europäisch",
+   "protein": "Kürbiskerne & Kichererbsen",
+   "carb": "Brot",
+   "base": "Kokos",
+   "veg": [
+    "Hokkaido",
+    "Ingwer",
+    "Zwiebel"
+   ],
+   "h": [
+    "orange",
+    "huelsen",
+    "nuesse"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, Kerne frisch rösten.",
+   "note": "Herbst-Winter-Klassiker, Hokkaido muss nicht geschält werden.",
+   "ing": [
+    {
+     "k": "hokkaido",
+     "a": "1 kleiner",
+     "n": "Hokkaido-Kürbis",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "kokosmilch",
+     "a": "400 ml",
+     "n": "Kokosmilch",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "kuerbiskerne",
+     "a": "2 EL",
+     "n": "Kürbiskerne",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "2 Scheiben",
+     "n": "Vollkornbrot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "600 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Curry, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Kürbis entkernen, mit Zwiebel und Ingwer würfeln, mit Curry kurz anschwitzen.",
+    "Brühe dazu, 20 Min. köcheln, Kokosmilch dazu, fein pürieren.",
+    "Kichererbsen mit etwas Öl und Salz in der Pfanne knusprig rösten, mit Kürbiskernen auf die Suppe."
+   ],
+   "fam": "cremesuppe",
+   "days": 3
+  },
+  {
+   "id": "tomatensuppe_bohnen",
+   "t": "Ofen-Tomatensuppe mit weißen Bohnen & Basilikum",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "italienisch",
+   "protein": "Weiße Bohnen",
+   "carb": "Brot",
+   "base": "Tomate",
+   "veg": [
+    "Tomate",
+    "Paprika",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, Brot frisch rösten.",
+   "note": "Geröstet schmeckt Tomatensuppe viel tiefer.",
+   "ing": [
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "paprika",
+     "a": "2",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "weisse_bohnen",
+     "a": "1 Dose",
+     "n": "Weiße Bohnen",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "schwarzbrot",
+     "a": "4 Scheiben",
+     "n": "Brot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "3 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "400 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Basilikum, Oregano, Zucker, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "parmesan",
+     "a": "zum Bestreuen",
+     "n": "Parmesan/Hartkäse",
+     "o": "Kühlschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Paprika, Zwiebel, Knoblauch grob schneiden, mit Öl 20 Min. rösten.",
+    "Mit passierten Tomaten, Bohnen (die Hälfte) und Brühe pürieren, aufkochen.",
+    "Restliche Bohnen dazu, mit Basilikum, Prise Zucker, Salz abschmecken, mit geröstetem Brot."
+   ],
+   "fam": "cremesuppe",
+   "days": 3
+  },
+  {
+   "id": "haehnchen_curry",
+   "t": "Hähnchen-Curry mit Blumenkohl, Erbsen & Reis",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "indisch",
+   "protein": "Hähnchen",
+   "carb": "Reis",
+   "base": "Kokos-Curry",
+   "veg": [
+    "Blumenkohl",
+    "Erbsen",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: aufwärmen, ggf. Wasser dazu.",
+   "note": "Mildes Curry, alles in einer Form.",
+   "ing": [
+    {
+     "k": "haehnchen",
+     "a": "400 g",
+     "n": "Hähnchenbrust",
+     "o": "Kühlschrank",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kokosmilch",
+     "a": "400 ml",
+     "n": "Kokosmilch",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "blumenkohl",
+     "a": "½ Kopf",
+     "n": "Blumenkohl",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "tk_erbsen",
+     "a": "150 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "reis",
+     "a": "200 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "bruehe",
+     "a": "400 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Currypulver, Kurkuma, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Reis, Zwiebel, Ingwer, Knoblauch, Currypulver und 400 ml kochende Brühe in die Form, abgedeckt 20 Min.",
+    "Hähnchenwürfel, Blumenkohlröschen, Erbsen unterheben, Kokosmilch drüber.",
+    "Abgedeckt 15 Min., offen 5 Min., bis das Hähnchen durch ist."
+   ],
+   "fam": "curry",
+   "days": 3
+  },
+  {
+   "id": "fajitas_blech",
+   "t": "Hähnchen-Fajitas vom Blech mit Paprika & Joghurt-Dip",
+   "type": "weekend",
+   "time": "20 Min. Arbeit · 25 Min. Ofen",
+   "cost": 2,
+   "cuisine": "texmex",
+   "protein": "Hähnchen",
+   "carb": "Wraps",
+   "base": "Joghurt",
+   "veg": [
+    "Paprika",
+    "Zwiebel",
+    "Avocado"
+   ],
+   "h": [
+    "rot",
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: Füllung kalt im Wrap mitnehmen.",
+   "note": "Gemeinsam am Tisch selbst füllen.",
+   "ing": [
+    {
+     "k": "haehnchen",
+     "a": "400 g",
+     "n": "Hähnchenbrust",
+     "o": "Kühlschrank",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "paprika",
+     "a": "3",
+     "n": "Paprika (bunt)",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "wraps",
+     "a": "6",
+     "n": "Wraps",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "200 g",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "avocado",
+     "a": "1",
+     "n": "Avocado",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "limette",
+     "a": "1",
+     "n": "Limette",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprika, Kreuzkümmel, Chili, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Hähnchen und Paprika in Streifen, Zwiebel in Spalten, mit Öl und Gewürzen aufs Blech, 20–25 Min.",
+    "Avocado mit Limette und Salz zerdrücken, Joghurt mit Salz und Limettenabrieb verrühren.",
+    "Wraps kurz erwärmen, am Tisch füllen."
+   ],
+   "days": 2
+  },
+  {
+   "id": "cannelloni",
+   "t": "Spinat-Ricotta-Cannelloni in Tomatensoße",
+   "type": "weekend",
+   "time": "30 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "italienisch",
+   "protein": "Ricotta & Käse",
+   "carb": "Cannelloni",
+   "base": "Tomate",
+   "veg": [
+    "Spinat",
+    "Tomate",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "3–4 Portionen",
+   "rest": "Tag 2–3: abgedeckt aufwärmen, lässt sich einfrieren.",
+   "note": "Wochenend-Klassiker zum Füllen.",
+   "ing": [
+    {
+     "k": "cannelloni",
+     "a": "250 g",
+     "n": "Cannelloni",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "ricotta",
+     "a": "250 g",
+     "n": "Ricotta",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "tk_spinat",
+     "a": "8 Nocken",
+     "n": "TK-Blattspinat",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kaese",
+     "a": "100 g",
+     "n": "Geriebener Käse/Mozzarella",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Muskat, Oregano, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Spinat auftauen, gut ausdrücken, hacken, mit Ricotta, Muskat, Salz mischen.",
+    "Passierte Tomaten mit Zwiebel, Knoblauch, Oregano würzen, die Hälfte in die Form.",
+    "Cannelloni füllen, in die Form legen, restliche Soße und Käse drüber.",
+    "Abgedeckt 25 Min., offen 10 Min. bei 190 °C backen."
+   ],
+   "fam": "ofenpasta",
+   "days": 3
+  },
+  {
+   "id": "gemuese_paella",
+   "t": "Gemüse-Paella aus dem Ofen mit Erbsen & Paprika",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "spanisch",
+   "protein": "Kichererbsen",
+   "carb": "Reis",
+   "base": "Tomate-Paprika",
+   "veg": [
+    "Paprika",
+    "Erbsen",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "gruen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: in der Pfanne mit etwas Öl knusprig braten.",
+   "note": "Spanischer Klassiker ohne Rühren.",
+   "ing": [
+    {
+     "k": "risottoreis",
+     "a": "250 g",
+     "n": "Paella-/Risottoreis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "paprika",
+     "a": "2",
+     "n": "Paprika",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "tk_erbsen",
+     "a": "150 g",
+     "n": "TK-Erbsen",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "tomatenmark",
+     "a": "1 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zitrone",
+     "a": "1",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "bruehe",
+     "a": "750 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprika edelsüß, Kurkuma, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Zwiebel, Knoblauch, Paprikastreifen, Reis, Gewürze mit Öl in die Form.",
+    "1 EL Tomatenmark, Kichererbsen, 750 ml kochende Brühe dazu, abgedeckt 25 Min.",
+    "Erbsen drüber, offen 10–15 Min. backen. Mit Zitronenspalten servieren."
+   ],
+   "fam": "reisauflauf",
+   "days": 3
+  },
+  {
+   "id": "pilzrahm_nudeln",
+   "t": "Champignon-Rahm mit Bandnudeln & Petersilie",
+   "type": "onepot",
+   "time": "25 Min. im Topf",
+   "cost": 1,
+   "cuisine": "deutsch",
+   "protein": "Käse",
+   "carb": "Bandnudeln",
+   "base": "Sahne",
+   "veg": [
+    "Champignons",
+    "Zwiebel",
+    "Petersilie"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: mit einem Schuss Milch/Wasser aufwärmen.",
+   "note": "Schnell, cremig, Kindheitsessen.",
+   "ing": [
+    {
+     "k": "champignons",
+     "a": "400 g",
+     "n": "Champignons",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "bandnudeln",
+     "a": "250 g",
+     "n": "Bandnudeln (Vollkorn)",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "petersilie",
+     "a": "½ Bund",
+     "n": "Petersilie",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "parmesan",
+     "a": "30 g",
+     "n": "Parmesan/Hartkäse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1–2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Nudeln kochen.",
+    "Pilze in Scheiben in Öl scharf anbraten, Zwiebel dazu, salzen.",
+    "Kochcreme angießen, 3 Min. köcheln, mit Nudeln, Parmesan, Petersilie mischen."
+   ],
+   "fam": "ofenpasta",
+   "days": 2
+  },
+  {
+   "id": "bauernauflauf",
+   "t": "Bauernfrühstück-Auflauf mit Kartoffeln, Lauch & Ei",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 1,
+   "cuisine": "deutsch",
+   "protein": "Ei",
+   "carb": "Kartoffeln",
+   "base": "Ei",
+   "veg": [
+    "Lauch",
+    "Kartoffeln",
+    "Gurke"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: in Stücken in der Pfanne aufbraten.",
+   "note": "Deftig, günstig, mit Gewürzgurke klassisch.",
+   "ing": [
+    {
+     "k": "kartoffeln",
+     "a": "700 g",
+     "n": "Kartoffeln (festkochend)",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "eier",
+     "a": "5",
+     "n": "Eier",
+     "o": "Kühlschrank",
+     "use": 5
+    },
+    {
+     "k": "lauch",
+     "a": "1 Stange",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "gewuerzgurken",
+     "a": "3",
+     "n": "Gewürzgurken",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Majoran, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 210 °C. Kartoffeln in dünnen Scheiben mit Öl und Salz 20 Min. backen.",
+    "Lauch und Zwiebel in Ringen dazu, 5 Min.",
+    "Eier mit Majoran, Salz verquirlen, drübergießen, Käse drauf, 10 Min. stocken lassen. Gewürzgurken dazu."
+   ],
+   "fam": "kartoffelauflauf",
+   "days": 2
+  },
+  {
+   "id": "moussaka",
+   "t": "Linsen-Moussaka mit Aubergine & Kartoffeln",
+   "type": "weekend",
+   "time": "40 Min. Arbeit · 40 Min. Ofen",
+   "cost": 2,
+   "cuisine": "griechisch",
+   "protein": "Linsen",
+   "carb": "Kartoffeln",
+   "base": "Tomate-Béchamel",
+   "veg": [
+    "Aubergine",
+    "Tomate",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "4 Portionen",
+   "rest": "Tag 2–3: Stücke aufwärmen – schmeckt durchgezogen am besten.",
+   "note": "Wochenend-Projekt, reicht lange.",
+   "ing": [
+    {
+     "k": "aubergine",
+     "a": "2",
+     "n": "Aubergine",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "linsen",
+     "a": "150 g",
+     "n": "Linsen (grün/braun)",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kartoffeln",
+     "a": "400 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kochcreme",
+     "a": "400 ml",
+     "n": "Kochcreme/Milch",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kaese",
+     "a": "80 g",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "4 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Zimt, Oregano, Muskat, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Aubergine und Kartoffeln in Scheiben mit Öl 20 Min. rösten.",
+    "Linsen mit Zwiebel, Knoblauch, passierten Tomaten, Zimt, Oregano 25 Min. köcheln.",
+    "Schichten: Kartoffeln, Linsensoße, Aubergine. Kochcreme mit Muskat drüber, Käse drauf.",
+    "Bei 190 °C 35–40 Min. backen, 10 Min. ruhen lassen."
+   ],
+   "days": 3
+  },
+  {
+   "id": "fisch_curry",
+   "t": "Fisch-Curry mit Kokos, Zuckerschoten, Brokkoli & Reis",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "thailändisch",
+   "protein": "Seelachs",
+   "carb": "Reis",
+   "base": "Kokos-Curry",
+   "veg": [
+    "Zuckerschoten",
+    "Brokkoli",
+    "Ingwer"
+   ],
+   "h": [
+    "fisch",
+    "gruen"
+   ],
+   "serv": "2–3 Portionen",
+   "rest": "Tag 2: vorsichtig erwärmen.",
+   "note": "Günstiger Fisch, mildes Curry.",
+   "ing": [
+    {
+     "k": "seelachs_tk",
+     "a": "2 Filets",
+     "n": "TK-Seelachsfilets",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "kokosmilch",
+     "a": "400 ml",
+     "n": "Kokosmilch",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "zuckerschoten",
+     "a": "150 g",
+     "n": "TK-Zuckerschoten",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "tk_brokkoli",
+     "a": "200 g",
+     "n": "TK-Brokkoli",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "reis",
+     "a": "200 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "currypaste",
+     "a": "1 EL",
+     "n": "Rote Currypaste",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "ingwer",
+     "a": "1 Stück",
+     "n": "Ingwer",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "400 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    }
+   ],
+   "opt": [
+    {
+     "k": "limette",
+     "a": "1",
+     "n": "Limette",
+     "o": "Obst & Gemüse"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Reis mit 400 ml kochender Brühe abgedeckt 20 Min. backen.",
+    "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Zuckerschoten, Brokkoli und gefrorenen Fisch auf den Reis, Soße drüber.",
+    "Abgedeckt 15–18 Min., bis der Fisch zerfällt. Mit Limette servieren."
+   ],
+   "fam": "curry",
+   "days": 2
+  },
+  {
+   "id": "hack_lauch_auflauf",
+   "t": "Hackfleisch-Lauch-Auflauf mit Kartoffeln",
+   "type": "onepot",
+   "time": "20 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "deutsch",
+   "protein": "Hackfleisch",
+   "carb": "Kartoffeln",
+   "base": "Käse-Sahne",
+   "veg": [
+    "Lauch",
+    "Kartoffeln",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: abgedeckt aufwärmen.",
+   "note": "Klassischer Familienauflauf (geht auch mit Soja-Hack).",
+   "ing": [
+    {
+     "k": "hack",
+     "a": "400 g",
+     "n": "Rinderhack (oder Soja-Hack)",
+     "o": "Kühlschrank",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "lauch",
+     "a": "2 Stangen",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "600 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kaese",
+     "a": "100 g",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Paprika, Muskat, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 200 °C. Hack mit Zwiebel krümelig braten, würzen.",
+    "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit Hack in die Form schichten.",
+    "Kochcreme mit Muskat, Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."
+   ],
+   "fam": "kartoffelauflauf",
+   "days": 3
+  },
+  {
+   "id": "flammkuchen",
+   "t": "Flammkuchen mit Lauch, Zwiebeln & Speckwürfeln",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 15 Min. Ofen",
+   "cost": 1,
+   "cuisine": "elsässisch",
+   "protein": "Speck & Schmand",
+   "carb": "Flammkuchenteig",
+   "base": "Schmand",
+   "veg": [
+    "Lauch",
+    "Zwiebel",
+    "Feldsalat"
+   ],
+   "h": [
+    "gruen",
+    "deftig"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: kalt oder 5 Min. in der heißen Pfanne.",
+   "note": "In 30 Min. fertig, Salat dazu.",
+   "ing": [
+    {
+     "k": "flammkuchenteig",
+     "a": "1 Rolle",
+     "n": "Flammkuchenteig (Kühlregal)",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "schmand",
+     "a": "1 Becher",
+     "n": "Schmand/Crème fraîche",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "lauch",
+     "a": "1 Stange",
+     "n": "Lauch",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "speckwuerfel",
+     "a": "100 g",
+     "n": "(Vegane) Speckwürfel",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "feldsalat",
+     "a": "100 g",
+     "n": "Feldsalat",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "essig",
+     "a": "1 EL",
+     "n": "Essig",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Muskat, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 230 °C. Teig aufs Blech, mit gewürztem Schmand bestreichen.",
+    "Lauch und Zwiebel in feinen Ringen, Speckwürfel drüber.",
+    "12–15 Min. backen. Feldsalat mit Essig und Öl dazu."
+   ],
+   "fam": "teig",
+   "days": 2
+  },
+  {
+   "id": "pasta_fagioli",
+   "t": "Pasta e Fagioli – italienischer Bohnen-Nudel-Eintopf",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 25 Min. Topf",
+   "cost": 1,
+   "cuisine": "italienisch",
+   "protein": "Borlotti-/Kidneybohnen",
+   "carb": "Nudeln",
+   "base": "Tomate-Brühe",
+   "veg": [
+    "Karotten",
+    "Sellerie",
+    "Tomate"
+   ],
+   "h": [
+    "huelsen",
+    "orange"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: Nudeln ziehen nach – mit Brühe verlängern.",
+   "note": "Italienisches Arme-Leute-Essen, sehr sättigend.",
+   "ing": [
+    {
+     "k": "kidney",
+     "a": "1 Dose",
+     "n": "Borlotti- oder Kidneybohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "vollkornnudeln",
+     "a": "150 g",
+     "n": "Kleine Nudeln",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "passata",
+     "a": "250 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "karotten",
+     "a": "2",
+     "n": "Karotten",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "sellerie",
+     "a": "2 Stangen",
+     "n": "Staudensellerie",
+     "o": "Obst & Gemüse",
+     "all": true,
+     "fresh": true
+    },
+    {
+     "k": "bruehe",
+     "a": "1 l",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Rosmarin, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "parmesan",
+     "a": "zum Bestreuen",
+     "n": "Parmesan/Hartkäse",
+     "o": "Kühlschrank"
+    }
+   ],
+   "steps": [
+    "Zwiebel, Karotten, Sellerie, Knoblauch fein würfeln, in Öl 5 Min. andünsten.",
+    "Passierte Tomaten, Bohnen, Rosmarin, Brühe dazu, 10 Min. köcheln, ein Viertel zerdrücken.",
+    "Nudeln einrühren, 10 Min. garen, mit Olivenöl und Parmesan servieren."
+   ],
+   "fam": "eintopf",
+   "days": 3
+  },
+  {
+   "id": "ofen_gemuese_halloumi",
+   "t": "Ofengemüse mit Halloumi, Roter Bete & Kräuterjoghurt",
+   "type": "onepot",
+   "time": "15 Min. Arbeit · 35 Min. Ofen",
+   "cost": 2,
+   "cuisine": "mediterran",
+   "protein": "Halloumi",
+   "carb": "Kartoffeln",
+   "base": "Joghurt",
+   "veg": [
+    "Rote Bete",
+    "Brokkoli",
+    "Rote Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: kalt als Salat oder kurz aufbacken.",
+   "note": "Ein Blech, viel Gemüse.",
+   "ing": [
+    {
+     "k": "halloumi",
+     "a": "250 g",
+     "n": "Halloumi",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kartoffeln",
+     "a": "500 g",
+     "n": "Kartoffeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "tk_brokkoli",
+     "a": "300 g",
+     "n": "TK-Brokkoli",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "rote_bete",
+     "a": "3",
+     "n": "Rote Bete (roh)",
+     "o": "Obst & Gemüse",
+     "all": true
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "150 g",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "dill",
+     "a": "1 EL",
+     "n": "TK-Kräuter",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "3 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Rosmarin, Paprika, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Ofen 220 °C. Kartoffeln und Rote Bete in Spalten mit Öl und Gewürzen 20 Min. rösten.",
+    "Brokkoli, Zwiebelspalten und Halloumi-Scheiben dazu, 15 Min. weiter.",
+    "Joghurt mit Kräutern, Salz verrühren, dazu servieren."
+   ],
+   "fam": "blech",
+   "days": 2
+  }
+ ]
+}</script>
+<script>
+{
+const BASE=JSON.parse(document.getElementById('db').textContent);
+let EV=[],STORE=null,ARMED=null;
+const DAY=864e5,midnight=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+let today=midnight();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=t=>{const[a,b,c]=String(t).split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const diff=(a,b)=>Math.round((a-b)/DAY);
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const fmt=d=>`${d.getDate()}.${d.getMonth()+1}.`;
+const fmtW=d=>`${WD[d.getDay()]} ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.`;
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const isWE=d=>d.getDay()===0||d.getDay()===6;
+const REC=Object.fromEntries(BASE.recipes.map(r=>[r.id,r]));
+const ORTE_ALL=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank'];
+// Saisonkalender (regionaler Anbau/Lager, Deutschland) – nur ein leichter Vorzug, keine Regel. Ganzjähriges (Karotten, Kartoffeln, Pilze) zählt nicht.
+const SEASON={rosenkohl:[10,11,12,1,2],rotkohl:[9,10,11,12,1,2,3],wirsing:[9,10,11,12,1,2,3],feldsalat:[10,11,12,1,2,3],lauch:[8,9,10,11,12,1,2,3,4],
+ hokkaido:[9,10,11,12,1],pastinaken:[10,11,12,1,2,3],apfel:[8,9,10,11,12,1,2,3,4],blumenkohl:[6,7,8,9,10],brokkoli:[6,7,8,9,10],paprika:[7,8,9],
+ zucchini:[6,7,8,9],aubergine:[7,8,9],tomaten:[7,8,9],gurke:[6,7,8,9],petersilie:[5,6,7,8,9,10],koriander:[6,7,8,9],weisskohl:[9,10,11,12,1,2,3],kirschtomaten:[7,8,9],sellerie:[7,8,9,10]};
+const SEASON_N={rosenkohl:'Rosenkohl',rotkohl:'Rotkohl',wirsing:'Wirsing',feldsalat:'Feldsalat',lauch:'Lauch',hokkaido:'Kürbis',pastinaken:'Pastinaken',apfel:'Äpfel',blumenkohl:'Blumenkohl',brokkoli:'Brokkoli',paprika:'Paprika',zucchini:'Zucchini',aubergine:'Aubergine',tomaten:'Tomaten',gurke:'Gurke',petersilie:'Petersilie',koriander:'Koriander',weisskohl:'Kohl',kirschtomaten:'Kirschtomaten',sellerie:'Sellerie'};
+const inSeason=(k,d)=>!!SEASON[k]&&SEASON[k].includes(d.getMonth()+1);
+const seasonOf=(r,d)=>r.ing.filter(i=>inSeason(i.k,d)).map(i=>SEASON_N[i.k]);
+const keyOf=x=>x.k||x.id;
+const isFish=r=>!!r&&(r.h||[]).some(h=>h==='fisch'||h==='omega3');
+// Haltbarkeit: Ablauf (bzw. MHD) und realistisch nutzbar bis (MHD + Puffer)
+const expD=x=>x.d==null?null:addD(pd(x.b),x.d);
+const effD=x=>x.d==null?null:addD(pd(x.b),x.d+((x.mhd&&x.p)||0));
+// passende Packung im (simulierten) Bestand: gleicher Schlüssel, noch nicht abgelaufen am Tag, genug Stück – die am frühesten ablaufende zuerst
+const find=(st,k,day,use)=>st.filter(x=>keyOf(x)===k&&(x.c==null||x.c>=(use||1))&&(!effD(x)||effD(x)>=day)).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15))[0];
+const consume=(st,i,x)=>{if(!x||x.basic)return false;if(x.c!=null&&i.use){x.c-=i.use;if(x.c<=0)st.splice(st.indexOf(x),1);return true}if(i.all){st.splice(st.indexOf(x),1);return true}return false};
+
+// Klicks (Gekocht / leer) – gleiche Logik wie build.py --apply
+function applyEvents(B,evs){
+ const D=JSON.parse(JSON.stringify(B));const done=new Set(D.meta.applied||[]);
+ evs.filter(e=>!done.has(e.id)).sort((a,b)=>(a.at||0)-(b.at||0)).forEach(e=>{
+  if(e.type==='cooked'){const r=REC[e.ref];if(!r)return;const day=pd(e.date),used=[];
+   r.ing.forEach(i=>{const x=find(D.stock,i.k,day,i.use);if(x&&consume(D.stock,i,x))used.push(x.n)});
+   D.done.push({id:r.id,t:r.t,date:e.date,used:used.join(', ')||'–',h:r.h,ev:e.id});
+   if(e.date>D.meta.lastCooked)D.meta.lastCooked=e.date;D.meta.pin=(D.meta.pin||[]).filter(p=>p!==r.id)}
+  else if(e.type==='gone'){const x=D.stock.find(s=>s.id===e.ref);if(x)D.stock=D.stock.filter(s=>s!==x)}
+  else if(e.type==='add'&&e.item){const it=e.item,x={id:'add-'+e.id,n:String(it.n).slice(0,80),o:ORTE_ALL.includes(it.o)?it.o:'Vorratsschrank',q:String(it.q||'1').slice(0,40)};
+   if(it.k)x.k=String(it.k);if(+it.c>0)x.c=+it.c;if(it.basic)x.basic=true;
+   if(it.mhd&&/^\d{4}-\d{2}-\d{2}$/.test(it.mhd)){x.b=it.mhd;x.d=0;x.mhd=true;x.p=3}else if(it.d!=null&&it.d!==''&&!isNaN(+it.d)){x.b=e.date;x.d=+it.d}
+   D.stock.push(x)}
+  else if(e.type==='pin'&&REC[e.ref]){D.meta.pin=[e.ref,...(D.meta.pin||[]).filter(p=>p!==e.ref)];if(D.meta.skip)delete D.meta.skip[e.ref]}
+  else if(e.type==='skip'&&REC[e.ref]){D.meta.skip={...(D.meta.skip||{}),[e.ref]:iso(addD(pd(e.date),14))};D.meta.pin=(D.meta.pin||[]).filter(p=>p!==e.ref)}
+ });return D}
+
+// ---------- Planer ----------
+function planner(DB,LIVE,DONE,START,gapOf){
+ const M=DB.meta,GAP=(M.fishEveryDays||14)*DAY,H=M.horizon||7;
+ const st=LIVE.map(x=>({...x}));
+ const hist=DONE.map(d=>({r:REC[d.id]||{id:d.id,t:d.t,h:d.h||[]},date:pd(d.date)}));
+ let lastFish=hist.filter(h=>isFish(h.r)).map(h=>h.date).sort((a,b)=>b-a)[0]||null;
+ const pins=(M.pin||[]).filter(id=>REC[id]);const paused=(r,D)=>!!(M.skip&&M.skip[r.id]&&pd(M.skip[r.id])>=D);const out=[],taken=new Set();let D=new Date(START);
+ const score=(r,D,prev)=>{let v=0;const why=[];
+  r.ing.forEach(i=>{const x=find(st,i.k,D,i.use);
+   if(x){if(x.basic){v+=.5;return}v+=x.d==null?1:3;   // lang Haltbares (TK, Dosen, Gewürze) drängt sich nicht vor
+    const l=expD(x)?diff(expD(x),D):null;   // Dringlichkeit nach echtem Datum, Puffer nur als Sicherheitsnetz
+    if(l!=null){const u=l<0?30:l<=2?20:l<=5?9:l<=10?3:0;v+=u;if(u)why.push(x.n)}}
+   else v-=(i.fresh?5:4)*(diff(D,today)<=1?2:1)});   // für heute/morgen erst einkaufen müssen zählt doppelt
+  v-=2*(r.cost||1);
+  const[p1,p2]=prev;
+  if(p1){if(p1.protein===r.protein)v-=15;if(p1.carb===r.carb)v-=10;if(p1.base&&p1.base===r.base)v-=8;if(p1.cuisine===r.cuisine)v-=12;
+   (r.veg||[]).forEach(g=>{if(!['Zwiebel','Tomate','Knoblauch'].includes(g)&&(p1.veg||[]).includes(g))v-=4})}
+  // Vielfalt im Plan: Hauptzutaten (auch Käse, Butter, Sahne, Reis, Tomate) aus den letzten 4 Gerichten kosten Punkte
+  {const BASIC=['zwiebeln','knoblauch','gewuerze','olivenoel','bruehe','essig','zucker'];const last4=prev.slice(0,4);
+   const MINOR=['tomatenmark','zitrone','limette','petersilie','dill','chili','senf','butter','parmesan'];
+   r.ing.forEach(i=>{if(BASIC.includes(i.k))return;const n=last4.filter(q=>q&&q.ing&&q.ing.some(j=>j.k===i.k)).length;v-=(MINOR.includes(i.k)?3:6)*n*(n>1?1.5:1)})}
+  // gleiche Hauptzutaten wie das vorige Gericht (ohne Basics): kleiner Abzug je Zutat
+  if(p1&&p1.ing){const BAS=['zwiebeln','knoblauch','gewuerze','olivenoel','bruehe','butter','zucker','essig','reis','kaese'];
+   const a=new Set(p1.ing.map(i=>i.k).filter(k=>!BAS.includes(k)));v-=Math.min(9,3*r.ing.filter(i=>a.has(i.k)).length)}
+  if(p2){if(p2.cuisine===r.cuisine)v-=4;if(p2.protein===r.protein)v-=6;if(p2.carb===r.carb)v-=4;if(p2.base&&p2.base===r.base)v-=3}
+  const lastSame=hist.filter(h=>h.r.id===r.id).map(h=>h.date).sort((a,b)=>b-a)[0];
+  if(lastSame){const ago=diff(D,lastSame);if(ago<14)v-=40;else if(ago<28)v-=10}
+  if(r.type==='weekend')v+=isWE(D)?10:-30;
+  if(isFish(r))v+=(!lastFish||D-lastFish>=GAP)?14:0;   // Fisch fällig (alle 2 Wochen gewünscht)
+  const rescues=r.ing.some(i=>{const x=find(st,i.k,D,i.use);return x&&!x.basic&&expD(x)&&expD(x)<=addD(D,gapOf(r))});   // rettet etwas vor dem Ablauf
+  if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
+  v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
+  if(r.fam&&!rescues)v-=10*prev.slice(0,4).filter(q=>q&&q.fam===r.fam).length;   // gleiche Gerichtsfamilie (z. B. zwei Cremesuppen) nicht kurz hintereinander
+  if((r.h||[]).includes('gruen'))v+=2;if((r.h||[]).includes('huelsen'))v+=2;
+  {const s=seasonOf(r,D).length;v+=Math.min(4,2*s);   // Saison: leichter Vorzug
+   v-=r.ing.filter(i=>SEASON[i.k]&&!inSeason(i.k,D)&&!find(st,i.k,D,i.use)).length}   // außerhalb der Saison kaufen: kleiner Abzug
+  return{v,why}};
+ while(out.length<H){
+  const prev=[...out.map(o=>o.r).reverse(),...hist.map(h=>h.r).slice().reverse()];
+  let pick=null,best=-1e9,why=[];
+  while(pins.length&&taken.has(pins[0]))pins.shift();
+  if(pins.length){pick=REC[pins.shift()];const s=score(pick,D,prev);best=s.v;why=s.why}
+  else{const p1=out.length?prev[0]:(hist.length&&diff(D,hist[hist.length-1].date)<=4?prev[0]:null);
+   // dringend: Gericht nutzt etwas aus dem Bestand, das vor dem nächsten Kochtag sein (MHD-)Datum erreicht
+   const urgent=r=>r.ing.some(i=>{const x=find(st,i.k,D,i.use);return x&&!x.basic&&expD(x)&&expD(x)<=addD(D,gapOf(r))});
+   const anyUrgent=DB.recipes.some(r=>!taken.has(r.id)&&!paused(r,D)&&!(isFish(r)&&lastFish&&D-lastFish<GAP)&&urgent(r));
+   // Rangfolge: dringend+abwechslungsreich, dann abwechslungsreich, dann dringend, dann notfalls irgendeins
+   for(const[needUrg,needVar] of [[true,true],[false,true],[true,false],[false,false]]){
+    for(const r of DB.recipes){if(taken.has(r.id)||paused(r,D))continue;if(isFish(r)&&lastFish&&D-lastFish<GAP)continue;
+     if(needUrg&&anyUrgent&&!urgent(r))continue;
+     if(needVar&&p1&&(p1.protein===r.protein||p1.carb===r.carb))continue;
+     const s=score(r,D,prev);if(s.v>best){best=s.v;pick=r;why=s.why}}
+    if(pick)break}}
+  if(!pick)break;
+  const rows=pick.ing.map(i=>{const x=find(st,i.k,D,i.use);
+   if(x){const l=effD(x)?diff(effD(x),D):null;consume(st,i,x);return{i,st:'ok',x,l}}
+   const left=st.find(y=>keyOf(y)===i.k);            // noch da, aber bis dahin abgelaufen
+   if(left)return{i,st:'exp',x:left};
+   const mine=new Set(LIVE.filter(y=>keyOf(y)===i.k).map(y=>y.id));   // war da, aber schon von früheren Gerichten aufgebraucht
+   const usedBy=out.filter(o=>o.rows.some(w=>w.x&&mine.has(w.x.id)&&w.st==='ok')).map(o=>out.indexOf(o)+1);
+   return{i,st:'buy',x:LIVE.find(y=>mine.has(y.id))||null,usedBy}});
+  const opt=(pick.opt||[]).map(i=>({i,st:find(st,i.k,D)?'ok':'opt'}));
+  const need=rows.filter(r=>r.st!=='ok').map(r=>r.i.n||(r.x&&r.x.n)||r.i.k);
+  out.push({r:pick,date:new Date(D),rows,opt,need,ready:!need.length,why,score:best});
+  taken.add(pick.id);if(isFish(pick))lastFish=new Date(D);D=addD(D,gapOf(pick));
+ }
+ // ---------- Rettungsdurchgang: Tauschen, wenn sonst etwas verdirbt ----------
+ const USEDK=new Set(DB.recipes.flatMap(r=>r.ing.map(i=>i.k)));
+ const histFish=hist.filter(h=>isFish(h.r)).map(h=>h.date).sort((a,b)=>b-a)[0]||null;
+ const lastHist=hist.length&&diff(START,hist[hist.length-1].date)<=4?hist[hist.length-1].r:null;   // nur ein kürzlich gekochtes Gericht zählt für die Abwechslung
+ const evalSeq=seq=>{const s2=LIVE.map(x=>({...x}));let D2=new Date(START);const res=[];
+  for(const r of seq){const rows=r.ing.map(i=>{const x=find(s2,i.k,D2,i.use);
+    if(x){const l=effD(x)?diff(effD(x),D2):null;consume(s2,i,x);return{i,st:'ok',x,l}}
+    const left=s2.find(y=>keyOf(y)===i.k);if(left)return{i,st:'exp',x:left};
+    const mine=new Set(LIVE.filter(y=>keyOf(y)===i.k).map(y=>y.id));
+    const usedBy=res.filter(o=>o.rows.some(w=>w.x&&mine.has(w.x.id)&&w.st==='ok')).map(o=>res.indexOf(o)+1);
+    return{i,st:'buy',x:LIVE.find(y=>mine.has(y.id))||null,usedBy}});
+   const opt=(r.opt||[]).map(i=>({i,st:find(s2,i.k,D2)?'ok':'opt'}));const need=rows.filter(w=>w.st!=='ok').map(w=>w.i.n||(w.x&&w.x.n)||w.i.k);
+   res.push({r,date:new Date(D2),rows,opt,need,ready:!need.length,why:[],score:0});D2=addD(D2,gapOf(r))}
+  return res};
+ const wasteOf=res=>{const used=new Set(res.flatMap(p=>p.rows.filter(w=>w.st==='ok'&&w.x).map(w=>w.x.id)));const end=res.length?res[res.length-1].date:today;
+  return LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&!used.has(x.id)&&effD(x)<=end&&effD(x)>=today)};
+ const validSeq=res=>{let lf=histFish,prevR=lastHist;
+  for(const p of res){const r=p.r;if(isFish(r)){if(lf&&p.date-lf<GAP)return false;lf=p.date}
+   if(prevR&&(prevR.protein===r.protein||prevR.carb===r.carb))return false;
+   if(r.type==='weekend'&&!isWE(p.date))return false;if(paused(r,p.date))return false;prevR=r}
+  return true};
+ const pinned=new Set((M.pin||[]).filter(id=>REC[id]));
+ let seq=out.map(o=>o.r),cur=out,curW=wasteOf(out).length;
+ const n=seq.length;
+ for(let iter=0;iter<12&&curW>0;iter++){let found=null;
+  const tryIt=trial=>{if(trial.some((r,k)=>pinned.has(r.id)&&seq.indexOf(r)!==k&&seq.indexOf(r)>=0&&k>seq.indexOf(r)))return;   // Wunschgerichte nicht nach hinten schieben
+   const res=evalSeq(trial);if(!validSeq(res))return;if(res[0]&&cur[0]&&res[0].need.length>cur[0].need.length)return;   // nächstes Gericht nicht einkaufsbedürftiger machen
+   const w=wasteOf(res).length;const buys=res.reduce((a,p)=>a+p.need.length,0);
+   if(w<curW&&(!found||w<found.w||(w===found.w&&buys<found.buys)))found={seq:trial,res,w,buys}};
+  // 1) Reihenfolge ändern: zwei tauschen, eins nach vorne ziehen
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a2=seq.slice();[a2[i],a2[j]]=[a2[j],a2[i]];tryIt(a2);const b2=seq.slice();b2.splice(i,0,b2.splice(j,1)[0]);tryIt(b2)}
+  // 2) Gericht, das das Gefährdete verbraucht, austauschen oder einschieben
+  const wkeys=new Set(wasteOf(cur).map(keyOf));
+  for(const c of DB.recipes){if(seq.includes(c)||!c.ing.some(i=>wkeys.has(i.k)))continue;
+   for(let s=0;s<n;s++){if(!pinned.has(seq[s].id)){const a2=seq.slice();a2[s]=c;tryIt(a2)}
+    const b2=seq.slice();b2.splice(s,0,c);b2.pop();if(!pinned.has(seq[n-1].id))tryIt(b2)}}
+  if(!found)break;seq=found.seq;cur=found.res;curW=found.w}
+ if(cur!==out)cur.forEach((p,k)=>{const o=out.find(q=>q.r===p.r);if(o){p.why=o.why;p.score=o.score;p.urgent=o.urgent}});
+ return cur}
+
+function render(){
+const DB=applyEvents(BASE,EV),M=DB.meta,GRACE=M.graceDays||3;
+let R=0;try{const v=+localStorage.getItem('vorrat-takt');if(v>=1&&v<=3)R=v}catch(e){}   // 0 = nach Portionen (Standard)
+const gapOf=r=>R||((r&&r.days)||2);
+const effLeft=x=>x.d==null?null:diff(effD(x),today),left=x=>x.d==null?null:diff(expD(x),today);
+const gone=x=>!x.basic&&x.d!=null&&effLeft(x)<=-GRACE;
+const GONE=DB.stock.filter(gone),LIVE=DB.stock.filter(x=>!gone(x));
+const DONE=[...DB.done].sort((a,b)=>pd(a.date)-pd(b.date));
+const LAST=pd(M.lastCooked),lastRec=DONE.length?REC[DONE[DONE.length-1].id]:null,LASTGAP=gapOf(lastRec);
+const START=new Date(Math.max(today.getTime(),addD(LAST,LASTGAP).getTime()));
+const PLAN=planner(DB,LIVE,DONE,START,gapOf);
+window.__STOCK=LIVE.map(x=>x.id+(x.c!=null?':'+x.c:'')).sort();
+window.__PLAN=PLAN.map(p=>({fam:p.r.fam,heavy:(p.r.h||[]).includes('deftig'),cuisine:p.r.cuisine,days:p.r.days,takt:R,id:p.r.id,date:iso(p.date),type:p.r.type,protein:p.r.protein,carb:p.r.carb,base:p.r.base,fish:isFish(p.r),need:p.need,score:p.score}));
+// Was verdirbt, obwohl es Rezepte dafür gäbe? (nicht im Plan, läuft vor dem letzten geplanten Kochtag ab)
+const USEDK=new Set(DB.recipes.flatMap(r=>r.ing.map(i=>i.k)));const INPLAN=new Set(PLAN.flatMap(p=>p.rows.filter(w=>w.st==='ok'&&w.x).map(w=>w.x.id)));
+const LASTD=PLAN.length?PLAN[PLAN.length-1].date:today;
+const WASTE=LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&!INPLAN.has(x.id)&&effD(x)<=LASTD&&effD(x)>=today);
+window.__WASTE=WASTE.map(x=>x.n);
+const RES={};PLAN.forEach((p,n)=>p.rows.forEach(w=>{if(w.st==='ok'&&w.x&&!w.x.basic)(RES[w.x.id]=RES[w.x.id]||[]).includes(n+1)||RES[w.x.id].push(n+1)}));
+const BYK=k=>LIVE.find(x=>keyOf(x)===k);
+const col=l=>l<=2?'var(--red)':l<=5?'var(--amber)':'var(--ok)';
+const typeB=r=>r.type==='weekend'?'<span class="badge we">Wochenende</span>':'<span class="badge oven">One-Pot Ofen</span>';
+
+// Kopf
+document.getElementById('stand').textContent=`Stand: ${fmtW(pd(M.updated))} · ${LIVE.length} Sachen im Bestand · zuletzt gekocht ${fmtW(LAST)}`;
+document.getElementById('libn').textContent=DB.recipes.length;
+const total=DONE.length+PLAN.length;
+document.getElementById('prog').style.width=(total?DONE.length/total*100:0)+'%';
+document.getElementById('progtxt').textContent=`${DONE.length} gekocht · ${PLAN.length} geplant`;
+const nx=PLAN[0],sinceLast=diff(today,LAST),lastDone=DONE[DONE.length-1];
+if(nx){const dd=diff(nx.date,today);
+ const when=dd<=0?(sinceLast>LASTGAP?`Heute dran – letztes Gericht ist ${sinceLast} Tage her`:'Heute kochen'):dd===1?'Morgen kochen':`Nächstes Kochen: ${fmtW(nx.date)}`;
+ document.getElementById('next').innerHTML=`<small>${esc(when)}</small><h3>${esc(nx.r.t)}</h3><div class="meta">${typeB(nx.r)}<span class="badge">${esc(nx.r.time)}</span></div>
+ <div class="status ${nx.ready?'ok':'buy'}">${nx.ready?'✓ Alles da – du kannst direkt loslegen':'🛒 Erst einkaufen: '+esc(nx.need.join(', '))}</div>
+ <div class="takt"><span>Ich koche gerade</span>${[0,1,2,3].map(n=>`<button type="button" class="tk${n===R?' on':''}" data-r="${n}">${n===0?'nach Portionen':n===1?'täglich':'alle '+n+' Tage'}</button>`).join('')}</div>
+ <p class="note" style="margin-top:8px">Zuletzt gekocht: ${esc(fmtW(LAST))}${sinceLast>0?' (vor '+sinceLast+(sinceLast===1?' Tag':' Tagen')+')':' (heute)'}.</p>`}
+else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</small><p>Trag deinen Einkauf ein – dann plant die Seite wieder.</p>';
+{let h='';const dd=nx?diff(nx.date,today):null;
+ if(nx&&dd<=0)h='<b>Heute ist Kochtag.</b>';
+ else if(lastDone&&sinceLast===0)h=`<b>Heute gekocht: „${esc(lastDone.t)}“.</b> Reste abgedeckt in den Kühlschrank – ${LASTGAP>1?'das reicht für '+(LASTGAP-1===1?'morgen.':'die nächsten '+(LASTGAP-1)+' Tage.'):'oder einfrieren.'}`;
+ else if(lastDone&&sinceLast<LASTGAP)h=`<b>Heute: Reste von „${esc(lastDone.t)}“</b> (Tag ${sinceLast+1}). Reste schon weg? Dann einfach heute das nächste Gericht kochen.`;
+ if(nx&&nx.r.prep&&dd<=1)h+=`<br>⏰ <b>${dd<=0?'Heute':'Für morgen'}:</b> ${esc(nx.r.prep)}`;
+ const el=document.getElementById('today');el.innerHTML=h;el.hidden=!h}
+
+// Frische-Leiste
+const per=LIVE.filter(x=>x.d!=null&&!x.basic).map(x=>({x,l:left(x),e:effLeft(x)})).filter(o=>o.e<=10).sort((a,b)=>a.e-b.e).slice(0,10);
+const badges=x=>(x.open?'<em class="off">offen</em>':'')+(x.mhd?'<em class="mhd">MHD</em>':'')+(RES[x.id]?RES[x.id].map(n=>`<em class="for">Nr. ${n}</em>`).join(''):'');
+const lab=o=>{const{x,l,e}=o;if(e<0)return 'weg '+fmt(addD(effD(x),GRACE));if(x.mhd)return 'MHD '+(l<0?'vorbei':l+' T.');return l===0?'heute':'~'+l+(l===1?' Tag':' Tage')};
+document.getElementById('waste').innerHTML=WASTE.length?`💡 Kommt in keinem geplanten Gericht vor – als Snack, Beilage oder eingefroren verwenden: <b>${esc(WASTE.map(x=>x.n).join(', '))}</b>`:'';
+document.getElementById('waste').hidden=!WASTE.length;
+document.getElementById('fresh').innerHTML=per.length?per.map(o=>{const w=Math.max(4,Math.min(100,Math.max(o.e,0)/10*100));
+ return `<div class="row"><span>${esc(o.x.n)}${badges(o.x)}</span><div class="bar"><i style="width:${w}%;background:${col(o.e)}"></i></div><b>${esc(lab(o))}</b></div>`}).join(''):'<p class="empty">Nichts Dringendes.</p>';
+
+// Balance
+const cntH=h=>PLAN.filter(p=>(p.r.h||[]).includes(h)).length;
+const prot=[...new Set(PLAN.map(p=>p.r.protein))],vegs=new Set(PLAN.flatMap(p=>p.r.veg||[])),cuis=new Set(PLAN.map(p=>p.r.cuisine));
+const B=[[cntH('gruen'),'mit grünem Gemüse',Math.ceil(PLAN.length/2)],[cntH('huelsen'),'mit Hülsenfrüchten',Math.ceil(PLAN.length/3)],[PLAN.filter(p=>isFish(p.r)).length,'mit Fisch (max. alle 2 Wochen)',1],[vegs.size,'verschiedene Gemüse',10],[cuis.size,'Küchen: '+[...cuis].join(', '),3],[prot.length,'Eiweißquellen',Math.min(5,PLAN.length)],[PLAN.length-PLAN.filter(p=>(p.r.h||[]).includes('deftig')).length,'leichte Gerichte (nicht deftig)',PLAN.length-2]];
+document.getElementById('balance').innerHTML=B.map(([n,l,m])=>`<div class="${n>=m?'good':'low'}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+
+// Kochplan
+const chip=w=>{const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
+ return `<span class="tag ${w.st}">${esc(n)}${w.i.a?' · '+esc(w.i.a):''}${t?' – '+t:''}</span>`};
+document.getElementById('plan').innerHTML=DONE.slice(-2).map(g=>`<article class="dish isdone"><div class="day"><strong>✓</strong>${esc(fmtW(pd(g.date)))}</div><div><h3>${esc(g.t)}</h3><p class="why">Gekocht. Verbraucht: ${esc(g.used)}</p></div><div></div></article>`).join('')+
+ PLAN.map((p,k)=>{const r=p.r;const urg=p.rows.filter(w=>w.st==='ok'&&w.x&&!w.x.basic&&w.l!=null&&w.l<=7).map(w=>`${w.x.n} (noch ${Math.max(w.l,0)} T.)`);
+ return `<article class="dish${k===0?' first':''}"><div class="day"><strong>${k+1}</strong>${esc(fmtW(p.date))}</div>
+ <div><h3>${esc(r.t)}</h3><div class="meta">${typeB(r)}<span class="badge">${esc(r.time)}</span><span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span></div>
+ <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))}</div>
+ <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${urg.length?'<b>Verbraucht, was bald abläuft:</b> '+esc(urg.join(', '))+'. ':''}${esc(r.note||'')}</p>
+ ${seasonOf(r,p.date).length?`<p class="seas">🌱 Saison: ${esc(seasonOf(r,p.date).join(', '))}</p>`:''}<p class="nut"><span>Eiweiß:</span> ${esc(r.protein)} · <span>Beilage:</span> ${esc(r.carb)} · <span>Soße:</span> ${esc(r.base)} · <span>Gemüse:</span> ${esc((r.veg||[]).join(', '))}</p>
+ <div class="tags">${p.rows.map(chip).join('')}${p.opt.map(w=>`<span class="tag opt">+ ${esc(w.i.n||w.i.k)}${w.i.a?' · '+esc(w.i.a):''} (optional)</span>`).join('')}</div></div>
+ <div><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${`<div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button><button type="button" class="btn sec ck" data-k="cooked:${esc(r.id)}:1">Gestern gekocht</button><button type="button" class="btn sec ck" data-k="skip:${esc(r.id)}:0" title="2 Wochen pausieren, Planer wählt Ersatz">↷ Anderes Gericht</button></div>`}
+ <p class="pack"><b>${esc(r.serv)} · reicht ca. ${r.days} Tage</b>${R===1?' – du kochst gerade täglich: halbe Menge oder die Hälfte einfrieren.':''}<br>${esc(r.rest)}</p></div></article>`}).join('');
+const ob=document.getElementById('otherbox');ob.hidden=false;
+{const sel=document.getElementById('other');const cur=sel.value;sel.innerHTML=[...DB.recipes].sort((a,b)=>a.t.localeCompare(b.t,'de')).map(r=>`<option value="${esc(r.id)}">${esc(r.t)}</option>`).join('');if(cur)sel.value=cur;
+ const btn=document.getElementById('otherbtn');const sync=()=>{btn.dataset.k='cooked:'+sel.value+':0'};sync();sel.onchange=sync}
+
+// Rezept-Bibliothek
+{const q=LIBQ.toLowerCase().trim(),planned=Object.fromEntries(PLAN.map((p,k)=>[p.r.id,k+1]));
+ const sim=LIVE.map(x=>({...x}));
+ const L=DB.recipes.map(r=>{const miss=r.ing.filter(i=>!find(sim,i.k,today,i.use));const urg=r.ing.map(i=>find(sim,i.k,today,i.use)).filter(x=>x&&!x.basic&&expD(x)&&diff(expD(x),today)<=5).map(x=>x.n);
+  const last=DONE.filter(d=>d.id===r.id).map(d=>pd(d.date)).sort((a,b)=>b-a)[0];return{r,miss,urg,last}})
+  .filter(o=>(!LIBNOW||!o.miss.length)&&(!LIBWE||o.r.type==='weekend')&&(!q||(o.r.t+' '+o.r.cuisine+' '+o.r.protein+' '+(o.r.veg||[]).join(' ')+' '+o.r.ing.map(i=>i.n||i.k).join(' ')).toLowerCase().includes(q)))
+  .sort((a,b)=>b.urg.length-a.urg.length||a.miss.length-b.miss.length||a.r.t.localeCompare(b.r.t,'de'));
+ document.getElementById('libcount').textContent=`${L.length} von ${DB.recipes.length} Rezepten`;
+ document.getElementById('lib').innerHTML=L.length?L.map(({r,miss,urg,last})=>{const sk=M.skip&&M.skip[r.id]&&pd(M.skip[r.id])>=today;
+  const state=planned[r.id]?`<span class="badge oven">im Plan: Nr. ${planned[r.id]}</span>`:sk?`<span class="badge">pausiert bis ${esc(fmt(pd(M.skip[r.id])))}</span>`:last&&diff(today,last)<14?`<span class="badge">gekocht ${esc(fmt(last))}</span>`:'';
+  return `<details class="box rc"><summary><span class="rt">${esc(r.t)}</span><span class="meta">${typeB(r)}<span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span>${state}</span>
+  <span class="st ${miss.length?'buy':'ok'}">${miss.length?'🛒 '+miss.length+' fehlt: '+esc(miss.map(i=>i.n||i.k).join(', ')):'✓ Alles da'}${urg.length?' · verbraucht bald Ablaufendes: '+esc(urg.join(', ')):''}</span></summary>
+  <p class="nut"><span>Eiweiß:</span> ${esc(r.protein)} · <span>Beilage:</span> ${esc(r.carb)} · <span>Gemüse:</span> ${esc((r.veg||[]).join(', '))} · <span>Zeit:</span> ${esc(r.time)} · <span>reicht</span> ${r.days} Tage</p>
+  <div class="tags">${r.ing.map(i=>`<span class="tag ${find(sim,i.k,today,i.use)?'ok':'buy'}">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}${(r.opt||[]).map(i=>`<span class="tag opt">+ ${esc(i.n||i.k)} (optional)</span>`).join('')}</div>
+  <ol class="sst" style="margin-top:10px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  ${!planned[r.id]||planned[r.id]>1?`<div class="acts"><button type="button" class="btn ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes kochen</button></div>`:''}</details>`}).join(''):'<p class="empty">Kein Rezept passt zu diesem Filter.</p>'}
+
+// Snacks
+document.getElementById('snacks').innerHTML=(DB.snacks||[]).map(sn=>{const miss=sn.ing.filter(i=>!BYK(i.k));
+ return `<div class="box"><small>${esc(sn.w)}</small><h3>${esc(sn.t)}</h3><div class="st ${miss.length?'buy':'ok'}">${miss.length?'🛒 Fehlt: '+esc(miss.map(i=>i.n||i.k).join(', ')):'✓ Alles da'}</div>
+ <div class="tags" style="margin:10px 0">${sn.ing.map(i=>{const x=BYK(i.k);return `<span class="tag ${x?'ok':'buy'}">${esc(x?x.n:(i.n||i.k))}${i.a?' · '+esc(i.a):''}${x?'':' – kaufen'}</span>`}).join('')}</div><ol class="sst">${sn.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`}).join('');
+
+// Einkaufsliste
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('vorrat-ticks')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('vorrat-ticks',JSON.stringify(ticks))}catch(e){}};
+const REQ=[],OPT=[];PLAN.forEach((p,k)=>{p.rows.filter(w=>w.st!=='ok').forEach(w=>REQ.push({seas:SEASON[w.i.k]?(inSeason(w.i.k,p.date)?'🌱 Saison':'außerhalb der Saison – gern Alternative'):'',k:w.i.k,n:w.i.n||(w.x&&w.x.n)||w.i.k,o:w.i.o||(w.x&&w.x.o)||'Sonstiges',a:w.i.a,nr:k+1,date:p.date,fresh:!!w.i.fresh,why:w.st==='exp'?'deins ist bis dahin abgelaufen':(w.usedBy&&w.usedBy.length?'deins geht schon für Nr. '+w.usedBy.join(', ')+' drauf':'')}));
+ p.opt.filter(w=>w.st==='opt').forEach(w=>OPT.push({k:w.i.k,n:w.i.n||w.i.k,o:w.i.o||'Sonstiges',a:w.i.a,nr:k+1,date:p.date}))});
+const AREA=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank','Sonstiges'];
+const merge=L=>{const m={};L.forEach(r=>{(m[r.n]=m[r.n]||{n:r.n,o:r.o,rows:[]}).rows.push(r)});return Object.values(m)};
+const NOW=REQ.filter(r=>!r.fresh||addD(r.date,-3)<=today),NOWN=new Set(NOW.map(r=>r.n));
+const LATER=REQ.filter(r=>r.fresh&&addD(r.date,-3)>today&&!NOWN.has(r.n));NOW.push(...REQ.filter(r=>r.fresh&&addD(r.date,-3)>today&&NOWN.has(r.n)));
+const OPTF=OPT.filter(r=>!REQ.some(q=>q.n===r.n));
+const shopHTML=(L,kind,later)=>{const it=merge(L);if(!it.length)return '<p class="empty">Nichts. ✓</p>';
+ return AREA.filter(a=>it.some(r=>r.o===a)).map(a=>`<h4>${esc(a)}</h4>`+it.filter(r=>r.o===a).map(r=>{const key=kind+':'+r.n;const first=r.rows.reduce((m,x)=>x.date<m?x.date:m,r.rows[0].date);
+  const info=r.rows.map(x=>`Nr. ${x.nr}${x.a?' ('+x.a+')':''}${x.why?' – '+x.why:''}`).join(' · ');
+  const due=later?`kaufen ab ${fmtW(addD(first,-3))}`:`bis ${first<=today?'sofort':fmtW(first)}`;
+  return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(r.n)}</span><small>${esc(info)} · ${esc(due)}</small></span></label>`}).join('')).join('')};
+document.getElementById('shopreq').innerHTML=shopHTML(NOW,'r');
+document.getElementById('shoplater').innerHTML=shopHTML(LATER,'l',true);
+document.getElementById('shopopt').innerHTML=shopHTML(OPTF,'o');
+const ST=(DB.staples||[]).filter(x=>!BYK(x.k)&&!REQ.some(q=>q.k===x.k||q.n===x.buy)&&!OPTF.some(q=>q.k===x.k));
+document.getElementById('shopstap').innerHTML=ST.length?ST.map(x=>{const key='s:'+x.buy;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(x.buy)}</span><small>${esc(x.a)} · ${esc(x.why)}</small></span></label>`}).join(''):'<p class="empty">Alles da.</p>';
+const nReq=merge(REQ).length;
+document.getElementById('shopsub').textContent=nReq?`${nReq} Sache${nReq>1?'n':''} fehlen für die nächsten ${PLAN.length} Gerichte. Die Liste rechnet sich aus Plan, Bestand und Haltbarkeit – Frisches erst ca. 3 Tage vorher.`:'Für den ganzen Plan ist alles da.';
+document.querySelectorAll('.shop input').forEach(cb=>cb.onchange=()=>{if(cb.checked)ticks[cb.dataset.k]=true;else delete ticks[cb.dataset.k];save();cb.closest('label').classList.toggle('got',cb.checked)});
+document.getElementById('reset').onclick=()=>{ticks={};save();document.querySelectorAll('.shop input').forEach(cb=>{cb.checked=false;cb.closest('label').classList.remove('got')})};
+document.getElementById('copy').onclick=async()=>{const t=['Einkaufsliste',...merge(NOW).map(r=>'- '+r.n),'','Später frisch',...merge(LATER).map(r=>'- '+r.n),'','Optional',...merge(OPTF).map(r=>'- '+r.n),'','Grundvorrat',...ST.map(x=>'- '+x.buy)].join('\n');
+ const s=document.getElementById('copied');try{await navigator.clipboard.writeText(t);s.textContent='Kopiert.'}catch(e){s.textContent='Kopieren nicht möglich – bitte markieren.'}};
+
+// Bestand
+const ORT=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank'];
+document.getElementById('stocksub').textContent=`${LIVE.length} Sachen · ${Object.keys(RES).length} im Plan verwendet`;
+const life=x=>{const l=left(x),e=effLeft(x);if(l==null)return '';if(e<0)return ` · <span style="color:var(--red)">abgelaufen, weg ${esc(fmt(addD(effD(x),GRACE)))}</span>`;
+ if(x.mhd)return ` · <span style="color:${col(e)}">${l<0?'MHD vorbei, prüfen':'MHD '+esc(fmt(expD(x)))}</span>`;
+ return ` · <span style="color:${col(l)}">${l===0?'heute':'~'+l+' T.'}</span>`};
+document.getElementById('stock').innerHTML=ORT.map(o=>{const it=LIVE.filter(x=>x.o===o);return `<div class="box"><h3>${esc(o)} <span class="cnt">${it.length}</span></h3><ul>${it.map(x=>
+ `<li><span>${esc(x.n)}${badges(x)}</span><span>${esc(x.c!=null&&x.c!==1?x.c+' × '+x.q:x.q)}${life(x)}${` <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button>`}</span></li>`).join('')}</ul></div>`}).join('');
+
+// Gekocht, Ausgetragen, Verlauf, Klicks
+document.getElementById('done').innerHTML=DONE.length?[...DONE].reverse().slice(0,10).map(g=>`<li><span>✓ ${esc(g.t)}</span><span>${esc(fmt(pd(g.date)))}</span></li>`).join(''):'<li><span>Noch nichts.</span><span></span></li>';
+document.getElementById('gonecnt').textContent=GONE.length;
+document.getElementById('gone').innerHTML=GONE.length?GONE.map(x=>`<li><span>${esc(x.n)}</span><span>seit ${esc(fmt(addD(effD(x),GRACE)))}</span></li>`).join(''):'<li><span>Noch nichts – alles aktuell.</span><span></span></li>';
+const LG=l=>`<p><time>${esc(fmt(pd(l.d)))}</time> ${esc(l.t)}</p>`;
+document.getElementById('log').innerHTML=DB.log.slice(0,6).map(LG).join('')+(DB.log.length>6?`<details><summary>Ältere Einträge (${DB.log.length-6})</summary>${DB.log.slice(6).map(LG).join('')}</details>`:'');
+const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)).sort((a,b)=>(b.at||0)-(a.at||0));
+document.getElementById('clicks').hidden=!mine.length;
+document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und gespeichert – in deinem Claude-Konto (alle Geräte) und auf diesem Gerät.':'Schon eingerechnet und auf diesem Gerät gespeichert.';
+const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);return e&&e.item?e.item.n:null};
+document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
+ return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
+document.querySelectorAll('.tk').forEach(b=>b.onclick=()=>{try{localStorage.setItem('vorrat-takt',b.dataset.r)}catch(e){}render()});
+document.querySelectorAll('.ck').forEach(b=>b.onclick=()=>click(b));
+document.querySelectorAll('.undo').forEach(b=>b.onclick=()=>undo(b.dataset.id));
+}
+// ---------- Einkäufe selbst eintragen ----------
+const CAT={};   // Schlüssel -> {n,o,fresh}
+const addCat=(k,n,o,fresh)=>{if(!k||!n)return;if(!CAT[k])CAT[k]={k,n,o:o||'Vorratsschrank',fresh:!!fresh}};
+BASE.recipes.forEach(r=>[...r.ing,...(r.opt||[])].forEach(i=>addCat(i.k,i.n,i.o,i.fresh)));
+(BASE.snacks||[]).forEach(s=>s.ing.forEach(i=>addCat(i.k,i.n,null,false)));
+(BASE.staples||[]).forEach(s=>addCat(s.k,s.buy,s.o,false));
+BASE.stock.forEach(x=>addCat(x.k||x.id,x.n,x.o,false));
+const COUNT=new Set(BASE.recipes.flatMap(r=>r.ing.filter(i=>i.use).map(i=>i.k)));
+const DAYS={brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
+ zwiebeln:null,knoblauch:null,ingwer:21,hokkaido:60,rotkohl:21,wirsing:10,blumenkohl:6,aubergine:6,pastinaken:14,apfel:21,orangen:18,bananen:6,avocado:4,zitrone:21,limette:14,kresse:5,
+ tofu:30,raeuchertofu:30,feta:30,kochcreme:60,naturjoghurt:21,quark:14,eier:21,schmand:21,mozzarella:14,parmesan:60,kaese:30,haehnchen:2,hack:1,gnocchi:30,pizzateig:21,quicheteig:21,ricotta:10,halloumi:60,flammkuchenteig:21,speckwuerfel:21,sauerkraut:null,
+ hummus:10,frischkaese:30,philadelphia:30,butter:45,schwarzbrot:10,toast:7,joghurt_honig:14,streichcreme:14,lyoner:14,salami:14,schupfnudeln:21,wiener:21,kaesspatzen:21};
+const NAMES=Object.values(CAT).sort((a,b)=>a.n.localeCompare(b.n,'de'));
+document.getElementById('catalog').innerHTML=NAMES.map(c=>`<option value="${esc(c.n)}"></option>`).join('');
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+function guess(name){const q=norm(name);if(!q)return null;
+ const hit=NAMES.find(c=>norm(c.n)===q)||NAMES.find(c=>norm(c.k.replace(/_/g,' '))===q)||NAMES.find(c=>norm(c.n).startsWith(q))||NAMES.find(c=>q.startsWith(norm(c.n).split(' ')[0])&&norm(c.n).split(' ')[0].length>3)||NAMES.find(c=>norm(c.n).includes(q)&&q.length>3);
+ if(hit){const d=hit.k in DAYS?DAYS[hit.k]:hit.o==='Obst & Gemüse'?(hit.fresh?5:10):hit.o==='Kühlschrank'?10:null;return{k:hit.k,n:hit.n,o:hit.o,d,count:COUNT.has(hit.k)}}
+ return{k:q.replace(/ /g,'_').slice(0,40),n:String(name).trim(),o:'Vorratsschrank',d:null,count:false,unknown:true}}
+const fN=document.getElementById('f_n'),fO=document.getElementById('f_o'),fD=document.getElementById('f_d'),fB=document.getElementById('f_b'),fC=document.getElementById('f_c'),fQ=document.getElementById('f_q'),fM=document.getElementById('f_m');
+fB.value=iso(today);
+fN.addEventListener('change',()=>{const g=guess(fN.value);if(!g)return;fO.value=g.o;fD.value=g.d==null?'':g.d;if(g.unknown)document.getElementById('addmsg').textContent='Neu für mich – bitte Ort und Haltbarkeit prüfen.';else document.getElementById('addmsg').textContent=''});
+document.getElementById('addform').addEventListener('submit',e=>{e.preventDefault();const g=guess(fN.value);if(!g)return;
+ const c=+fC.value||0,item={n:g.unknown?g.n:(fN.value.trim()||g.n),k:g.k,o:fO.value,q:fQ.value.trim()||(c&&!g.count?c+' Stück':'1'),d:fD.value===''?null:+fD.value};
+ if(c&&g.count)item.c=c;if(fM.value)item.mhd=fM.value;
+ addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item});
+ document.getElementById('addmsg').textContent=`✓ ${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
+function addByName(line,date){const m=String(line).trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
+ const g=guess(m[1]);const c=m[2]?+m[2]:0;const item={n:g.unknown?g.n:g.n,k:g.k,o:g.o,q:c&&!g.count?c+' Stück':'1',d:g.d};if(c&&g.count)item.c=c;
+ addEvent({type:'add',ref:g.k,date,item});return g}
+document.getElementById('bulkbtn').addEventListener('click',()=>{const lines=document.getElementById('bulk').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);
+ const res=lines.map(l=>addByName(l,iso(today))).filter(Boolean);const unk=res.filter(g=>g.unknown).map(g=>g.n);
+ document.getElementById('bulkmsg').textContent=res.length?`✓ ${res.length} Artikel eingetragen.`+(unk.length?` Unbekannt (als Vorrat ohne Ablauf eingetragen, ggf. prüfen): ${unk.join(', ')}.`:''):'Nichts eingetragen.';
+ if(res.length)document.getElementById('bulk').value=''});
+document.getElementById('bought').addEventListener('click',()=>{let ticks={};try{ticks=JSON.parse(localStorage.getItem('vorrat-ticks')||'{}')}catch(e){}
+ const names=[...new Set(Object.keys(ticks).filter(k=>ticks[k]).map(k=>k.slice(2)))];
+ const s=document.getElementById('copied');if(!names.length){s.textContent='Erst Artikel abhaken.';return}
+ names.forEach(n=>addByName(n,iso(today)));try{localStorage.setItem('vorrat-ticks','{}')}catch(e){}render();s.textContent=`✓ ${names.length} Artikel in den Bestand übernommen.`});
+// Sicherung
+document.getElementById('bk_copy').addEventListener('click',async()=>{const txt=JSON.stringify({vorrat:1,events:EV});const m=document.getElementById('bk_msg');
+ try{await navigator.clipboard.writeText(txt);m.textContent=`✓ Sicherung mit ${EV.length} Einträgen kopiert.`}catch(e){document.getElementById('bk_in').value=txt;m.textContent='Kopieren nicht erlaubt – die Sicherung steht im Feld darunter, bitte markieren und kopieren.'}});
+document.getElementById('bk_load').addEventListener('click',()=>{const m=document.getElementById('bk_msg');let data;try{data=JSON.parse(document.getElementById('bk_in').value)}catch(e){m.textContent='Das ist keine gültige Sicherung.';return}
+ const evs=(data&&Array.isArray(data.events)?data.events:[]).filter(e=>valid(e)&&typeof e.id==='string'&&/^[\w.~:@+-]{1,150}$/.test(e.id));const have=new Set(EV.map(e=>e.id));let n=0;
+ evs.forEach(e=>{if(have.has(e.id))return;const c={...e};delete c.synced;LOCAL.push(c);upload(c);n++});saveLocal();mergeEV();render();m.textContent=`✓ ${n} Einträge wiederhergestellt.`;document.getElementById('bk_in').value=''});
+let LIBQ='',LIBNOW=false,LIBWE=false;
+document.getElementById('libq').addEventListener('input',e=>{LIBQ=e.target.value;render()});
+document.getElementById('libnow').addEventListener('change',e=>{LIBNOW=e.target.checked;render()});
+document.getElementById('libwe').addEventListener('change',e=>{LIBWE=e.target.checked;render()});
+const LKEY='vorrat-events';
+const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem(LKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOCAL))}catch(e){}};
+let LOCAL=loadLocal(),REMOTE=[];
+const valid=e=>!!e&&['cooked','gone','pin','skip','add'].includes(e.type)&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&(e.type!=='add'||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
+const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e))m.set(e.id,e)});EV=[...m.values()]};
+const upload=e=>{if(!STORE)return;const{id,synced,...body}=e;STORE.collection('events').doc(id).set(body).then(()=>{e.synced=true;saveLocal()}).catch(()=>msg('Auf diesem Gerät gespeichert – der gemeinsame Speicher ist gerade nicht erreichbar.'))};
+function addEvent(ev){const id=ev.type+'-'+String(ev.ref||'x').replace(/[^a-z0-9_-]/gi,'').slice(0,40)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
+ const e={id,...ev,at:Date.now()};LOCAL=[...LOCAL,e];saveLocal();mergeEV();render();upload(e);return e}
+function click(b){
+ if(ARMED!==b.dataset.k){ARMED=b.dataset.k;const old=b.textContent;b.textContent='Sicher? Nochmal tippen';b.classList.add('armed');
+  setTimeout(()=>{if(ARMED===b.dataset.k){ARMED=null;b.textContent=old;b.classList.remove('armed')}},4000);return}
+ ARMED=null;const[type,ref,back]=b.dataset.k.split(':');if(!ref)return;addEvent({type,ref,date:iso(addD(today,-(+back||0)))});
+}
+function undo(id){LOCAL=LOCAL.filter(e=>e.id!==id);saveLocal();REMOTE=REMOTE.filter(e=>e.id!==id);mergeEV();render();if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})}
+function msg(t){document.getElementById('syncmsg').textContent=t}
+mergeEV();
+// Als eigenständige App (z. B. GitHub Pages): installierbar + offline. In Claude passiert hier nichts.
+if(location.protocol==='https:'&&!/claude/i.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
+ const ic=document.createElement('link');ic.rel='apple-touch-icon';ic.href='icon-192.png';document.head.appendChild(ic);
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+render();
+// Datumswechsel bei offener Seite (über Nacht, im Hintergrund): neu rechnen
+const tick=()=>{const m=midnight();if(m.getTime()!==today.getTime()){today=m;render()}};
+setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});window.addEventListener('focus',tick);
+(async()=>{if(!window.claude||!window.claude.use)return;let db=null;try{db=await window.claude.use('db')}catch(e){}if(!db)return;STORE=db;render();
+ const t=setTimeout(()=>msg('Gemeinsamer Speicher gerade nicht erreichbar – alles wird auf diesem Gerät gespeichert.'),10000);
+ db.collection('events').onSnapshot(sn=>{
+  REMOTE=sn.docs.map(d=>({id:d.id,...d.data()})).filter(valid);
+  if(!sn.metadata.fromCache){clearTimeout(t);msg('');const ids=new Set(REMOTE.map(e=>e.id));
+   LOCAL=LOCAL.filter(e=>!(e.synced&&!ids.has(e.id)));          // anderswo rückgängig gemacht
+   LOCAL.forEach(e=>{if(ids.has(e.id))e.synced=true;else if(!e.synced)upload(e)});saveLocal()}   // offline Gespeichertes nachreichen
+  mergeEV();render()},
+  ()=>{clearTimeout(t);msg('Verbindung unterbrochen – alles wird auf diesem Gerät gespeichert.')});
+})();
+}
+</script>
+</body>
+</html>
