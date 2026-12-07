@@ -684,18 +684,145 @@ g = get("gemuese_paella"); g["ing"] = [dict(i, a="750 ml") if i["k"] == "bruehe"
 for rid in ("schupfnudel_auflauf", "kaesspatzen_brokkoli", "spaetzle_pfanne", "flammkuchen", "hack_lauch_auflauf", "erbsensuppe", "linseneintopf", "kartoffel_lauch_suppe", "gnocchi_spinat", "bauernauflauf"):
     get(rid)["h"] = list(dict.fromkeys(get(rid)["h"] + ["deftig"]))
 
+# ---------- Weitere Klassiker (Runde 3): neue Getreide, Fisch, Küchen, seltenere Gemüse ----------
+rec(id="lachs_gruene_bohnen", t="Ofenlachs mit Kartoffeln, grünen Bohnen & Zitronen-Dill", type="onepot", time="10 Min. Arbeit · 35 Min. Ofen", cost=3,
+    cuisine="skandinavisch", protein="Lachs", carb="Kartoffeln", base="Zitrone-Dill", veg=["Grüne Bohnen", "Kartoffeln", "Zitrone"], h=["fisch", "omega3", "gruen"],
+    serv="2 Portionen", rest="Tag 2: Lachs kalt zerpflückt mit den Kartoffeln als Salat.", note="Alles auf einem Blech, Omega-3 ohne Aufwand.",
+    ing=[I("lachs_tk", "2 Filets", "TK-Lachsfilets", TK, all=True), I("kartoffeln", "600 g", "Kartoffeln (klein)", OG), I("gruene_bohnen", "300 g", "TK-Brechbohnen/grüne Bohnen", TK),
+         I("zitrone", "1", "Zitrone", OG, all=True), I("dill", "2 EL", "TK-Dill", TK), I("olivenoel", "3 EL"), I("knoblauch", "1 Zehe"), BASIS()],
+    steps=["Ofen 220 °C. Kartoffeln halbieren, mit 2 EL Öl und Salz aufs Blech, 20 Min.", "Grüne Bohnen dazu, gefrorenen Lachs salzen und auflegen, Zitronenscheiben drauf, 15–18 Min.",
+           "Restliches Öl mit Dill, Zitronensaft und Knoblauch verrühren, über Fisch und Gemüse träufeln."])
+
+rec(id="fisch_mediterran", t="Mediterraner Ofenfisch mit Tomaten, Oliven & Kapern auf Kartoffeln", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="mediterran", protein="Seelachs", carb="Kartoffeln", base="Tomate-Oliven", veg=["Tomate", "Oliven", "Zwiebel", "Petersilie"], h=["fisch", "rot"],
+    serv="2 Portionen", rest="Tag 2: abgedeckt bei 160 °C erwärmen.", note="Fisch nach Art Livornese – würzig und leicht.",
+    ing=[I("seelachs_tk", "2 Filets", "TK-Seelachsfilets", TK, all=True), I("kartoffeln", "500 g", "Kartoffeln", OG), I("tomaten_dose", "1 Dose (400 g)", "Gehackte Tomaten (Dose)", VS, all=True),
+         I("oliven", "1 Handvoll", "Schwarze Oliven", VS), I("kapern", "1 EL", "Kapern", VS), I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "3 EL"), BASIS("Oregano, Salz, Chili")],
+    steps=["Ofen 200 °C. Kartoffeln in dünnen Scheiben mit 2 EL Öl und Salz in die Form, 20 Min.", "Gehackte Tomaten mit Zwiebel, Knoblauch, Oliven, Kapern, Oregano mischen, über die Kartoffeln.",
+           "Gefrorenen Fisch salzen und hineinlegen, 18–20 Min. backen, Petersilie drüber."])
+
+rec(id="brokkoli_pesto_pasta", t="Vollkorn-Spaghetti mit Brokkoli-Walnuss-Pesto", type="onepot", time="25 Min. im Topf", cost=1,
+    cuisine="italienisch", protein="Walnüsse & Parmesan", carb="Spaghetti", base="Pesto", veg=["Brokkoli", "Knoblauch", "Zitrone"], h=["gruen", "nuesse", "vollkorn"],
+    serv="2 Portionen", rest="Tag 2: kalt als Nudelsalat oder mit Wasser aufwärmen.", note="Der Brokkoli wird mitgekocht und zum Pesto püriert.",
+    ing=[I("spaghetti", "250 g", "Vollkorn-Spaghetti", VS), I("tk_brokkoli", "400 g", "TK-Brokkoli", TK), I("walnuesse", "40 g", "Walnüsse", VS), I("parmesan", "40 g", "Parmesan/Hartkäse", KS),
+         I("zitrone", "½", "Zitrone", OG), I("knoblauch", "1 Zehe"), I("olivenoel", "4 EL"), BASIS()],
+    steps=["Spaghetti in Salzwasser kochen, Brokkoli die letzten 5 Min. mitkochen.", "Ein Drittel vom Brokkoli mit Walnüssen, Parmesan, Knoblauch, Zitronensaft, Öl und etwas Nudelwasser pürieren.",
+           "Pesto mit Nudeln und restlichem Brokkoli mischen, pfeffern."])
+
+rec(id="shepherds_pie", t="Linsen-Shepherd's-Pie mit Süßkartoffel-Haube", type="weekend", time="35 Min. Arbeit · 30 Min. Ofen", cost=1,
+    cuisine="britisch", protein="Linsen", carb="Süßkartoffel", base="Bratensoße", veg=["Süßkartoffel", "Erbsen", "Pilze", "Zwiebel"], h=["huelsen", "gruen", "orange"],
+    serv="4 Portionen", rest="Tag 2–3: Stücke aufwärmen – lässt sich einfrieren.", note="Britischer Klassiker, vegetarisch und herzhaft.",
+    ing=[I("linsen", "200 g", "Linsen (grün/braun)", VS), I("suesskartoffel", "2", "Süßkartoffeln", OG, all=True), I("tk_erbsen", "150 g", "TK-Erbsen", TK),
+         I("champignons", "200 g", "Champignons", OG, all=True, fresh=True), I("tomatenmark", "2 EL", "Tomatenmark", VS), I("sojasauce", "2 EL", "Sojasauce", VS),
+         I("bruehe", "500 ml"), I("butter", "1 EL"), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), BASIS("Thymian, Salz, Pfeffer")],
+    steps=["Süßkartoffeln schälen, würfeln, 15 Min. kochen, mit Butter und Salz stampfen.", "Zwiebel, Pilze anbraten, Tomatenmark, Linsen, Thymian, Sojasauce, Brühe dazu, 25 Min. köcheln, Erbsen unterrühren.",
+           "Ofen 200 °C. Linsen in die Form, Püree drauf, mit der Gabel Rillen ziehen, 25–30 Min. backen."])
+
+rec(id="erdnuss_nudeln", t="Erdnuss-Nudeln mit Tofu, Spitzkohl & Zuckerschoten", type="onepot", time="25 Min. Pfanne", cost=2,
+    cuisine="asiatisch", protein="Tofu & Erdnüsse", carb="Vollkornnudeln", base="Erdnuss", veg=["Spitzkohl", "Zuckerschoten", "Frühlingszwiebel"], h=["gruen", "soja", "nuesse", "huelsen"],
+    serv="2 Portionen", rest="Tag 2: kalt als Nudelsalat mit Limette – sehr gut.", note="Cremige Soße ohne Sahne, viel Gemüse.",
+    ing=[I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("vollkornnudeln", "200 g", "Vollkorn- oder Mie-Nudeln", VS), I("erdnussmus", "3 EL", "Erdnussmus", VS),
+         I("weisskohl", "¼ Kopf", "Spitzkohl", OG, all=True), I("zuckerschoten", "150 g", "TK-Zuckerschoten", TK), I("sojasauce", "3 EL", "Sojasauce", VS),
+         I("limette", "1", "Limette", OG, all=True), I("ingwer", "1 Stück", "Ingwer", OG), I("knoblauch", "1 Zehe"), I("olivenoel", "1 EL")],
+    steps=["Nudeln kochen. Tofu würfeln und in Öl goldbraun braten.", "Spitzkohl in Streifen und Zuckerschoten 3 Min. mitbraten.",
+           "Erdnussmus, Sojasauce, Limettensaft, Ingwer, Knoblauch und 6 EL Nudelwasser verrühren, alles mischen."])
+
+rec(id="gefuellte_suesskartoffel", t="Gefüllte Ofen-Süßkartoffeln mit schwarzen Bohnen & Joghurt", type="onepot", time="10 Min. Arbeit · 45 Min. Ofen", cost=1,
+    cuisine="mexikanisch", protein="Schwarze Bohnen", carb="Süßkartoffel", base="Joghurt-Limette", veg=["Süßkartoffel", "Mais", "Frühlingszwiebel"], h=["huelsen", "orange"],
+    serv="2 Portionen", rest="Tag 2: aufwärmen, Joghurt frisch drauf.", note="Die Süßkartoffel ist der Teller.",
+    ing=[I("suesskartoffel", "2", "Süßkartoffeln", OG, all=True), I("schwarze_bohnen", "1 Dose", "Schwarze Bohnen", VS, use=1), I("mais", "1 Dose", "Mais", VS, use=1),
+         I("naturjoghurt", "150 g", "Naturjoghurt", KS, all=True), I("limette", "1", "Limette", OG, all=True), I("chili", "1 TL", "Chili-Gewürz", VS), I("olivenoel", "1 EL"), BASIS("Kreuzkümmel, Salz")],
+    steps=["Ofen 200 °C. Süßkartoffeln mit Gabel einstechen, 40–45 Min. backen, bis sie weich sind.", "Bohnen und Mais mit Öl, Chili, Kreuzkümmel und Salz die letzten 10 Min. in einer Form mitwärmen.",
+           "Süßkartoffeln aufschneiden, füllen, mit Limetten-Joghurt servieren."])
+
+rec(id="rote_bete_risotto", t="Rote-Bete-Risotto aus dem Ofen mit Ziegenkäse & Walnüssen", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Ziegenkäse & Walnüsse", carb="Risottoreis", base="Brühe-Käse", veg=["Rote Bete", "Zwiebel", "Rucola"], h=["gruen", "nuesse"],
+    serv="2–3 Portionen", rest="Tag 2: in der Pfanne zu knusprigen Risotto-Talern braten.", note="Leuchtend pink, erdig, winterlich.",
+    ing=[I("risottoreis", "250 g", "Risottoreis", VS), I("rote_bete", "3 (roh oder vorgegart)", "Rote Bete", OG, all=True), I("ziegenkaese", "100 g", "Ziegenfrischkäse", KS, all=True),
+         I("walnuesse", "1 Handvoll", "Walnüsse", VS), I("rucola", "1 Handvoll", "Rucola", OG, all=True, fresh=True), I("bruehe", "750 ml"), I("zwiebeln", "1"), BASIS("Thymian, Salz")],
+    steps=["Ofen 200 °C. Rote Bete fein reiben, mit Reis, Zwiebel, Thymian in die Form, 750 ml kochende Brühe dazu.", "Abgedeckt 30 Min. backen, umrühren.",
+           "Ziegenkäse in Flöckchen drauf, Walnüsse und Rucola drüber."])
+
+rec(id="taboule", t="Taboulé mit Kichererbsen, Gurke & viel Petersilie", type="onepot", time="20 Min., ohne Herd außer Wasserkocher", cost=1,
+    cuisine="libanesisch", protein="Kichererbsen", carb="Bulgur", base="Zitrone-Öl", veg=["Petersilie", "Gurke", "Tomate", "Minze"], h=["huelsen", "gruen"],
+    serv="3 Portionen", rest="Tag 2–3: zieht durch und wird besser – ideal zum Mitnehmen.", note="Frisch, kein Ofen, hält sich gut.",
+    ing=[I("bulgur", "150 g", "Bulgur", VS), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("petersilie", "2 Bund", "Petersilie", OG, all=True, fresh=True),
+         I("gurke", "1", "Gurke", OG, all=True, fresh=True), I("kirschtomaten", "250 g", "Tomaten/Kirschtomaten", OG, all=True, fresh=True), I("minze", "½ Bund", "Minze (frisch oder TK)", OG, fresh=True),
+         I("zitrone", "2", "Zitronen", OG, all=True), I("olivenoel", "4 EL"), BASIS("Salz, Pfeffer, Piment")],
+    steps=["Bulgur mit 200 ml kochendem Wasser übergießen, 15 Min. quellen lassen.", "Petersilie und Minze fein hacken, Gurke und Tomaten würfeln, Kichererbsen abspülen.",
+           "Alles mit Zitronensaft, Öl, Salz und Pfeffer mischen, 10 Min. ziehen lassen."])
+
+rec(id="bohneneintopf", t="Grüner Bohneneintopf mit Kartoffeln & Bohnenkraut", type="onepot", time="15 Min. Arbeit · 30 Min. Topf", cost=1,
+    cuisine="deutsch", protein="Bohnen & Räuchertofu", carb="Kartoffeln", base="Eintopf", veg=["Grüne Bohnen", "Kartoffeln", "Zwiebel"], h=["gruen", "huelsen"],
+    serv="3–4 Portionen", rest="Tag 2–3: aufwärmen – schmeckt am zweiten Tag am besten.", note="Omas Bohneneintopf, vegetarisch mit Räuchertofu.",
+    ing=[I("gruene_bohnen", "500 g", "TK-Brechbohnen/grüne Bohnen", TK), I("kartoffeln", "500 g", "Kartoffeln", OG), I("raeuchertofu", "200 g", "Räuchertofu (oder Würstchen)", KS, all=True),
+         I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True), I("bruehe", "1 l"), I("zwiebeln", "1"), I("olivenoel", "1 EL"), BASIS("Bohnenkraut, Salz, Pfeffer")],
+    steps=["Zwiebel und Räuchertofu-Würfel in Öl anbraten.", "Kartoffelwürfel, grüne Bohnen, Bohnenkraut und 1 l Brühe dazu, 20 Min. köcheln.", "Weiße Bohnen dazu, 5 Min. ziehen lassen, abschmecken."])
+
+rec(id="polenta_pilze", t="Ofen-Polenta mit Pilzragout & Parmesan", type="onepot", time="15 Min. Arbeit · 30 Min. Ofen", cost=1,
+    cuisine="italienisch", protein="Parmesan", carb="Polenta", base="Tomate-Pilze", veg=["Champignons", "Tomate", "Rucola"], h=["gruen"],
+    serv="2–3 Portionen", rest="Tag 2: Polenta in Scheiben in der Pfanne knusprig braten.", note="Polenta gart im Ofen ohne Rühren.",
+    ing=[I("polenta", "200 g", "Polenta (Maisgrieß)", VS), I("champignons", "400 g", "Champignons", OG, all=True, fresh=True), I("tomaten_dose", "1 Dose (400 g)", "Gehackte Tomaten (Dose)", VS, all=True),
+         I("parmesan", "40 g", "Parmesan/Hartkäse", KS), I("rucola", "1 Handvoll", "Rucola", OG, all=True, fresh=True), I("bruehe", "800 ml"), I("butter", "1 EL"), I("knoblauch", "2 Zehen"), I("olivenoel", "2 EL"), BASIS("Thymian, Salz")],
+    steps=["Ofen 200 °C. Polenta mit 800 ml kochender Brühe und Butter in die Form rühren, abgedeckt 25 Min. backen.",
+           "Pilze in Öl scharf anbraten, Knoblauch, Thymian und gehackte Tomaten dazu, 10 Min. köcheln.", "Polenta mit Parmesan glatt rühren, Ragout darauf, Rucola drüber."])
+
+rec(id="graupen_risotto", t="Graupen-Risotto mit Wirsing & Bergkäse", type="onepot", time="10 Min. Arbeit · 45 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Bergkäse", carb="Graupen", base="Brühe-Käse", veg=["Wirsing", "Lauch", "Zwiebel"], h=["gruen", "vollkorn"],
+    serv="3 Portionen", rest="Tag 2: mit etwas Brühe aufwärmen.", note="Heimisches Getreide statt Reis, nussig und sättigend.",
+    ing=[I("graupen", "200 g", "Perlgraupen", VS), I("weisskohl", "¼ Kopf", "Wirsing/Spitzkohl", OG, all=True), I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True),
+         I("kaese", "60 g", "Bergkäse/geriebener Käse", KS), I("bruehe", "900 ml"), I("zwiebeln", "1"), I("butter", "1 EL"), BASIS("Muskat, Salz")],
+    steps=["Ofen 200 °C. Graupen, Zwiebel und Lauch in die Form, 900 ml kochende Brühe dazu, abgedeckt 30 Min.", "Kohl in feinen Streifen unterrühren, abgedeckt 15 Min. weiter.", "Butter und Käse unterrühren, mit Muskat abschmecken."])
+
+rec(id="hirse_auflauf", t="Hirse-Gemüse-Auflauf mit Zucchini, Lauch & Käse", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="europäisch", protein="Ei & Käse", carb="Hirse", base="Ei-Käse", veg=["Zucchini", "Lauch", "Petersilie"], h=["gruen", "vollkorn"],
+    serv="3 Portionen", rest="Tag 2: in Stücken kalt oder aufgewärmt.", note="Hirse liefert Eisen und Magnesium.",
+    ing=[I("hirse", "200 g", "Hirse", VS), I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True),
+         I("eier", "2", "Eier", KS, use=2), I("kaese", "80 g", "Geriebener Käse", KS), I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("bruehe", "450 ml"), BASIS("Muskat, Salz")],
+    steps=["Ofen 200 °C. Hirse heiß abspülen, mit 450 ml kochender Brühe, Lauchringen und Zucchiniwürfeln in die Form, abgedeckt 20 Min.",
+           "Eier mit Petersilie, Muskat, Salz verquirlen, unterrühren.", "Käse drüber, offen 15 Min. backen."])
+
+rec(id="blumenkohl_tahini", t="Ofen-Blumenkohl mit Tahini-Zitronen-Soße & Kichererbsen", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="orientalisch", protein="Kichererbsen & Tahini", carb="Fladenbrot", base="Tahini", veg=["Blumenkohl", "Petersilie", "Zwiebel"], h=["huelsen", "gruen"],
+    serv="2 Portionen", rest="Tag 2: kalt als Salat mit Zitrone.", note="Geröstet wird Blumenkohl nussig-süß.",
+    ing=[I("blumenkohl", "1 Kopf", "Blumenkohl", OG, all=True, fresh=True), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("tahin", "3 EL", "Tahin (Sesammus)", VS),
+         I("zitrone", "1", "Zitrone", OG, all=True), I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("wraps", "2", "Fladenbrot/Wraps", VS), I("zwiebeln", "1 rote"), I("olivenoel", "3 EL"), BASIS("Kreuzkümmel, Paprika, Salz")],
+    steps=["Ofen 220 °C. Blumenkohl in Röschen, mit Kichererbsen, Zwiebel, Öl und Gewürzen aufs Blech, 30–35 Min. rösten.",
+           "Tahin mit Zitronensaft, Salz und 4–5 EL Wasser cremig rühren.", "Soße drüber, Petersilie drauf, mit warmem Fladenbrot."])
+
+rec(id="gyros_pita", t="Hähnchen-Gyros vom Blech mit Tzatziki, Rotkohl & Pita", type="onepot", time="20 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="griechisch", protein="Hähnchen", carb="Fladenbrot", base="Tzatziki", veg=["Rotkohl", "Gurke", "Zwiebel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: Fleisch kalt in Pita, Tzatziki frisch.", note="Gyros-Gewürz macht's – ohne Fritteuse.",
+    ing=[I("haehnchen", "400 g", "Hähnchenbrust/-schenkel", KS, all=True, fresh=True), I("naturjoghurt", "250 g", "Naturjoghurt (griechisch)", KS, all=True),
+         I("gurke", "½", "Gurke", OG, all=True, fresh=True), I("rotkohl", "¼ Kopf", "Rotkohl", OG, all=True), I("wraps", "4", "Pita/Fladenbrot", VS),
+         I("zwiebeln", "1 rote"), I("knoblauch", "2 Zehen"), I("essig", "1 EL", "Essig", VS), I("olivenoel", "2 EL"), BASIS("Gyros-Gewürz oder Oregano, Paprika, Kreuzkümmel, Salz")],
+    steps=["Ofen 220 °C. Hähnchen in Streifen mit Öl und Gewürzen und Zwiebelspalten aufs Blech, 20–25 Min., bis durch.",
+           "Tzatziki: Joghurt mit geriebener, ausgedrückter Gurke, Knoblauch, Salz.", "Rotkohl fein hobeln, mit Essig und Salz kneten. Pita warm machen, füllen."])
+
+rec(id="miso_suppe", t="Miso-Nudelsuppe mit Tofu, Pilzen & Pak Choi", type="onepot", time="20 Min. Topf", cost=2,
+    cuisine="japanisch", protein="Tofu", carb="Udon-Nudeln", base="Miso", veg=["Pak Choi", "Champignons", "Frühlingszwiebel"], h=["gruen", "soja", "huelsen"],
+    serv="2 Portionen", rest="Tag 2: Brühe getrennt aufwärmen, Nudeln erst dann dazu.", note="Wärmend, leicht, in 20 Minuten.",
+    ing=[I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("udon", "2 Packungen", "Udon-Nudeln", VS), I("miso", "2 EL", "Miso-Paste", KS),
+         I("pak_choi", "2", "Pak Choi", OG, all=True, fresh=True), I("champignons", "150 g", "Champignons", OG, all=True, fresh=True), I("sojasauce", "1 EL", "Sojasauce", VS),
+         I("ingwer", "1 Stück", "Ingwer", OG), I("bruehe", "1 l"), I("sesam", "1 TL", "Sesam", VS)],
+    steps=["Brühe mit Ingwerscheiben aufkochen, Pilze und Tofuwürfel 5 Min. darin ziehen lassen.", "Pak Choi und Nudeln dazu, 3 Min. garen.", "Topf vom Herd, Miso und Sojasauce einrühren (nicht mehr kochen), mit Sesam servieren."])
+
 # Gerichtsfamilien: ähnliche Gerichte nicht kurz hintereinander
 FAM = {"cremesuppe": ["kuerbissuppe", "pastinaken_suppe", "tomatensuppe_bohnen"],
-       "eintopf": ["erbsensuppe", "linseneintopf", "kartoffel_lauch_suppe", "ofen_minestrone", "pasta_fagioli"],
+       "eintopf": ["bohneneintopf", "erbsensuppe", "linseneintopf", "kartoffel_lauch_suppe", "ofen_minestrone", "pasta_fagioli"],
        "curry": ["kokos_curry", "rote_linsen_dal", "thai_curry_tofu", "haehnchen_curry", "fisch_curry", "aloo_gobi"],
        "gnocchi": ["gnocchi_spinat", "wirsing_gnocchi", "kuerbis_gnocchi"],
        "spaetzle": ["kaesspatzen_brokkoli", "spaetzle_pfanne", "schupfnudel_auflauf"],
-       "kartoffelauflauf": ["hack_lauch_auflauf", "bauernauflauf", "fisch_gratin", "seelachs_kartoffeln", "ofen_frittata"],
-       "ofenpasta": ["linsen_bolo_pasta", "feta_pasta", "pilzrahm_nudeln", "gemuese_lasagne", "cannelloni"],
-       "reisauflauf": ["tofu_ofenreis", "mex_ofentopf", "gemuese_paella", "pilz_risotto"],
-       "blech": ["ofengemuese_couscous", "ofen_gemuese_halloumi", "haehnchen_blech", "ofenkartoffeln_quark", "kuerbis_kichererbsen", "quinoa_bowl", "rotkohl_linsen"],
+       "kartoffelauflauf": ["shepherds_pie", "hack_lauch_auflauf", "bauernauflauf", "fisch_gratin", "seelachs_kartoffeln", "ofen_frittata"],
+       "ofenpasta": ["brokkoli_pesto_pasta", "linsen_bolo_pasta", "feta_pasta", "pilzrahm_nudeln", "gemuese_lasagne", "cannelloni"],
+       "reisauflauf": ["rote_bete_risotto", "tofu_ofenreis", "mex_ofentopf", "gemuese_paella", "pilz_risotto"],
+       "blech": ["gefuellte_suesskartoffel", "blumenkohl_tahini", "ofengemuese_couscous", "ofen_gemuese_halloumi", "haehnchen_blech", "ofenkartoffeln_quark", "kuerbis_kichererbsen", "quinoa_bowl", "rotkohl_linsen"],
        "teig": ["flammkuchen", "vollkorn_pizza", "lauch_quiche"],
-       "bohnenofen": ["gigantes", "lauch_bohnen_gratin", "ofen_ratatouille", "chili_sin_carne"]}
+       "bohnenofen": ["gigantes", "lauch_bohnen_gratin", "ofen_ratatouille", "chili_sin_carne"],
+       "asia": ["erdnuss_nudeln", "miso_suppe", "teriyaki_tofu"],
+       "getreide": ["graupen_risotto", "hirse_auflauf", "polenta_pilze", "taboule"],
+       "fischblech": ["lachs_gruene_bohnen", "fisch_mediterran", "lachs_linsen"],
+       "wrap": ["gyros_pita", "fajitas_blech"]}
 for fam, ids in FAM.items():
     for rid in ids:
         get(rid)["fam"] = fam
