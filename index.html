@@ -8158,17 +8158,20 @@ const fN=document.getElementById('f_n'),fO=document.getElementById('f_o'),fD=doc
 fB.value=iso(today);
 fN.addEventListener('change',()=>{const g=guess(fN.value);if(!g)return;fO.value=g.o;fD.value=g.d==null?'':g.d;if(g.unknown)document.getElementById('addmsg').textContent='Neu für mich – bitte Ort und Haltbarkeit prüfen.';else document.getElementById('addmsg').textContent=''});
 document.getElementById('addform').addEventListener('submit',e=>{e.preventDefault();const g=guess(fN.value);if(!g)return;
- const c=+fC.value||0,item={n:g.unknown?g.n:(fN.value.trim()||g.n),k:g.k,o:fO.value,q:fQ.value.trim()||(c&&!g.count?c+' Stück':'1'),d:fD.value===''?null:+fD.value};
+ const c=+fC.value||0,item={n:g.unknown?g.n:(fN.value.trim()||g.n),k:g.k,o:fO.value,q:fQ.value.trim()||'1',d:fD.value===''?null:+fD.value};
  if(c&&g.count)item.c=c;if(fM.value)item.mhd=fM.value;
- addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item});
- document.getElementById('addmsg').textContent=`✓ ${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
-function addByName(line,date){const m=String(line).replace(/\(\?\)/g,'').trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
- const g=guess(m[1].replace(/\(\?\)/g,'').trim());const c=m[2]?+m[2]:0;const item={n:g.unknown?g.n:g.n,k:g.k,o:g.o,q:c&&!g.count?c+' Stück':'1',d:g.d};if(c&&g.count)item.c=c;
- addEvent({type:'add',ref:g.k,date,item});return g}
+ for(let i=0;i<(c>1&&!g.count?Math.min(c,8):1);i++)addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item:{...item}});   // mehrere Packungen = mehrere Einträge
+ document.getElementById('addmsg').textContent=`✓ ${c>1?c+' × ':''}${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
+function addByName(line,date){if(/\(\?\)/.test(line))return{skip:true,n:String(line).replace(/\(\?\)/g,'').trim()};   // unsicher erkannt: erst nach Korrektur
+ const m=String(line).trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
+ const g=guess(m[1].trim());const c=m[2]?+m[2]:0;const item={n:g.n,k:g.k,o:g.o,q:'1',d:g.d};
+ if(c&&g.count){item.c=c;addEvent({type:'add',ref:g.k,date,item})}
+ else for(let i=0;i<Math.min(Math.max(c,1),8);i++)addEvent({type:'add',ref:g.k,date,item:{...item}});   // 2 Packungen = 2 Einträge, jedes Gericht verbraucht eine
+ return g}
 document.getElementById('bulkbtn').addEventListener('click',()=>{const lines=document.getElementById('bulk').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);
- const res=lines.map(l=>addByName(l,iso(today))).filter(Boolean);const unk=res.filter(g=>g.unknown).map(g=>g.n);
- document.getElementById('bulkmsg').textContent=res.length?`✓ ${res.length} Artikel eingetragen.`+(unk.length?` Unbekannt (als Vorrat ohne Ablauf eingetragen, ggf. prüfen): ${unk.join(', ')}.`:''):'Nichts eingetragen.';
- if(res.length)document.getElementById('bulk').value=''});
+ const all=lines.map(l=>[l,addByName(l,iso(today))]).filter(x=>x[1]);const res=all.filter(x=>!x[1].skip).map(x=>x[1]),sk=all.filter(x=>x[1].skip);const unk=res.filter(g=>g.unknown).map(g=>g.n);
+ document.getElementById('bulkmsg').textContent=(res.length?`✓ ${res.length} Artikel eingetragen.`+(unk.length?` Unbekannt (als Vorrat ohne Ablauf eingetragen, ggf. prüfen): ${unk.join(', ')}.`:''):'Nichts eingetragen.')+(sk.length?` Noch nicht eingetragen (mit „(?)“): ${sk.map(x=>x[1].n).join(', ')} – richtigen Namen eintippen und „(?)“ löschen, oder Zeile löschen.`:'');
+ document.getElementById('bulk').value=sk.map(x=>x[0]).join('\n')});
 document.getElementById('bought').addEventListener('click',()=>{let ticks={};try{ticks=JSON.parse(localStorage.getItem('vorrat-ticks')||'{}')}catch(e){}
  const mk=Object.keys(ticks).filter(k=>ticks[k]&&k.startsWith('m:')).map(k=>k.slice(2));
  const manNames=mk.map(id=>{const e=EV.find(v=>v.id===id);return e&&e.item?e.item.n:null}).filter(Boolean);mk.forEach(id=>addEvent({type:'shopdel',ref:id,date:iso(today)}));
@@ -8236,9 +8239,9 @@ function parseReceipt(text,CAT){
  }
  return out}
 
-function prepImage(bmp){   // Papier ausschneiden, Graustufen, Hintergrund ausgleichen, Schwarz/Weiß
+function prepImage(SRC){const bmp={width:SRC.naturalWidth||SRC.width,height:SRC.naturalHeight||SRC.height};   // Papier ausschneiden, Graustufen, Hintergrund ausgleichen, Schwarz/Weiß
  const sc=Math.min(1,2000/Math.max(bmp.width,bmp.height));const W=Math.round(bmp.width*sc),H=Math.round(bmp.height*sc);
- const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,W,H);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(SRC,0,0,W,H);
  const d=x.getImageData(0,0,W,H).data;const xs=[],ys=[];
  for(let y=0;y<H;y+=4)for(let i=0;i<W;i+=4){const p=(y*W+i)*4,r=d[p],g=d[p+1],b=d[p+2],mn=Math.min(r,g,b),mx=Math.max(r,g,b);if(mn>150&&mx-mn<40){xs.push(i);ys.push(y)}}
  let x0=0,y0=0,x1=W,y1=H;if(xs.length>500){xs.sort((a,b)=>a-b);ys.sort((a,b)=>a-b);const q=(a,f)=>a[Math.floor(a.length*f)];x0=q(xs,.02);x1=q(xs,.98);y0=q(ys,.02);y1=Math.min(H,q(ys,.995)+20)}
@@ -8251,11 +8254,12 @@ function prepImage(bmp){   // Papier ausschneiden, Graustufen, Hintergrund ausgl
   const sum=S[yb*(OW+1)+xb]-S[ya*(OW+1)+xb]-S[yb*(OW+1)+xa]+S[ya*(OW+1)+xa],mean=sum/((yb-ya)*(xb-xa));const v=gray[y*OW+i]/Math.max(mean,1)*255>200?255:0;
   const p=(y*OW+i)*4;a[p]=a[p+1]=a[p+2]=v;a[p+3]=255}}
  ox.putImageData(im,0,0);return o}
+window.__parseReceipt=x=>parseReceipt(x,CAT);   // für check.js
 let TESS=null;
 const loadTess=()=>TESS||(TESS=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{TESS=null;no(new Error('Laden fehlgeschlagen'))};document.head.appendChild(s)}));
 document.getElementById('scanfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById('scanmsg'),bar=document.getElementById('scanbar'),pr=document.getElementById('scanprog');
  const step=(t,p)=>{m.textContent=t;bar.hidden=false;pr.style.width=Math.round(p*100)+'%'};
- try{step('Bild wird aufbereitet …',.05);const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});const cv=prepImage(bmp);
+ try{step('Bild wird aufbereitet …',.05);const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('Bild nicht lesbar'));im.src=URL.createObjectURL(f)}));   // ältere iPhonesconst cv=prepImage(bmp);
   step('Texterkennung wird geladen (beim ersten Mal ca. 4 MB) …',.15);const T=await loadTess();
   const w=await T.createWorker('deu',1,{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu/4.0.0_best_int',workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
    logger:x=>{if(x.status==='recognizing text')step('Lese den Kassenzettel … '+Math.round(x.progress*100)+' %',.25+.7*x.progress)}});

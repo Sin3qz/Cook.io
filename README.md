@@ -1,7 +1,7 @@
 # Mein Vorrat
 
 Vorrat, Kochplan und Einkaufsliste in einer Seite – plant automatisch gesunde, abwechslungsreiche
-Gerichte aus 56 bewährten Rezepten, passend zu dem, was da ist und bald abläuft.
+Gerichte aus 71 bewährten Rezepten, passend zu dem, was da ist und bald abläuft.
 
 Läuft komplett im Browser, ohne Konto und ohne Abo. Alle Einträge (gekocht, eingekauft, leer …)
 werden **auf dem Gerät** gespeichert. Funktioniert nach dem ersten Öffnen auch offline.
@@ -30,9 +30,10 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 ## Bedienung
 
 - **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu
-- **Eingekauft?** Formular oder „Ganzer Einkauf“ (eine Zeile pro Artikel, Zahl = Anzahl)
+- **📷 Kassenzettel scannen** (Einkauf): Foto vom Bon → Liste prüfen → „Alle eintragen“. Zeilen mit „(?)“ werden erst nach Korrektur übernommen. Beim ersten Scan wird die Texterkennung (ca. 4 MB) geladen.
+- **Eingekauft?** Formular oder „Ganzer Einkauf“ (eine Zeile pro Artikel, Zahl = Anzahl; „Tofu 2“ = zwei Packungen)
 - Einkaufsliste abhaken → **„Abgehakte als gekauft eintragen“**
-- **leer** im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
+- **leer** / **−1** im Bestand, Suche im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
 - Obst, Gemüse, Brot verschwinden 3 Tage nach Ablauf von selbst
 - Ab und zu **„Sicherung kopieren“** und z. B. in einer Notiz ablegen
 

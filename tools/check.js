@@ -115,6 +115,8 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    await ub.click();await p.waitForTimeout(80);const c1=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||id+':0').split(':')[1],id);if(+c1!==+c0-1)fail(`−1: ${id} ${c0} -> ${c1}`)}
   await p.fill('#stockq','passier');await p.waitForTimeout(50);const vis=await p.$$eval('#stock li',a=>a.filter(l=>!l.hidden).map(l=>l.firstElementChild.textContent));
   if(!vis.length||vis.some(t=>!/passier/i.test(t)))fail('Bestandssuche filtert falsch: '+vis.join(', '));await p.fill('#stockq','');
+  const bon=await p.evaluate(()=>window.__parseReceipt('EDEKA Musterstr. 5\n12345 Stadt\nG&G SCHWAR. BOHNEN 0,99 A\nEROKKOLI 1,49 A\nPASS. TOMATEN 0,65 A\nHERZ VEG.LYON 0,95 € x 2 1,90 A\nXQZT RTW 1,00 A\nSUMME 5,00\nGURKE 1,00'));
+  const bs=bon.map(o=>(o.k||'?')+':'+o.c).join(',');if(bs!=='schwarze_bohnen:1,brokkoli:1,passata:1,lyoner:2,?:1')fail('Kassenzettel-Parser: '+bs);
   const w=await p.evaluate(()=>document.documentElement.scrollWidth);if(w>392)fail('Navigation macht Seite zu breit');
   if(errs.length)fail('Seiten-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
