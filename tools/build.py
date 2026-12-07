@@ -210,11 +210,23 @@ def apply_events(path):
         elif e["type"] == "pin" and e["ref"] in recs:
             db["meta"]["pin"] = [e["ref"]] + [p for p in db["meta"].get("pin", []) if p != e["ref"]]
             db["meta"].get("skip", {}).pop(e["ref"], None)
+            if db["meta"].get("rate", {}).get(e["ref"]) == -1:
+                db["meta"]["rate"].pop(e["ref"])
             db["log"].insert(0, {"d": e["date"], "t": f"Als Nächstes gewünscht: {recs[e['ref']]['t']}."})
         elif e["type"] == "skip" and e["ref"] in recs:
             db["meta"].setdefault("skip", {})[e["ref"]] = (d(e["date"]) + dt.timedelta(days=14)).isoformat()
             db["meta"]["pin"] = [p for p in db["meta"].get("pin", []) if p != e["ref"]]
             db["log"].insert(0, {"d": e["date"], "t": f"2 Wochen pausiert: {recs[e['ref']]['t']}."})
+        elif e["type"] == "rate" and e["ref"] in recs:
+            v = int(e.get("val") or 0)
+            rate = db["meta"].setdefault("rate", {})
+            if v in (1, -1):
+                rate[e["ref"]] = v
+            else:
+                rate.pop(e["ref"], None)
+            if v == -1:
+                db["meta"]["pin"] = [p for p in db["meta"].get("pin", []) if p != e["ref"]]
+            db["log"].insert(0, {"d": e["date"], "t": f"{recs[e['ref']]['t']}: " + ("♥ Lieblingsgericht." if v == 1 else "👎 nicht mehr vorschlagen." if v == -1 else "Bewertung entfernt.")})
         elif e["type"] == "use":
             x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
             if x and x.get("c") is not None:
