@@ -253,7 +253,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   <div class="box" id="scanbox">
     <h3>📷 Kassenzettel scannen</h3>
     <p class="note" style="margin-top:0">Foto vom Bon – möglichst gerade, gut beleuchtet, auf dunklem Untergrund. Die Erkennung läuft auf deinem Gerät; das Ergebnis landet zum Prüfen unten bei „Ganzer Einkauf“.</p>
-    <label class="btn filebtn">Foto aufnehmen oder wählen<input type="file" id="scanfile" accept="image/*" capture="environment"></label>
+    <label class="btn filebtn">Foto aufnehmen oder wählen<input type="file" id="scanfile" accept="image/*"></label>
     <div class="scanbar" id="scanbar" hidden><i id="scanprog"></i></div>
     <p class="note" id="scanmsg" role="status"></p>
   </div>
@@ -435,7 +435,8 @@ function planner(DB,LIVE,DONE,START,gapOf){
   if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
   v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
   if(r.fam&&!rescues)v-=10*prev.slice(0,4).filter(q=>q&&q.fam===r.fam).length;   // gleiche Gerichtsfamilie (z. B. zwei Cremesuppen) nicht kurz hintereinander
-  if((r.h||[]).includes('gruen'))v+=2;if((r.h||[]).includes('huelsen'))v+=2;
+  {const hs=r.h||[],had=tag=>prev.slice(0,2).some(q=>q&&(q.h||[]).includes(tag));   // Grünes/Hülsenfrüchte: Bonus, mehr wenn die letzten zwei ohne waren
+   if(hs.includes('gruen'))v+=had('gruen')?2:6;if(hs.includes('huelsen'))v+=had('huelsen')?2:4}
   {const s=seasonOf(r,D).length;v+=Math.min(4,2*s);   // Saison: leichter Vorzug
    v-=r.ing.filter(i=>SEASON[i.k]&&!inSeason(i.k,D)&&!find(st,i.k,D,i.use)).length}   // außerhalb der Saison kaufen: kleiner Abzug
   return{v,why}};
@@ -868,7 +869,8 @@ function icsText(plan,time){const [hh,mm]=(time||'18:00').split(':').map(Number)
 document.getElementById('icsbtn').addEventListener('click',async()=>{const m=document.getElementById('icsmsg');if(!CUR.plan.length){m.textContent='Gerade nichts geplant.';return}
  if(window.claude){m.textContent='Kalender-Termine gehen in der App: sin3qz.github.io/Cook.io (Claude erlaubt hier keine Downloads).';return}
  const txt=icsText(CUR.plan,document.getElementById('icstime').value);const name='kochplan-'+iso(today)+'.ics';
- try{const f=new File([txt],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Kochplan'});m.textContent='✓ Geteilt – im Kalender „Hinzufügen“ wählen.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const f=new File([txt],name,{type:'text/calendar'});const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);   // iPhone: Download öffnet direkt „Zum Kalender hinzufügen“
+ if(!iOS&&navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Kochplan'});m.textContent='✓ Geteilt – im Kalender „Hinzufügen“ wählen.';return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
   m.textContent=`✓ ${CUR.plan.length} Termine geladen. Datei öffnen → „Alle hinzufügen“. Tipp: Vorher alte Kochplan-Termine löschen, falls du schon einmal geladen hast.`}catch(e){m.textContent='Download hier nicht möglich – in der App (sin3qz.github.io/Cook.io) geht es.'}});
 let LIBQ='',LIBNOW=false,LIBWE=false,LIBFAV=false;
