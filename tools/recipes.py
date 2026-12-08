@@ -1013,6 +1013,15 @@ g = get("kartoffel_lauch_suppe"); g.update(t="Kartoffel-Lauch-Suppe mit Räucher
 g["steps"][2] = "Räuchertofu-Würfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
 _ing(get("bohneneintopf"), "raeuchertofu")["n"] = "Räuchertofu"
 
+
+# ---------- Schritte präzisiert: jede Zutat kommt in den Schritten vor ----------
+get("ofen_minestrone")["steps"][0] = "Ofen 200 °C. Karotten, Zucchini und Lauch klein schneiden, mit Bohnen, Knoblauch, Oregano und passierten Tomaten in eine große Form."
+get("ofen_ratatouille")["steps"][0] = "Ofen 200 °C. Zucchini, Paprika und Aubergine würfeln, mit Zwiebel, Knoblauch, Öl, Kräutern der Provence und Salz in die Form, 25 Min."
+get("chili_sin_carne")["steps"][1] = "Ofen 200 °C. Soja, Paprika- und Karottenwürfel, Bohnen, Mais, Bulgur, Zwiebel und Knoblauch in die Form."
+get("linseneintopf")["steps"][0] = "Ofen 200 °C (oder Herd). Karotten, Lauch, Kartoffeln und Zwiebel würfeln, mit Linsen, Lorbeer und Majoran in einen Bräter."
+get("lauch_bohnen_gratin")["steps"][2] = "Brot zerbröseln, mit Parmesan drüberstreuen, 25–30 Min. backen. Mit Zitronensaft und gehackter Petersilie servieren."
+get("kuerbissuppe")["steps"][2] = "Kichererbsen mit etwas Öl und Salz in der Pfanne knusprig rösten, mit Kürbiskernen auf die Suppe. Vollkornbrot dazu."
+
 # Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
 import re as _re
 for _r in R:
