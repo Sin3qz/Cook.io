@@ -155,6 +155,10 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const msg=await p.textContent('#scanmsg'),val=await p.inputValue('#bulk');
   if(!/✓ 3 Artikel/.test(msg)||!/Schwarze Bohnen/.test(val)||!/\(\?\)/.test(val))fail('Scan-Ablauf: '+msg+' | '+val.replace(/\n/g,' / '));
   if(errs.length)fail('Scan Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Alte Häkchen von Artikeln, die nicht mehr auf der Liste stehen, dürfen nichts eintragen
+ {const ctx=await b.newContext();const p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('vorrat-ticks',JSON.stringify({'r:Geisterartikel':true})));
+  await p.goto(FILE+'#einkauf');await p.click('#bought');await p.waitForTimeout(80);
+  if(await p.evaluate(()=>window.__STOCK.some(s=>/geister/i.test(s))))fail('Veraltetes Häkchen wurde als gekauft eingetragen');await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
