@@ -9168,9 +9168,9 @@ function planner(DB,LIVE,DONE,START,gapOf){
    const a=new Set(p1.ing.map(i=>i.k).filter(k=>!BAS.includes(k)));v-=Math.min(9,3*r.ing.filter(i=>a.has(i.k)).length)}
   if(p2){if(p2.cuisine===r.cuisine)v-=4;if(p2.protein===r.protein)v-=6;if(p2.carb===r.carb)v-=4;if(p2.base&&p2.base===r.base)v-=3}
   const lastSame=hist.filter(h=>h.r.id===r.id).map(h=>h.date).sort((a,b)=>b-a)[0];
-  if(lastSame){const ago=diff(D,lastSame);if(ago<14)v-=40;else if(ago<28)v-=10}
-  if(r.type==='weekend')v+=isWE(D)?10:-30;
-  if(isFish(r))v+=(!lastFish||D-lastFish>=GAP)?14:0;   // Fisch fällig (alle 2 Wochen gewünscht)
+  if(lastSame){const ago=diff(D,lastSame);if(ago<21)v-=40;else if(ago<35)v-=12}
+  if(r.type==='weekend')v+=isWE(D)?16:-30;   // am Wochenende darf's aufwendiger sein
+  if(isFish(r)&&(!lastFish||D-lastFish>=GAP))v+=14+Math.min(26,2*(lastFish?Math.round((D-lastFish-GAP)/DAY):0));   // Fisch fällig (alle 2 Wochen) – je länger her, desto stärker
   const rescues=r.ing.some(i=>{const x=find(st,i.k,D,i.use);return x&&!x.basic&&expD(x)&&expD(x)<=addD(D,gapOf(r))});   // rettet etwas vor dem Ablauf
   if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
   v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
@@ -9180,6 +9180,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
   {const s=seasonOf(r,D).length;v+=Math.min(4,2*s);   // Saison: leichter Vorzug
    v-=r.ing.filter(i=>SEASON[i.k]&&!inSeason(i.k,D)&&!find(st,i.k,D,i.use)).length}   // außerhalb der Saison kaufen: kleiner Abzug
   return{v,why}};
+ const recentDays=(r,D)=>{const l=hist.filter(h=>h.r.id===r.id).map(h=>h.date).sort((a,b)=>b-a)[0];return l?diff(D,l):999};
  while(out.length<H){
   const prev=[...out.map(o=>o.r).reverse(),...hist.map(h=>h.r).slice().reverse()];
   let pick=null,best=-1e9,why=[];
@@ -9195,6 +9196,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
      if(needUrg&&anyUrgent&&!urgent(r))continue;
      if(needVar&&p1&&(p1.protein===r.protein||p1.carb===r.carb))continue;
      if(needVar&&r.type==='weekend'&&!isWE(D))continue;   // aufwendig nur am Wochenende
+     if(needVar&&recentDays(r,D)<21)continue;   // dasselbe Gericht frühestens nach 3 Wochen wieder
      const s=score(r,D,prev);if(s.v>best){best=s.v;pick=r;why=s.why}}
     if(pick)break}}
   if(!pick)break;
