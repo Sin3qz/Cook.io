@@ -356,17 +356,11 @@
       "q": "1 l"
     },
     {
-      "id": "knaecke",
-      "n": "Knäckebrot/Haferkräcker (?)",
-      "o": "Vorratsschrank",
-      "q": "1 Packung"
-    },
-    {
       "id": "oats",
-      "n": "Overnight Oats Beeren (?)",
-      "o": "Vorratsschrank",
-      "q": "1 Beutel",
-      "k": "overnight_oats"
+      "k": "tk_beeren",
+      "n": "TK-Himbeeren",
+      "o": "Tiefkühler",
+      "q": "1 Beutel"
     },
     {
       "id": "dosenwurst",
@@ -458,6 +452,10 @@
     }
   ],
   "log": [
+    {
+      "d": "2026-12-08",
+      "t": "Korrektur: kein Knäckebrot; die „Beeren-Oats“ sind TK-Himbeeren."
+    },
     {
       "d": "2026-12-07",
       "t": "Korrektur: Marinierte Oliven statt Antipasti (noch ca. 1 Woche). Toast & Brötchen aufgebraucht."
@@ -557,16 +555,22 @@
   ],
   "snacks": [
     {
-      "t": "Overnight Oats mit Banane, Walnüssen & Zimt",
+      "t": "Overnight Oats mit Himbeeren, Banane & Walnüssen",
       "w": "Frühstück · 5 Min. am Vorabend",
       "ing": [
         {
           "a": "50 g",
-          "k": "overnight_oats"
+          "k": "haferflocken",
+          "n": "Haferflocken"
         },
         {
           "a": "150 ml",
           "k": "hafer_drink"
+        },
+        {
+          "k": "tk_beeren",
+          "n": "TK-Himbeeren",
+          "a": "1 Handvoll"
         },
         {
           "a": "½",
@@ -583,12 +587,12 @@
         }
       ],
       "steps": [
-        "Abends Haferflocken, Hafer-Mandel-Drink und Zimt in einem Glas verrühren, abgedeckt in den Kühlschrank.",
+        "Abends Haferflocken, Hafer-Mandel-Drink, Zimt und eine Handvoll gefrorene Himbeeren in einem Glas verrühren, abgedeckt in den Kühlschrank – die Himbeeren tauen über Nacht auf.",
         "Morgens umrühren (bei Bedarf 1 Schuss Drink dazu), Banane in Scheiben und gehackte Walnüsse drauf."
       ]
     },
     {
-      "t": "Joghurt-Bowl mit TK-Beeren & Leinsamen",
+      "t": "Joghurt-Bowl mit TK-Himbeeren & Leinsamen",
       "w": "Frühstück · 3 Min.",
       "ing": [
         {
@@ -755,7 +759,7 @@
       "buy": "Haferflocken",
       "o": "Vorratsschrank",
       "a": "500 g",
-      "why": "Basis für Overnight Oats, falls die Beeren-Oats leer sind",
+      "why": "Basis für Overnight Oats mit deinen TK-Himbeeren",
       "k": "haferflocken"
     }
   ],

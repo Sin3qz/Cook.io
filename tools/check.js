@@ -159,6 +159,11 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  {const ctx=await b.newContext();const p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('vorrat-ticks',JSON.stringify({'r:Geisterartikel':true})));
   await p.goto(FILE+'#einkauf');await p.click('#bought');await p.waitForTimeout(80);
   if(await p.evaluate(()=>window.__STOCK.some(s=>/geister/i.test(s))))fail('Veraltetes Häkchen wurde als gekauft eingetragen');await ctx.close()}
+ // Handy: Bestandszeilen dürfen sich nicht überlappen
+ {const ctx=await b.newContext({viewport:{width:375,height:800}});const p=await ctx.newPage();await p.goto(FILE+'#bestand');await p.waitForTimeout(80);
+  const ov=await p.evaluate(()=>{const out=[];document.querySelectorAll('#stock li').forEach(li=>{const[a,c]=li.children;if(!c)return;const rc=c.getBoundingClientRect();
+   a.querySelectorAll('em').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>rc.left+1&&r.top<rc.bottom&&r.bottom>rc.top)out.push(a.textContent)});if(a.scrollWidth>a.clientWidth+1)out.push('zu breit: '+a.textContent)});return out});
+  if(ov.length)fail('Bestand überlappt: '+ov.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);

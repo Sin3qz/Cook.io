@@ -69,6 +69,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .box li:first-child{border-top:0}
 .box ol li{display:list-item;border-top:0;padding:2px 0}
 .box li>span:last-child{color:var(--mute);text-align:right;font-size:14px}
+#stock li>span:first-child{flex:1 1 40%;min-width:0;overflow-wrap:anywhere}#stock li>span:last-child{flex:0 1 60%;min-width:0}#stock .off,#stock .mhd,#stock .for{display:inline-block;margin-top:2px}
 .plan{display:grid;gap:16px}
 .dish{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--card);border-radius:14px;padding:20px 22px}
 .day{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--mute);line-height:1.25}
@@ -253,7 +254,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   <div class="box" id="scanbox">
     <h3>📷 Kassenzettel scannen</h3>
     <p class="note" style="margin-top:0">Foto vom Bon – möglichst gerade, gut beleuchtet, auf dunklem Untergrund. Die Erkennung läuft auf deinem Gerät; das Ergebnis landet zum Prüfen unten bei „Ganzer Einkauf“.</p>
-    <label class="btn filebtn">Foto aufnehmen oder wählen<input type="file" id="scanfile" accept="image/*" capture="environment"></label>
+    <label class="btn filebtn">Foto aufnehmen oder wählen<input type="file" id="scanfile" accept="image/*"></label>
     <div class="scanbar" id="scanbar" hidden><i id="scanprog"></i></div>
     <p class="note" id="scanmsg" role="status"></p>
   </div>
@@ -706,17 +707,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "q": "1 l"
   },
   {
-   "id": "knaecke",
-   "n": "Knäckebrot/Haferkräcker (?)",
-   "o": "Vorratsschrank",
-   "q": "1 Packung"
-  },
-  {
    "id": "oats",
-   "n": "Overnight Oats Beeren (?)",
-   "o": "Vorratsschrank",
-   "q": "1 Beutel",
-   "k": "overnight_oats"
+   "k": "tk_beeren",
+   "n": "TK-Himbeeren",
+   "o": "Tiefkühler",
+   "q": "1 Beutel"
   },
   {
    "id": "dosenwurst",
@@ -808,6 +803,10 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   }
  ],
  "log": [
+  {
+   "d": "2026-12-08",
+   "t": "Korrektur: kein Knäckebrot; die „Beeren-Oats“ sind TK-Himbeeren."
+  },
   {
    "d": "2026-12-07",
    "t": "Korrektur: Marinierte Oliven statt Antipasti (noch ca. 1 Woche). Toast & Brötchen aufgebraucht."
@@ -907,16 +906,22 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
  ],
  "snacks": [
   {
-   "t": "Overnight Oats mit Banane, Walnüssen & Zimt",
+   "t": "Overnight Oats mit Himbeeren, Banane & Walnüssen",
    "w": "Frühstück · 5 Min. am Vorabend",
    "ing": [
     {
      "a": "50 g",
-     "k": "overnight_oats"
+     "k": "haferflocken",
+     "n": "Haferflocken"
     },
     {
      "a": "150 ml",
      "k": "hafer_drink"
+    },
+    {
+     "k": "tk_beeren",
+     "n": "TK-Himbeeren",
+     "a": "1 Handvoll"
     },
     {
      "a": "½",
@@ -933,12 +938,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Abends Haferflocken, Hafer-Mandel-Drink und Zimt in einem Glas verrühren, abgedeckt in den Kühlschrank.",
+    "Abends Haferflocken, Hafer-Mandel-Drink, Zimt und eine Handvoll gefrorene Himbeeren in einem Glas verrühren, abgedeckt in den Kühlschrank – die Himbeeren tauen über Nacht auf.",
     "Morgens umrühren (bei Bedarf 1 Schuss Drink dazu), Banane in Scheiben und gehackte Walnüsse drauf."
    ]
   },
   {
-   "t": "Joghurt-Bowl mit TK-Beeren & Leinsamen",
+   "t": "Joghurt-Bowl mit TK-Himbeeren & Leinsamen",
    "w": "Frühstück · 3 Min.",
    "ing": [
     {
@@ -1105,7 +1110,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "buy": "Haferflocken",
    "o": "Vorratsschrank",
    "a": "500 g",
-   "why": "Basis für Overnight Oats, falls die Beeren-Oats leer sind",
+   "why": "Basis für Overnight Oats mit deinen TK-Himbeeren",
    "k": "haferflocken"
   }
  ],
@@ -9170,7 +9175,8 @@ function planner(DB,LIVE,DONE,START,gapOf){
   if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
   v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
   if(r.fam&&!rescues)v-=10*prev.slice(0,4).filter(q=>q&&q.fam===r.fam).length;   // gleiche Gerichtsfamilie (z. B. zwei Cremesuppen) nicht kurz hintereinander
-  if((r.h||[]).includes('gruen'))v+=2;if((r.h||[]).includes('huelsen'))v+=2;
+  {const hs=r.h||[],had=tag=>prev.slice(0,2).some(q=>q&&(q.h||[]).includes(tag));   // Grünes/Hülsenfrüchte: Bonus, mehr wenn die letzten zwei ohne waren
+   if(hs.includes('gruen'))v+=had('gruen')?2:6;if(hs.includes('huelsen'))v+=had('huelsen')?2:4}
   {const s=seasonOf(r,D).length;v+=Math.min(4,2*s);   // Saison: leichter Vorzug
    v-=r.ing.filter(i=>SEASON[i.k]&&!inSeason(i.k,D)&&!find(st,i.k,D,i.use)).length}   // außerhalb der Saison kaufen: kleiner Abzug
   return{v,why}};
@@ -9603,7 +9609,8 @@ function icsText(plan,time){const [hh,mm]=(time||'18:00').split(':').map(Number)
 document.getElementById('icsbtn').addEventListener('click',async()=>{const m=document.getElementById('icsmsg');if(!CUR.plan.length){m.textContent='Gerade nichts geplant.';return}
  if(window.claude){m.textContent='Kalender-Termine gehen in der App: sin3qz.github.io/Cook.io (Claude erlaubt hier keine Downloads).';return}
  const txt=icsText(CUR.plan,document.getElementById('icstime').value);const name='kochplan-'+iso(today)+'.ics';
- try{const f=new File([txt],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Kochplan'});m.textContent='✓ Geteilt – im Kalender „Hinzufügen“ wählen.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const f=new File([txt],name,{type:'text/calendar'});const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);   // iPhone: Download öffnet direkt „Zum Kalender hinzufügen“
+ if(!iOS&&navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Kochplan'});m.textContent='✓ Geteilt – im Kalender „Hinzufügen“ wählen.';return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
   m.textContent=`✓ ${CUR.plan.length} Termine geladen. Datei öffnen → „Alle hinzufügen“. Tipp: Vorher alte Kochplan-Termine löschen, falls du schon einmal geladen hast.`}catch(e){m.textContent='Download hier nicht möglich – in der App (sin3qz.github.io/Cook.io) geht es.'}});
 let LIBQ='',LIBNOW=false,LIBWE=false,LIBFAV=false;
