@@ -154,6 +154,8 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.waitForFunction(()=>/✓|Leider|fehlgeschlagen/.test(document.getElementById('scanmsg').textContent),null,{timeout:10000}).catch(()=>{});
   const msg=await p.textContent('#scanmsg'),val=await p.inputValue('#bulk');
   if(!/✓ 3 Artikel/.test(msg)||!/Schwarze Bohnen/.test(val)||!/\(\?\)/.test(val))fail('Scan-Ablauf: '+msg+' | '+val.replace(/\n/g,' / '));
+  await p.setInputFiles('#scanfile',{name:'bon.png',mimeType:'image/png',buffer:png});await p.waitForTimeout(800);
+  if(!/schon gescannt/.test(await p.textContent('#scanmsg')))fail('Doppelter Bon wird nicht erkannt');
   if(errs.length)fail('Scan Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Alte Häkchen von Artikeln, die nicht mehr auf der Liste stehen, dürfen nichts eintragen
  {const ctx=await b.newContext();const p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('vorrat-ticks',JSON.stringify({'r:Geisterartikel':true})));
@@ -178,6 +180,19 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const f=cooked.filter(c=>c.fish).map(c=>c.date);for(let i=1;i<f.length;i++)if(dd(f[i-1],f[i])>28)fail(`Langzeit: ${dd(f[i-1],f[i])} Tage ohne Fisch`);
   if(cooked.length<20)fail('Langzeit: nur '+cooked.length+' Gerichte in 8 Wochen');
   if(errs.length)fail('Langzeit Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Wochenleiste: Reste nur, solange das Gericht reicht (alle 3 Tage kochen, Gericht reicht 2 Tage -> 3. Tag frei)
+ {const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-08T10:00:00')});
+  await p.addInitScript(()=>{localStorage.setItem('vorrat-takt','3');localStorage.setItem('vorrat-events',JSON.stringify([{id:'c1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-08',at:1}]))});
+  await p.goto(FILE);const w=await p.$$eval('.wd small',a=>a.map(x=>x.textContent).join('|'));
+  if(!w.startsWith('✓|Reste|frei|🍳'))fail('Wochenleiste Reste/frei: '+w);
+  await p.clock.runFor(2*864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));if(!/Heute ist frei/.test(await p.textContent('#today')))fail('Hinweis „Heute ist frei“ fehlt');await ctx.close()}
+ // Einkaufen für die nächsten 2 Gerichte: nur deren Zutaten, Zähler passt
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(FILE+'#einkauf');
+  const all=await p.$$eval('#shopreq label .w>span',a=>a.length);await p.click('[data-shopn="2"]');await p.waitForTimeout(80);
+  const two=await p.$$eval('#shopreq small',a=>a.map(x=>x.textContent));const nrs=two.flatMap(t=>[...t.matchAll(/Nr\. (\d+)/g)].map(m=>+m[1]));
+  if(two.length>all||nrs.some(n=>n>2))fail('Einkauf für 2 Gerichte zeigt mehr: '+nrs.join(','));
+  const badge=+(await p.textContent('#tb-einkauf')||0);if(badge!==two.length+(await p.$$eval('#shopman label',a=>a.length)))fail('Einkauf-Zähler passt nicht zum Filter');
+  await p.click('[data-shopn="0"]');if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
