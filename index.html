@@ -9384,6 +9384,7 @@ const ST=(DB.staples||[]).filter(x=>!BYK(x.k)&&!REQ.some(q=>q.k===x.k||q.n===x.b
 document.getElementById('shopstap').innerHTML=ST.length?ST.map(x=>{const key='s:'+x.buy;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(x.buy)}</span><small>${esc(x.a)} · ${esc(x.why)}</small></span></label>`}).join(''):'<p class="empty">Alles da.</p>';
 const nReq=merge(REQ).length;
 document.getElementById('shopsub').textContent=nReq?`${nReq} Sache${nReq>1?'n':''} fehlen für die nächsten ${PLAN.length} Gerichte. Die Liste rechnet sich aus Plan, Bestand und Haltbarkeit – Frisches erst ca. 3 Tage vorher.`:'Für den ganzen Plan ist alles da.';
+{const vis=new Set([...document.querySelectorAll('.shop input[type=checkbox]')].map(cb=>cb.dataset.k));let ch=false;Object.keys(ticks).forEach(k=>{if(!vis.has(k)){delete ticks[k];ch=true}});if(ch)save()}
 document.querySelectorAll('.shop input').forEach(cb=>cb.onchange=()=>{if(cb.checked)ticks[cb.dataset.k]=true;else delete ticks[cb.dataset.k];save();cb.closest('label').classList.toggle('got',cb.checked)});
 document.getElementById('reset').onclick=()=>{ticks={};save();document.querySelectorAll('.shop input').forEach(cb=>{cb.checked=false;cb.closest('label').classList.remove('got')})};
 document.getElementById('copy').onclick=async()=>{const tk=Object.keys(ticks).filter(k=>ticks[k]);const open=(kind,n)=>!ticks[kind+':'+n];
@@ -9419,7 +9420,7 @@ document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const na
 const nShop=merge(REQ).length+MAN.length;document.getElementById('tb-einkauf').textContent=nShop||'';
 document.getElementById('tb-bestand').textContent=LIVE.filter(x=>!x.basic&&x.d!=null&&effLeft(x)<=2).length||'';
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const kind=b.dataset.shop,rid=kind.slice(2),rec=REC[rid];
- const items=(SHOPQ[kind]||[]).filter(x=>!onList(x.k,x.n));items.forEach(x=>addEvent({type:'shopadd',ref:x.k,date:iso(today),item:{...x,src:rec?rec.t:''}}))});
+ const items=(SHOPQ[kind]||[]).filter(x=>!onList(x.k,x.n));batch(()=>items.forEach(x=>addEvent({type:'shopadd',ref:x.k,date:iso(today),item:{...x,src:rec?rec.t:''}})))});
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{const[id,v]=b.dataset.rate.split(':');addEvent({type:'rate',ref:id,val:+v,date:iso(today)})});
 document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
 filterStock();
@@ -9456,7 +9457,7 @@ fN.addEventListener('change',()=>{const g=guess(fN.value);if(!g)return;fO.value=
 document.getElementById('addform').addEventListener('submit',e=>{e.preventDefault();const g=guess(fN.value);if(!g)return;
  const c=+fC.value||0,item={n:g.unknown?g.n:(fN.value.trim()||g.n),k:g.k,o:fO.value,q:fQ.value.trim()||'1',d:fD.value===''?null:+fD.value};
  if(c&&g.count)item.c=c;if(fM.value)item.mhd=fM.value;
- for(let i=0;i<(c>1&&!g.count?Math.min(c,8):1);i++)addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item:{...item}});   // mehrere Packungen = mehrere Einträge
+batch(()=>{for(let i=0;i<(c>1&&!g.count?Math.min(c,8):1);i++)addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item:{...item}})});   // mehrere Packungen = mehrere Einträge
  document.getElementById('addmsg').textContent=`✓ ${c>1?c+' × ':''}${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
 function addByName(line,date){if(/\(\?\)/.test(line))return{skip:true,n:String(line).replace(/\(\?\)/g,'').trim()};   // unsicher erkannt: erst nach Korrektur
  const m=String(line).trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
@@ -9465,15 +9466,16 @@ function addByName(line,date){if(/\(\?\)/.test(line))return{skip:true,n:String(l
  else for(let i=0;i<Math.min(Math.max(c,1),8);i++)addEvent({type:'add',ref:g.k,date,item:{...item}});   // 2 Packungen = 2 Einträge, jedes Gericht verbraucht eine
  return g}
 document.getElementById('bulkbtn').addEventListener('click',()=>{const lines=document.getElementById('bulk').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);
- const all=lines.map(l=>[l,addByName(l,iso(today))]).filter(x=>x[1]);const res=all.filter(x=>!x[1].skip).map(x=>x[1]),sk=all.filter(x=>x[1].skip);const unk=res.filter(g=>g.unknown).map(g=>g.n);
+ const all=batch(()=>lines.map(l=>[l,addByName(l,iso(today))])).filter(x=>x[1]);const res=all.filter(x=>!x[1].skip).map(x=>x[1]),sk=all.filter(x=>x[1].skip);const unk=res.filter(g=>g.unknown).map(g=>g.n);
  document.getElementById('bulkmsg').textContent=(res.length?`✓ ${res.length} Artikel eingetragen.`+(unk.length?` Neu für mich (Ort und Haltbarkeit geschätzt, ggf. im Bestand prüfen): ${unk.join(', ')}.`:''):'Nichts eingetragen.')+(sk.length?` Noch nicht eingetragen (mit „(?)“): ${sk.map(x=>x[1].n).join(', ')} – richtigen Namen eintippen und „(?)“ löschen, oder Zeile löschen.`:'');
  document.getElementById('bulk').value=sk.map(x=>x[0]).join('\n')});
-document.getElementById('bought').addEventListener('click',()=>{let ticks={};try{ticks=JSON.parse(localStorage.getItem('vorrat-ticks')||'{}')}catch(e){}
+document.getElementById('bought').addEventListener('click',()=>{   // nur, was gerade sichtbar abgehakt ist
+ const on=[...document.querySelectorAll('.shop input[type=checkbox]:checked')].map(cb=>cb.dataset.k).filter(Boolean),ticks=Object.fromEntries(on.map(k=>[k,true]));
  const mk=Object.keys(ticks).filter(k=>ticks[k]&&k.startsWith('m:')).map(k=>k.slice(2));
- const manNames=mk.map(id=>{const e=EV.find(v=>v.id===id);return e&&e.item?e.item.n:null}).filter(Boolean);mk.forEach(id=>addEvent({type:'shopdel',ref:id,date:iso(today)}));
+ const manNames=mk.map(id=>{const e=EV.find(v=>v.id===id);return e&&e.item?e.item.n:null}).filter(Boolean);
  const names=[...new Set([...Object.keys(ticks).filter(k=>ticks[k]&&!k.startsWith('m:')).map(k=>k.slice(2)),...manNames])];
  const s=document.getElementById('copied');if(!names.length){s.textContent='Erst Artikel abhaken.';return}
- names.forEach(n=>addByName(n,iso(today)));try{localStorage.setItem('vorrat-ticks','{}')}catch(e){}render();s.textContent=`✓ ${names.length} Artikel in den Bestand übernommen.`});
+ batch(()=>{mk.forEach(id=>addEvent({type:'shopdel',ref:id,date:iso(today)}));names.forEach(n=>addByName(n,iso(today)))});try{localStorage.setItem('vorrat-ticks','{}')}catch(e){}render();s.textContent=`✓ ${names.length} Artikel in den Bestand übernommen.`});
 // Sicherung
 document.getElementById('bk_copy').addEventListener('click',async()=>{const txt=JSON.stringify({vorrat:1,events:EV});const m=document.getElementById('bk_msg');
  try{await navigator.clipboard.writeText(txt);m.textContent=`✓ Sicherung mit ${EV.length} Einträgen kopiert.`}catch(e){document.getElementById('bk_in').value=txt;m.textContent='Kopieren nicht erlaubt – die Sicherung steht im Feld darunter, bitte markieren und kopieren.'}});
@@ -9625,7 +9627,8 @@ const valid=e=>!!e&&['cooked','gone','use','pin','skip','rate','add','shopadd','
 const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e))m.set(e.id,e)});EV=[...m.values()]};
 const upload=e=>{if(!STORE)return;const{id,synced,...body}=e;STORE.collection('events').doc(id).set(body).then(()=>{e.synced=true;saveLocal()}).catch(()=>msg('Auf diesem Gerät gespeichert – der gemeinsame Speicher ist gerade nicht erreichbar.'))};
 function addEvent(ev){const id=ev.type+'-'+String(ev.ref||'x').replace(/[^a-z0-9_-]/gi,'').slice(0,40)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
- const e={id,...ev,at:Date.now()};LOCAL=[...LOCAL,e];saveLocal();mergeEV();render();upload(e);return e}
+ const e={id,...ev,at:Date.now()};LOCAL=[...LOCAL,e];if(BATCH){upload(e);return e}saveLocal();mergeEV();render();upload(e);return e}
+let BATCH=0;function batch(fn){BATCH++;try{return fn()}finally{if(!--BATCH){saveLocal();mergeEV();render()}}}   // viele Einträge -> nur einmal neu rechnen
 function click(b){
  if(ARMED!==b.dataset.k){ARMED=b.dataset.k;const old=b.textContent;b.textContent='Sicher? Nochmal tippen';b.classList.add('armed');
   setTimeout(()=>{if(ARMED===b.dataset.k){ARMED=null;b.textContent=old;b.classList.remove('armed')}},4000);return}
