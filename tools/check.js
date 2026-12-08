@@ -193,6 +193,16 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   if(two.length>all||nrs.some(n=>n>2))fail('Einkauf für 2 Gerichte zeigt mehr: '+nrs.join(','));
   const badge=+(await p.textContent('#tb-einkauf')||0);if(badge!==two.length+(await p.$$eval('#shopman label',a=>a.length)))fail('Einkauf-Zähler passt nicht zum Filter');
   await p.click('[data-shopn="0"]');if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Flexibel: früher/später verschiebt den Tag, das Gericht bleibt; nach dem Kochen wieder normal; Dringend-Hinweis mit Frist
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-08T10:00:00')});
+  await p.addInitScript(()=>{if(!sessionStorage.getItem('i')){sessionStorage.setItem('i','1');localStorage.setItem('vorrat-events',JSON.stringify([{id:'c1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-08',at:1}]))}});
+  await p.goto(FILE);const p0=await p.evaluate(()=>window.__PLAN[0]);
+  await p.click('.shiftb:has-text("früher")');await p.waitForTimeout(60);let q=await p.evaluate(()=>window.__PLAN[0]);
+  if(q.id!==p0.id||q.date>=p0.date)fail(`Früher: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
+  await p.click('.shiftb[data-to=""]');await p.click('.shiftb:has-text("später")');await p.waitForTimeout(60);q=await p.evaluate(()=>window.__PLAN[0]);
+  if(q.id!==p0.id||q.date<=p0.date)fail(`Später: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
+  if(!(await p.locator('.urgent').count()))fail('Dringend-Hinweis fehlt');
+  if(errs.length)fail('Verschieben Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
