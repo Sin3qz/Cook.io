@@ -91,6 +91,10 @@ def validate(db):
             err.append(f"Rezept {r['id']}: weniger als 2 Gemüse – nicht gesund genug")
         if not set(r.get("h", [])) & {"gruen", "huelsen", "fisch"}:
             warn.append(f"Rezept {r['id']}: weder Grünes noch Hülsenfrüchte noch Fisch")
+        meat = {i["k"] for i in r["ing"] + r.get("opt", [])} & {"haehnchen", "hack", "rind", "schwein", "schinken", "pute"}
+        txt = " ".join([r["t"], r["protein"]] + r["steps"] + [i.get("n", "") for i in r["ing"] + r.get("opt", [])])
+        if meat or re.search(r"Hähnchen|Hühn|\bHuhn|Rinder|Schwein|Hackfleisch|\bFleisch|Puten|(?<!vegane )(?<!veganen )Wiener Würstchen", txt):
+            err.append(f"Rezept {r['id']}: enthält Fleisch (nur Fisch erlaubt)")
         if set(r.get("h", [])) - H_TAGS:
             err.append(f"Rezept {r['id']}: unbekannte h-Tags {set(r['h']) - H_TAGS}")
         for i in r["ing"] + r.get("opt", []):

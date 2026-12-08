@@ -20,7 +20,7 @@
      zählbar -> c; Gruppenschlüssel k, wenn ein Rezept den allgemeinen Begriff nutzt, z. B. k:'feta' für Hirtenkäse). Basics: basic:true.
   3. "leer/gegessen" -> Eintrag entfernen; "noch da" -> mit neuem b/d wieder eintragen.
   4. Gerichte plant die SEITE selbst aus recipes (Planer: Bestand, Haltbarkeit, Kosten, Abwechslung, Fisch alle meta.fishEveryDays,
-     Wochenende, Takt). Claude pflegt nur die Bibliothek: neue Rezepte gesund, gemüsereich (veg>=2), geschmacklich stimmig,
+     Wochenende, Takt). Claude pflegt nur die Bibliothek: neue Rezepte OHNE FLEISCH (Fisch ja, Würstchen/Speck nur vegan – build.py prüft das), gesund, gemüsereich (veg>=2), geschmacklich stimmig,
      unter der Woche One-Pot Ofen (type onepot), aufwendiger = weekend. Wunschgericht zuerst: meta.pin = [rezept-id]; pausiert: meta.skip = {rezept-id: 'bis-Datum'}.
      Events pin/skip (Knöpfe) übernimmt build.py --apply genauso.
   5. python3 build.py && node check.js – nur bei "OK" und "CHECK OK" veröffentlichen; log-Eintrag oben anfügen.
@@ -329,7 +329,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <h3>MHD oder Verbrauchsdatum?</h3>
     <ul>
       <li><span><b>Mindestens haltbar bis</b>: danach anschauen, riechen, probieren</span><span>flexibel</span></li>
-      <li><span><b>Zu verbrauchen bis</b>: rohes Fleisch, Hack, frischer Fisch</span><span>streng</span></li>
+      <li><span><b>Zu verbrauchen bis</b>: frischer Fisch, Räucherlachs, frische Nudeln</span><span>streng</span></li>
       <li><span>Packung aufgebläht oder säuerlich</span><span>weg</span></li>
       <li><span>Geöffnet zählt „nach dem Öffnen x Tage“</span><span>offen</span></li>
     </ul>
@@ -480,7 +480,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "wiener",
-   "n": "Wiener Würstchen",
+   "n": "Vegane Wiener Würstchen",
    "o": "Kühlschrank",
    "q": "1 Packung",
    "b": "2026-12-14",
@@ -1309,12 +1309,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "schupfnudel_auflauf",
-   "t": "Schupfnudel-Sauerkraut-Pfanne aus dem Ofen mit Würstchen",
+   "t": "Schupfnudel-Sauerkraut-Pfanne aus dem Ofen mit veganen Würstchen",
    "type": "onepot",
    "time": "10 Min. Arbeit · 30 Min. Ofen",
    "cost": 1,
    "cuisine": "schwäbisch",
-   "protein": "Würstchen",
+   "protein": "vegane Würstchen",
    "carb": "Schupfnudeln",
    "base": "Sauerkraut",
    "veg": [
@@ -1347,7 +1347,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "wiener",
      "a": "1 Packung",
-     "n": "Wiener Würstchen (oder vegan)",
+     "n": "Vegane Würstchen",
      "o": "Kühlschrank",
      "all": true
     },
@@ -3130,7 +3130,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "time": "15 Min. Arbeit · 25 Min. Ofen",
    "cost": 1,
    "cuisine": "schwäbisch",
-   "protein": "Speck",
+   "protein": "Vegane Speckwürfel",
    "carb": "Spätzle",
    "base": "Butter-Kümmel",
    "veg": [
@@ -3181,7 +3181,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "speckwuerfel",
      "a": "100 g",
-     "n": "(Vegane) Speckwürfel",
+     "n": "Vegane Speckwürfel (oder Räuchertofu)",
      "o": "Kühlschrank",
      "all": true
     }
@@ -3797,12 +3797,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "haehnchen_blech",
-   "t": "Zitronen-Hähnchen vom Blech mit Kartoffeln, Fenchel & Zucchini",
+   "t": "Zitronen-Kichererbsen vom Blech mit Kartoffeln, Fenchel, Zucchini & Feta",
    "type": "onepot",
    "time": "15 Min. Arbeit · 40 Min. Ofen",
    "cost": 2,
    "cuisine": "mediterran",
-   "protein": "Hähnchen",
+   "protein": "Kichererbsen & Feta",
    "carb": "Kartoffeln",
    "base": "Zitrone-Joghurt",
    "veg": [
@@ -3812,19 +3812,25 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "h": [
     "gruen",
-    "rot"
+    "huelsen"
    ],
    "serv": "2–3 Portionen",
-   "rest": "Tag 2: Hähnchen in Streifen in einen Wrap mit dem Gemüse.",
-   "note": "Ein Blech, alles gart zusammen.",
+   "rest": "Tag 2: kalt als Salat oder im Wrap mit dem Joghurt-Dip.",
+   "note": "Ein Blech, alles gart zusammen – die Kichererbsen werden knusprig.",
    "ing": [
     {
-     "k": "haehnchen",
-     "a": "400 g",
-     "n": "Hähnchenschenkel oder -brust",
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "feta",
+     "a": "100 g",
+     "n": "Feta/Hirtenkäse",
      "o": "Kühlschrank",
-     "all": true,
-     "fresh": true
+     "all": true
     },
     {
      "k": "kartoffeln",
@@ -3888,9 +3894,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Kartoffeln in Spalten mit Öl, Salz 15 Min. vorbacken.",
-    "Hähnchen, Fenchelspalten, Zucchini, Zwiebel mit Öl, Knoblauch, Oregano, Zitronenabrieb mischen, dazulegen.",
-    "25 Min. backen, bis das Hähnchen durch ist (kein rosa Saft). Joghurt mit Zitronensaft und Salz als Dip."
+    "Ofen 220 °C. Kartoffeln in Spalten mit Öl und Salz 15 Min. vorbacken.",
+    "Kichererbsen abtropfen und trockentupfen, mit Fenchelspalten, Zucchini, Zwiebel, Öl, Knoblauch, Oregano, Paprika und Zitronenabrieb mischen, dazulegen.",
+    "20 Min. backen, Feta drüberbröseln, 5 Min. weiter. Joghurt mit Zitronensaft und Salz als Dip."
    ],
    "fam": "blech",
    "days": 2
@@ -4464,12 +4470,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "linseneintopf",
-   "t": "Linseneintopf mit Karotten, Kartoffeln & Würstchen",
+   "t": "Linseneintopf mit Karotten, Kartoffeln & veganen Würstchen",
    "type": "onepot",
    "time": "15 Min. Arbeit · 50 Min. Ofen",
    "cost": 1,
    "cuisine": "deutsch",
-   "protein": "Linsen & Würstchen",
+   "protein": "Linsen & vegane Würstchen",
    "carb": "Kartoffeln",
    "base": "Essig-Brühe",
    "veg": [
@@ -4516,7 +4522,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "wiener",
      "a": "2–4",
-     "n": "Wiener Würstchen (oder vegan)",
+     "n": "Vegane Würstchen",
      "o": "Kühlschrank",
      "all": true
     },
@@ -5004,12 +5010,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "kartoffel_lauch_suppe",
-   "t": "Kartoffel-Lauch-Suppe mit Würstchen oder Räuchertofu",
+   "t": "Kartoffel-Lauch-Suppe mit Räuchertofu",
    "type": "onepot",
    "time": "15 Min. Arbeit · 25 Min. Topf",
    "cost": 1,
    "cuisine": "deutsch",
-   "protein": "Würstchen/Räuchertofu",
+   "protein": "Räuchertofu",
    "carb": "Kartoffeln",
    "base": "Suppe",
    "veg": [
@@ -5049,7 +5055,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "raeuchertofu",
      "a": "200 g",
-     "n": "Räuchertofu oder Würstchen",
+     "n": "Räuchertofu",
      "o": "Kühlschrank",
      "all": true
     },
@@ -5082,19 +5088,19 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "steps": [
     "Lauch in Ringe, Kartoffeln und Karotten würfeln, in Öl 5 Min. andünsten.",
     "1 l Brühe dazu, 20 Min. köcheln, die Hälfte pürieren.",
-    "Räuchertofu- oder Würstchenwürfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
+    "Räuchertofu-Würfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
    ],
    "fam": "eintopf",
    "days": 3
   },
   {
    "id": "erbsensuppe",
-   "t": "Erbseneintopf mit Kartoffeln, Karotten & Würstchen",
+   "t": "Erbseneintopf mit Kartoffeln, Karotten & veganen Würstchen",
    "type": "onepot",
    "time": "15 Min. Arbeit · 60 Min. Topf",
    "cost": 1,
    "cuisine": "norddeutsch",
-   "protein": "Erbsen & Würstchen",
+   "protein": "Erbsen & vegane Würstchen",
    "carb": "Kartoffeln",
    "base": "Eintopf",
    "veg": [
@@ -5141,7 +5147,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "wiener",
      "a": "4",
-     "n": "Wiener Würstchen (oder vegan)",
+     "n": "Vegane Würstchen",
      "o": "Kühlschrank",
      "all": true
     },
@@ -5368,12 +5374,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "haehnchen_curry",
-   "t": "Hähnchen-Curry mit Blumenkohl, Erbsen & Reis",
+   "t": "Mildes Tofu-Curry mit Blumenkohl, Erbsen & Reis",
    "type": "onepot",
    "time": "15 Min. Arbeit · 40 Min. Ofen",
    "cost": 2,
    "cuisine": "indisch",
-   "protein": "Hähnchen",
+   "protein": "Tofu",
    "carb": "Reis",
    "base": "Kokos-Curry",
    "veg": [
@@ -5383,19 +5389,24 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "h": [
     "gruen",
-    "rot"
+    "soja"
    ],
    "serv": "3 Portionen",
    "rest": "Tag 2: aufwärmen, ggf. Wasser dazu.",
-   "note": "Mildes Curry, alles in einer Form.",
+   "note": "Mildes Curry, alles in einer Form – der Tofu wird vorher knusprig.",
    "ing": [
     {
-     "k": "haehnchen",
-     "a": "400 g",
-     "n": "Hähnchenbrust",
+     "k": "tofu",
+     "a": "1 Packung",
+     "n": "Tofu natur",
      "o": "Kühlschrank",
-     "all": true,
-     "fresh": true
+     "all": true
+    },
+    {
+     "k": "staerke",
+     "a": "1 EL",
+     "n": "Speisestärke",
+     "o": "Vorratsschrank"
     },
     {
      "k": "kokosmilch",
@@ -5453,24 +5464,30 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
      "a": "Currypulver, Kurkuma, Salz",
      "n": "Gewürze",
      "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
     }
    ],
    "steps": [
     "Ofen 200 °C. Reis, Zwiebel, Ingwer, Knoblauch, Currypulver und 400 ml kochende Brühe in die Form, abgedeckt 20 Min.",
-    "Hähnchenwürfel, Blumenkohlröschen, Erbsen unterheben, Kokosmilch drüber.",
-    "Abgedeckt 15 Min., offen 5 Min., bis das Hähnchen durch ist."
+    "Tofu ausdrücken, würfeln, mit Stärke, Salz und etwas Curry mischen, in einer Pfanne mit wenig Öl knusprig braten.",
+    "Blumenkohlröschen und Erbsen unter den Reis, Kokosmilch drüber, abgedeckt 15 Min. backen, Tofu obenauf, offen 5 Min."
    ],
    "fam": "curry",
    "days": 3
   },
   {
    "id": "fajitas_blech",
-   "t": "Hähnchen-Fajitas vom Blech mit Paprika & Joghurt-Dip",
+   "t": "Soja-Fajitas vom Blech mit Paprika & Joghurt-Dip",
    "type": "weekend",
    "time": "20 Min. Arbeit · 25 Min. Ofen",
    "cost": 2,
    "cuisine": "texmex",
-   "protein": "Hähnchen",
+   "protein": "Soja",
    "carb": "Wraps",
    "base": "Joghurt",
    "veg": [
@@ -5480,19 +5497,25 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "h": [
     "rot",
-    "gruen"
+    "gruen",
+    "soja"
    ],
    "serv": "2 Portionen",
    "rest": "Tag 2: Füllung kalt im Wrap mitnehmen.",
    "note": "Gemeinsam am Tisch selbst füllen.",
    "ing": [
     {
-     "k": "haehnchen",
-     "a": "400 g",
-     "n": "Hähnchenbrust",
-     "o": "Kühlschrank",
-     "all": true,
-     "fresh": true
+     "k": "soja",
+     "a": "100 g",
+     "n": "Sojageschnetzeltes",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "bruehe",
+     "a": "300 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
     },
     {
      "k": "paprika",
@@ -5550,7 +5573,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Hähnchen und Paprika in Streifen, Zwiebel in Spalten, mit Öl und Gewürzen aufs Blech, 20–25 Min.",
+    "Sojageschnetzeltes 10 Min. in heißer Brühe einweichen, gut ausdrücken.",
+    "Ofen 220 °C. Soja, Paprikastreifen und Zwiebelspalten mit Öl und Gewürzen aufs Blech, 20–25 Min., bis das Soja Röstaromen hat.",
     "Avocado mit Limette und Salz zerdrücken, Joghurt mit Salz und Limettenabrieb verrühren.",
     "Wraps kurz erwärmen, am Tisch füllen."
    ],
@@ -6102,12 +6126,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "hack_lauch_auflauf",
-   "t": "Hackfleisch-Lauch-Auflauf mit Kartoffeln",
+   "t": "Soja-Hack-Lauch-Auflauf mit Kartoffeln",
    "type": "onepot",
    "time": "20 Min. Arbeit · 35 Min. Ofen",
    "cost": 2,
    "cuisine": "deutsch",
-   "protein": "Hackfleisch",
+   "protein": "Soja-Hack",
    "carb": "Kartoffeln",
    "base": "Käse-Sahne",
    "veg": [
@@ -6117,19 +6141,25 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "h": [
     "gruen",
+    "soja",
     "deftig"
    ],
    "serv": "3 Portionen",
    "rest": "Tag 2: abgedeckt aufwärmen.",
-   "note": "Klassischer Familienauflauf (geht auch mit Soja-Hack).",
+   "note": "Klassischer Familienauflauf – mit Soja-Hack.",
    "ing": [
     {
-     "k": "hack",
-     "a": "400 g",
-     "n": "Rinderhack (oder Soja-Hack)",
-     "o": "Kühlschrank",
-     "all": true,
-     "fresh": true
+     "k": "sojahack",
+     "a": "100 g",
+     "n": "Sojagranulat (oder TK-Soja-Hack)",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "bruehe",
+     "a": "250 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
     },
     {
      "k": "lauch",
@@ -6178,21 +6208,21 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Hack mit Zwiebel krümelig braten, würzen.",
-    "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit Hack in die Form schichten.",
-    "Kochcreme mit Muskat, Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."
+    "Ofen 200 °C. Sojagranulat 10 Min. in heißer Brühe einweichen, ausdrücken, mit Zwiebel in Öl krümelig braten, mit Paprika und Salz würzen.",
+    "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit dem Soja-Hack in die Form schichten.",
+    "Kochcreme mit Muskat und Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."
    ],
    "fam": "kartoffelauflauf",
    "days": 3
   },
   {
    "id": "flammkuchen",
-   "t": "Flammkuchen mit Lauch, Zwiebeln & Speckwürfeln",
+   "t": "Flammkuchen mit Lauch, Zwiebeln & veganen Speckwürfeln",
    "type": "onepot",
    "time": "15 Min. Arbeit · 15 Min. Ofen",
    "cost": 1,
    "cuisine": "elsässisch",
-   "protein": "Speck & Schmand",
+   "protein": "Vegane Speckwürfel & Schmand",
    "carb": "Flammkuchenteig",
    "base": "Schmand",
    "veg": [
@@ -6233,7 +6263,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "speckwuerfel",
      "a": "100 g",
-     "n": "(Vegane) Speckwürfel",
+     "n": "Vegane Speckwürfel (oder Räuchertofu)",
      "o": "Kühlschrank",
      "all": true
     },
@@ -7234,7 +7264,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "raeuchertofu",
      "a": "200 g",
-     "n": "Räuchertofu (oder Würstchen)",
+     "n": "Räuchertofu",
      "o": "Kühlschrank",
      "all": true
     },
@@ -7636,12 +7666,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "gyros_pita",
-   "t": "Hähnchen-Gyros vom Blech mit Tzatziki, Rotkohl & Pita",
+   "t": "Soja-Gyros vom Blech mit Tzatziki, Rotkohl & Pita",
    "type": "onepot",
    "time": "20 Min. Arbeit · 25 Min. Ofen",
    "cost": 2,
    "cuisine": "griechisch",
-   "protein": "Hähnchen",
+   "protein": "Soja",
    "carb": "Fladenbrot",
    "base": "Tzatziki",
    "veg": [
@@ -7650,19 +7680,25 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     "Zwiebel"
    ],
    "h": [
-    "gruen"
+    "gruen",
+    "soja"
    ],
    "serv": "2 Portionen",
-   "rest": "Tag 2: Fleisch kalt in Pita, Tzatziki frisch.",
-   "note": "Gyros-Gewürz macht's – ohne Fritteuse.",
+   "rest": "Tag 2: Gyros kalt in Pita, Tzatziki frisch.",
+   "note": "Gyros-Gewürz macht's – Sojageschnetzeltes wird knusprig wie vom Spieß.",
    "ing": [
     {
-     "k": "haehnchen",
-     "a": "400 g",
-     "n": "Hähnchenbrust/-schenkel",
-     "o": "Kühlschrank",
-     "all": true,
-     "fresh": true
+     "k": "soja",
+     "a": "100 g",
+     "n": "Sojageschnetzeltes",
+     "o": "Vorratsschrank",
+     "all": true
+    },
+    {
+     "k": "bruehe",
+     "a": "300 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
     },
     {
      "k": "naturjoghurt",
@@ -7724,7 +7760,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Hähnchen in Streifen mit Öl und Gewürzen und Zwiebelspalten aufs Blech, 20–25 Min., bis durch.",
+    "Sojageschnetzeltes 10 Min. in heißer Brühe einweichen, gut ausdrücken.",
+    "Ofen 220 °C. Soja mit Öl und Gewürzen mischen, mit Zwiebelspalten aufs Blech, 20–25 Min., zwischendurch wenden.",
     "Tzatziki: Joghurt mit geriebener, ausgedrückter Gurke, Knoblauch, Salz.",
     "Rotkohl fein hobeln, mit Essig und Salz kneten. Pita warm machen, füllen."
    ],
@@ -7825,12 +7862,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "gruenkohl_kartoffeln",
-   "t": "Grünkohl-Topf mit Kartoffeln, Senf & Würstchen",
+   "t": "Grünkohl-Topf mit Kartoffeln, Senf & veganen Würstchen",
    "type": "onepot",
    "time": "15 Min. Arbeit · 35 Min. Topf",
    "cost": 1,
    "cuisine": "norddeutsch",
-   "protein": "Würstchen",
+   "protein": "vegane Würstchen",
    "carb": "Kartoffeln",
    "base": "Brühe-Senf",
    "veg": [
@@ -7861,7 +7898,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "wiener",
      "a": "1 Packung",
-     "n": "Wiener Würstchen (oder vegan)",
+     "n": "Vegane Würstchen",
      "o": "Kühlschrank",
      "all": true
     },
@@ -8109,12 +8146,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "frikassee",
-   "t": "Hühnerfrikassee mit Erbsen, Karotten, Champignons & Reis",
+   "t": "Tofu-Frikassee mit Erbsen, Karotten, Champignons & Reis",
    "type": "onepot",
    "time": "15 Min. Arbeit · 35 Min. Ofen",
    "cost": 2,
    "cuisine": "deutsch",
-   "protein": "Hähnchen",
+   "protein": "Tofu",
    "carb": "Reis",
    "base": "Sahne-Zitrone",
    "veg": [
@@ -8123,19 +8160,19 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     "Champignons"
    ],
    "h": [
-    "gruen"
+    "gruen",
+    "soja"
    ],
    "serv": "3 Portionen",
    "rest": "Tag 2: mit etwas Wasser abgedeckt erwärmen.",
-   "note": "Omas Frikassee – als Ofenreis ohne Mehlschwitze.",
+   "note": "Frikassee wie bei Oma – vegetarisch und als Ofenreis ohne Mehlschwitze.",
    "ing": [
     {
-     "k": "haehnchen",
-     "a": "400 g",
-     "n": "Hähnchenbrust/-schenkel",
+     "k": "tofu",
+     "a": "1 Packung",
+     "n": "Tofu natur",
      "o": "Kühlschrank",
-     "all": true,
-     "fresh": true
+     "all": true
     },
     {
      "k": "reis",
@@ -8197,9 +8234,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Reis, Zwiebelwürfel, Karottenscheiben und 500 ml kochende Brühe in die Form, Hähnchenwürfel obenauf, abgedeckt 25 Min. backen.",
-    "Champignons und Erbsen unterheben, Kochcreme mit Muskat, Zitronensaft und Salz verrühren, drübergießen.",
-    "Offen 10 Min. backen, bis das Hähnchen durch ist."
+    "Ofen 200 °C. Reis, Zwiebelwürfel, Karottenscheiben und 500 ml kochende Brühe in die Form, abgedeckt 25 Min. backen.",
+    "Tofu ausdrücken und würfeln. Mit Champignons und Erbsen unter den Reis heben, Kochcreme mit Muskat, Zitronensaft und Salz verrühren, drübergießen.",
+    "Offen 10 Min. backen."
    ],
    "fam": "reisauflauf",
    "days": 3
