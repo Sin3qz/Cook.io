@@ -43,6 +43,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .top{background:var(--green);color:var(--on)}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:start}
 .stand{color:#c4d8c9;margin:10px 0 0;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px;max-width:520px}.wd{font:inherit;border:0;cursor:default;background:rgba(255,255,255,.1);border-radius:10px;padding:6px 2px;text-align:center;color:#c4d8c9;text-decoration:none;font-size:12px;line-height:1.25;display:flex;flex-direction:column}
+.wd b{font-size:17px;color:#fff;font-family:Fraunces,Georgia,serif}.wd.ck2{background:#e9f2ea;color:var(--green);cursor:pointer}.wd.ck2 b{color:var(--green)}.wd.t{outline:2px solid #e9f2ea}.wd small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .progress{margin-top:16px;max-width:420px;background:rgba(255,255,255,.18);border-radius:4px;position:relative;height:8px}
 .progress>div{height:8px;border-radius:4px;background:#e9f2ea;width:0}
 .progress span{position:absolute;top:12px;left:0;font-size:14px;color:#c4d8c9;white-space:nowrap}
@@ -87,6 +89,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .dish ol{margin:0;padding-left:1.2em;font-size:15px}.dish li{margin-bottom:4px}
 .first{outline:2px solid var(--red)}
 @media(min-width:861px){.dish{grid-template-columns:5em minmax(0,1fr)}}
+.dish{scroll-margin-top:12px}
 .more{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 .more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--green);list-style:none}
 :root[data-theme=dark] .more>summary{color:#8fc7a3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .more>summary{color:#8fc7a3}}
@@ -97,7 +100,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .shop label{position:relative}.mdel{margin-left:auto;flex:none}
 .pack{margin:10px 0 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
 .pack b{color:var(--ink)}
-.isdone{opacity:.6}.isdone h3{text-decoration:line-through}
+.isdone .day,.isdone h3,.isdone .why{opacity:.6}.isdone h3{text-decoration:line-through}
 .shop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
 .shop label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
 .shop label:first-of-type{border-top:0}
@@ -144,7 +147,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
  .dish .acts .btn{min-height:40px;padding:0 12px;font-size:14px}}
 @media(max-width:420px){.row{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 5em;font-size:14px}}
 .libbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:6px}
-.libbar input[type=search],.libbar input#qn{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
+.libbar input[type=search],.libbar input#qn,.libbar input#shn{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
 .libbar input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--green)}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
@@ -194,7 +197,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <h1>Mein Vorrat</h1>
     <p class="stand" id="stand"></p>
     <p class="stand" id="syncmsg" role="status"></p>
-    <div class="progress"><div id="prog"></div><span id="progtxt"></span></div>
+    <div class="week" id="week" aria-label="Die nächsten 7 Tage"></div>
     <p class="today" id="today" hidden></p>
     <div class="next" id="next"></div>
   </div>
@@ -208,7 +211,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <section class="band"><div class="wrap">
   <h2>Kochplan</h2>
   <p class="sub">Wird bei jedem Öffnen automatisch aus <span id="libn"></span> bewährten Rezepten ausgewählt: was da ist und bald abläuft zuerst, Saisongemüse leicht bevorzugt, wenig Einkauf, abwechslungsreich, Fisch höchstens alle 2 Wochen, unter der Woche One-Pot aus dem Ofen, am Wochenende darf's aufwendiger sein.</p>
-  <div class="bal" id="balance"></div>
+  <details class="more" id="balbox"><summary id="balsum">Plan-Check: gesund &amp; abwechslungsreich?</summary><div class="bal" id="balance" style="margin-top:8px"></div></details>
   <div class="plan" id="plan"></div>
   <div class="box" style="margin-top:16px"><h3>📅 Erinnerung im Kalender</h3>
    <p class="note" style="margin-top:0">Lädt die geplanten Kochtage als Termine (mit Erinnerung, fehlenden Zutaten und Rezept) in deinen Handy-Kalender. Fehlt noch etwas, erinnert er dich schon am Vortag ans Einkaufen. Der Plan passt sich laufend an – nach größeren Änderungen einfach neu laden.</p>
@@ -225,7 +228,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   <h2>Einkaufsliste</h2>
   <p class="sub" id="shopsub"></p>
   <div class="acts" style="margin:0 0 16px"><label class="btn filebtn" for="scanfile">📷 Bon scannen</label><button type="button" class="btn sec" id="goentry">✍️ Einkauf eintragen</button></div>
-  <form class="libbar" id="shform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="shn">Auf die Einkaufsliste</label><input id="shn" list="catalog" maxlength="80" placeholder="Auf die Liste, z. B. Milch" autocomplete="off" style="min-width:0"><button class="btn" type="submit">＋ Liste</button></form>
+  <form class="libbar" id="shform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="shn">Auf die Einkaufsliste</label><input id="shn" list="catalog" maxlength="80" placeholder="Auf die Liste, z. B. Milch" autocomplete="off" style="min-width:0"><button class="btn" type="submit" style="white-space:nowrap">＋ Liste</button></form>
   <p class="note" id="shmsg" role="status" style="margin-top:4px"></p>
   <div class="shop">
     <div class="box"><h3>Von dir hinzugefügt <span class="cnt" id="mancnt"></span></h3><div id="shopman"></div><h3 style="margin-top:22px">Brauchst du für den Plan</h3><div id="shopreq"></div><h3 style="margin-top:22px">Später frisch kaufen</h3><div id="shoplater"></div></div>
@@ -268,7 +271,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <section class="band" ><div class="wrap">
   <h2>Bestand</h2>
   <p class="sub" id="stocksub"></p>
-  <form class="libbar" id="qform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="qn">Zum Bestand hinzufügen</label><input id="qn" list="catalog" maxlength="80" placeholder="z. B. Paprika 2" style="min-width:0" autocomplete="off"><button class="btn" type="submit">Hinzufügen</button></form>
+  <form class="libbar" id="qform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="qn">Zum Bestand hinzufügen</label><input id="qn" list="catalog" maxlength="80" placeholder="z. B. Paprika 2" style="min-width:0" autocomplete="off"><button class="btn" type="submit" style="white-space:nowrap">Hinzufügen</button></form>
   <p class="note" id="qmsg" role="status" style="margin-top:4px">Verbraucht? Neben dem Artikel <b>−1</b> (eins weniger) oder <b>leer</b> (2× tippen). Vertippt? Unter <a href="#mehr" style="color:var(--green);font-weight:600">Mehr</a> rückgängig machen.</p>
   <div class="libbar"><label class="sr" for="stockq">Im Bestand suchen</label><input type="search" id="stockq" placeholder="🔍 Im Bestand suchen …" autocomplete="off"></div>
   <div class="grid" id="stock"></div>
@@ -340,7 +343,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <div class="actions"><button class="btn sec" type="button" id="bk_load">Wiederherstellen</button></div>
     <p class="note" id="bk_msg" role="status"></p>
   </div>
-  <div class="box"><h3>Verlauf</h3><div class="log" id="log"></div></div>
+  <details class="box more" style="border-top:0"><summary>Verlauf (Änderungen an Bestand, Rezepten &amp; App)</summary><div class="log" id="log"></div></details>
 </div></section>
 </div>
 </main>
@@ -365,10 +368,10 @@ const isWE=d=>d.getDay()===0||d.getDay()===6;
 const REC=Object.fromEntries(BASE.recipes.map(r=>[r.id,r]));
 const ORTE_ALL=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank'];
 // Saisonkalender (regionaler Anbau/Lager, Deutschland) – nur ein leichter Vorzug, keine Regel. Ganzjähriges (Karotten, Kartoffeln, Pilze) zählt nicht.
-const SEASON={rosenkohl:[10,11,12,1,2],rotkohl:[9,10,11,12,1,2,3],wirsing:[9,10,11,12,1,2,3],feldsalat:[10,11,12,1,2,3],lauch:[8,9,10,11,12,1,2,3,4],
+const SEASON={gruenkohl:[11,12,1,2],rosenkohl:[10,11,12,1,2],rotkohl:[9,10,11,12,1,2,3],wirsing:[9,10,11,12,1,2,3],feldsalat:[10,11,12,1,2,3],lauch:[8,9,10,11,12,1,2,3,4],
  hokkaido:[9,10,11,12,1],pastinaken:[10,11,12,1,2,3],apfel:[8,9,10,11,12,1,2,3,4],blumenkohl:[6,7,8,9,10],brokkoli:[6,7,8,9,10],paprika:[7,8,9],
  zucchini:[6,7,8,9],aubergine:[7,8,9],tomaten:[7,8,9],gurke:[6,7,8,9],petersilie:[5,6,7,8,9,10],koriander:[6,7,8,9],weisskohl:[9,10,11,12,1,2,3],kirschtomaten:[7,8,9],sellerie:[7,8,9,10],gruene_bohnen:[7,8,9],rote_bete:[9,10,11,12,1,2,3],minze:[6,7,8,9],rucola:[5,6,7,8,9,10],pak_choi:[6,7,8,9,10]};
-const SEASON_N={rosenkohl:'Rosenkohl',rotkohl:'Rotkohl',wirsing:'Wirsing',feldsalat:'Feldsalat',lauch:'Lauch',hokkaido:'Kürbis',pastinaken:'Pastinaken',apfel:'Äpfel',blumenkohl:'Blumenkohl',brokkoli:'Brokkoli',paprika:'Paprika',zucchini:'Zucchini',aubergine:'Aubergine',tomaten:'Tomaten',gurke:'Gurke',petersilie:'Petersilie',koriander:'Koriander',weisskohl:'Kohl',kirschtomaten:'Kirschtomaten',sellerie:'Sellerie',gruene_bohnen:'Grüne Bohnen',rote_bete:'Rote Bete',minze:'Minze',rucola:'Rucola',pak_choi:'Pak Choi'};
+const SEASON_N={gruenkohl:'Grünkohl',rosenkohl:'Rosenkohl',rotkohl:'Rotkohl',wirsing:'Wirsing',feldsalat:'Feldsalat',lauch:'Lauch',hokkaido:'Kürbis',pastinaken:'Pastinaken',apfel:'Äpfel',blumenkohl:'Blumenkohl',brokkoli:'Brokkoli',paprika:'Paprika',zucchini:'Zucchini',aubergine:'Aubergine',tomaten:'Tomaten',gurke:'Gurke',petersilie:'Petersilie',koriander:'Koriander',weisskohl:'Kohl',kirschtomaten:'Kirschtomaten',sellerie:'Sellerie',gruene_bohnen:'Grüne Bohnen',rote_bete:'Rote Bete',minze:'Minze',rucola:'Rucola',pak_choi:'Pak Choi'};
 const inSeason=(k,d)=>!!SEASON[k]&&SEASON[k].includes(d.getMonth()+1);
 const seasonOf=(r,d)=>r.ing.filter(i=>inSeason(i.k,d)).map(i=>SEASON_N[i.k]);
 const keyOf=x=>x.k||x.id;
@@ -530,11 +533,13 @@ const col=l=>l<=2?'var(--red)':l<=5?'var(--amber)':'var(--ok)';
 const typeB=r=>r.type==='weekend'?'<span class="badge we">Wochenende</span>':'<span class="badge oven">One-Pot Ofen</span>';
 
 // Kopf
-document.getElementById('stand').textContent=`Stand: ${fmtW(pd(M.updated))} · ${LIVE.length} Sachen im Bestand · zuletzt gekocht ${fmtW(LAST)}`;
+document.getElementById('stand').textContent=`${fmtW(today)} · ${LIVE.length} Sachen im Bestand · Plan bis ${PLAN.length?fmtW(PLAN[PLAN.length-1].date):'–'}, verlängert sich von selbst`;
 document.getElementById('libn').textContent=DB.recipes.length;
-const total=DONE.length+PLAN.length;
-document.getElementById('prog').style.width=(total?DONE.length/total*100:0)+'%';
-document.getElementById('progtxt').textContent=`${DONE.length} gekocht · ${PLAN.length} geplant`;
+{const cook={};PLAN.forEach((p,k)=>{cook[iso(p.date)]={k,r:p.r}});const dn=DONE.length?DONE[DONE.length-1]:null;
+ document.getElementById('week').innerHTML=Array.from({length:7},(_,i)=>{const d=addD(today,i),c=cook[iso(d)],isT=i===0;
+  const doneT=isT&&dn&&dn.date===iso(today);const lbl=doneT?'✓':c?'🍳 '+(c.k+1):'Reste';
+  return `<${c?'button type="button" data-go="d-'+esc(c.r.id)+'"':'div'} class="wd${c?' ck2':''}${isT?' t':''}" title="${esc(c?c.r.t:doneT?dn.t:'Reste vom letzten Gericht')}"><span>${isT?'Heute':esc(fmtW(d).split(' ')[0])}</span><b>${d.getDate()}.</b><small>${lbl}</small></${c?'button':'div'}>`}).join('');
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}
 const nx=PLAN[0],sinceLast=diff(today,LAST),lastDone=DONE[DONE.length-1];
 if(nx){const dd=diff(nx.date,today);
  const when=dd<=0?(sinceLast>LASTGAP?`Heute dran – letztes Gericht ist ${sinceLast} Tage her`:'Heute kochen'):dd===1?'Morgen kochen':`Nächstes Kochen: ${fmtW(nx.date)}`;
@@ -544,8 +549,7 @@ if(nx){const dd=diff(nx.date,today);
  <p class="note" style="margin-top:8px">Zuletzt gekocht: ${esc(fmtW(LAST))}${sinceLast>0?' (vor '+sinceLast+(sinceLast===1?' Tag':' Tagen')+')':' (heute)'}.</p>`}
 else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</small><p>Trag deinen Einkauf ein – dann plant die Seite wieder.</p>';
 {let h='';const dd=nx?diff(nx.date,today):null;
- if(nx&&dd<=0)h='<b>Heute ist Kochtag.</b>';
- else if(lastDone&&sinceLast===0)h=`<b>Heute gekocht: „${esc(lastDone.t)}“.</b> Reste abgedeckt in den Kühlschrank – ${LASTGAP>1?'das reicht für '+(LASTGAP-1===1?'morgen.':'die nächsten '+(LASTGAP-1)+' Tage.'):'oder einfrieren.'}`;
+  if(lastDone&&sinceLast===0)h=`<b>Heute gekocht: „${esc(lastDone.t)}“.</b> Reste abgedeckt in den Kühlschrank – ${LASTGAP>1?'das reicht für '+(LASTGAP-1===1?'morgen.':'die nächsten '+(LASTGAP-1)+' Tage.'):'oder einfrieren.'}`;
  else if(lastDone&&sinceLast<LASTGAP)h=`<b>Heute: Reste von „${esc(lastDone.t)}“</b> (Tag ${sinceLast+1}). Reste schon weg? Dann einfach heute das nächste Gericht kochen.`;
  if(nx&&nx.r.prep&&dd<=1)h+=`<br>⏰ <b>${dd<=0?'Heute':'Für morgen'}:</b> ${esc(nx.r.prep)}`;
  const el=document.getElementById('today');el.innerHTML=h;el.hidden=!h}
@@ -563,6 +567,7 @@ document.getElementById('fresh').innerHTML=per.length?per.map(o=>{const w=Math.m
 const cntH=h=>PLAN.filter(p=>(p.r.h||[]).includes(h)).length;
 const prot=[...new Set(PLAN.map(p=>p.r.protein))],vegs=new Set(PLAN.flatMap(p=>p.r.veg||[])),cuis=new Set(PLAN.map(p=>p.r.cuisine));
 const B=[[cntH('gruen'),'mit grünem Gemüse',Math.ceil(PLAN.length/2)],[cntH('huelsen'),'mit Hülsenfrüchten',Math.ceil(PLAN.length/3)],[PLAN.filter(p=>isFish(p.r)).length,'mit Fisch (max. alle 2 Wochen)',1],[vegs.size,'verschiedene Gemüse',10],[cuis.size,'Küchen: '+[...cuis].join(', '),3],[prot.length,'Eiweißquellen',Math.min(5,PLAN.length)],[PLAN.length-PLAN.filter(p=>(p.r.h||[]).includes('deftig')).length,'leichte Gerichte (nicht deftig)',PLAN.length-2]];
+{const ok=B.filter(([n,,m])=>n>=m).length;document.getElementById('balsum').textContent=`Plan-Check: ${ok} von ${B.length} Zielen erfüllt`+(ok===B.length?' ✓':'')}
 document.getElementById('balance').innerHTML=B.map(([n,l,m])=>`<div class="${n>=m?'good':'low'}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
 
 // Eigene Einkaufsliste (von dir hinzugefügt)
@@ -578,7 +583,7 @@ document.getElementById('plan').innerHTML=DONE.slice(-2).map(g=>`<article class=
  PLAN.map((p,k)=>{const r=p.r;const urg=p.rows.filter(w=>w.st==='ok'&&w.x&&!w.x.basic&&w.l!=null&&w.l<=7).map(w=>`${w.x.n} (noch ${Math.max(w.l,0)} T.)`);
  const optMiss=p.opt.filter(w=>w.st==='opt').map(w=>({n:w.i.n||w.i.k,k:w.i.k,o:w.i.o||'Sonstiges',a:w.i.a||''}));SHOPQ['o:'+r.id]=optMiss;
  const optTodo=optMiss.filter(x=>!onList(x.k,x.n));
- return `<article class="dish${k===0?' first':''}"><div class="day"><strong>${k+1}</strong>${esc(fmtW(p.date))}</div>
+ return `<article class="dish${k===0?' first':''}" id="d-${esc(r.id)}"><div class="day"><strong>${k+1}</strong>${esc(fmtW(p.date))}</div>
  <div class="dbody"><h3>${esc(r.t)}</h3><div class="meta">${RATE[r.id]===1?'<span class="badge fav">♥ Liebling</span>':''}${typeB(r)}<span class="badge">${esc(r.time)}</span><span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span></div>
  <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))+' <span class="onl">– steht schon auf deiner Einkaufsliste</span>'}</div>
  <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${urg.length?'<b>Verbraucht, was bald abläuft:</b> '+esc(urg.join(', '))+'. ':''}${esc(r.note||'')}</p>
