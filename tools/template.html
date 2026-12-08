@@ -20,7 +20,7 @@
      zählbar -> c; Gruppenschlüssel k, wenn ein Rezept den allgemeinen Begriff nutzt, z. B. k:'feta' für Hirtenkäse). Basics: basic:true.
   3. "leer/gegessen" -> Eintrag entfernen; "noch da" -> mit neuem b/d wieder eintragen.
   4. Gerichte plant die SEITE selbst aus recipes (Planer: Bestand, Haltbarkeit, Kosten, Abwechslung, Fisch alle meta.fishEveryDays,
-     Wochenende, Takt). Claude pflegt nur die Bibliothek: neue Rezepte gesund, gemüsereich (veg>=2), geschmacklich stimmig,
+     Wochenende, Takt). Claude pflegt nur die Bibliothek: neue Rezepte OHNE FLEISCH (Fisch ja, Würstchen/Speck nur vegan – build.py prüft das), gesund, gemüsereich (veg>=2), geschmacklich stimmig,
      unter der Woche One-Pot Ofen (type onepot), aufwendiger = weekend. Wunschgericht zuerst: meta.pin = [rezept-id]; pausiert: meta.skip = {rezept-id: 'bis-Datum'}.
      Events pin/skip (Knöpfe) übernimmt build.py --apply genauso.
   5. python3 build.py && node check.js – nur bei "OK" und "CHECK OK" veröffentlichen; log-Eintrag oben anfügen.
@@ -329,7 +329,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <h3>MHD oder Verbrauchsdatum?</h3>
     <ul>
       <li><span><b>Mindestens haltbar bis</b>: danach anschauen, riechen, probieren</span><span>flexibel</span></li>
-      <li><span><b>Zu verbrauchen bis</b>: rohes Fleisch, Hack, frischer Fisch</span><span>streng</span></li>
+      <li><span><b>Zu verbrauchen bis</b>: frischer Fisch, Räucherlachs, frische Nudeln</span><span>streng</span></li>
       <li><span>Packung aufgebläht oder säuerlich</span><span>weg</span></li>
       <li><span>Geöffnet zählt „nach dem Öffnen x Tage“</span><span>offen</span></li>
     </ul>

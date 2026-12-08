@@ -954,6 +954,65 @@ g = get("tofu_ofenreis"); g["ing"] = [i for i in g["ing"] if i["k"] != "tk_erbse
 g.update(t="Brokkoli-Reis-Auflauf mit Feta & Dill-Sahne", protein="Feta", h=["gruen"], veg=["Brokkoli", "Zwiebel", "Dill"])
 g["steps"][1] = "Brokkoliröschen (optional Erbsen) unter den Reis heben."
 
+
+# ---------- Pescetarisch: Fisch ja, Fleisch nein (Würstchen/Speck nur vegan) ----------
+def _ing(g, k): return next(i for i in g["ing"] if i["k"] == k)
+def _drop(g, k): g["ing"] = [i for i in g["ing"] if i["k"] != k]
+
+g = get("haehnchen_blech"); _drop(g, "haehnchen")
+g["ing"][0:0] = [I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("feta", "100 g", "Feta/Hirtenkäse", KS, all=True)]
+g.update(t="Zitronen-Kichererbsen vom Blech mit Kartoffeln, Fenchel, Zucchini & Feta", protein="Kichererbsen & Feta", h=["gruen", "huelsen"],
+         rest="Tag 2: kalt als Salat oder im Wrap mit dem Joghurt-Dip.", note="Ein Blech, alles gart zusammen – die Kichererbsen werden knusprig.")
+g["steps"] = ["Ofen 220 °C. Kartoffeln in Spalten mit Öl und Salz 15 Min. vorbacken.",
+              "Kichererbsen abtropfen und trockentupfen, mit Fenchelspalten, Zucchini, Zwiebel, Öl, Knoblauch, Oregano, Paprika und Zitronenabrieb mischen, dazulegen.",
+              "20 Min. backen, Feta drüberbröseln, 5 Min. weiter. Joghurt mit Zitronensaft und Salz als Dip."]
+
+g = get("haehnchen_curry"); _drop(g, "haehnchen")
+g["ing"][0:0] = [I("tofu", "1 Packung", "Tofu natur", KS, all=True), I("staerke", "1 EL", "Speisestärke", VS)]
+g.update(t="Mildes Tofu-Curry mit Blumenkohl, Erbsen & Reis", protein="Tofu", h=["gruen", "soja"], note="Mildes Curry, alles in einer Form – der Tofu wird vorher knusprig.")
+g["steps"] = ["Ofen 200 °C. Reis, Zwiebel, Ingwer, Knoblauch, Currypulver und 400 ml kochende Brühe in die Form, abgedeckt 20 Min.",
+              "Tofu ausdrücken, würfeln, mit Stärke, Salz und etwas Curry mischen, in einer Pfanne mit wenig Öl knusprig braten.",
+              "Blumenkohlröschen und Erbsen unter den Reis, Kokosmilch drüber, abgedeckt 15 Min. backen, Tofu obenauf, offen 5 Min."]
+g["ing"].append(I("olivenoel", "1 EL"))
+
+g = get("fajitas_blech"); _drop(g, "haehnchen")
+g["ing"][0:0] = [I("soja", "100 g", "Sojageschnetzeltes", VS, all=True), I("bruehe", "300 ml")]
+g.update(t="Soja-Fajitas vom Blech mit Paprika & Joghurt-Dip", protein="Soja", h=["rot", "gruen", "soja"])
+g["steps"] = ["Sojageschnetzeltes 10 Min. in heißer Brühe einweichen, gut ausdrücken.", "Ofen 220 °C. Soja, Paprikastreifen und Zwiebelspalten mit Öl und Gewürzen aufs Blech, 20–25 Min., bis das Soja Röstaromen hat.",
+              "Avocado mit Limette und Salz zerdrücken, Joghurt mit Salz und Limettenabrieb verrühren.", "Wraps kurz erwärmen, am Tisch füllen."]
+
+g = get("gyros_pita"); _drop(g, "haehnchen")
+g["ing"][0:0] = [I("soja", "100 g", "Sojageschnetzeltes", VS, all=True), I("bruehe", "300 ml")]
+g.update(t="Soja-Gyros vom Blech mit Tzatziki, Rotkohl & Pita", protein="Soja", h=["gruen", "soja"], rest="Tag 2: Gyros kalt in Pita, Tzatziki frisch.",
+         note="Gyros-Gewürz macht's – Sojageschnetzeltes wird knusprig wie vom Spieß.")
+g["steps"] = ["Sojageschnetzeltes 10 Min. in heißer Brühe einweichen, gut ausdrücken.", "Ofen 220 °C. Soja mit Öl und Gewürzen mischen, mit Zwiebelspalten aufs Blech, 20–25 Min., zwischendurch wenden.",
+              "Tzatziki: Joghurt mit geriebener, ausgedrückter Gurke, Knoblauch, Salz.", "Rotkohl fein hobeln, mit Essig und Salz kneten. Pita warm machen, füllen."]
+
+g = get("frikassee"); _drop(g, "haehnchen")
+g["ing"][0:0] = [I("tofu", "1 Packung", "Tofu natur", KS, all=True)]
+g.update(t="Tofu-Frikassee mit Erbsen, Karotten, Champignons & Reis", protein="Tofu", h=["gruen", "soja"], note="Frikassee wie bei Oma – vegetarisch und als Ofenreis ohne Mehlschwitze.")
+g["steps"] = ["Ofen 200 °C. Reis, Zwiebelwürfel, Karottenscheiben und 500 ml kochende Brühe in die Form, abgedeckt 25 Min. backen.",
+              "Tofu ausdrücken und würfeln. Mit Champignons und Erbsen unter den Reis heben, Kochcreme mit Muskat, Zitronensaft und Salz verrühren, drübergießen.",
+              "Offen 10 Min. backen."]
+
+g = get("hack_lauch_auflauf"); _drop(g, "hack")
+g["ing"][0:0] = [I("sojahack", "100 g", "Sojagranulat (oder TK-Soja-Hack)", VS, all=True), I("bruehe", "250 ml")]
+g.update(t="Soja-Hack-Lauch-Auflauf mit Kartoffeln", protein="Soja-Hack", h=["gruen", "soja", "deftig"], note="Klassischer Familienauflauf – mit Soja-Hack.")
+g["steps"] = ["Ofen 200 °C. Sojagranulat 10 Min. in heißer Brühe einweichen, ausdrücken, mit Zwiebel in Öl krümelig braten, mit Paprika und Salz würzen.",
+              "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit dem Soja-Hack in die Form schichten.", "Kochcreme mit Muskat und Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."]
+
+for rid in ("schupfnudel_auflauf", "linseneintopf", "erbsensuppe", "gruenkohl_kartoffeln"):
+    g = get(rid); w = _ing(g, "wiener"); w["n"] = "Vegane Würstchen"
+    g["t"] = g["t"].replace("mit Würstchen", "mit veganen Würstchen").replace("& Würstchen", "& veganen Würstchen")
+    g["protein"] = g["protein"].replace("Würstchen", "vegane Würstchen")
+for rid in ("spaetzle_pfanne", "flammkuchen"):
+    g = get(rid); _ing(g, "speckwuerfel")["n"] = "Vegane Speckwürfel (oder Räuchertofu)"
+    g["protein"] = g["protein"].replace("Speck", "Vegane Speckwürfel")
+get("flammkuchen")["t"] = "Flammkuchen mit Lauch, Zwiebeln & veganen Speckwürfeln"
+g = get("kartoffel_lauch_suppe"); g.update(t="Kartoffel-Lauch-Suppe mit Räuchertofu", protein="Räuchertofu"); _ing(g, "raeuchertofu")["n"] = "Räuchertofu"
+g["steps"][2] = "Räuchertofu-Würfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
+_ing(get("bohneneintopf"), "raeuchertofu")["n"] = "Räuchertofu"
+
 # Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
 import re as _re
 for _r in R:
