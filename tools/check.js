@@ -145,6 +145,16 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const nev=(ics.match(/BEGIN:VEVENT/g)||[]).length;if(nev!==pl2.length)fail(`Kalender: ${nev} Termine statt ${pl2.length}`);
   if(!/^BEGIN:VCALENDAR\r\n/.test(ics)||!/END:VCALENDAR\r\n$/.test(ics)||/\uFFFD/.test(ics)||ics.split('\r\n').some(l=>Array.from(l).length>61))fail('Kalender-Datei fehlerhaft');
   if(errs.length)fail('Bewertung/Liste/Kalender Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Kassenzettel-Scan, kompletter Ablauf mit nachgebildeter Texterkennung (ohne Internet)
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(()=>{window.Tesseract={createWorker:async()=>({recognize:async c=>{if(!(c instanceof HTMLCanvasElement)||!c.width)throw new Error('kein Bild');return{data:{text:'EDEKA\nG&G SCHWAR. BOHNEN 0,99 A\nBROKKOLI 1,49 A\nXQZT RTW 1,00 A\nSUMME 3,48'}}},terminate:async()=>{}})}});
+  await p.goto(FILE+'#einkauf');
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAQklEQVR42u3OMQEAAAQAMPo31xAs2bDLbFQ9wBQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBATubOq9QAHtUbQtAAAAAElFTkSuQmCC','base64');
+  await p.setInputFiles('#scanfile',{name:'bon.png',mimeType:'image/png',buffer:png});
+  await p.waitForFunction(()=>/✓|Leider|fehlgeschlagen/.test(document.getElementById('scanmsg').textContent),null,{timeout:10000}).catch(()=>{});
+  const msg=await p.textContent('#scanmsg'),val=await p.inputValue('#bulk');
+  if(!/✓ 3 Artikel/.test(msg)||!/Schwarze Bohnen/.test(val)||!/\(\?\)/.test(val))fail('Scan-Ablauf: '+msg+' | '+val.replace(/\n/g,' / '));
+  if(errs.length)fail('Scan Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
