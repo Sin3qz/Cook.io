@@ -222,7 +222,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  // Automatik: Läuft etwas ab, das in keinem Gericht vorkommt -> Beilagen-Tipp beim Gericht davor, „mitverbraucht“ trägt aus
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.goto(FILE);
   const w=await p.evaluate(()=>window.__WASTE);const sides=await p.$$eval('.side',a=>a.map(x=>x.textContent));
-  for(const n of w)if(!sides.some(s=>s.includes(n))&&!/Heute verbrauchen/.test(await p.textContent('#today')))fail('Beilagen-Tipp fehlt für '+n);
+  const td=await p.textContent('#today');for(const n of w)if(!sides.some(s=>s.includes(n))&&!td.includes(n))fail('Beilagen-/Einfrier-Tipp fehlt für '+n);
   const bt=p.locator('#next .sideok').first();if(await bt.count()){const id=await bt.getAttribute('data-gone');await bt.click();await p.waitForTimeout(60);
    if(await p.evaluate(id=>window.__STOCK.some(s=>s.split(':')[0]===id),id))fail('„mitverbraucht“ hat nicht ausgetragen')}
   if(errs.length)fail('Beilagen-Tipp Skriptfehler: '+errs.join(' | '));await ctx.close()}

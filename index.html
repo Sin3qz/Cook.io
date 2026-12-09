@@ -10308,8 +10308,8 @@ const SIDE={gurke:'Gurkensalat: hobeln, mit Essig, Salz, einer Prise Zucker und 
  champignons:'in Scheiben mit in die Form',brokkoli:'Röschen mit in die Form',blumenkohl:'Röschen mit aufs Blech',fenchel:'dünn gehobelt als Salat mit Zitrone',feldsalat:'als Salat mit Essig und Öl dazu',rucola:'als Salat dazu oder drüber',
  avocado:'zerdrückt mit Limette und Salz drauf',oliven:'als Vorspeise oder gehackt drüber',feta:'drüberbröseln',mozzarella:'in Stücken drauf',ricotta:'als Klecks drauf',halloumi:'in Scheiben angebraten dazu',schmand:'als Dip mit Kräutern',
  naturjoghurt:'als Dip mit Salz und Kräutern',kochcreme:'zum Schluss unterrühren',apfel:'als Nachtisch',orangen:'als Nachtisch',bananen:'als Nachtisch oder Snack',petersilie:'frisch drüberstreuen',dill:'frisch drüberstreuen',koriander:'frisch drüberstreuen',basilikum:'frisch drüberstreuen',lauch:'in Ringen mit in die Form',kartoffeln:'als Bratkartoffeln dazu',mais:'drüberstreuen oder in den Salat',raclette:'drüber schmelzen',sojahack:'heute einfrieren – hält dann Monate, später einfach in den Soja-Hack-Auflauf',tofu:'einfrieren (wird danach sogar fester) oder gewürfelt anbraten und drüber',wiener:'einfrieren oder in Scheiben angebraten dazu',schupfnudeln:'einfrieren – hält dann Monate',kaesspatzen:'einfrieren – hält dann Monate',gnocchi:'einfrieren – direkt gefroren in die Pfanne',spaetzle:'einfrieren',hack:'einfrieren',lachs_tk:'zurück in den Tiefkühler'};
-const SIDES={};WASTE.forEach(x=>{const dl=effD(x);const before=PLAN.filter(p=>p.date<=dl);const p=before.length?before[before.length-1]:null;   // letztes Gericht vor dem Ablauf
- (SIDES[p?p.r.id:'_heute']=SIDES[p?p.r.id:'_heute']||[]).push({x,left:diff(dl,today),how:SIDE[keyOf(x)]||'als Snack oder Beilage'})});
+const SIDES={};WASTE.forEach(x=>{const dl=effD(x);const how=SIDE[keyOf(x)]||'als Snack oder Beilage';const before=PLAN.filter(p=>p.date<=dl);const p=/einfrieren/.test(how)?null:before.length?before[before.length-1]:null;   // letztes Gericht vor dem Ablauf; Einfrieren gleich heute
+ (SIDES[p?p.r.id:'_heute']=SIDES[p?p.r.id:'_heute']||[]).push({x,left:diff(dl,today),how})});
 const noteHTML=id=>(M.notes||[]).filter(n=>n.dish===id&&iso(today)<=n.until).map(n=>`<p class="side">✨ <b>Einmalig dazu:</b> ${esc(n.text)}</p>`).join('');
 const sideHTML=id=>(SIDES[id]||[]).map(s=>`<p class="side">${/einfrieren/.test(s.how)?'❄️ <b>Damit nichts verdirbt:</b>':'🥗 <b>Dazu, damit nichts verdirbt:</b>'} ${esc(s.x.n)} (${s.left<=0?'nur noch heute':'hält noch '+s.left+(s.left===1?' Tag':' Tage')}) – ${esc(s.how.replace(/\.$/,''))}. ${/einfrieren/.test(s.how)?`<button type="button" class="leer sideok" data-freeze="${esc(s.x.id)}">❄️ eingefroren</button>`:`<button type="button" class="leer sideok" data-gone="${esc(s.x.id)}">✓ mitverbraucht</button>`}</p>`).join('');
 const RES={};PLAN.forEach((p,n)=>p.rows.forEach(w=>{if(w.st==='ok'&&w.x&&!w.x.basic)(RES[w.x.id]=RES[w.x.id]||[]).includes(n+1)||RES[w.x.id].push(n+1)}));
@@ -10338,28 +10338,31 @@ if(nx){const dd=diff(nx.date,today);
  document.getElementById('next').innerHTML=`<small>${esc(when)}</small><h3>${esc(nx.r.t)}</h3><div class="meta">${typeB(nx.r)}<span class="badge">${esc(nx.r.time)}</span></div>
  <div class="status ${nx.ready?'ok':'buy'}">${nx.ready?'✓ Alles da – du kannst direkt loslegen':'🛒 Erst einkaufen: '+esc(nx.need.join(', '))}</div>
  ${urgHTML(nx)}${noteHTML(nx.r.id)}${sideHTML(nx.r.id)}
- <div class="acts shiftrow">${dd>0?`<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,-1))}" data-dish="${esc(nx.r.id)}">← einen Tag früher</button>`:''}<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,1))}" data-dish="${esc(nx.r.id)}">${dd<=0?'Heute nicht – morgen':'einen Tag später →'}${(()=>{const u=URG(nx);return u&&addD(nx.date,1)>u.dl?' ⚠️ dann läuft '+esc(u.l[0].n)+' ab':''})()}</button>${SHIFTTO?`<button type="button" class="leer shiftb" data-to="">wie geplant</button>`:''}</div>
+ <div class="acts shiftrow" style="align-items:center"><span class="sub" style="margin:0 2px 0 0;font-size:14px">${dd>0?'Einen Tag':''}</span>${dd>0?`<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,-1))}" data-dish="${esc(nx.r.id)}" title="Einen Tag früher kochen">← früher</button>`:''}<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,1))}" data-dish="${esc(nx.r.id)}">${dd<=0?'Heute nicht – morgen':'später →'}${(()=>{const u=URG(nx);return u&&addD(nx.date,1)>u.dl?' ⚠️ dann läuft '+esc(u.l[0].n)+' ab':''})()}</button>${SHIFTTO?`<button type="button" class="leer shiftb" data-to="">wie geplant</button>`:''}</div>
  ${SHIFTTO?`<p class="note" style="margin-top:6px">Von dir verschoben – der restliche Plan, die Einkaufsliste und die Frische-Hinweise rechnen schon damit. Nach dem nächsten Kochen plant die App wieder normal.</p>`:''}
+ <details class="more taktbox" data-open="takt"${OPEN.has('takt')?' open':''}><summary>⚙️ Neu kochen: ${R===0?'wenn die Reste weg sind':R===1?'täglich':'alle '+R+' Tage'}</summary>
  <div class="takt"><span>Neu kochen</span>${[0,1,2,3].map(n=>`<button type="button" class="tk${n===R?' on':''}" data-r="${n}" aria-pressed="${n===R}">${n===0?'wenn die Reste weg sind':n===1?'täglich':'alle '+n+' Tage'}</button>`).join('')}</div>
  <p class="note" style="margin-top:8px">${R===0?'Ein Gericht reicht für 2–3 Tage (steht beim Rezept). Das nächste kommt, sobald die Reste aufgegessen sind – so wird nichts weggeworfen und nichts doppelt gekocht.':R===1?'Jeden Tag ein frisches Gericht – am besten die halbe Menge kochen oder den Rest einfrieren bzw. mittags essen.':'Fester Rhythmus: alle '+R+' Tage ein neues Gericht – Tage ohne Reste sind frei.'}</p>
+ </details>
  <p class="note" style="margin-top:4px">Zuletzt gekocht: ${esc(fmtW(LAST))}${sinceLast>0?' (vor '+sinceLast+(sinceLast===1?' Tag':' Tagen')+')':' (heute)'}.</p>`}
 else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</small><p>Trag deinen Einkauf ein – dann plant die Seite wieder.</p>';
 {let h='';const dd=nx?diff(nx.date,today):null;
   if(lastDone&&sinceLast===0)h=`<b>Heute gekocht: „${esc(lastDone.t)}“.</b> Reste abgedeckt in den Kühlschrank – ${LASTGAP<LEFT?'du kochst '+(LASTGAP===1?'morgen':'bald')+' schon wieder: den Rest einfrieren oder mittags essen.':LEFT>1?'das reicht für '+(LEFT-1===1?'morgen.':'die nächsten '+(LEFT-1)+' Tage.'):'oder einfrieren.'}`;
  else if(lastDone&&sinceLast<Math.min(LASTGAP,LEFT))h=`<b>Heute: Reste von „${esc(lastDone.t)}“</b> (Tag ${sinceLast+1}). Reste schon weg? Dann einfach heute das nächste Gericht kochen.`;
  else if(lastDone&&sinceLast<LASTGAP)h=`<b>Heute ist frei</b> – die Reste von „${esc(lastDone.t)}“ sind aufgegessen. Lust zu kochen? Das nächste Gericht geht auch schon heute.`;
- if(SIDES._heute)h+=(h?'<br>':'')+SIDES._heute.map(s=>`🥗 <b>Heute verbrauchen:</b> ${esc(s.x.n)} – ${esc(s.how)}.`).join('<br>');
+ if(SIDES._heute)h+=(h?'<br>':'')+SIDES._heute.map(s=>/einfrieren/.test(s.how)?`❄️ <b>Heute einfrieren:</b> ${esc(s.x.n)} (hält sonst nur noch ${s.left} ${s.left===1?'Tag':'Tage'}) – in keinem Gericht vor dem Ablauf. <button type="button" class="leer sideok" data-freeze="${esc(s.x.id)}">❄️ eingefroren</button>`:`🥗 <b>Heute verbrauchen:</b> ${esc(s.x.n)} – ${esc(s.how.replace(/\.$/,''))}. <button type="button" class="leer sideok" data-gone="${esc(s.x.id)}">✓ verbraucht</button>`).join('<br>');
  if(nx&&nx.r.prep&&dd<=1)h+=`<br>⏰ <b>${dd<=0?'Heute':'Für morgen'}:</b> ${esc(nx.r.prep)}`;
  const el=document.getElementById('today');el.innerHTML=h;el.hidden=!h}
 
 // Frische-Leiste
 const per=LIVE.filter(x=>x.d!=null&&!x.basic).map(x=>({x,l:left(x),e:effLeft(x)})).filter(o=>o.e<=10).sort((a,b)=>a.e-b.e).slice(0,10);
 const badges=x=>(x.open?'<em class="off">offen</em>':'')+(x.mhd?'<em class="mhd">MHD</em>':'')+(RES[x.id]?RES[x.id].map(n=>`<em class="for">Nr. ${n}</em>`).join(''):'');
-const lab=o=>{const{x,l,e}=o;if(e<0)return 'weg '+fmt(addD(effD(x),GR(x)));if(x.mhd)return 'MHD '+(l<0?'vorbei':l+' T.');return l===0?'heute':'~'+l+(l===1?' Tag':' Tage')};
+const lab=o=>{const{x,l,e}=o;if(e<0)return 'abgelaufen';if(x.mhd)return 'MHD '+(l<0?'vorbei':l+' T.');return l===0?'heute':'~'+l+(l===1?' Tag':' Tage')};
 document.getElementById('waste').innerHTML=WASTE.length?`💡 In keinem geplanten Gericht: <b>${esc(WASTE.map(x=>x.n).join(', '))}</b> – Beilagen-Ideen stehen unten bei den Gerichten (🥗), sonst als Snack oder einfrieren.`:'';
 document.getElementById('waste').hidden=!WASTE.length;
-document.getElementById('fresh').innerHTML=per.length?per.map(o=>{const w=Math.max(4,Math.min(100,Math.max(o.e,0)/10*100));
- return `<div class="row"><span>${esc(o.x.n)}${badges(o.x)}</span><div class="bar"><i style="width:${w}%;background:${col(o.e)}"></i></div><b>${esc(lab(o))}</b></div>`}).join(''):'<p class="empty">Nichts Dringendes.</p>';
+{const row=o=>{const w=Math.max(4,Math.min(100,Math.max(o.e,0)/10*100));
+ return `<div class="row"><span>${esc(o.x.n)}${badges(o.x)}</span><div class="bar"><i style="width:${w}%;background:${col(o.e)}"></i></div><b>${esc(lab(o))}</b></div>`};
+ document.getElementById('fresh').innerHTML=per.length?per.slice(0,5).map(row).join('')+(per.length>5?`<details class="more" data-open="fresh"${OPEN.has('fresh')?' open':''} style="margin-top:6px;padding-top:0"><summary>${per.length-5} weitere anzeigen</summary>${per.slice(5).map(row).join('')}</details>`:''):'<p class="empty">Nichts Dringendes.</p>'}   // die 5 dringendsten, Rest aufklappbar
 
 // Balance
 const cntH=h=>PLAN.filter(p=>(p.r.h||[]).includes(h)).length;
@@ -10528,7 +10531,7 @@ BASE.recipes.forEach(r=>[...r.ing,...(r.opt||[])].forEach(i=>addCat(i.k,i.n,i.o,
 (BASE.staples||[]).forEach(s=>addCat(s.k,s.buy,s.o,false));
 BASE.stock.forEach(x=>addCat(x.k||x.id,x.n,x.o,false));
 const COUNT=new Set(BASE.recipes.flatMap(r=>r.ing.filter(i=>i.use).map(i=>i.k)));
-const DAYS={brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
+const DAYS={rucola:3,pak_choi:4,basilikum:7,kirschtomaten:7,fenchel:7,sellerie:14,minze:5,brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
  zwiebeln:null,knoblauch:null,ingwer:21,hokkaido:60,rotkohl:21,wirsing:10,blumenkohl:6,aubergine:6,pastinaken:14,apfel:21,orangen:18,bananen:6,avocado:4,zitrone:21,limette:14,kresse:5,
  tofu:30,raeuchertofu:30,feta:30,kochcreme:60,naturjoghurt:21,quark:14,eier:21,schmand:21,mozzarella:14,parmesan:60,kaese:30,haehnchen:2,hack:1,gnocchi:30,pizzateig:21,quicheteig:21,ricotta:10,halloumi:60,flammkuchenteig:21,speckwuerfel:21,sauerkraut:null,
  hummus:10,frischkaese:30,philadelphia:30,butter:45,schwarzbrot:10,toast:7,joghurt_honig:14,streichcreme:14,lyoner:14,salami:14,schupfnudeln:21,wiener:21,kaesspatzen:21};
@@ -10639,7 +10642,7 @@ function parseReceipt(text,CAT){
   let key=pool.length?pool[0].k:null;
   if(!key)for(let i=0;i<toks.length-1&&!key;i++)key=match(toks[i]+toks[i+1]);
   const count=mult?+mult[1]:1;
-  if(key){const ex=out.find(o=>o.k===key);if(ex)ex.c+=count;else out.push({k:key,n:(CAT[key]&&CAT[key].n)||key,c:count});last=key}
+  if(key){const ex=out.find(o=>o.k===key);if(ex)ex.c+=count;else out.push({k:key,n:(CAT[key]&&CAT[key].n)||{haehnchen:'Hähnchen',hack:'Hackfleisch',toast:'Toast'}[key]||key,c:count});last=key}
   else if(priced&&toks.join('').length>=5)out.push({k:null,n:toks.map(t=>t[0]+t.slice(1).toLowerCase()).join(' '),c:count,unsure:true});
  }
  return out}
@@ -10660,6 +10663,7 @@ function prepImage(SRC){const bmp={width:SRC.naturalWidth||SRC.width,height:SRC.
   const p=(y*OW+i)*4;a[p]=a[p+1]=a[p+2]=v;a[p+3]=255}}
  ox.putImageData(im,0,0);return o}
 window.__parseReceipt=x=>parseReceipt(x,CAT);   // für check.js
+window.__CAT=CAT;window.__DAYS=DAYS;window.__SEASON=SEASON;   // für Prüfskripte
 let TESS=null;
 const loadTess=()=>TESS||(TESS=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{TESS=null;no(new Error('Laden fehlgeschlagen'))};document.head.appendChild(s)}));
 document.getElementById('scanfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById('scanmsg'),bar=document.getElementById('scanbar'),pr=document.getElementById('scanprog');
