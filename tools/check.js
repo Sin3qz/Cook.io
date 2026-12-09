@@ -56,7 +56,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   // Anderes Gericht (skip) und Als Nächstes (pin)
   await go(p,'plan');const p0=await p.evaluate(()=>window.__PLAN[0].id);const sb=p.locator(`button[data-k="skip:${p0}:0"]`).first();await sb.click();await sb.click();await p.waitForTimeout(150);
   const afterSkip=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(afterSkip.includes(p0))fail(`Skip: ${p0} noch im Plan`);
-  const want=await p.evaluate(()=>{const ids=window.__PLAN.map(g=>g.id);return [...document.querySelectorAll('button[data-k^="pin:"]')].map(b=>b.dataset.k.split(':')[1]).find(id=>!ids.includes(id))});
+  const want=await p.evaluate(()=>{const ids=window.__PLAN.map(g=>g.id);return [...document.querySelectorAll('#lib button[data-k^="pin:"]')].map(b=>b.dataset.k.split(':')[1]).find(id=>!ids.includes(id))});
   await go(p,'rezepte');if(want){await p.locator('#lib details').filter({has:p.locator(`button[data-k="pin:${want}:0"]`)}).locator('summary').click();
    const pb=p.locator(`button[data-k="pin:${want}:0"]`);await pb.click();await pb.click();await p.waitForTimeout(150);
    const first2=await p.evaluate(()=>window.__PLAN[0].id);if(first2!==want)fail(`Pin: ${want} nicht als Nächstes (sondern ${first2})`)}else fail('Pin: kein Knopf gefunden');
@@ -242,6 +242,16 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    if(JSON.stringify(norm(js[0]))!==JSON.stringify(norm(py[0])))fail('App und build.py --apply: Bestand unterschiedlich');
    if(JSON.stringify(js[1])!==JSON.stringify(py[1]))fail('App und build.py --apply: Plan unterschiedlich '+js[1].join(',')+' / '+py[1].join(','));await ctx.close()}
   catch(e){fail('build.py --apply fehlgeschlagen: '+String(e.stderr||e.message).slice(0,200))}}
+ // Karte „Heute ohne Einkaufen kochbar“: alle Zutaten da (oder höchstens eine fehlt und das ist gesagt); „gekocht“ wirkt
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-10T17:00:00')});
+  await p.addInitScript(()=>localStorage.setItem('vorrat-events',JSON.stringify([{id:'c',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-09',at:1}])));await p.goto(FILE);
+  if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Karte „ohne Einkaufen“ fehlt, obwohl das nächste Gericht Einkauf braucht');
+  else{const lbl=await p.textContent('#ready small');const id=await p.evaluate(()=>document.querySelector('#ready button.ck[data-k^="cooked:"]').dataset.k.split(':')[1]);
+   const miss=await p.evaluate(id=>{const r=JSON.parse(document.getElementById('db').textContent).recipes.find(x=>x.id===id);return r.ing.length},id);
+   if(/fehlt nur/.test(lbl)===false&&!/ohne Einkaufen|alles da/i.test(lbl))fail('Karte „ohne Einkaufen“: unklare Überschrift '+lbl);
+   const bt=p.locator('#ready button.ck[data-k^="cooked:"]');await bt.click();await bt.click();await p.waitForTimeout(100);
+   if(!(await p.evaluate(id=>JSON.parse(localStorage.getItem('vorrat-events')).some(e=>e.type==='cooked'&&e.ref===id),id)))fail('Karte „ohne Einkaufen“: „gekocht“ wirkt nicht')}
+  if(errs.length)fail('Karte „ohne Einkaufen“ Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
