@@ -599,23 +599,6 @@ if(nx){const dd=diff(nx.date,today);
  <p class="note" style="margin-top:8px">${R===0?'Ein Gericht reicht für 2–3 Tage (steht beim Rezept). Das nächste kommt, sobald die Reste aufgegessen sind – so wird nichts weggeworfen und nichts doppelt gekocht.':R===1?'Jeden Tag ein frisches Gericht – am besten die halbe Menge kochen oder den Rest einfrieren bzw. mittags essen.':'Fester Rhythmus: alle '+R+' Tage ein neues Gericht – Tage ohne Reste sind frei.'}</p>
  <p class="note" style="margin-top:4px">Zuletzt gekocht: ${esc(fmtW(LAST))}${sinceLast>0?' (vor '+sinceLast+(sinceLast===1?' Tag':' Tagen')+')':' (heute)'}.</p>`}
 else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</small><p>Trag deinen Einkauf ein – dann plant die Seite wieder.</p>';
-// Immer ein Rezept zeigen, das heute ohne Einkauf geht (bevorzugt eines, das Ablaufendes verbraucht)
-{const el=document.getElementById('ready');const nxReadyToday=nx&&nx.ready&&diff(nx.date,today)<=0;
- const lastCook=id=>DONE.filter(g=>g.id===id).map(g=>pd(g.date)).sort((a,b)=>b-a)[0];
- const cand=DB.recipes.filter(r=>!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
-   const sim=LIVE.map(x=>({...x}));let urg=0;const used=[];const miss=[];
-   r.ing.forEach(i=>{const x=find(sim,i.k,today,i.use);if(!x){miss.push(i.n||i.k);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
-   const s=urg*10-miss.length*25+(M.rate&&M.rate[r.id]===1?6:0)-(r.type==='weekend'&&!isWE(today)?8:0)-(r.cost||1);return{r,miss,used,s}}).sort((a,b)=>b.s-a.s);
- const best=cand.find(c=>!c.miss.length)||(nxReadyToday?null:cand.find(c=>c.miss.length===1));   // ist das geplante Gericht schon komplett da, nur echte Alternativen
- if(best){const r=best.r,planned=PLAN.findIndex(p=>p.r.id===r.id);
-  el.innerHTML=`<small>${best.miss.length?'🍳 Fast ohne Einkauf – fehlt nur: '+esc(best.miss[0]):(nxReadyToday?'🍳 Oder stattdessen – auch alles da':'🍳 Heute ohne Einkaufen kochbar')}</small><h3>${esc(r.t)}</h3>
-  <div class="meta">${typeB(r)}<span class="badge">${esc(r.time)}</span>${planned>=0?`<span class="badge">im Plan: Nr. ${planned+1}</span>`:''}</div>
-  ${best.used.length?`<p class="why" style="margin:8px 0 0"><b>Verbraucht, was bald abläuft:</b> ${esc([...new Set(best.used)].join(', '))}</p>`:''}
-  <details class="more" data-open="ready:${esc(r.id)}"${OPEN.has('ready:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary>
-  <div class="tags">${r.ing.map(i=>`<span class="tag">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}</div>
-  <ol class="sst" style="margin-top:10px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
-  <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${planned!==0?`<button type="button" class="btn sec ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes einplanen</button>`:''}</div>`;el.hidden=false}
- else el.hidden=true}
 {let h='';const dd=nx?diff(nx.date,today):null;
   if(lastDone&&sinceLast===0)h=`<b>Heute gekocht: „${esc(lastDone.t)}“.</b> Reste abgedeckt in den Kühlschrank – ${LASTGAP<LEFT?'du kochst '+(LASTGAP===1?'morgen':'bald')+' schon wieder: den Rest einfrieren oder mittags essen.':LEFT>1?'das reicht für '+(LEFT-1===1?'morgen.':'die nächsten '+(LEFT-1)+' Tage.'):'oder einfrieren.'}`;
  else if(lastDone&&sinceLast<Math.min(LASTGAP,LEFT))h=`<b>Heute: Reste von „${esc(lastDone.t)}“</b> (Tag ${sinceLast+1}). Reste schon weg? Dann einfach heute das nächste Gericht kochen.`;
@@ -645,6 +628,24 @@ const SHOPQ={};const DELS=new Set(EV.filter(e=>e.type==='shopdel').map(e=>e.ref)
 const MAN=EV.filter(e=>e.type==='shopadd'&&e.item&&!DELS.has(e.id)).sort((a,b)=>(a.at||0)-(b.at||0));
 const AUTOK=new Set();PLAN.forEach(p=>p.rows.forEach(w=>{if(w.st!=='ok')AUTOK.add(w.i.k)}));
 const onList=(k,n)=>AUTOK.has(k)||MAN.some(e=>e.item.k===k||e.item.n===n);CUR.onList=onList;
+// Immer ein Rezept zeigen, das heute ohne Einkauf geht (bevorzugt eines, das Ablaufendes verbraucht)
+{const el=document.getElementById('ready');const nxReadyToday=nx&&nx.ready&&diff(nx.date,today)<=0;
+ const lastCook=id=>DONE.filter(g=>g.id===id).map(g=>pd(g.date)).sort((a,b)=>b-a)[0];
+ const cand=DB.recipes.filter(r=>!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
+   const sim=LIVE.map(x=>({...x}));let urg=0;const used=[];const miss=[],missI=[];
+   r.ing.forEach(i=>{const x=find(sim,i.k,today,i.use);if(!x){miss.push(i.n||i.k);missI.push(i);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
+   const s=urg*10-miss.length*25+(M.rate&&M.rate[r.id]===1?6:0)-(r.type==='weekend'&&!isWE(today)?8:0)-(r.cost||1);return{r,miss,missI,used,s}}).sort((a,b)=>b.s-a.s);
+ const best=cand.find(c=>!c.miss.length)||(nxReadyToday?null:cand.find(c=>c.miss.length===1));   // ist das geplante Gericht schon komplett da, nur echte Alternativen
+ if(best){const r=best.r,planned=PLAN.findIndex(p=>p.r.id===r.id);
+  el.innerHTML=`<small>${best.miss.length?'🍳 Fast ohne Einkauf – fehlt nur: '+esc(best.miss[0]):(nxReadyToday?'🍳 Oder stattdessen – auch alles da':'🍳 Heute ohne Einkaufen kochbar')}</small><h3>${esc(r.t)}</h3>
+  <div class="meta">${typeB(r)}<span class="badge">${esc(r.time)}</span>${planned>=0?`<span class="badge">im Plan: Nr. ${planned+1}</span>`:''}</div>
+  ${best.used.length?`<p class="why" style="margin:8px 0 0"><b>Verbraucht, was bald abläuft:</b> ${esc([...new Set(best.used)].join(', '))}</p>`:''}
+  <details class="more" data-open="ready:${esc(r.id)}"${OPEN.has('ready:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary>
+  <div class="tags">${r.ing.map(i=>`<span class="tag">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}</div>
+  <ol class="sst" style="margin-top:10px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+  <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${planned!==0?`<button type="button" class="btn sec ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes einplanen</button>`:''}${best.missI.length&&!onList(best.missI[0].k,best.missI[0].n)?`<button type="button" class="btn sec readyshop">🛒 ${esc(best.missI[0].n||best.missI[0].k)} auf die Liste</button>`:best.missI.length?'<span class="onl">✓ steht auf deiner Einkaufsliste</span>':''}</div>`;el.hidden=false;
+  const rs=el.querySelector('.readyshop');if(rs)rs.onclick=()=>{const i=best.missI[0];addEvent({type:'shopadd',ref:i.k,date:iso(today),item:{n:i.n||i.k,k:i.k,o:i.o||'Sonstiges',a:i.a||'',src:r.t}})}}
+ else el.hidden=true}
 let SHOPD=7;try{const v=localStorage.getItem('vorrat-shopd');if(v!==null)SHOPD=+v||0}catch(e){}   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
 const SHOPLIM=addD(today,SHOPD),inShop=d=>!SHOPD||d<SHOPLIM;
 // Kochplan
