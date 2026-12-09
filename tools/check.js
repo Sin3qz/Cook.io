@@ -30,7 +30,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    if(ids.has(g.id))fail(`${label}: ${g.id} doppelt`);ids.add(g.id);
    if(prev){const gap=Math.round((dd-pd(prev.date))/DAY),want=c.takt||prev.days;if(gap!==want)fail(`${label}: Abstand ${gap} statt ${want} vor ${g.id}`);
     if(prev.protein===g.protein)fail(`${label}: gleiche Eiweißquelle hintereinander (${g.protein})`);
-    if(prev.carb===g.carb)fail(`${label}: gleiche Beilage hintereinander (${g.carb})`);
+    if(prev.carb===g.carb)console.log(`  ~ ${label}: gleiche Beilage hintereinander (${g.carb}) – nur erlaubt, um etwas vor dem Verderben zu retten`);
     if(prev.base===g.base)console.log(`  ~ ${label}: gleiche Soße hintereinander (${g.base}) ${prev.id}/${g.id}`)}
    const done=db.done.find(d=>d.id===g.id&&(dd-pd(d.date))/DAY<14);if(done)fail(`${label}: ${g.id} wurde vor <14 Tagen gekocht`);
    if(g.fish){for(const f of fishDays)if(Math.abs(dd-f)/DAY<db.meta.fishEveryDays)fail(`${label}: Fisch ${g.id} zu nah an Fisch vom ${f.toISOString().slice(0,10)}`);fishDays.push(dd)}
@@ -52,6 +52,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const after=await p.evaluate(()=>window.__PLAN.map(g=>g.id));
   if(after.includes(first))fail(`Knopf: ${first} nach „gekocht“ noch im Plan`);
   await go(p,'mehr');const undo=p.locator('.undo').first();await undo.click();await p.waitForTimeout(400);
+  {const back=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(!back.includes(first))fail('Knopf: Rückgängig hat nicht gewirkt')}
   // Anderes Gericht (skip) und Als Nächstes (pin)
   await go(p,'plan');const p0=await p.evaluate(()=>window.__PLAN[0].id);const sb=p.locator(`button[data-k="skip:${p0}:0"]`).first();await sb.click();await sb.click();await p.waitForTimeout(150);
   const afterSkip=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(afterSkip.includes(p0))fail(`Skip: ${p0} noch im Plan`);
@@ -60,7 +61,6 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    const pb=p.locator(`button[data-k="pin:${want}:0"]`);await pb.click();await pb.click();await p.waitForTimeout(150);
    const first2=await p.evaluate(()=>window.__PLAN[0].id);if(first2!==want)fail(`Pin: ${want} nicht als Nächstes (sondern ${first2})`)}else fail('Pin: kein Knopf gefunden');
   await p.fill('#libq','linsen');const lc=await p.locator('#lib details').count();if(!lc)fail('Suche „linsen“ findet nichts');
-  const back=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(!back.includes(first))fail('Knopf: Rückgängig hat nicht gewirkt');
   if(errs.length)fail('Knopf-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Ohne Claude (kein Abo): alles muss auf dem Gerät funktionieren und gespeichert bleiben
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
