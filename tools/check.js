@@ -252,6 +252,15 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    const bt=p.locator('#ready button.ck[data-k^="cooked:"]');await bt.click();await bt.click();await p.waitForTimeout(100);
    if(!(await p.evaluate(id=>JSON.parse(localStorage.getItem('vorrat-events')).some(e=>e.type==='cooked'&&e.ref===id),id)))fail('Karte „ohne Einkaufen“: „gekocht“ wirkt nicht')}
   if(errs.length)fail('Karte „ohne Einkaufen“ Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Namenserkennung: Alltagswörter, Mehrzahl, lange Namen, reine Zahlen
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(FILE);
+  const want={'Äpfel':'apfel','Möhren':'karotten','Pilze':'champignons','Schafskäse':'feta','Nudeln':'vollkornnudeln','Broccoli':'brokkoli','Joghurt':'naturjoghurt','Skyr':'naturjoghurt','Veggie-Hack':'sojahack','Sahne':'kochcreme','Erbsen':'tk_erbsen','Milch':'hafer_drink','Pangasius':'pangasius_tk'};
+  for(const [n,k] of Object.entries(want)){const g=await p.evaluate(n=>{const g=guess(n);return g&&g.k},n);if(g!==k)fail(`Erkennung: „${n}“ -> ${g} statt ${k}`)}
+  if(await p.evaluate(()=>guess('123')!==null))fail('Erkennung: reine Zahl wird als Artikel genommen');
+  const long='X'.repeat(120);await p.evaluate(()=>location.hash='einkauf');const n0=await p.evaluate(()=>window.__STOCK.length);
+  await p.fill('#bulk',long+'\n123\nÄpfel 2');await p.click('#bulkbtn');await p.waitForTimeout(100);const n1=await p.evaluate(()=>window.__STOCK.length);
+  if(n1!==n0+3)fail(`Sammel-Eintrag: ${n1-n0} statt 3 im Bestand (langer Name/Zahl/2 Äpfel)`);
+  if(errs.length)fail('Erkennung Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);

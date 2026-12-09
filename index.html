@@ -10535,13 +10535,25 @@ const DAYS={brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,to
 const NAMES=Object.values(CAT).sort((a,b)=>a.n.localeCompare(b.n,'de'));
 document.getElementById('catalog').innerHTML=NAMES.map(c=>`<option value="${esc(c.n)}"></option>`).join('');
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
-function guess(name){const q=norm(name);if(!q)return null;
+// Alltagsnamen, Mehrzahl und andere Schreibweisen -> Schlüssel im Bestand (nach norm(): ä->ae usw.)
+const ALIAS={aepfel:'apfel',apfel:'apfel',moehre:'karotten',moehren:'karotten',karotte:'karotten',pilze:'champignons',pilz:'champignons',champignon:'champignons',
+ schafskaese:'feta',hirtenkaese:'feta','feta kaese':'feta',nudeln:'vollkornnudeln',pasta:'vollkornnudeln',penne:'vollkornnudeln',fusilli:'vollkornnudeln',vollkornnudeln:'vollkornnudeln',
+ broccoli:'brokkoli',joghurt:'naturjoghurt',naturjoghurt:'naturjoghurt',skyr:'naturjoghurt','griechischer joghurt':'naturjoghurt',joghurt_honig:'joghurt_honig',
+ 'veggie hack':'sojahack',veggiehack:'sojahack','vegan hack':'sojahack',sojahack:'sojahack','soja hack':'sojahack',sojagranulat:'sojahack',
+ sahne:'kochcreme',kochsahne:'kochcreme','creme fraiche':'schmand',saure_sahne:'schmand','saure sahne':'schmand',gouda:'kaese','geriebener kaese':'kaese',reibekaese:'kaese',
+ erbsen:'tk_erbsen',spinat:'tk_spinat',blattspinat:'tk_spinat',tomate:'tomaten',zwiebel:'zwiebeln',kartoffel:'kartoffeln',zitronen:'zitrone',limetten:'limette',
+ eier:'eier',ei:'eier',bohnen:'weisse_bohnen','weisse bohnen':'weisse_bohnen',kidneybohnen:'kidney','kidney bohnen':'kidney','schwarze bohnen':'schwarze_bohnen',
+ passierte:'passata','passierte tomaten':'passata','dosentomaten':'tomaten_dose','gehackte tomaten':'tomaten_dose',kokosmilch:'kokosmilch',haferflocken:'haferflocken',
+ zucchinis:'zucchini',paprikas:'paprika',auberginen:'aubergine',bananen:'bananen',banane:'bananen',orange:'orangen',orangen:'orangen',gurken:'gurke',salatgurke:'gurke',
+ wraps:'wraps',tortillas:'wraps',fladenbrot:'wraps',vollkornbrot:'schwarzbrot',brot:'schwarzbrot',pangasiusfilet:'pangasius_tk',seelachsfilet:'seelachs_tk',lachsfilet:'lachs_tk'};
+function guess(name){const q0=norm(name);if(!q0||!/[a-z]/.test(q0))return null;const q=q0.slice(0,80);   // reine Zahlen sind kein Artikel
+ const ak=ALIAS[q]||ALIAS[q.replace(/ /g,'_')];if(ak){const c=NAMES.find(c=>c.k===ak);if(c){const d=c.k in DAYS?DAYS[c.k]:c.o==='Obst & Gemüse'?(c.fresh?5:10):c.o==='Kühlschrank'?10:null;return{k:c.k,n:c.n,o:c.o,d,count:COUNT.has(c.k)}}}
  const hit=NAMES.find(c=>norm(c.n)===q)||NAMES.find(c=>norm(c.k.replace(/_/g,' '))===q)||NAMES.find(c=>norm(c.n).startsWith(q))||NAMES.find(c=>q.startsWith(norm(c.n).split(' ')[0])&&norm(c.n).split(' ')[0].length>3)||NAMES.find(c=>q.length>3&&new RegExp('(^|[ /(-])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(norm(c.n)));   // nur am Wortanfang: „Milch“ ≠ „Kokosmilch“
  if(hit){const d=hit.k in DAYS?DAYS[hit.k]:hit.o==='Obst & Gemüse'?(hit.fresh?5:10):hit.o==='Kühlschrank'?10:null;return{k:hit.k,n:hit.n,o:hit.o,d,count:COUNT.has(hit.k)}}
- const o=/^tk|tiefk|eiscreme|\beis\b/.test(q)?'Tiefkühler':/milch|joghurt|kaese|quark|sahne|butter|wurst|schinken|aufschnitt|eier?\b|hackfl|fleisch|fisch|lachs|tofu|hefe|pudding/.test(q)&&!/kokos|h-milch|haltbar/.test(q)?'Kühlschrank':
+ const o=/^tk|tiefk|eiscreme|\beis\b/.test(q)?'Tiefkühler':/brot|broetchen|toast|baguette|kern|nudel|mehl|zucker|muesli|flocken|keks|chips|nuss|nuesse/.test(q)?'Vorratsschrank':/milch|joghurt|kaese|quark|sahne|butter|wurst|schinken|aufschnitt|eier?\b|hackfl|fleisch|fisch|lachs|tofu|hefe|pudding/.test(q)&&!/kokos|h-milch|haltbar/.test(q)?'Kühlschrank':
   /apfel|aepfel|birne|banane|beere|traube|orange|mandarin|clementin|zitron|limette|kiwi|mango|ananas|melone|salat|tomate|gurke|paprika|zucchini|moehre|karotte|lauch|kohl|spinat|pilz|champignon|zwiebel|knoblauch|kartoffel|kraeuter|petersilie|schnittlauch|basilikum|radieschen|sellerie|fenchel|kuerbis|avocado/.test(q)?'Obst & Gemüse':'Vorratsschrank';
  const d=o==='Obst & Gemüse'?7:o==='Kühlschrank'?10:null;
- return{k:q.replace(/ /g,'_').slice(0,40),n:String(name).trim(),o,d,count:false,unknown:true}}
+ return{k:q.replace(/ /g,'_').slice(0,40),n:String(name).trim().slice(0,80),o,d,count:false,unknown:true}}
 const fN=document.getElementById('f_n'),fO=document.getElementById('f_o'),fD=document.getElementById('f_d'),fB=document.getElementById('f_b'),fC=document.getElementById('f_c'),fQ=document.getElementById('f_q'),fM=document.getElementById('f_m');
 fB.value=iso(today);
 fN.addEventListener('change',()=>{const g=guess(fN.value);if(!g)return;fO.value=g.o;fD.value=g.d==null?'':g.d;if(g.unknown)document.getElementById('addmsg').textContent='Neu für mich – bitte Ort und Haltbarkeit prüfen.';else document.getElementById('addmsg').textContent=''});
@@ -10552,7 +10564,7 @@ batch(()=>{for(let i=0;i<(c>1&&!g.count?Math.min(c,8):1);i++)addEvent({type:'add
  document.getElementById('addmsg').textContent=`✓ ${c>1?c+' × ':''}${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
 function addByName(line,date){if(/\(\?\)/.test(line))return{skip:true,n:String(line).replace(/\(\?\)/g,'').trim()};   // unsicher erkannt: erst nach Korrektur
  const m=String(line).trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
- const g=guess(m[1].trim());const c=m[2]?+m[2]:0;const item={n:g.n,k:g.k,o:g.o,q:'1',d:g.d};
+ const g=guess(m[1].trim());if(!g)return null;const c=m[2]?+m[2]:0;const item={n:g.n,k:g.k,o:g.o,q:'1',d:g.d};
  if(c&&g.count){item.c=c;addEvent({type:'add',ref:g.k,date,item})}
  else for(let i=0;i<Math.min(Math.max(c,1),8);i++)addEvent({type:'add',ref:g.k,date,item:{...item}});   // 2 Packungen = 2 Einträge, jedes Gericht verbraucht eine
  return g}
