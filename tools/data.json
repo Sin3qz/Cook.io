@@ -5,7 +5,7 @@
     "rhythmDays": 2,
     "graceDays": 3,
     "note": "Haltbarkeiten (d) sind Schätzungen ab Kaufdatum b, außer bei mhd:true (dann ist b das MHD-Datum und d=0).",
-    "fishEveryDays": 14,
+    "fishEveryDays": 21,
     "applied": [],
     "horizon": 7,
     "pin": []
@@ -2128,12 +2128,12 @@
     },
     {
       "id": "seelachs_kartoffeln",
-      "t": "Ofen-Seelachs mit Kartoffeln, Karotten & Senf-Dill-Soße",
+      "t": "Ofen-Pangasius mit Kartoffeln, Karotten & Senf-Dill-Soße",
       "type": "onepot",
       "time": "15 Min. Arbeit · 40 Min. Ofen",
       "cost": 2,
       "cuisine": "norddeutsch",
-      "protein": "Seelachs",
+      "protein": "Pangasius",
       "carb": "Kartoffeln",
       "base": "Senf-Dill",
       "veg": [
@@ -2150,9 +2150,9 @@
       "note": "Fisch unter der Woche ohne Aufwand.",
       "ing": [
         {
-          "k": "seelachs_tk",
+          "k": "pangasius_tk",
           "a": "2 Filets",
-          "n": "TK-Seelachsfilets",
+          "n": "TK-Pangasiusfilets",
           "o": "Tiefkühler",
           "all": true
         },
@@ -4217,7 +4217,7 @@
       "time": "15 Min. Arbeit · 40 Min. Ofen",
       "cost": 2,
       "cuisine": "deutsch",
-      "protein": "Seelachs",
+      "protein": "Pangasius",
       "carb": "Kartoffeln",
       "base": "Kräuter-Senf",
       "veg": [
@@ -4234,9 +4234,9 @@
       "note": "Wie Schlemmerfilet – nur selbst gemacht.",
       "ing": [
         {
-          "k": "seelachs_tk",
+          "k": "pangasius_tk",
           "a": "2 Filets",
-          "n": "TK-Seelachsfilets",
+          "n": "TK-Pangasiusfilets",
           "o": "Tiefkühler",
           "all": true
         },
@@ -5685,7 +5685,7 @@
       "time": "10 Min. Arbeit · 35 Min. Ofen",
       "cost": 2,
       "cuisine": "thailändisch",
-      "protein": "Seelachs",
+      "protein": "Pangasius",
       "carb": "Reis",
       "base": "Kokos-Curry",
       "veg": [
@@ -5702,9 +5702,9 @@
       "note": "Günstiger Fisch, mildes Curry.",
       "ing": [
         {
-          "k": "seelachs_tk",
+          "k": "pangasius_tk",
           "a": "2 Filets",
-          "n": "TK-Seelachsfilets",
+          "n": "TK-Pangasiusfilets",
           "o": "Tiefkühler",
           "all": true
         },
@@ -6153,12 +6153,12 @@
     },
     {
       "id": "lachs_gruene_bohnen",
-      "t": "Ofenlachs mit Kartoffeln, grünen Bohnen & Zitronen-Dill",
+      "t": "Ofen-Seelachs mit Kartoffeln, grünen Bohnen & Zitronen-Dill",
       "type": "onepot",
       "time": "10 Min. Arbeit · 35 Min. Ofen",
       "cost": 3,
       "cuisine": "skandinavisch",
-      "protein": "Lachs",
+      "protein": "Seelachs",
       "carb": "Kartoffeln",
       "base": "Zitrone-Dill",
       "veg": [
@@ -6168,17 +6168,16 @@
       ],
       "h": [
         "fisch",
-        "omega3",
         "gruen"
       ],
       "serv": "2 Portionen",
-      "rest": "Tag 2: Lachs kalt zerpflückt mit den Kartoffeln als Salat.",
-      "note": "Alles auf einem Blech, Omega-3 ohne Aufwand.",
+      "rest": "Tag 2: Fisch kalt zerpflückt mit den Kartoffeln als Salat.",
+      "note": "Alles auf einem Blech, mild und leicht.",
       "ing": [
         {
-          "k": "lachs_tk",
+          "k": "seelachs_tk",
           "a": "2 Filets",
-          "n": "TK-Lachsfilets",
+          "n": "TK-Seelachsfilets",
           "o": "Tiefkühler",
           "all": true
         },
@@ -6228,7 +6227,7 @@
       ],
       "steps": [
         "Ofen 220 °C. Kartoffeln halbieren, mit 2 EL Öl und Salz aufs Blech, 20 Min.",
-        "Grüne Bohnen dazu, gefrorenen Lachs salzen und auflegen, Zitronenscheiben drauf, 15–18 Min.",
+        "Grüne Bohnen dazu, gefrorenen Seelachs salzen und auflegen, Zitronenscheiben drauf, 15–18 Min.",
         "Restliches Öl mit Dill, Zitronensaft und Knoblauch verrühren, über Fisch und Gemüse träufeln."
       ],
       "fam": "fischblech",
@@ -6241,7 +6240,7 @@
       "time": "15 Min. Arbeit · 40 Min. Ofen",
       "cost": 2,
       "cuisine": "mediterran",
-      "protein": "Seelachs",
+      "protein": "Pangasius",
       "carb": "Kartoffeln",
       "base": "Tomate-Oliven",
       "veg": [
@@ -6259,9 +6258,9 @@
       "note": "Fisch nach Art Livornese – würzig und leicht.",
       "ing": [
         {
-          "k": "seelachs_tk",
+          "k": "pangasius_tk",
           "a": "2 Filets",
-          "n": "TK-Seelachsfilets",
+          "n": "TK-Pangasiusfilets",
           "o": "Tiefkühler",
           "all": true
         },
@@ -8780,6 +8779,921 @@
       ],
       "fam": "eintopf",
       "days": 3
+    },
+    {
+      "id": "espinacas_garbanzos",
+      "t": "Espinacas con garbanzos – spanischer Kichererbsen-Spinat-Topf mit Brot",
+      "type": "onepot",
+      "time": "25 Min., ein Topf",
+      "cost": 1,
+      "cuisine": "spanisch",
+      "protein": "Kichererbsen",
+      "carb": "Vollkornbrot",
+      "base": "Tomate-Paprikapulver",
+      "veg": [
+        "Spinat",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: aufwärmen, schmeckt durchgezogen noch besser.",
+      "note": "Tapas-Klassiker aus Sevilla – geräuchertes Paprikapulver macht's.",
+      "ing": [
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "tomaten_dose",
+          "a": "1 Dose",
+          "n": "Gehackte Tomaten (Dose)",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprikapulver geräuchert, Kreuzkümmel, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Brotwürfel in 2 EL Öl knusprig rösten, herausnehmen.",
+        "Zwiebel und Knoblauch im restlichen Öl dünsten, Paprikapulver und Kreuzkümmel kurz mitrösten.",
+        "Tomaten, Kichererbsen samt etwas Flüssigkeit und gefrorenen Spinat dazu, 12 Min. köcheln.",
+        "Die Hälfte der Brotwürfel mit Essig zerdrücken, unterrühren (bindet die Soße), Rest obendrauf."
+      ],
+      "fam": "eintopf",
+      "days": 2
+    },
+    {
+      "id": "pilz_stroganoff",
+      "t": "Pilz-Stroganoff mit Paprika, Gewürzgurke & Reis",
+      "type": "onepot",
+      "time": "25 Min. Pfanne",
+      "cost": 1,
+      "cuisine": "russisch",
+      "protein": "Schmand & Pilze",
+      "carb": "Reis",
+      "base": "Schmand-Senf",
+      "veg": [
+        "Champignons",
+        "Paprika",
+        "Zwiebel",
+        "Petersilie"
+      ],
+      "h": [
+        "rot"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: mit einem Schuss Wasser erwärmen, nicht kochen.",
+      "note": "Klassiker ohne Fleisch – Pilze und Paprika tragen das Gericht.",
+      "ing": [
+        {
+          "k": "champignons",
+          "a": "400 g",
+          "n": "Champignons",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "schmand",
+          "a": "1 Becher",
+          "n": "Schmand",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "senf",
+          "a": "1 TL",
+          "n": "Senf",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerzgurken",
+          "a": "2",
+          "n": "Gewürzgurken",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "tomatenmark",
+          "a": "1 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "150 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprikapulver, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Reis kochen.",
+        "Pilze in Scheiben in Öl kräftig anbraten, bis sie Farbe haben, Zwiebel und Paprikastreifen dazu, 5 Min.",
+        "Tomatenmark und Paprikapulver kurz mitrösten, Brühe angießen, 3 Min. köcheln.",
+        "Herd klein, Schmand, Senf und Gewürzgurken in Streifen unterrühren, abschmecken, mit Reis (und Petersilie) servieren."
+      ],
+      "fam": "kohlpfanne",
+      "days": 2
+    },
+    {
+      "id": "spanakopita",
+      "t": "Spanakopita – griechischer Spinat-Feta-Strudel aus Blätterteig",
+      "type": "weekend",
+      "time": "25 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "griechisch",
+      "protein": "Feta & Ei",
+      "carb": "Blätterteig",
+      "base": "Spinat-Feta",
+      "veg": [
+        "Spinat",
+        "Zwiebel",
+        "Dill",
+        "Gurke"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: kalt als Mittagessen oder 10 Min. im Ofen aufknuspern.",
+      "note": "Wochenend-Backen: knusprig außen, saftig-würzig innen. Gurkensalat dazu.",
+      "ing": [
+        {
+          "k": "blaetterteig",
+          "a": "1 Rolle",
+          "n": "Blätterteig (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "450 g",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "feta",
+          "a": "200 g",
+          "n": "Feta/Hirtenkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "eier",
+          "a": "2",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 2
+        },
+        {
+          "k": "dill",
+          "a": "3 EL",
+          "n": "TK-Dill",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "gurke",
+          "a": "1",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Spinat auftauen und sehr gut ausdrücken. Zwiebel fein würfeln, in Öl dünsten.",
+        "Ofen 200 °C. Spinat, Zwiebel, zerbröselten Feta, 1½ Eier, Dill, Muskat und Pfeffer mischen.",
+        "Füllung auf den Blätterteig streichen (Rand frei), aufrollen, mit der Naht nach unten aufs Blech, mit restlichem Ei bestreichen, einritzen. 30–35 Min. backen.",
+        "Dazu Gurke in Scheiben mit Essig, Salz und etwas Dill."
+      ],
+      "fam": "teig",
+      "days": 3
+    },
+    {
+      "id": "enchilada_auflauf",
+      "t": "Enchilada-Auflauf mit Kidneybohnen, Mais, Paprika & Käse",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 25 Min. Ofen",
+      "cost": 2,
+      "cuisine": "mexikanisch",
+      "protein": "Kidneybohnen & Käse",
+      "carb": "Wraps",
+      "base": "Tomate-Chili",
+      "veg": [
+        "Paprika",
+        "Mais",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: abgedeckt 15 Min. im Ofen, Joghurt frisch drauf.",
+      "note": "Wie Lasagne, nur mexikanisch – Wraps statt Platten.",
+      "ing": [
+        {
+          "k": "wraps",
+          "a": "4",
+          "n": "Wraps",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kidney",
+          "a": "1 Dose",
+          "n": "Kidneybohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "mais",
+          "a": "1 Dose",
+          "n": "Mais",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "150 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "chili",
+          "a": "1 TL",
+          "n": "Chili-Gewürz",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kreuzkümmel, Oregano, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "avocado",
+          "a": "1",
+          "n": "Avocado",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "koriander",
+          "a": "½ Bund",
+          "n": "Koriander",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        }
+      ],
+      "steps": [
+        "Ofen 200 °C. Zwiebel, Knoblauch und Paprikawürfel in Öl 5 Min. dünsten, Bohnen, Mais, Chili, Kreuzkümmel und die Hälfte der Passata dazu.",
+        "Restliche Passata mit Oregano und Salz verrühren, etwas davon in die Form.",
+        "Abwechselnd Wraps und Füllung schichten, mit Tomatensoße und Käse abschließen.",
+        "25 Min. backen. Mit Joghurt (und Avocado, Koriander) servieren."
+      ],
+      "fam": "wrap",
+      "days": 3
+    },
+    {
+      "id": "fried_rice",
+      "t": "Gebratener Gemüsereis mit Ei, Erbsen, Karotten & Sesam",
+      "type": "onepot",
+      "time": "20 Min. Pfanne",
+      "cost": 1,
+      "cuisine": "chinesisch",
+      "protein": "Ei",
+      "carb": "Reis",
+      "base": "Soja-Sesam",
+      "veg": [
+        "Erbsen",
+        "Karotte",
+        "Lauch"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Pfanne nochmal anbraten – dafür ist das Gericht gemacht.",
+      "note": "Ideal mit Reis vom Vortag; in 20 Minuten fertig.",
+      "ing": [
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "eier",
+          "a": "3",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 3
+        },
+        {
+          "k": "tk_erbsen",
+          "a": "150 g",
+          "n": "TK-Erbsen",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "lauch",
+          "a": "1 Stange",
+          "n": "Lauch",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "sojasauce",
+          "a": "3 EL",
+          "n": "Sojasauce",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "sesam",
+          "a": "1 EL",
+          "n": "Sesam",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ingwer",
+          "a": "1 Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Reis kochen und auf einem Teller ausdampfen lassen (oder Reis vom Vortag nehmen).",
+        "Karottenwürfel und Lauchringe in Öl 4 Min. scharf anbraten, Knoblauch, Ingwer und Erbsen dazu.",
+        "Gemüse zur Seite schieben, Eier in die Pfanne schlagen, stocken lassen, zerteilen.",
+        "Reis dazu, 3–4 Min. braten, mit Sojasauce würzen, Sesam drüber."
+      ],
+      "fam": "asia",
+      "days": 2
+    },
+    {
+      "id": "seelachs_senf",
+      "t": "Pangasius in Senf-Dill-Soße mit Salzkartoffeln & Gurkensalat",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 25 Min. Ofen",
+      "cost": 2,
+      "cuisine": "norddeutsch",
+      "protein": "Pangasius",
+      "carb": "Kartoffeln",
+      "base": "Senf-Dill",
+      "veg": [
+        "Gurke",
+        "Dill",
+        "Zwiebel"
+      ],
+      "h": [
+        "fisch"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Fisch kurz abgedeckt erwärmen, Kartoffeln in der Pfanne braten.",
+      "note": "Norddeutscher Klassiker, mild und frisch.",
+      "ing": [
+        {
+          "k": "pangasius_tk",
+          "a": "2 Filets",
+          "n": "TK-Pangasiusfilets",
+          "o": "Tiefkühler",
+          "all": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "senf",
+          "a": "2 EL",
+          "n": "Senf",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kochcreme",
+          "a": "200 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "dill",
+          "a": "3 EL",
+          "n": "TK-Dill",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "gurke",
+          "a": "1",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "essig",
+          "a": "2 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zitrone",
+          "a": "½",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer, Prise Zucker",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "prep": "Pangasius heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+      "steps": [
+        "Kartoffeln schälen, in Salzwasser 20 Min. kochen.",
+        "Ofen 200 °C. Kochcreme mit Senf, 2 EL Dill, Zitronensaft, Salz verrühren, in eine Form, Fisch hinein, mit Soße bedecken, 18–20 Min. backen.",
+        "Gurke hobeln, mit Zwiebelringen, Essig, Salz, Zucker und Dill mischen.",
+        "Alles zusammen servieren, Soße über die Kartoffeln."
+      ],
+      "fam": "fischblech",
+      "days": 2
+    },
+    {
+      "id": "kartoffelpuffer",
+      "t": "Kartoffelpuffer mit Apfelmus, Kräuterquark & Feldsalat",
+      "type": "weekend",
+      "time": "40 Min. Pfanne",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Quark & Ei",
+      "carb": "Kartoffeln",
+      "base": "Quark",
+      "veg": [
+        "Kartoffeln",
+        "Zwiebel",
+        "Feldsalat",
+        "Apfel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Puffer im Ofen bei 200 °C 8 Min. aufknuspern.",
+      "note": "Rummelplatz-Klassiker zuhause – mit Salat und Quark zur vollen Mahlzeit.",
+      "ing": [
+        {
+          "k": "kartoffeln",
+          "a": "800 g",
+          "n": "Kartoffeln (festkochend)",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "eier",
+          "a": "1",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 1
+        },
+        {
+          "k": "haferflocken",
+          "a": "3 EL",
+          "n": "Haferflocken",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "quark",
+          "a": "250 g",
+          "n": "Magerquark",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "apfel",
+          "a": "2",
+          "n": "Äpfel",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "feldsalat",
+          "a": "100 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "dill",
+          "a": "2 EL",
+          "n": "TK-Dill oder Kräuter",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "essig",
+          "a": "1 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "6 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Muskat, Zimt",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Äpfel würfeln, mit 3 EL Wasser und Zimt 10 Min. weich köcheln, grob zerdrücken – fertig ist das Apfelmus.",
+        "Kartoffeln und Zwiebel fein reiben, in einem Tuch kräftig ausdrücken, mit Ei, Haferflocken, Salz und Muskat mischen.",
+        "Portionsweise flach in reichlich heißem Öl von jeder Seite 4 Min. goldbraun braten, auf Küchenpapier abtropfen.",
+        "Quark mit Kräutern, Salz und etwas Wasser glatt rühren, Feldsalat mit Essig und Öl anmachen, alles zusammen servieren."
+      ],
+      "fam": "kohlpfanne",
+      "days": 2
+    },
+    {
+      "id": "pasta_ceci",
+      "t": "Pasta e ceci – römische Kichererbsen-Nudeln mit Rosmarin",
+      "type": "onepot",
+      "time": "25 Min., ein Topf",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Kichererbsen",
+      "carb": "Vollkorn-Nudeln",
+      "base": "Tomate-Rosmarin",
+      "veg": [
+        "Karotte",
+        "Sellerie",
+        "Zwiebel",
+        "Tomate"
+      ],
+      "h": [
+        "huelsen",
+        "vollkorn"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: dickt nach – mit einem Schuss Wasser erwärmen.",
+      "note": "Cucina povera: aus Vorratsschrank-Zutaten ein sämiger Nudeltopf.",
+      "ing": [
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "vollkornnudeln",
+          "a": "200 g",
+          "n": "Vollkorn-Nudeln (kurz)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "karotten",
+          "a": "1",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "sellerie",
+          "a": "1 Stange",
+          "n": "Staudensellerie",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tomatenmark",
+          "a": "2 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "parmesan",
+          "a": "1 Handvoll",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "900 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Rosmarin, Chiliflocken, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Zwiebel, Karotte und Sellerie fein würfeln, in 2 EL Öl 6 Min. dünsten, Knoblauch, Rosmarin und Tomatenmark kurz mitrösten.",
+        "Kichererbsen dazu, ein Drittel davon mit dem Löffel zerdrücken, Brühe angießen, aufkochen.",
+        "Nudeln direkt im Topf 10–12 Min. garen, öfter umrühren, bis es sämig ist.",
+        "Mit Parmesan, Chiliflocken und einem Schuss Öl servieren."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "gnocchi_mozzarella",
+      "t": "Ofen-Gnocchi mit Kirschtomaten, Zucchini & Mozzarella",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 25 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Mozzarella",
+      "carb": "Gnocchi",
+      "base": "Tomate",
+      "veg": [
+        "Kirschtomaten",
+        "Zucchini",
+        "Basilikum"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kurz im Ofen aufwärmen.",
+      "note": "Gnocchi werden im Ofen außen knusprig, die Tomaten platzen zur Soße.",
+      "ing": [
+        {
+          "k": "gnocchi",
+          "a": "500 g",
+          "n": "Gnocchi (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kirschtomaten",
+          "a": "250 g",
+          "n": "Kirschtomaten",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "mozzarella",
+          "a": "1 Kugel",
+          "n": "Mozzarella",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "basilikum",
+          "a": "1 Topf",
+          "n": "Basilikum",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen 220 °C. Gnocchi, Kirschtomaten, Zucchiniwürfel und Knoblauch mit Öl, Oregano und Salz in einer Form mischen.",
+        "20 Min. backen, einmal umrühren, bis die Tomaten aufplatzen.",
+        "Mozzarella zerzupft drauf, 5 Min. weiter, mit Basilikum servieren."
+      ],
+      "fam": "gnocchi",
+      "days": 2
     }
   ]
 }

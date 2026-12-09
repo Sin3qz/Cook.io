@@ -13,7 +13,7 @@ SHOP_ORTE = ORTE | {"Sonstiges"}
 H_TAGS = {"gruen", "huelsen", "fisch", "omega3", "nuesse", "rot", "orange", "vollkorn", "soja", "deftig"}
 MENTIONS = {"Feta": {"feta"}, "Spinat": {"tk_spinat", "tk_rahmspinat"}, "Karotte": {"karotten", "erbsen_karotten"}, "Paprika": {"paprika"},
             "Brokkoli": {"brokkoli", "tk_brokkoli"}, "Zucchini": {"zucchini"}, "Aubergine": {"aubergine"}, "Kichererbsen": {"kichererbsen"},
-            "Lachs": {"lachs_tk"}, "Seelachs": {"seelachs_tk"}, "Hähnchen": {"haehnchen"}, "Tofu": {"tofu", "raeuchertofu"}, "Champignons": {"champignons"},
+            "Lachs": {"lachs_tk"}, "Seelachs": {"seelachs_tk"}, "Pangasius": {"pangasius_tk"}, "Hähnchen": {"haehnchen"}, "Tofu": {"tofu", "raeuchertofu"}, "Champignons": {"champignons"},
             "Rosenkohl": {"rosenkohl"}, "Kürbis": {"hokkaido"}, "Halloumi": {"halloumi"}, "Ricotta": {"ricotta"}, "Mozzarella": {"mozzarella"},
             "Butter": {"butter"}, "Öl": {"olivenoel"}, "Basilikum": {"basilikum"}, "Essig": {"essig"}, "Speck": {"speckwuerfel"},
             "Ei": {"eier"}, "Eier": {"eier"}, "Reis": {"reis", "risottoreis"}, "Couscous": {"couscous"}, "Joghurt": {"naturjoghurt", "joghurt_honig"}}
