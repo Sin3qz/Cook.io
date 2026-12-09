@@ -186,13 +186,15 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.goto(FILE);const w=await p.$$eval('.wd small',a=>a.map(x=>x.textContent).join('|'));
   if(!w.startsWith('✓|Reste|frei|🍳'))fail('Wochenleiste Reste/frei: '+w);
   await p.clock.runFor(2*864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));if(!/Heute ist frei/.test(await p.textContent('#today')))fail('Hinweis „Heute ist frei“ fehlt');await ctx.close()}
- // Einkaufen für die nächsten 2 Gerichte: nur deren Zutaten, Zähler passt
- {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(FILE+'#einkauf');
-  const all=await p.$$eval('#shopreq label .w>span',a=>a.length);await p.click('[data-shopn="2"]');await p.waitForTimeout(80);
-  const two=await p.$$eval('#shopreq small',a=>a.map(x=>x.textContent));const nrs=two.flatMap(t=>[...t.matchAll(/Nr\. (\d+)/g)].map(m=>+m[1]));
-  if(two.length>all||nrs.some(n=>n>2))fail('Einkauf für 2 Gerichte zeigt mehr: '+nrs.join(','));
-  const badge=+(await p.textContent('#tb-einkauf')||0);if(badge!==two.length+(await p.$$eval('#shopman label',a=>a.length)))fail('Einkauf-Zähler passt nicht zum Filter');
-  await p.click('[data-shopn="0"]');if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Einkauf für 3 Tage / 1 Woche / 2 Wochen / alles: nur Gerichte im Zeitraum, passt sich dem Kochrhythmus an
+ for(const takt of ['0','1','3']){const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.addInitScript(t=>localStorage.setItem('vorrat-takt',t),takt);await p.goto(FILE+'#einkauf');
+  for(const d of ['3','7','14','0']){await p.click(`[data-shopd="${d}"]`);await p.waitForTimeout(50);
+   const plan=await p.evaluate(()=>window.__PLAN.map(x=>x.date));const lim=new Date('2026-12-09T00:00:00');lim.setDate(lim.getDate()+(+d||999));const L=lim.toISOString().slice(0,10);
+   const sh=await p.evaluate(()=>window.__SHOP);const out=[...sh.now,...sh.later].filter(q=>q.date>=L);if(+d&&out.length)fail(`Einkauf ${d} Tage (Takt ${takt}): ${out.map(q=>q.n+' '+q.date).join(', ')} liegt außerhalb`);
+   const nd=plan.filter(x=>x<L).length;const txt=await p.textContent('#shopsub');if(+d&&nd&&!txt.includes(nd+' Gericht'))fail(`Einkauf ${d} Tage (Takt ${takt}): Text nennt nicht ${nd} Gerichte: ${txt}`);
+   const badge=+(await p.textContent('#tb-einkauf')||0),rows=await p.$$eval('#shopreq label, #shopman label',a=>a.length);if(badge!==rows)fail(`Einkauf-Zähler ${badge} ≠ ${rows} Zeilen (${d} Tage, Takt ${takt})`)}
+  if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Flexibel: früher/später verschiebt den Tag, das Gericht bleibt; nach dem Kochen wieder normal; Dringend-Hinweis mit Frist
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-08T10:00:00')});
   await p.addInitScript(()=>{if(!sessionStorage.getItem('i')){sessionStorage.setItem('i','1');localStorage.setItem('vorrat-events',JSON.stringify([{id:'c1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-08',at:1}]))}});

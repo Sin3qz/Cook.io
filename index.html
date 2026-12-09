@@ -170,6 +170,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .arealist{margin:0;padding-left:1.4em}.arealist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.amv{min-width:44px}.amv:disabled{opacity:.3}
 .urgent{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--missbg);color:var(--ink);font-size:14px;line-height:1.45}.urgent.hot{outline:1px solid var(--red)}.urgent b{color:var(--red)}
 .side{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--okbg);font-size:14px;line-height:1.45}.side b{color:var(--ok)}.side .leer{margin-left:6px;min-height:34px;padding:0 10px}
+.shopd{gap:6px}.shopd span{flex-basis:100%;margin:0}.shopd .tk{padding:0 9px;font-size:13.5px;white-space:nowrap}
 .other{margin-top:16px}.other select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -230,7 +231,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <div class="view" id="v-einkauf" hidden>
 <section class="band" ><div class="wrap">
   <h2>Einkaufsliste</h2>
-  <div class="takt" style="margin:0 0 6px"><span>Einkauf für</span><button type="button" class="tk" data-shopn="2">2 Gerichte</button><button type="button" class="tk" data-shopn="4">4 Gerichte</button><button type="button" class="tk" data-shopn="0">alle</button></div>
+  <div class="takt shopd" style="margin:0 0 6px"><span>Einkauf für</span><button type="button" class="tk" data-shopd="3">3 Tage</button><button type="button" class="tk" data-shopd="7">1 Woche</button><button type="button" class="tk" data-shopd="14">2 Wochen</button><button type="button" class="tk" data-shopd="0">alles</button></div>
   <p class="sub" id="shopsub"></p>
   <div class="acts" style="margin:0 0 16px"><label class="btn filebtn" for="scanfile">📷 Bon scannen</label><button type="button" class="btn sec" id="goentry">✍️ Eintragen</button></div>
   <form class="libbar" id="shform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="shn">Auf die Einkaufsliste</label><input id="shn" list="catalog" maxlength="80" placeholder="Auf die Liste, z. B. Milch" autocomplete="off" style="min-width:0"><button class="btn" type="submit" style="white-space:nowrap">＋ Liste</button></form>
@@ -9396,7 +9397,8 @@ const SHOPQ={};const DELS=new Set(EV.filter(e=>e.type==='shopdel').map(e=>e.ref)
 const MAN=EV.filter(e=>e.type==='shopadd'&&e.item&&!DELS.has(e.id)).sort((a,b)=>(a.at||0)-(b.at||0));
 const AUTOK=new Set();PLAN.forEach(p=>p.rows.forEach(w=>{if(w.st!=='ok')AUTOK.add(w.i.k)}));
 const onList=(k,n)=>AUTOK.has(k)||MAN.some(e=>e.item.k===k||e.item.n===n);CUR.onList=onList;
-let SHOPN=0;try{SHOPN=+localStorage.getItem('vorrat-shopn')||0}catch(e){}   // Einkaufen für die nächsten N Gerichte (0 = alle)
+let SHOPD=7;try{const v=localStorage.getItem('vorrat-shopd');if(v!==null)SHOPD=+v||0}catch(e){}   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
+const SHOPLIM=addD(today,SHOPD),inShop=d=>!SHOPD||d<SHOPLIM;
 // Kochplan
 const chip=w=>{const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
  return `<span class="tag ${w.st}">${esc(n)}${w.i.a?' · '+esc(w.i.a):''}${t?' – '+t:''}</span>`};
@@ -9407,7 +9409,7 @@ document.getElementById('plan').innerHTML=DONE.slice(-2).map(g=>`<article class=
  const optTodo=optMiss.filter(x=>!onList(x.k,x.n));
  return `<article class="dish${k===0?' first':''}" id="d-${esc(r.id)}"><div class="day"><strong>${k+1}</strong>${esc(fmtW(p.date))}</div>
  <div class="dbody"><h3>${esc(r.t)}</h3><div class="meta">${RATE[r.id]===1?'<span class="badge fav">♥ Liebling</span>':''}${typeB(r)}<span class="badge">${esc(r.time)}</span><span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span></div>
- <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))+(!SHOPN||k<SHOPN?' <span class="onl">– steht schon auf deiner Einkaufsliste</span>':` <span class="onl">– Einkaufsliste zeigt gerade nur die nächsten ${SHOPN} Gerichte</span>`)}</div>
+ <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))+(inShop(p.date)?' <span class="onl">– steht schon auf deiner Einkaufsliste</span>':' <span class="onl">– kommt beim späteren Einkauf auf die Liste</span>')}</div>
  <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${esc(r.note||'')}</p>${urgHTML(p)}${k?sideHTML(r.id):''}
  ${seasonOf(r,p.date).length?`<p class="seas">🌱 Saison: ${esc(seasonOf(r,p.date).join(', '))}</p>`:''}
  <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${k===0?`<button type="button" class="btn sec ck" data-k="cooked:${esc(r.id)}:1">Gestern gekocht</button>`:''}<button type="button" class="btn sec ck" data-k="skip:${esc(r.id)}:0" title="2 Wochen pausieren, Planer wählt Ersatz">↷ Anderes Gericht</button>${optTodo.length?`<button type="button" class="btn sec shopb" data-shop="o:${esc(r.id)}">🛒 Optionales auf die Liste (${optTodo.length})</button>`:''}</div>
@@ -9452,7 +9454,7 @@ const REQ=[],OPT=[];PLAN.forEach((p,k)=>{p.rows.filter(w=>w.st!=='ok').forEach(w
  p.opt.filter(w=>w.st==='opt').forEach(w=>OPT.push({k:w.i.k,n:w.i.n||w.i.k,o:w.i.o||'Sonstiges',a:w.i.a,nr:k+1,date:p.date}))});
 const AREA=areaOrder();
 const merge=L=>{const m={};L.forEach(r=>{const id=r.k||r.n;(m[id]=m[id]||{n:r.n,k:r.k,o:AREA.includes(r.o)?r.o:'Sonstiges',rows:[]}).rows.push(r)});return Object.values(m)};   // gleiche Zutat aus mehreren Gerichten = eine Zeile
-const REQA=REQ;const REQN=SHOPN?REQ.filter(q=>q.nr<=SHOPN):REQ;
+const REQN=REQ.filter(q=>inShop(q.date));
 const NOW=REQN.filter(r=>!r.fresh||addD(r.date,-3)<=today),NOWN=new Set(NOW.map(r=>r.k||r.n));
 const LATER=REQN.filter(r=>r.fresh&&addD(r.date,-3)>today&&!NOWN.has(r.k||r.n));NOW.push(...REQN.filter(r=>r.fresh&&addD(r.date,-3)>today&&NOWN.has(r.k||r.n)));
 window.__SHOP={now:NOW.map(q=>({n:q.n,fresh:q.fresh,date:iso(q.date)})),later:LATER.map(q=>({n:q.n,fresh:q.fresh,date:iso(q.date)}))};   // für check.js
@@ -9472,8 +9474,8 @@ document.getElementById('shopopt').innerHTML=shopHTML(OPTF,'o');
 const ST=(DB.staples||[]).filter(x=>!BYK(x.k)&&!REQ.some(q=>q.k===x.k||q.n===x.buy)&&!OPTF.some(q=>q.k===x.k));
 document.getElementById('shopstap').innerHTML=ST.length?ST.map(x=>{const key='s:'+x.buy;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(x.buy)}</span><small>${esc(x.a)} · ${esc(x.why)}</small></span></label>`}).join(''):'<p class="empty">Alles da.</p>';
 const nReq=merge(REQ).length;
-document.querySelectorAll('[data-shopn]').forEach(b=>{b.classList.toggle('on',+b.dataset.shopn===SHOPN);b.onclick=()=>{try{localStorage.setItem('vorrat-shopn',b.dataset.shopn)}catch(e){}render()}});
-if(SHOPN&&SHOPN<PLAN.length){const n=merge(REQN).length;document.getElementById('shopsub').textContent=n?`${n} Sache${n>1?'n':''} für die nächsten ${SHOPN} Gerichte (bis ${fmtW(PLAN[SHOPN-1].date)}). Insgesamt fehlen ${nReq} für alle ${PLAN.length}.`:`Für die nächsten ${SHOPN} Gerichte ist alles da.`}
+document.querySelectorAll('[data-shopd]').forEach(b=>{b.classList.toggle('on',+b.dataset.shopd===SHOPD);b.setAttribute('aria-pressed',+b.dataset.shopd===SHOPD);b.onclick=()=>{try{localStorage.setItem('vorrat-shopd',b.dataset.shopd)}catch(e){}render()}});
+if(SHOPD){const n=merge(REQN).length,nd=PLAN.filter(p=>inShop(p.date)).length,bis=fmtW(addD(SHOPLIM,-1));document.getElementById('shopsub').textContent=!nd?`Bis ${bis} ist kein Kochtag geplant.`:(n?`${n} Sache${n>1?'n':''} für ${nd} Gericht${nd>1?'e':''} bis ${bis} – passend zu deinem Kochrhythmus.`:`Für die ${nd} Gericht${nd>1?'e':''} bis ${bis} ist alles da.`)+(nReq>n?` Für den ganzen Plan fehlen ${nReq}.`:'')+' Frisches erst ca. 3 Tage vorher.'}
 else document.getElementById('shopsub').textContent=nReq?`${nReq} Sache${nReq>1?'n':''} fehlen für die nächsten ${PLAN.length} Gerichte. Die Liste rechnet sich aus Plan, Bestand und Haltbarkeit – Frisches erst ca. 3 Tage vorher.`:'Für den ganzen Plan ist alles da.';
 {const vis=new Set([...document.querySelectorAll('.shop input[type=checkbox]')].map(cb=>cb.dataset.k));let ch=false;Object.keys(ticks).forEach(k=>{if(!vis.has(k)){delete ticks[k];ch=true}});if(ch)save()}
 document.querySelectorAll('.shop input').forEach(cb=>cb.onchange=()=>{if(cb.checked)ticks[cb.dataset.k]=true;else delete ticks[cb.dataset.k];save();cb.closest('label').classList.toggle('got',cb.checked)});
@@ -9508,7 +9510,8 @@ document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und g
 const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);return e&&e.item?e.item.n:null};
 document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
  return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
-const nShop=merge(REQN).length+MAN.length;document.getElementById('tb-einkauf').textContent=nShop||'';
+const nShop=merge(NOW).length+MAN.length;   // nur, was jetzt gekauft werden muss (ohne „Später frisch“)
+document.getElementById('tb-einkauf').textContent=nShop||'';
 document.getElementById('tb-bestand').textContent=LIVE.filter(x=>!x.basic&&x.d!=null&&effLeft(x)<=2).length||'';
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const kind=b.dataset.shop,rid=kind.slice(2),rec=REC[rid];
  const items=(SHOPQ[kind]||[]).filter(x=>!onList(x.k,x.n));batch(()=>items.forEach(x=>addEvent({type:'shopadd',ref:x.k,date:iso(today),item:{...x,src:rec?rec.t:''}})))});

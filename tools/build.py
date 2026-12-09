@@ -157,6 +157,16 @@ def prune(db):
     return bool(gone)
 
 
+def lint_comments(html):
+    """Ein Kommentar ohne Zeilenumbruch verschluckt den Code dahinter – das ist zweimal passiert, daher hier abgelehnt."""
+    err = []
+    for n, line in enumerate(html.split("\n"), 1):
+        for m in re.finditer(r"(?<![:\"'\\])//(?!/)(.*)$", line):
+            if re.search(r"(document\.|const |let |function |window\.|=>|\bif\(|return |\);)", m.group(1)):
+                err.append(f"template.html Zeile {n}: Code steht hinter einem //-Kommentar und wird nie ausgeführt: {m.group(1)[:80]}")
+    return err
+
+
 def build():
     db = json.loads((HERE / "data.json").read_text(encoding="utf-8"))
     if prune(db):
@@ -170,6 +180,11 @@ def build():
         sys.exit(1)
     js = json.dumps(db, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     tpl = (HERE / "template.html").read_text(encoding="utf-8")
+    lerr = lint_comments(tpl)
+    for e in lerr:
+        print("FEHLER:", e)
+    if lerr:
+        sys.exit(1)
     assert tpl.count("/*DATA*/") == 1
     (HERE / "index.html").write_text(tpl.replace("/*DATA*/", js), encoding="utf-8")
     print(f"OK: {len(db['stock'])} Bestand, {len(db['recipes'])} Rezepte, {len(db['done'])} gekocht -> index.html")
