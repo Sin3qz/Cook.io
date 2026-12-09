@@ -996,9 +996,9 @@ g["steps"] = ["Ofen 200 °C. Reis, Zwiebelwürfel, Karottenscheiben und 500 ml k
               "Offen 10 Min. backen."]
 
 g = get("hack_lauch_auflauf"); _drop(g, "hack")
-g["ing"][0:0] = [I("sojahack", "100 g", "Sojagranulat (oder TK-Soja-Hack)", VS, all=True), I("bruehe", "250 ml")]
+g["ing"][0:0] = [I("sojahack", "100 g Granulat oder 250 g Veggie-Hack", "Veggie-Hack (Kühlregal) oder Sojagranulat", KS, all=True), I("bruehe", "250 ml")]
 g.update(t="Soja-Hack-Lauch-Auflauf mit Kartoffeln", protein="Soja-Hack", h=["gruen", "soja", "deftig"], note="Klassischer Familienauflauf – mit Soja-Hack.")
-g["steps"] = ["Ofen 200 °C. Sojagranulat 10 Min. in heißer Brühe einweichen, ausdrücken, mit Zwiebel in Öl krümelig braten, mit Paprika und Salz würzen.",
+g["steps"] = ["Ofen 200 °C. Veggie-Hack direkt mit der Zwiebel in Öl krümelig braten (Sojagranulat vorher 10 Min. in heißer Brühe einweichen und ausdrücken), mit Paprikapulver und Salz würzen.",
               "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit dem Soja-Hack in die Form schichten.", "Kochcreme mit Muskat und Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."]
 
 for rid in ("schupfnudel_auflauf", "linseneintopf", "erbsensuppe", "gruenkohl_kartoffeln"):

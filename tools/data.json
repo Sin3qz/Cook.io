@@ -8,7 +8,18 @@
     "fishEveryDays": 21,
     "applied": [],
     "horizon": 7,
-    "pin": []
+    "pin": [],
+    "notes": [
+      {
+        "dish": "tofu_ofenreis",
+        "until": "2026-12-10",
+        "uses": [
+          "tofu",
+          "raclette"
+        ],
+        "text": "Tofu-Rest gut ausdrücken, würfeln, mit 1 EL Speisestärke und Salz mischen und vor dem offenen Backen obenauf legen – wird knusprig. Raclette-Rest in Scheiben die letzten 8 Min. auf den Auflauf legen, schmilzt mit dem Feta. (Gekochte Kartoffeln und Mais passen nicht in den Auflauf – Ideen dafür stehen darunter.)"
+      }
+    ]
   },
   "stock": [
     {
@@ -94,11 +105,12 @@
     },
     {
       "id": "tofu",
-      "n": "Tofu (Bio)",
+      "n": "Tofu (Bio, Rest)",
       "o": "Kühlschrank",
-      "q": "1 Packung",
-      "b": "2026-12-05",
-      "d": 30
+      "q": "Rest",
+      "b": "2026-12-09",
+      "d": 1,
+      "gr": 0
     },
     {
       "id": "kochcreme15",
@@ -300,10 +312,12 @@
     },
     {
       "id": "mais",
-      "n": "Mais",
+      "n": "Mais (Rest, offen)",
       "o": "Vorratsschrank",
-      "q": "1 Dose",
-      "c": 1
+      "q": "Rest",
+      "b": "2026-12-09",
+      "d": 1,
+      "gr": 0
     },
     {
       "id": "passata",
@@ -438,6 +452,35 @@
       "n": "TK-Blattspinat",
       "o": "Tiefkühler",
       "q": "1 Packung"
+    },
+    {
+      "id": "raclette",
+      "k": "raclette",
+      "n": "Raclette-Käse (Rest)",
+      "o": "Kühlschrank",
+      "q": "Rest",
+      "b": "2026-12-09",
+      "d": 1,
+      "gr": 0
+    },
+    {
+      "id": "kartoffeln_gekocht",
+      "k": "kartoffeln",
+      "n": "Kartoffeln (gekocht, Rest)",
+      "o": "Kühlschrank",
+      "q": "Rest",
+      "b": "2026-12-09",
+      "d": 1,
+      "gr": 0
+    },
+    {
+      "id": "veggiehack",
+      "k": "sojahack",
+      "n": "Veggie-Hack",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-09",
+      "d": 5
     }
   ],
   "done": [
@@ -452,6 +495,10 @@
     }
   ],
   "log": [
+    {
+      "d": "2026-12-09",
+      "t": "Reste eingetragen: Raclette-Käse, gekochte Kartoffeln, Tofu- und Mais-Rest. Tofu & Raclette einmalig im Brokkoli-Reis-Auflauf. Diese vier gelten nur heute und morgen. Veggie-Hack eingetragen."
+    },
     {
       "d": "2026-12-08",
       "t": "Korrektur: kein Knäckebrot; die „Beeren-Oats“ sind TK-Himbeeren."
@@ -5800,9 +5847,9 @@
       "ing": [
         {
           "k": "sojahack",
-          "a": "100 g",
-          "n": "Sojagranulat (oder TK-Soja-Hack)",
-          "o": "Vorratsschrank",
+          "a": "100 g Granulat oder 250 g Veggie-Hack",
+          "n": "Veggie-Hack (Kühlregal) oder Sojagranulat",
+          "o": "Kühlschrank",
           "all": true
         },
         {
@@ -5858,7 +5905,7 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Sojagranulat 10 Min. in heißer Brühe einweichen, ausdrücken, mit Zwiebel in Öl krümelig braten, mit Paprika und Salz würzen.",
+        "Ofen 200 °C. Veggie-Hack direkt mit der Zwiebel in Öl krümelig braten (Sojagranulat vorher 10 Min. in heißer Brühe einweichen und ausdrücken), mit Paprikapulver und Salz würzen.",
         "Kartoffeln in dünnen Scheiben, Lauch in Ringen, mit dem Soja-Hack in die Form schichten.",
         "Kochcreme mit Muskat und Salz drüber, Käse drauf, abgedeckt 25 Min., offen 10 Min. backen."
       ],

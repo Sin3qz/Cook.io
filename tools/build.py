@@ -209,6 +209,13 @@ def apply_events(path):
                 x = find(db["stock"], i["k"], day, i.get("use"))
                 if x and consume(db["stock"], i, x):
                     used.append(x["n"])
+            for n in db["meta"].get("notes", []):   # einmalige Extras (gleiche Logik wie in der Seite)
+                if n.get("dish") == r["id"] and e["date"] <= n.get("until", ""):
+                    for sid in n.get("uses", []):
+                        x = next((s for s in db["stock"] if s["id"] == sid), None)
+                        if x:
+                            db["stock"].remove(x)
+                            used.append(x["n"])
             db["done"].append({"id": r["id"], "t": r["t"], "date": e["date"], "used": ", ".join(used) or "–", "h": r["h"]})
             db["meta"]["lastCooked"] = max(db["meta"]["lastCooked"], e["date"])
             db["meta"]["pin"] = [p for p in db["meta"].get("pin", []) if p != r["id"]]
@@ -246,6 +253,15 @@ def apply_events(path):
             if v == -1:
                 db["meta"]["pin"] = [p for p in db["meta"].get("pin", []) if p != e["ref"]]
             db["log"].insert(0, {"d": e["date"], "t": f"{recs[e['ref']]['t']}: " + ("♥ Lieblingsgericht." if v == 1 else "👎 nicht mehr vorschlagen." if v == -1 else "Bewertung entfernt.")})
+        elif e["type"] == "freeze":
+            x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
+            if x:
+                x["o"] = "Tiefkühler"
+                for f in ("d", "b", "mhd", "p", "gr"):
+                    x.pop(f, None)
+                if "eingefroren" not in x["n"]:
+                    x["n"] += " (eingefroren)"
+                db["log"].insert(0, {"d": e["date"], "t": f"{x['n']} eingefroren."})
         elif e["type"] == "use":
             x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
             if x and x.get("c") is not None:
