@@ -69,6 +69,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .box li:first-child{border-top:0}
 .box ol li{display:list-item;border-top:0;padding:2px 0}
 .box li>span:last-child{color:var(--mute);text-align:right;font-size:14px}
+#clicklist li>span:first-child{min-width:0;overflow-wrap:anywhere}#clicklist li>span:last-child{flex:0 0 auto}
 #stock li>span:first-child{flex:1 1 40%;min-width:0;overflow-wrap:anywhere}#stock li>span:last-child{flex:0 1 60%;min-width:0}#stock .off,#stock .mhd,#stock .for{display:inline-block;margin-top:2px}
 .plan{display:grid;gap:16px}
 .dish{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--card);border-radius:14px;padding:20px 22px}
@@ -498,11 +499,11 @@ function planner(DB,LIVE,DONE,START,gapOf){
    if(prevR&&(prevR.protein===r.protein||prevR.carb===r.carb))return false;
    if(r.type==='weekend'&&!isWE(p.date))return false;if(paused(r,p.date))return false;prevR=r}
   return true};
- const pinned=new Set((M.pin||[]).filter(id=>REC[id]));
+ const pinned=new Set((M.pin||[]).filter(id=>REC[id]));   // M = übergebene meta (inkl. verschobenem Gericht)
  let seq=out.map(o=>o.r),cur=out,curW=wasteOf(out).length;
  const n=seq.length;
  for(let iter=0;iter<12&&curW>0;iter++){let found=null;
-  const tryIt=trial=>{if(trial.some((r,k)=>pinned.has(r.id)&&seq.indexOf(r)!==k&&seq.indexOf(r)>=0&&k>seq.indexOf(r)))return;   // Wunschgerichte nicht nach hinten schieben
+  const tryIt=trial=>{if(new Set(trial.map(x=>x.id)).size!==trial.length)return;if(trial.some((r,k)=>pinned.has(r.id)&&seq.indexOf(r)!==k&&seq.indexOf(r)>=0&&k>seq.indexOf(r)))return;   // Wunschgerichte nicht nach hinten schieben
    const res=evalSeq(trial);if(!validSeq(res))return;if(res[0]&&cur[0]&&res[0].need.length>cur[0].need.length)return;   // nächstes Gericht nicht einkaufsbedürftiger machen
    const w=wasteOf(res).length;const buys=res.reduce((a,p)=>a+p.need.length,0);
    if(w<curW&&(!found||w<found.w||(w===found.w&&buys<found.buys)))found={seq:trial,res,w,buys}};
@@ -510,11 +511,11 @@ function planner(DB,LIVE,DONE,START,gapOf){
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a2=seq.slice();[a2[i],a2[j]]=[a2[j],a2[i]];tryIt(a2);const b2=seq.slice();b2.splice(i,0,b2.splice(j,1)[0]);tryIt(b2)}
   // 2) Gericht, das das Gefährdete verbraucht, austauschen oder einschieben
   const wkeys=new Set(wasteOf(cur).map(keyOf));
-  for(const c of DB.recipes){if(seq.includes(c)||!c.ing.some(i=>wkeys.has(i.k)))continue;
+  for(const c of DB.recipes){if(seq.some(x=>x.id===c.id)||!c.ing.some(i=>wkeys.has(i.k)))continue;   // nach id vergleichen: Wunschgerichte kommen als eigene Kopie
    for(let s=0;s<n;s++){if(!pinned.has(seq[s].id)){const a2=seq.slice();a2[s]=c;tryIt(a2)}
     const b2=seq.slice();b2.splice(s,0,c);b2.pop();if(!pinned.has(seq[n-1].id))tryIt(b2)}}
   if(!found)break;seq=found.seq;cur=found.res;curW=found.w}
- if(cur!==out)cur.forEach((p,k)=>{const o=out.find(q=>q.r===p.r);if(o){p.why=o.why;p.score=o.score;p.urgent=o.urgent}});
+ if(cur!==out)cur.forEach((p,k)=>{const o=out.find(q=>q.r.id===p.r.id);if(o){p.why=o.why;p.score=o.score;p.urgent=o.urgent}});
  return cur}
 
 function render(){
@@ -664,7 +665,7 @@ const shopHTML=(L,kind,later)=>{const it=merge(L);if(!it.length)return '<p class
  return AREA.filter(a=>it.some(r=>r.o===a)).map(a=>`<h4>${esc(a)}</h4>`+it.filter(r=>r.o===a).map(r=>{const key=kind+':'+r.n;const first=r.rows.reduce((m,x)=>x.date<m?x.date:m,r.rows[0].date);
   const info=r.rows.map(x=>`Nr. ${x.nr}${x.a?' ('+x.a+')':''}${x.why?' – '+x.why:''}`).join(' · ');
   const due=later?`kaufen ab ${fmtW(addD(first,-3))}`:first<=today?'für heute':`bis ${fmtW(first)}`;
-  return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(r.n)}</span><small>${esc(info)} · ${esc(due)}</small></span></label>`}).join('')).join('')};
+  return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}" data-c="${r.rows.length}"${ticks[key]?' checked':''}><span class="w"><span>${esc(r.n)}${r.rows.length>1?` <b class="cnt">${r.rows.length}×</b>`:''}</span><small>${esc(info)} · ${esc(due)}</small></span></label>`}).join('')).join('')};
 document.getElementById('shopreq').innerHTML=shopHTML(NOW,'r');
 document.getElementById('mancnt').textContent=MAN.length||'';
 const manRow=e=>{const key='m:'+e.id,it=e.item;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(it.n)}</span><small>${esc([it.a,it.src?'für '+it.src:''].filter(Boolean).join(' · '))}</small></span><button type="button" class="leer mdel" data-del="${esc(e.id)}" aria-label="${esc(it.n)} von der Liste nehmen">×</button></label>`};
@@ -765,12 +766,13 @@ document.getElementById('bulkbtn').addEventListener('click',()=>{const lines=doc
  document.getElementById('bulkmsg').textContent=(res.length?`✓ ${res.length} Artikel eingetragen.`+(unk.length?` Neu für mich (Ort und Haltbarkeit geschätzt, ggf. im Bestand prüfen): ${unk.join(', ')}.`:''):'Nichts eingetragen.')+(sk.length?` Noch nicht eingetragen (mit „(?)“): ${sk.map(x=>x[1].n).join(', ')} – richtigen Namen eintippen und „(?)“ löschen, oder Zeile löschen.`:'');
  document.getElementById('bulk').value=sk.map(x=>x[0]).join('\n')});
 document.getElementById('bought').addEventListener('click',()=>{   // nur, was gerade sichtbar abgehakt ist
- const on=[...document.querySelectorAll('.shop input[type=checkbox]:checked')].map(cb=>cb.dataset.k).filter(Boolean),ticks=Object.fromEntries(on.map(k=>[k,true]));
+ const cbs=[...document.querySelectorAll('.shop input[type=checkbox]:checked')].filter(cb=>cb.dataset.k),on=cbs.map(cb=>cb.dataset.k),ticks=Object.fromEntries(on.map(k=>[k,true]));
+ const CNT=Object.fromEntries(cbs.map(cb=>[cb.dataset.k.slice(2),Math.max(1,+cb.dataset.c||1)]));   // wird für mehrere Gerichte gebraucht -> so viele eintragen
  const mk=Object.keys(ticks).filter(k=>ticks[k]&&k.startsWith('m:')).map(k=>k.slice(2));
  const manNames=mk.map(id=>{const e=EV.find(v=>v.id===id);return e&&e.item?e.item.n:null}).filter(Boolean);
  const names=[...new Set([...Object.keys(ticks).filter(k=>ticks[k]&&!k.startsWith('m:')).map(k=>k.slice(2)),...manNames])];
  const s=document.getElementById('copied');if(!names.length){s.textContent='Erst Artikel abhaken.';return}
- batch(()=>{mk.forEach(id=>addEvent({type:'shopdel',ref:id,date:iso(today)}));names.forEach(n=>addByName(n,iso(today)))});try{localStorage.setItem('vorrat-ticks','{}')}catch(e){}render();s.textContent=`✓ ${names.length} Artikel in den Bestand übernommen.`});
+ batch(()=>{mk.forEach(id=>addEvent({type:'shopdel',ref:id,date:iso(today)}));names.forEach(n=>addByName(CNT[n]>1?n+' '+CNT[n]:n,iso(today)))});try{localStorage.setItem('vorrat-ticks','{}')}catch(e){}render();s.textContent=`✓ ${names.length} Artikel in den Bestand übernommen.`});
 // Sicherung
 document.getElementById('bk_copy').addEventListener('click',async()=>{const txt=JSON.stringify({vorrat:1,events:EV});const m=document.getElementById('bk_msg');
  try{await navigator.clipboard.writeText(txt);m.textContent=`✓ Sicherung mit ${EV.length} Einträgen kopiert.`}catch(e){document.getElementById('bk_in').value=txt;m.textContent='Kopieren nicht erlaubt – die Sicherung steht im Feld darunter, bitte markieren und kopieren.'}});
