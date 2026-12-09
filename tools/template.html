@@ -215,7 +215,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 </div></header>
 <section class="band"><div class="wrap">
   <h2>Kochplan</h2>
-  <p class="sub">Wird bei jedem Öffnen automatisch aus <span id="libn"></span> bewährten Rezepten ausgewählt: was da ist und bald abläuft zuerst, Saisongemüse leicht bevorzugt, wenig Einkauf, abwechslungsreich, Fisch höchstens alle 2 Wochen, unter der Woche One-Pot aus dem Ofen, am Wochenende darf's aufwendiger sein.</p>
+  <p class="sub">Wird bei jedem Öffnen automatisch aus <span id="libn"></span> bewährten Rezepten ausgewählt: was da ist und bald abläuft zuerst, Saisongemüse leicht bevorzugt, wenig Einkauf, abwechslungsreich, Fisch etwa alle 3 Wochen (meist Pangasius), unter der Woche One-Pot aus dem Ofen, am Wochenende darf's aufwendiger sein.</p>
   <details class="more" id="balbox"><summary id="balsum">Plan-Check: gesund &amp; abwechslungsreich?</summary><div class="bal" id="balance" style="margin-top:8px"></div></details>
   <div class="plan" id="plan"></div>
   <div class="box" style="margin-top:16px"><h3>📅 Erinnerung im Kalender</h3>
@@ -436,9 +436,10 @@ function planner(DB,LIVE,DONE,START,gapOf){
    const a=new Set(p1.ing.map(i=>i.k).filter(k=>!BAS.includes(k)));v-=Math.min(9,3*r.ing.filter(i=>a.has(i.k)).length)}
   if(p2){if(p2.cuisine===r.cuisine)v-=4;if(p2.protein===r.protein)v-=6;if(p2.carb===r.carb)v-=4;if(p2.base&&p2.base===r.base)v-=3}
   const lastSame=hist.filter(h=>h.r.id===r.id).map(h=>h.date).sort((a,b)=>b-a)[0];
-  if(lastSame){const ago=diff(D,lastSame);if(ago<21)v-=40;else if(ago<35)v-=12}
+  if(lastSame){const ago=diff(D,lastSame);if(ago<21)v-=40;else if(ago<35)v-=25;else if(ago<56)v-=8}   // bei über 90 Rezepten: Abwechslung vor Bequemlichkeit
   if(r.type==='weekend')v+=isWE(D)?16:-30;   // am Wochenende darf's aufwendiger sein
-  if(isFish(r)&&(!lastFish||D-lastFish>=GAP))v+=14+Math.min(26,2*(lastFish?Math.round((D-lastFish-GAP)/DAY):0));   // Fisch fällig (alle 2 Wochen) – je länger her, desto stärker
+  if(isFish(r)&&r.ing.some(i=>i.k==='pangasius_tk'))v+=10;   // wenn Fisch, dann fast immer Pangasius
+  if(isFish(r)&&(!lastFish||D-lastFish>=GAP))v+=14+Math.min(26,2*(lastFish?Math.round((D-lastFish-GAP)/DAY):0));   // Fisch fällig (ca. alle 3 Wochen) – je länger her, desto stärker
   const rescues=r.ing.some(i=>{const x=find(st,i.k,D,i.use);return x&&!x.basic&&expD(x)&&expD(x)<=addD(D,gapOf(r))});   // rettet etwas vor dem Ablauf
   if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
   v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
@@ -555,7 +556,7 @@ const sideHTML=id=>(SIDES[id]||[]).map(s=>`<p class="side">🥗 <b>Dazu, damit n
 const RES={};PLAN.forEach((p,n)=>p.rows.forEach(w=>{if(w.st==='ok'&&w.x&&!w.x.basic)(RES[w.x.id]=RES[w.x.id]||[]).includes(n+1)||RES[w.x.id].push(n+1)}));
 const BYK=k=>LIVE.find(x=>keyOf(x)===k);
 const col=l=>l<=2?'var(--red)':l<=5?'var(--amber)':'var(--ok)';
-const typeB=r=>r.type==='weekend'?'<span class="badge we">Wochenende</span>':'<span class="badge oven">One-Pot Ofen</span>';
+const typeB=r=>r.type==='weekend'?'<span class="badge we">Wochenende</span>':`<span class="badge oven">${/Ofen/.test(r.time)?'One-Pot Ofen':/Pfanne/.test(r.time)?'Eine Pfanne':/Topf/.test(r.time)?'Ein Topf':'Schnell'}</span>`;   // aus der Zubereitung
 
 // Kopf
 document.getElementById('stand').textContent=`${fmtW(today)} · ${LIVE.length} Sachen im Bestand · Plan bis ${PLAN.length?fmtW(PLAN[PLAN.length-1].date):'–'}, verlängert sich von selbst`;
@@ -604,7 +605,7 @@ document.getElementById('fresh').innerHTML=per.length?per.map(o=>{const w=Math.m
 // Balance
 const cntH=h=>PLAN.filter(p=>(p.r.h||[]).includes(h)).length;
 const prot=[...new Set(PLAN.map(p=>p.r.protein))],vegs=new Set(PLAN.flatMap(p=>p.r.veg||[])),cuis=new Set(PLAN.map(p=>p.r.cuisine));
-const B=[[cntH('gruen'),'mit grünem Gemüse',Math.ceil(PLAN.length/2)],[cntH('huelsen'),'mit Hülsenfrüchten',Math.ceil(PLAN.length/3)],[PLAN.filter(p=>isFish(p.r)).length,'mit Fisch (max. alle 2 Wochen)',1],[vegs.size,'verschiedene Gemüse',10],[cuis.size,'Küchen: '+[...cuis].join(', '),3],[prot.length,'Eiweißquellen',Math.min(5,PLAN.length)],[PLAN.length-PLAN.filter(p=>(p.r.h||[]).includes('deftig')).length,'leichte Gerichte (nicht deftig)',PLAN.length-2]];
+const B=[[cntH('gruen'),'mit grünem Gemüse',Math.ceil(PLAN.length/2)],[cntH('huelsen'),'mit Hülsenfrüchten',Math.ceil(PLAN.length/3)],[PLAN.filter(p=>isFish(p.r)).length,'mit Fisch (ca. alle 3 Wochen)',1],[vegs.size,'verschiedene Gemüse',10],[cuis.size,'Küchen: '+[...cuis].join(', '),3],[prot.length,'Eiweißquellen',Math.min(5,PLAN.length)],[PLAN.length-PLAN.filter(p=>(p.r.h||[]).includes('deftig')).length,'leichte Gerichte (nicht deftig)',PLAN.length-2]];
 {const ok=B.filter(([n,,m])=>n>=m).length;document.getElementById('balsum').textContent=`Plan-Check: ${ok} von ${B.length} Zielen erfüllt`+(ok===B.length?' ✓':'')}
 document.getElementById('balance').innerHTML=B.map(([n,l,m])=>`<div class="${n>=m?'good':'low'}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
 
@@ -808,7 +809,7 @@ function parseReceipt(text,CAT){
   DUERUEM:'wraps',DURUM:'wraps',WRAPS:'wraps',TORTILLA:'wraps',HIRTENKAESE:'feta',FETA:'feta',SCHAFSKAESE:'feta',GNOCCHI:'gnocchi',BROKKOLI:'brokkoli',BROCCOLI:'brokkoli',
   ZWIEBELN:'zwiebeln',ZWIEBEL:'zwiebeln',KNOBLAUCH:'knoblauch',KARTOFFELN:'kartoffeln',KARTOFFEL:'kartoffeln',KAROTTEN:'karotten',MOEHREN:'karotten',PAPRIKA:'paprika',ZUCCHINI:'zucchini',
   EIER:'eier',MILCH:'hafer_drink',HAFERDRINK:'hafer_drink',BUTTER:'butter',KAESE:'kaese',GOUDA:'kaese',MOZZARELLA:'mozzarella',PARMESAN:'parmesan',QUARK:'quark',SCHMAND:'schmand',
-  FRISCHKAESE:'frischkaese',BUKO:'frischkaese',PHILADELPHIA:'philadelphia',LACHS:'lachs_tk',SEELACHS:'seelachs_tk',KICHERERBSEN:'kichererbsen',LINSEN:'linsen',REIS:'reis',NUDELN:'vollkornnudeln',
+  FRISCHKAESE:'frischkaese',BUKO:'frischkaese',PHILADELPHIA:'philadelphia',LACHS:'lachs_tk',SEELACHS:'seelachs_tk',PANGASIUS:'pangasius_tk',PANGASIUSFILET:'pangasius_tk',KICHERERBSEN:'kichererbsen',LINSEN:'linsen',REIS:'reis',NUDELN:'vollkornnudeln',
   SPAGHETTI:'spaghetti',PENNE:'vollkornnudeln',COUSCOUS:'couscous',BULGUR:'bulgur',KOKOSMILCH:'kokosmilch',FELDSALAT:'feldsalat',ROSENKOHL:'rosenkohl',LAUCH:'lauch',PORREE:'lauch',
   ZITRONE:'zitrone',ZITRONEN:'zitrone',LIMETTE:'limette',INGWER:'ingwer',APFEL:'apfel',AEPFEL:'apfel',ORANGEN:'orangen',SUESSKARTOFFEL:'suesskartoffel',SUESSKARTOFFELN:'suesskartoffel',
   KUERBIS:'hokkaido',HOKKAIDO:'hokkaido',BLUMENKOHL:'blumenkohl',ROTKOHL:'rotkohl',WIRSING:'weisskohl',SPITZKOHL:'weisskohl',SAUERKRAUT:'sauerkraut',WUERSTCHEN:'wiener',WIENER:'wiener',

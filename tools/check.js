@@ -166,7 +166,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const ov=await p.evaluate(()=>{const out=[];document.querySelectorAll('#stock li').forEach(li=>{const[a,c]=li.children;if(!c)return;const rc=c.getBoundingClientRect();
    a.querySelectorAll('em').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>rc.left+1&&r.top<rc.bottom&&r.bottom>rc.top)out.push(a.textContent)});if(a.scrollWidth>a.clientWidth+1)out.push('zu breit: '+a.textContent)});return out});
   if(ov.length)fail('Bestand überlappt: '+ov.join(' | '));await ctx.close()}
- // Langzeit: 8 Wochen kochen + Fehlendes einkaufen -> keine Wiederholung unter 3 Wochen, Fisch nicht zu selten, keine Fehler
+ // Langzeit: 8 Wochen kochen + Fehlendes einkaufen -> keine Wiederholung unter 3 Wochen, Fisch ca. alle 3 Wochen, nicht seltener als alle 5, keine Fehler
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.clock.install({time:new Date('2026-12-08T09:00:00')});await p.goto(FILE);const cooked=[];
   const td=()=>p.evaluate(()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')});
@@ -177,7 +177,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    await p.clock.runFor(864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')))}
   const dd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
   cooked.forEach((c,i)=>{const prev=cooked.slice(0,i).filter(x=>x.id===c.id).pop();if(prev&&dd(prev.date,c.date)<21)fail(`Langzeit: ${c.id} nach ${dd(prev.date,c.date)} Tagen wieder`)});
-  const f=cooked.filter(c=>c.fish).map(c=>c.date);for(let i=1;i<f.length;i++)if(dd(f[i-1],f[i])>28)fail(`Langzeit: ${dd(f[i-1],f[i])} Tage ohne Fisch`);
+  const f=cooked.filter(c=>c.fish).map(c=>c.date);for(let i=1;i<f.length;i++)if(dd(f[i-1],f[i])>35)fail(`Langzeit: ${dd(f[i-1],f[i])} Tage ohne Fisch`);
   if(cooked.length<20)fail('Langzeit: nur '+cooked.length+' Gerichte in 8 Wochen');
   if(errs.length)fail('Langzeit Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Wochenleiste: Reste nur, solange das Gericht reicht (alle 3 Tage kochen, Gericht reicht 2 Tage -> 3. Tag frei)

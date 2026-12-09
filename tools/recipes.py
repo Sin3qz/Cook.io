@@ -1046,6 +1046,123 @@ replace(id="gefuellte_suesskartoffel", t="Gefüllte Ofen-Süßkartoffeln mit sch
            "Optional: Gurke würfeln, mit Limette, Salz und Koriander zur Salsa mischen – frisch und knackig dazu."])
 get("gefuellte_suesskartoffel")["fam"] = "blech"
 
+
+# ---------- Weitere Klassiker (Runde 5): Spanien, Russland, Griechenland, Mexiko, Asien, Norddeutschland ----------
+rec(id="espinacas_garbanzos", t="Espinacas con garbanzos – spanischer Kichererbsen-Spinat-Topf mit Brot", type="onepot", time="25 Min., ein Topf", cost=1,
+    cuisine="spanisch", protein="Kichererbsen", carb="Vollkornbrot", base="Tomate-Paprikapulver", veg=["Spinat", "Tomate", "Zwiebel"], h=["huelsen", "gruen"],
+    serv="2 Portionen", rest="Tag 2: aufwärmen, schmeckt durchgezogen noch besser.", note="Tapas-Klassiker aus Sevilla – geräuchertes Paprikapulver macht's.",
+    ing=[I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK), I("tomaten_dose", "1 Dose", "Gehackte Tomaten (Dose)", VS, all=True),
+         I("schwarzbrot", "2 Scheiben", "Vollkornbrot", KS), I("essig", "1 EL", "Essig", VS), I("zwiebeln", "1"), I("knoblauch", "3 Zehen"), I("olivenoel", "3 EL"),
+         BASIS("Paprikapulver geräuchert, Kreuzkümmel, Salz")],
+    steps=["Brotwürfel in 2 EL Öl knusprig rösten, herausnehmen.", "Zwiebel und Knoblauch im restlichen Öl dünsten, Paprikapulver und Kreuzkümmel kurz mitrösten.",
+           "Tomaten, Kichererbsen samt etwas Flüssigkeit und gefrorenen Spinat dazu, 12 Min. köcheln.", "Die Hälfte der Brotwürfel mit Essig zerdrücken, unterrühren (bindet die Soße), Rest obendrauf."])
+
+rec(id="pilz_stroganoff", t="Pilz-Stroganoff mit Paprika, Gewürzgurke & Reis", type="onepot", time="25 Min. Pfanne", cost=1,
+    cuisine="russisch", protein="Schmand & Pilze", carb="Reis", base="Schmand-Senf", veg=["Champignons", "Paprika", "Zwiebel", "Petersilie"], h=["rot"],
+    serv="2 Portionen", rest="Tag 2: mit einem Schuss Wasser erwärmen, nicht kochen.", note="Klassiker ohne Fleisch – Pilze und Paprika tragen das Gericht.",
+    ing=[I("champignons", "400 g", "Champignons", OG, all=True, fresh=True), I("paprika", "1", "Paprika", OG, all=True, fresh=True), I("reis", "150 g"),
+         I("schmand", "1 Becher", "Schmand", KS, all=True), I("senf", "1 TL", "Senf", VS), I("gewuerzgurken", "2", "Gewürzgurken", VS), I("tomatenmark", "1 EL", "Tomatenmark", VS),
+         I("zwiebeln", "1"), I("bruehe", "150 ml"), I("olivenoel", "2 EL"), BASIS("Paprikapulver, Salz, Pfeffer")],
+    opt=[I("petersilie", "½ Bund", "Petersilie", OG, fresh=True)],
+    steps=["Reis kochen.", "Pilze in Scheiben in Öl kräftig anbraten, bis sie Farbe haben, Zwiebel und Paprikastreifen dazu, 5 Min.",
+           "Tomatenmark und Paprikapulver kurz mitrösten, Brühe angießen, 3 Min. köcheln.", "Herd klein, Schmand, Senf und Gewürzgurken in Streifen unterrühren, abschmecken, mit Reis (und Petersilie) servieren."])
+
+rec(id="spanakopita", t="Spanakopita – griechischer Spinat-Feta-Strudel aus Blätterteig", type="weekend", time="25 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="griechisch", protein="Feta & Ei", carb="Blätterteig", base="Spinat-Feta", veg=["Spinat", "Zwiebel", "Dill", "Gurke"], h=["gruen"],
+    serv="3 Portionen", rest="Tag 2: kalt als Mittagessen oder 10 Min. im Ofen aufknuspern.", note="Wochenend-Backen: knusprig außen, saftig-würzig innen. Gurkensalat dazu.",
+    ing=[I("blaetterteig", "1 Rolle", "Blätterteig (Kühlregal)", KS, all=True), I("tk_spinat", "450 g", "TK-Blattspinat", TK), I("feta", "200 g", "Feta/Hirtenkäse", KS, all=True),
+         I("eier", "2", "Eier", KS, use=2), I("dill", "3 EL", "TK-Dill", TK), I("gurke", "1", "Gurke", OG, all=True, fresh=True), I("essig", "1 EL", "Essig", VS),
+         I("zwiebeln", "1"), I("olivenoel", "1 EL"), BASIS("Muskat, Pfeffer")],
+    steps=["Spinat auftauen und sehr gut ausdrücken. Zwiebel fein würfeln, in Öl dünsten.", "Ofen 200 °C. Spinat, Zwiebel, zerbröselten Feta, 1½ Eier, Dill, Muskat und Pfeffer mischen.",
+           "Füllung auf den Blätterteig streichen (Rand frei), aufrollen, mit der Naht nach unten aufs Blech, mit restlichem Ei bestreichen, einritzen. 30–35 Min. backen.",
+           "Dazu Gurke in Scheiben mit Essig, Salz und etwas Dill."])
+
+rec(id="enchilada_auflauf", t="Enchilada-Auflauf mit Kidneybohnen, Mais, Paprika & Käse", type="onepot", time="15 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="mexikanisch", protein="Kidneybohnen & Käse", carb="Wraps", base="Tomate-Chili", veg=["Paprika", "Mais", "Zwiebel"], h=["huelsen", "rot"],
+    serv="3 Portionen", rest="Tag 2: abgedeckt 15 Min. im Ofen, Joghurt frisch drauf.", note="Wie Lasagne, nur mexikanisch – Wraps statt Platten.",
+    ing=[I("wraps", "4", "Wraps", VS), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1), I("mais", "1 Dose", "Mais", VS, use=1), I("paprika", "1", "Paprika", OG, all=True, fresh=True),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("naturjoghurt", "150 g", "Naturjoghurt", KS, all=True),
+         I("chili", "1 TL", "Chili-Gewürz", VS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "1 EL"), BASIS("Kreuzkümmel, Oregano, Salz")],
+    opt=[I("avocado", "1", "Avocado", OG), I("koriander", "½ Bund", "Koriander", OG, fresh=True)],
+    steps=["Ofen 200 °C. Zwiebel, Knoblauch und Paprikawürfel in Öl 5 Min. dünsten, Bohnen, Mais, Chili, Kreuzkümmel und die Hälfte der Passata dazu.",
+           "Restliche Passata mit Oregano und Salz verrühren, etwas davon in die Form.", "Abwechselnd Wraps und Füllung schichten, mit Tomatensoße und Käse abschließen.",
+           "25 Min. backen. Mit Joghurt (und Avocado, Koriander) servieren."])
+
+rec(id="fried_rice", t="Gebratener Gemüsereis mit Ei, Erbsen, Karotten & Sesam", type="onepot", time="20 Min. Pfanne", cost=1,
+    cuisine="chinesisch", protein="Ei", carb="Reis", base="Soja-Sesam", veg=["Erbsen", "Karotte", "Lauch"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne nochmal anbraten – dafür ist das Gericht gemacht.", note="Ideal mit Reis vom Vortag; in 20 Minuten fertig.",
+    ing=[I("reis", "150 g"), I("eier", "3", "Eier", KS, use=3), I("tk_erbsen", "150 g", "TK-Erbsen", TK), I("karotten", "2", "Karotten", OG, all=True),
+         I("lauch", "1 Stange", "Lauch", OG, all=True, fresh=True), I("sojasauce", "3 EL", "Sojasauce", VS), I("sesam", "1 EL", "Sesam", VS), I("ingwer", "1 Stück", "Ingwer", OG),
+         I("knoblauch", "2 Zehen"), I("olivenoel", "2 EL")],
+    steps=["Reis kochen und auf einem Teller ausdampfen lassen (oder Reis vom Vortag nehmen).", "Karottenwürfel und Lauchringe in Öl 4 Min. scharf anbraten, Knoblauch, Ingwer und Erbsen dazu.",
+           "Gemüse zur Seite schieben, Eier in die Pfanne schlagen, stocken lassen, zerteilen.", "Reis dazu, 3–4 Min. braten, mit Sojasauce würzen, Sesam drüber."])
+
+rec(id="seelachs_senf", t="Seelachs in Senf-Dill-Soße mit Salzkartoffeln & Gurkensalat", type="onepot", time="15 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="norddeutsch", protein="Seelachs", carb="Kartoffeln", base="Senf-Dill", veg=["Gurke", "Dill", "Zwiebel"], h=["fisch", "omega3"],
+    serv="2 Portionen", rest="Tag 2: Fisch kurz abgedeckt erwärmen, Kartoffeln in der Pfanne braten.", note="Norddeutscher Klassiker, mild und frisch.",
+    ing=[I("seelachs_tk", "2 Filets", "TK-Seelachsfilets", TK, all=True), I("kartoffeln", "600 g", "Kartoffeln", OG), I("senf", "2 EL", "Senf", VS),
+         I("kochcreme", "200 ml", "Kochcreme", KS, all=True), I("dill", "3 EL", "TK-Dill", TK), I("gurke", "1", "Gurke", OG, all=True, fresh=True), I("essig", "2 EL", "Essig", VS),
+         I("zitrone", "½", "Zitrone", OG), I("zwiebeln", "1"), BASIS("Salz, Pfeffer, Prise Zucker")],
+    prep="Seelachs heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
+    steps=["Kartoffeln schälen, in Salzwasser 20 Min. kochen.", "Ofen 200 °C. Kochcreme mit Senf, 2 EL Dill, Zitronensaft, Salz verrühren, in eine Form, Fisch hinein, mit Soße bedecken, 18–20 Min. backen.",
+           "Gurke hobeln, mit Zwiebelringen, Essig, Salz, Zucker und Dill mischen.", "Alles zusammen servieren, Soße über die Kartoffeln."])
+
+rec(id="kartoffelpuffer", t="Kartoffelpuffer mit Apfelmus, Kräuterquark & Feldsalat", type="weekend", time="40 Min. Pfanne", cost=1,
+    cuisine="deutsch", protein="Quark & Ei", carb="Kartoffeln", base="Quark", veg=["Kartoffeln", "Zwiebel", "Feldsalat", "Apfel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: Puffer im Ofen bei 200 °C 8 Min. aufknuspern.", note="Rummelplatz-Klassiker zuhause – mit Salat und Quark zur vollen Mahlzeit.",
+    ing=[I("kartoffeln", "800 g", "Kartoffeln (festkochend)", OG), I("eier", "1", "Eier", KS, use=1), I("haferflocken", "3 EL", "Haferflocken", VS),
+         I("quark", "250 g", "Magerquark", KS, all=True), I("apfel", "2", "Äpfel", OG, all=True), I("feldsalat", "100 g", "Feldsalat", OG, all=True, fresh=True),
+         I("dill", "2 EL", "TK-Dill oder Kräuter", TK), I("essig", "1 EL", "Essig", VS), I("zwiebeln", "1"), I("olivenoel", "6 EL"), BASIS("Salz, Muskat, Zimt")],
+    steps=["Äpfel würfeln, mit 3 EL Wasser und Zimt 10 Min. weich köcheln, grob zerdrücken – fertig ist das Apfelmus.",
+           "Kartoffeln und Zwiebel fein reiben, in einem Tuch kräftig ausdrücken, mit Ei, Haferflocken, Salz und Muskat mischen.",
+           "Portionsweise flach in reichlich heißem Öl von jeder Seite 4 Min. goldbraun braten, auf Küchenpapier abtropfen.",
+           "Quark mit Kräutern, Salz und etwas Wasser glatt rühren, Feldsalat mit Essig und Öl anmachen, alles zusammen servieren."])
+
+rec(id="pasta_ceci", t="Pasta e ceci – römische Kichererbsen-Nudeln mit Rosmarin", type="onepot", time="25 Min., ein Topf", cost=1,
+    cuisine="italienisch", protein="Kichererbsen", carb="Vollkorn-Nudeln", base="Tomate-Rosmarin", veg=["Karotte", "Sellerie", "Zwiebel", "Tomate"], h=["huelsen", "vollkorn"],
+    serv="3 Portionen", rest="Tag 2: dickt nach – mit einem Schuss Wasser erwärmen.", note="Cucina povera: aus Vorratsschrank-Zutaten ein sämiger Nudeltopf.",
+    ing=[I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("vollkornnudeln", "200 g", "Vollkorn-Nudeln (kurz)", VS), I("karotten", "1", "Karotten", OG, all=True),
+         I("sellerie", "1 Stange", "Staudensellerie", OG, all=True, fresh=True), I("tomatenmark", "2 EL", "Tomatenmark", VS), I("parmesan", "1 Handvoll", "Parmesan/Hartkäse", KS),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "900 ml"), I("olivenoel", "3 EL"), BASIS("Rosmarin, Chiliflocken, Salz")],
+    steps=["Zwiebel, Karotte und Sellerie fein würfeln, in 2 EL Öl 6 Min. dünsten, Knoblauch, Rosmarin und Tomatenmark kurz mitrösten.",
+           "Kichererbsen dazu, ein Drittel davon mit dem Löffel zerdrücken, Brühe angießen, aufkochen.",
+           "Nudeln direkt im Topf 10–12 Min. garen, öfter umrühren, bis es sämig ist.", "Mit Parmesan, Chiliflocken und einem Schuss Öl servieren."])
+
+rec(id="gnocchi_mozzarella", t="Ofen-Gnocchi mit Kirschtomaten, Zucchini & Mozzarella", type="onepot", time="10 Min. Arbeit · 25 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Mozzarella", carb="Gnocchi", base="Tomate", veg=["Kirschtomaten", "Zucchini", "Basilikum"], h=["gruen", "rot"],
+    serv="2 Portionen", rest="Tag 2: kurz im Ofen aufwärmen.", note="Gnocchi werden im Ofen außen knusprig, die Tomaten platzen zur Soße.",
+    ing=[I("gnocchi", "500 g", "Gnocchi (Kühlregal)", KS, all=True), I("kirschtomaten", "250 g", "Kirschtomaten", OG, all=True, fresh=True), I("zucchini", "1", "Zucchini", OG, all=True, fresh=True),
+         I("mozzarella", "1 Kugel", "Mozzarella", KS, all=True), I("basilikum", "1 Topf", "Basilikum", OG, all=True, fresh=True), I("knoblauch", "2 Zehen"), I("olivenoel", "3 EL"), BASIS("Oregano, Salz, Pfeffer")],
+    steps=["Ofen 220 °C. Gnocchi, Kirschtomaten, Zucchiniwürfel und Knoblauch mit Öl, Oregano und Salz in einer Form mischen.",
+           "20 Min. backen, einmal umrühren, bis die Tomaten aufplatzen.", "Mozzarella zerzupft drauf, 5 Min. weiter, mit Basilikum servieren."])
+
+for _rid, _fam in {"espinacas_garbanzos": "eintopf", "pasta_ceci": "eintopf", "pilz_stroganoff": "kohlpfanne", "spanakopita": "teig", "enchilada_auflauf": "wrap",
+                   "fried_rice": "asia", "seelachs_senf": "fischblech", "kartoffelpuffer": "kohlpfanne", "gnocchi_mozzarella": "gnocchi"}.items():
+    get(_rid)["fam"] = _fam
+
+
+# ---------- Weniger Fisch, überwiegend Pangasius (günstig, mild) – Lachs bleibt für Abwechslung ----------
+for _rid in ("seelachs_kartoffeln", "fisch_gratin", "fisch_curry", "fisch_mediterran", "seelachs_senf"):
+    g = get(_rid)
+    for i in g["ing"]:
+        if i["k"] == "seelachs_tk":
+            i.update(k="pangasius_tk", n="TK-Pangasiusfilets")
+    g["t"] = g["t"].replace("Seelachs", "Pangasius")
+    g["protein"] = "Pangasius"
+    g["steps"] = [x.replace("Seelachs", "Pangasius") for x in g["steps"]]
+    if g.get("prep"): g["prep"] = g["prep"].replace("Seelachs", "Pangasius")
+    g["h"] = [h for h in g["h"] if h != "omega3"]
+
+
+# Abwechslung: ein Gericht mit Seelachs statt Lachs (fast nur Pangasius, aber nicht nur)
+g = get("lachs_gruene_bohnen")
+for i in g["ing"]:
+    if i["k"] == "lachs_tk":
+        i.update(k="seelachs_tk", n="TK-Seelachsfilets")
+g.update(t="Ofen-Seelachs mit Kartoffeln, grünen Bohnen & Zitronen-Dill", protein="Seelachs", h=[h for h in g["h"] if h != "omega3"],
+         note="Alles auf einem Blech, mild und leicht.", rest="Tag 2: Fisch kalt zerpflückt mit den Kartoffeln als Salat.")
+g["steps"] = [x.replace("gefrorenen Lachs", "gefrorenen Seelachs") for x in g["steps"]]
+
 # Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
 import re as _re
 for _r in R:
