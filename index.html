@@ -31,7 +31,7 @@
    PICTURE: oben „nächstes Gericht“ mit Status + Frische-Leiste; darunter der Plan als Karten
    COLOUR and TYPE: Weiß, tiefes Kräutergrün als Fläche, Tomatenrot als Akzent; Fraunces + Inter
    LAYOUT: Kopf → Kochplan → Einkaufsliste → Bestand → Info, Gekocht, Verlauf */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10140f);--ink:light-dark(#16201a,#e9efe8);--mute:light-dark(#5b6a60,#9fb0a4);--line:light-dark(#e3e9e4,#253028);--card:light-dark(#f5f8f5,#171d18);--green:light-dark(#1f4d36,#173a29);--on:#f2f7f1;--red:#d6402b;--amber:#c97f12;--ok:light-dark(#2f7d4f,#5fb07f);--okbg:light-dark(#e6f2ea,#1b2c21);--buybg:light-dark(#fbf0dd,#2e2414);--missbg:light-dark(#fbe4e0,#331b17)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10140f);--ink:light-dark(#16201a,#e9efe8);--mute:light-dark(#5b6a60,#9fb0a4);--line:light-dark(#e3e9e4,#253028);--card:light-dark(#f5f8f5,#171d18);--green:light-dark(#1f4d36,#173a29);--on:#f2f7f1;--red:light-dark(#b02f1c,#ff8a78);--amber:light-dark(#8f5608,#f2b450);--ok:light-dark(#246a40,#72c795);--okbg:light-dark(#e6f2ea,#1b2c21);--buybg:light-dark(#fbf0dd,#2e2414);--missbg:light-dark(#fbe4e0,#331b17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,7 +79,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
 .badge.oven{background:var(--green);color:var(--on);border-color:var(--green)}
-.badge.we{background:var(--red);color:#fff;border-color:var(--red)}
+.badge.we{background:var(--red);color:light-dark(#fff,#1c0b07);border-color:var(--red)}
 .status{font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;margin:0 0 10px}
 .status.ok{background:var(--okbg);color:var(--ok)}.status.buy{background:var(--buybg);color:var(--amber)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -102,7 +102,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .shop label{position:relative}.mdel{margin-left:auto;flex:none}
 .pack{margin:10px 0 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
 .pack b{color:var(--ink)}
-.isdone .day,.isdone h3,.isdone .why{opacity:.6}.isdone h3{text-decoration:line-through}
+.isdone h3{opacity:.75}.isdone h3{text-decoration:line-through}
 .shop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
 .shop label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
 .shop label:first-of-type{border-top:0}
@@ -128,7 +128,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .leer{font:inherit;font-size:12px;font-weight:600;min-height:32px;padding:0 10px;margin-left:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
 .leer:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.armed{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.armed{background:var(--red)!important;color:light-dark(#fff,#1c0b07)!important;border-color:var(--red)!important}
 .log summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:flex;align-items:center}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 .takt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute)}.takt span{margin-right:4px}
@@ -169,6 +169,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .rateb{display:inline-flex;flex-wrap:wrap;gap:8px}.rate{min-height:36px;padding:0 12px;font-size:14px;width:auto}.rate.on{background:var(--green);color:var(--on);border-color:var(--green)}
 .arealist{margin:0;padding-left:1.4em}.arealist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.amv{min-width:44px}.amv:disabled{opacity:.3}
 .urgent{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--missbg);color:var(--ink);font-size:14px;line-height:1.45}.urgent.hot{outline:1px solid var(--red)}.urgent b{color:var(--red)}
+.side{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--okbg);font-size:14px;line-height:1.45}.side b{color:var(--ok)}.side .leer{margin-left:6px;min-height:34px;padding:0 10px}
 .other{margin-top:16px}.other select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -177,7 +178,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .tab{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
 .tab[aria-current=page]{background:var(--green);color:var(--on)}
 .tab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.tb{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--amber);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.tb{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--amber);color:light-dark(#fff,#1f1302);display:inline-flex;align-items:center;justify-content:center}
 .tb:empty{display:none}
 .view[hidden]{display:none}
 @media(max-width:860px){.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
@@ -276,7 +277,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   <h2>Bestand</h2>
   <p class="sub" id="stocksub"></p>
   <form class="libbar" id="qform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="qn">Zum Bestand hinzufügen</label><input id="qn" list="catalog" maxlength="80" placeholder="z. B. Paprika 2" style="min-width:0" autocomplete="off"><button class="btn" type="submit" style="white-space:nowrap">Hinzufügen</button></form>
-  <p class="note" id="qmsg" role="status" style="margin-top:4px">Verbraucht? Neben dem Artikel <b>−1</b> (eins weniger) oder <b>leer</b> (2× tippen). Vertippt? Unter <a href="#mehr" style="color:var(--green);font-weight:600">Mehr</a> rückgängig machen.</p>
+  <p class="note" id="qmsg" role="status" style="margin-top:4px">Verbraucht? Neben dem Artikel <b>−1</b> (eins weniger) oder <b>leer</b> (2× tippen). Vertippt? Unter <a href="#mehr" style="color:var(--ok);font-weight:600">Mehr</a> rückgängig machen.</p>
   <div class="libbar"><label class="sr" for="stockq">Im Bestand suchen</label><input type="search" id="stockq" placeholder="🔍 Im Bestand suchen …" autocomplete="off"></div>
   <div class="grid" id="stock"></div>
   <p class="note"><em class="for">Nr. 2</em> = im Plan für Gericht Nr. 2 · <em class="mhd">MHD</em> = Mindesthaltbarkeit, Puffer eingerechnet · <em class="off">offen</em> = angebrochen · Alles mit Datum verschwindet 3 Tage nach Ablauf von selbst; Basics (Gewürze, Öl, Reis …) bleiben. Haltbarkeiten ohne MHD sind Schätzungen ab Kaufdatum.</p>
@@ -2948,8 +2949,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "base": "Ei-Sahne",
    "veg": [
     "Lauch",
-    "Feldsalat",
-    "Zwiebel"
+    "Feldsalat"
    ],
    "h": [
     "gruen"
@@ -4111,8 +4111,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "base": "Tomate-Dill",
    "veg": [
     "Tomate",
-    "Karotten",
-    "Petersilie"
+    "Karotten"
    ],
    "h": [
     "huelsen",
@@ -4388,8 +4387,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "base": "Teriyaki",
    "veg": [
     "Brokkoli",
-    "Pak Choi",
-    "Frühlingszwiebel"
+    "Pak Choi"
    ],
    "h": [
     "gruen",
@@ -4678,8 +4676,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "base": "Hummus-Zitrone",
    "veg": [
     "Süßkartoffel",
-    "Brokkoli",
-    "Rotkohl"
+    "Brokkoli"
    ],
    "h": [
     "huelsen",
@@ -6436,7 +6433,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "veg": [
     "Rote Bete",
     "Brokkoli",
-    "Rote Zwiebel"
+    "Zwiebel"
    ],
    "h": [
     "gruen"
@@ -6886,8 +6883,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "base": "Erdnuss",
    "veg": [
     "Spitzkohl",
-    "Zuckerschoten",
-    "Frühlingszwiebel"
+    "Zuckerschoten"
    ],
    "h": [
     "gruen",
@@ -6973,26 +6969,28 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   },
   {
    "id": "gefuellte_suesskartoffel",
-   "t": "Gefüllte Ofen-Süßkartoffeln mit schwarzen Bohnen & Joghurt",
+   "t": "Gefüllte Ofen-Süßkartoffeln mit schwarzen Bohnen, Spinat, Feta & Limetten-Joghurt",
    "type": "onepot",
-   "time": "10 Min. Arbeit · 45 Min. Ofen",
+   "time": "15 Min. Arbeit · 40 Min. Ofen",
    "cost": 1,
    "cuisine": "mexikanisch",
-   "protein": "Schwarze Bohnen",
+   "protein": "Schwarze Bohnen & Feta",
    "carb": "Süßkartoffel",
    "base": "Joghurt-Limette",
    "veg": [
     "Süßkartoffel",
+    "Spinat",
     "Mais",
-    "Frühlingszwiebel"
+    "Zwiebel"
    ],
    "h": [
     "huelsen",
-    "orange"
+    "orange",
+    "gruen"
    ],
    "serv": "2 Portionen",
-   "rest": "Tag 2: aufwärmen, Joghurt frisch drauf.",
-   "note": "Die Süßkartoffel ist der Teller.",
+   "rest": "Tag 2: Süßkartoffel und Füllung abgedeckt 10 Min. im Ofen, Joghurt und Zwiebeln frisch drauf.",
+   "note": "Halbiert gebacken werden die Süßkartoffeln karamellig – die Füllung bringt Eiweiß, Grün und Frische.",
    "ing": [
     {
      "k": "suesskartoffel",
@@ -7010,10 +7008,23 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     },
     {
      "k": "mais",
-     "a": "1 Dose",
+     "a": "½ Dose",
      "n": "Mais",
      "o": "Vorratsschrank",
      "use": 1
+    },
+    {
+     "k": "tk_spinat",
+     "a": "3 Nocken",
+     "n": "TK-Blattspinat",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "feta",
+     "a": "60 g",
+     "n": "Feta/Hirtenkäse",
+     "o": "Kühlschrank",
+     "all": true
     },
     {
      "k": "naturjoghurt",
@@ -7030,6 +7041,18 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
      "all": true
     },
     {
+     "k": "zwiebeln",
+     "a": "1 rote",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
      "k": "chili",
      "a": "1 TL",
      "n": "Chili-Gewürz",
@@ -7037,21 +7060,45 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     },
     {
      "k": "olivenoel",
-     "a": "1 EL",
+     "a": "2 EL",
      "n": "Olivenöl",
      "o": "Vorratsschrank"
     },
     {
      "k": "gewuerze",
-     "a": "Kreuzkümmel, Salz",
+     "a": "Kreuzkümmel, Paprika edelsüß, Salz",
      "n": "Gewürze",
      "o": "Vorratsschrank"
     }
    ],
+   "opt": [
+    {
+     "k": "koriander",
+     "a": "½ Bund",
+     "n": "Koriander",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "gurke",
+     "a": "½",
+     "n": "Gurke (für Gurken-Limetten-Salsa)",
+     "o": "Obst & Gemüse",
+     "fresh": true
+    },
+    {
+     "k": "avocado",
+     "a": "1",
+     "n": "Avocado",
+     "o": "Obst & Gemüse"
+    }
+   ],
    "steps": [
-    "Ofen 200 °C. Süßkartoffeln mit Gabel einstechen, 40–45 Min. backen, bis sie weich sind.",
-    "Bohnen und Mais mit Öl, Chili, Kreuzkümmel und Salz die letzten 10 Min. in einer Form mitwärmen.",
-    "Süßkartoffeln aufschneiden, füllen, mit Limetten-Joghurt servieren."
+    "Ofen 200 °C. Süßkartoffeln längs halbieren, Schnittflächen mit Öl und Salz einreiben, mit der Schnittfläche nach unten aufs Blech, 35–40 Min. backen, bis sie weich und karamellig sind.",
+    "Rote Zwiebel fein würfeln, mit dem Saft einer halben Limette und einer Prise Salz mischen – wird in 15 Min. zur schnellen Pickle-Zwiebel.",
+    "Bohnen und Mais abtropfen, mit gefrorenem Spinat, Knoblauch, Chili, Kreuzkümmel und Paprika in eine kleine Form, die letzten 15 Min. mitbacken, einmal umrühren.",
+    "Joghurt mit restlichem Limettensaft und Salz verrühren. Süßkartoffeln umdrehen, das Innere mit der Gabel auflockern, Füllung drauf, Feta drüberbröseln, mit Pickle-Zwiebeln und Limetten-Joghurt servieren.",
+    "Optional: Gurke würfeln, mit Limette, Salz und Koriander zur Salsa mischen – frisch und knackig dazu."
    ],
    "fam": "blech",
    "days": 2
@@ -7790,8 +7837,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "base": "Miso",
    "veg": [
     "Pak Choi",
-    "Champignons",
-    "Frühlingszwiebel"
+    "Champignons"
    ],
    "h": [
     "gruen",
@@ -9280,6 +9326,15 @@ const USEDK=new Set(DB.recipes.flatMap(r=>r.ing.map(i=>i.k)));const INPLAN=new S
 const LASTD=PLAN.length?PLAN[PLAN.length-1].date:today;
 const WASTE=LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&!INPLAN.has(x.id)&&effD(x)<=LASTD&&effD(x)>=today);
 window.__WASTE=WASTE.map(x=>x.n);
+// Was in keinem Gericht vorkommt, aber bald abläuft: als schnelle Beilage zum Gericht davor vorschlagen
+const SIDE={gurke:'Gurkensalat: hobeln, mit Essig, Salz, einer Prise Zucker und Dill – 5 Min.',tomaten:'Tomatensalat mit Zwiebel, Öl und Salz',kirschtomaten:'halbiert mit aufs Gericht oder als Salat',
+ karotten:'Rohkost mit Zitrone und Öl – oder in Stücken mit in die Form',paprika:'als Rohkost-Sticks oder gewürfelt mit in die Form',zucchini:'gewürfelt mit in die Form',aubergine:'gewürfelt mit aufs Blech',
+ champignons:'in Scheiben mit in die Form',brokkoli:'Röschen mit in die Form',blumenkohl:'Röschen mit aufs Blech',fenchel:'dünn gehobelt als Salat mit Zitrone',feldsalat:'als Salat mit Essig und Öl dazu',rucola:'als Salat dazu oder drüber',
+ avocado:'zerdrückt mit Limette und Salz drauf',oliven:'als Vorspeise oder gehackt drüber',feta:'drüberbröseln',mozzarella:'in Stücken drauf',ricotta:'als Klecks drauf',halloumi:'in Scheiben angebraten dazu',schmand:'als Dip mit Kräutern',
+ naturjoghurt:'als Dip mit Salz und Kräutern',kochcreme:'zum Schluss unterrühren',apfel:'als Nachtisch',orangen:'als Nachtisch',bananen:'als Nachtisch oder Snack',petersilie:'frisch drüberstreuen',dill:'frisch drüberstreuen',koriander:'frisch drüberstreuen',basilikum:'frisch drüberstreuen',lauch:'in Ringen mit in die Form'};
+const SIDES={};WASTE.forEach(x=>{const dl=effD(x);const before=PLAN.filter(p=>p.date<=dl);const p=before.length?before[before.length-1]:null;   // letztes Gericht vor dem Ablauf
+ (SIDES[p?p.r.id:'_heute']=SIDES[p?p.r.id:'_heute']||[]).push({x,left:diff(dl,today),how:SIDE[keyOf(x)]||'als Snack oder Beilage'})});
+const sideHTML=id=>(SIDES[id]||[]).map(s=>`<p class="side">🥗 <b>Dazu, damit nichts verdirbt:</b> ${esc(s.x.n)} (${s.left<=0?'nur noch heute':'hält noch '+s.left+(s.left===1?' Tag':' Tage')}) – ${esc(s.how.replace(/\.$/,''))}. <button type="button" class="leer sideok" data-gone="${esc(s.x.id)}">✓ mitverbraucht</button></p>`).join('');
 const RES={};PLAN.forEach((p,n)=>p.rows.forEach(w=>{if(w.st==='ok'&&w.x&&!w.x.basic)(RES[w.x.id]=RES[w.x.id]||[]).includes(n+1)||RES[w.x.id].push(n+1)}));
 const BYK=k=>LIVE.find(x=>keyOf(x)===k);
 const col=l=>l<=2?'var(--red)':l<=5?'var(--amber)':'var(--ok)';
@@ -9305,7 +9360,7 @@ if(nx){const dd=diff(nx.date,today);
  const when=dd<=0?(sinceLast>LASTGAP?`Heute dran – letztes Gericht ist ${sinceLast} Tage her`:'Heute kochen'):dd===1?'Morgen kochen':`Nächstes Kochen: ${fmtW(nx.date)}`;
  document.getElementById('next').innerHTML=`<small>${esc(when)}</small><h3>${esc(nx.r.t)}</h3><div class="meta">${typeB(nx.r)}<span class="badge">${esc(nx.r.time)}</span></div>
  <div class="status ${nx.ready?'ok':'buy'}">${nx.ready?'✓ Alles da – du kannst direkt loslegen':'🛒 Erst einkaufen: '+esc(nx.need.join(', '))}</div>
- ${urgHTML(nx)}
+ ${urgHTML(nx)}${sideHTML(nx.r.id)}
  <div class="acts shiftrow">${dd>0?`<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,-1))}" data-dish="${esc(nx.r.id)}">← einen Tag früher</button>`:''}<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,1))}" data-dish="${esc(nx.r.id)}">${dd<=0?'Heute nicht – morgen':'einen Tag später →'}${(()=>{const u=URG(nx);return u&&addD(nx.date,1)>u.dl?' ⚠️ dann läuft '+esc(u.l[0].n)+' ab':''})()}</button>${SHIFTTO?`<button type="button" class="leer shiftb" data-to="">wie geplant</button>`:''}</div>
  ${SHIFTTO?`<p class="note" style="margin-top:6px">Von dir verschoben – der restliche Plan, die Einkaufsliste und die Frische-Hinweise rechnen schon damit. Nach dem nächsten Kochen plant die App wieder normal.</p>`:''}
  <div class="takt"><span>Neu kochen</span>${[0,1,2,3].map(n=>`<button type="button" class="tk${n===R?' on':''}" data-r="${n}" aria-pressed="${n===R}">${n===0?'wenn die Reste weg sind':n===1?'täglich':'alle '+n+' Tage'}</button>`).join('')}</div>
@@ -9316,6 +9371,7 @@ else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</sma
   if(lastDone&&sinceLast===0)h=`<b>Heute gekocht: „${esc(lastDone.t)}“.</b> Reste abgedeckt in den Kühlschrank – ${LASTGAP<LEFT?'du kochst '+(LASTGAP===1?'morgen':'bald')+' schon wieder: den Rest einfrieren oder mittags essen.':LEFT>1?'das reicht für '+(LEFT-1===1?'morgen.':'die nächsten '+(LEFT-1)+' Tage.'):'oder einfrieren.'}`;
  else if(lastDone&&sinceLast<Math.min(LASTGAP,LEFT))h=`<b>Heute: Reste von „${esc(lastDone.t)}“</b> (Tag ${sinceLast+1}). Reste schon weg? Dann einfach heute das nächste Gericht kochen.`;
  else if(lastDone&&sinceLast<LASTGAP)h=`<b>Heute ist frei</b> – die Reste von „${esc(lastDone.t)}“ sind aufgegessen. Lust zu kochen? Das nächste Gericht geht auch schon heute.`;
+ if(SIDES._heute)h+=(h?'<br>':'')+SIDES._heute.map(s=>`🥗 <b>Heute verbrauchen:</b> ${esc(s.x.n)} – ${esc(s.how)}.`).join('<br>');
  if(nx&&nx.r.prep&&dd<=1)h+=`<br>⏰ <b>${dd<=0?'Heute':'Für morgen'}:</b> ${esc(nx.r.prep)}`;
  const el=document.getElementById('today');el.innerHTML=h;el.hidden=!h}
 
@@ -9352,7 +9408,7 @@ document.getElementById('plan').innerHTML=DONE.slice(-2).map(g=>`<article class=
  return `<article class="dish${k===0?' first':''}" id="d-${esc(r.id)}"><div class="day"><strong>${k+1}</strong>${esc(fmtW(p.date))}</div>
  <div class="dbody"><h3>${esc(r.t)}</h3><div class="meta">${RATE[r.id]===1?'<span class="badge fav">♥ Liebling</span>':''}${typeB(r)}<span class="badge">${esc(r.time)}</span><span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span></div>
  <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))+(!SHOPN||k<SHOPN?' <span class="onl">– steht schon auf deiner Einkaufsliste</span>':` <span class="onl">– Einkaufsliste zeigt gerade nur die nächsten ${SHOPN} Gerichte</span>`)}</div>
- <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${esc(r.note||'')}</p>${urgHTML(p)}
+ <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${esc(r.note||'')}</p>${urgHTML(p)}${k?sideHTML(r.id):''}
  ${seasonOf(r,p.date).length?`<p class="seas">🌱 Saison: ${esc(seasonOf(r,p.date).join(', '))}</p>`:''}
  <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${k===0?`<button type="button" class="btn sec ck" data-k="cooked:${esc(r.id)}:1">Gestern gekocht</button>`:''}<button type="button" class="btn sec ck" data-k="skip:${esc(r.id)}:0" title="2 Wochen pausieren, Planer wählt Ersatz">↷ Anderes Gericht</button>${optTodo.length?`<button type="button" class="btn sec shopb" data-shop="o:${esc(r.id)}">🛒 Optionales auf die Liste (${optTodo.length})</button>`:''}</div>
  <details class="more" data-open="p:${esc(r.id)}"${OPEN.has('p:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary><div class="mgrid">
@@ -9399,6 +9455,7 @@ const merge=L=>{const m={};L.forEach(r=>{const id=r.k||r.n;(m[id]=m[id]||{n:r.n,
 const REQA=REQ;const REQN=SHOPN?REQ.filter(q=>q.nr<=SHOPN):REQ;
 const NOW=REQN.filter(r=>!r.fresh||addD(r.date,-3)<=today),NOWN=new Set(NOW.map(r=>r.k||r.n));
 const LATER=REQN.filter(r=>r.fresh&&addD(r.date,-3)>today&&!NOWN.has(r.k||r.n));NOW.push(...REQN.filter(r=>r.fresh&&addD(r.date,-3)>today&&NOWN.has(r.k||r.n)));
+window.__SHOP={now:NOW.map(q=>({n:q.n,fresh:q.fresh,date:iso(q.date)})),later:LATER.map(q=>({n:q.n,fresh:q.fresh,date:iso(q.date)}))};   // für check.js
 const OPTF=OPT.filter(r=>!REQ.some(q=>q.k===r.k||q.n===r.n)&&!MAN.some(e=>e.item.k===r.k));
 const shopHTML=(L,kind,later)=>{const it=merge(L);if(!it.length)return '<p class="empty">Nichts. ✓</p>';
  return AREA.filter(a=>it.some(r=>r.o===a)).map(a=>`<h4>${esc(a)}</h4>`+it.filter(r=>r.o===a).map(r=>{const key=kind+':'+r.n;const first=r.rows.reduce((m,x)=>x.date<m?x.date:m,r.rows[0].date);
@@ -9457,6 +9514,7 @@ document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const kind=b.
  const items=(SHOPQ[kind]||[]).filter(x=>!onList(x.k,x.n));batch(()=>items.forEach(x=>addEvent({type:'shopadd',ref:x.k,date:iso(today),item:{...x,src:rec?rec.t:''}})))});
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{const[id,v]=b.dataset.rate.split(':');addEvent({type:'rate',ref:id,val:+v,date:iso(today)})});
 document.querySelectorAll('.shiftb').forEach(b=>b.onclick=()=>addEvent({type:'shift',ref:'plan',to:b.dataset.to,dish:b.dataset.dish||'',date:iso(today)}));
+document.querySelectorAll('.sideok').forEach(b=>b.onclick=()=>addEvent({type:'gone',ref:b.dataset.gone,date:iso(today)}));
 document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
 filterStock();
 document.querySelectorAll('.mdel').forEach(b=>b.onclick=ev=>{ev.preventDefault();addEvent({type:'shopdel',ref:b.dataset.del,date:iso(today)})});

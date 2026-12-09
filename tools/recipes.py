@@ -1022,6 +1022,30 @@ get("linseneintopf")["steps"][0] = "Ofen 200 °C (oder Herd). Karotten, Lauch, K
 get("lauch_bohnen_gratin")["steps"][2] = "Brot zerbröseln, mit Parmesan drüberstreuen, 25–30 Min. backen. Mit Zitronensaft und gehackter Petersilie servieren."
 get("kuerbissuppe")["steps"][2] = "Kichererbsen mit etwas Öl und Salz in der Pfanne knusprig rösten, mit Kürbiskernen auf die Suppe. Vollkornbrot dazu."
 
+
+# ---------- Gemüseliste = was wirklich drin ist; Süßkartoffel-Rezept überarbeitet ----------
+for _rid, _drop_v in {"lauch_quiche": ["Zwiebel"], "gigantes": ["Petersilie"], "teriyaki_tofu": ["Frühlingszwiebel"], "quinoa_bowl": ["Rotkohl"],
+                      "erdnuss_nudeln": ["Frühlingszwiebel"], "miso_suppe": ["Frühlingszwiebel"]}.items():
+    get(_rid)["veg"] = [v for v in get(_rid)["veg"] if v not in _drop_v]
+get("ofen_gemuese_halloumi")["veg"] = ["Zwiebel" if v == "Rote Zwiebel" else v for v in get("ofen_gemuese_halloumi")["veg"]]
+
+replace(id="gefuellte_suesskartoffel", t="Gefüllte Ofen-Süßkartoffeln mit schwarzen Bohnen, Spinat, Feta & Limetten-Joghurt", type="onepot",
+    time="15 Min. Arbeit · 40 Min. Ofen", cost=1, cuisine="mexikanisch", protein="Schwarze Bohnen & Feta", carb="Süßkartoffel", base="Joghurt-Limette",
+    veg=["Süßkartoffel", "Spinat", "Mais", "Zwiebel"], h=["huelsen", "orange", "gruen"], serv="2 Portionen",
+    rest="Tag 2: Süßkartoffel und Füllung abgedeckt 10 Min. im Ofen, Joghurt und Zwiebeln frisch drauf.",
+    note="Halbiert gebacken werden die Süßkartoffeln karamellig – die Füllung bringt Eiweiß, Grün und Frische.",
+    ing=[I("suesskartoffel", "2", "Süßkartoffeln", OG, all=True), I("schwarze_bohnen", "1 Dose", "Schwarze Bohnen", VS, use=1), I("mais", "½ Dose", "Mais", VS, use=1),
+         I("tk_spinat", "3 Nocken", "TK-Blattspinat", TK), I("feta", "60 g", "Feta/Hirtenkäse", KS, all=True), I("naturjoghurt", "150 g", "Naturjoghurt", KS, all=True),
+         I("limette", "1", "Limette", OG, all=True), I("zwiebeln", "1 rote"), I("knoblauch", "1 Zehe"), I("chili", "1 TL", "Chili-Gewürz", VS), I("olivenoel", "2 EL"),
+         BASIS("Kreuzkümmel, Paprika edelsüß, Salz")],
+    opt=[I("koriander", "½ Bund", "Koriander", OG, fresh=True), I("gurke", "½", "Gurke (für Gurken-Limetten-Salsa)", OG, fresh=True), I("avocado", "1", "Avocado", OG)],
+    steps=["Ofen 200 °C. Süßkartoffeln längs halbieren, Schnittflächen mit Öl und Salz einreiben, mit der Schnittfläche nach unten aufs Blech, 35–40 Min. backen, bis sie weich und karamellig sind.",
+           "Rote Zwiebel fein würfeln, mit dem Saft einer halben Limette und einer Prise Salz mischen – wird in 15 Min. zur schnellen Pickle-Zwiebel.",
+           "Bohnen und Mais abtropfen, mit gefrorenem Spinat, Knoblauch, Chili, Kreuzkümmel und Paprika in eine kleine Form, die letzten 15 Min. mitbacken, einmal umrühren.",
+           "Joghurt mit restlichem Limettensaft und Salz verrühren. Süßkartoffeln umdrehen, das Innere mit der Gabel auflockern, Füllung drauf, Feta drüberbröseln, mit Pickle-Zwiebeln und Limetten-Joghurt servieren.",
+           "Optional: Gurke würfeln, mit Limette, Salz und Koriander zur Salsa mischen – frisch und knackig dazu."])
+get("gefuellte_suesskartoffel")["fam"] = "blech"
+
 # Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
 import re as _re
 for _r in R:
