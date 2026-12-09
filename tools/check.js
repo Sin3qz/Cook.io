@@ -186,13 +186,62 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.goto(FILE);const w=await p.$$eval('.wd small',a=>a.map(x=>x.textContent).join('|'));
   if(!w.startsWith('✓|Reste|frei|🍳'))fail('Wochenleiste Reste/frei: '+w);
   await p.clock.runFor(2*864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));if(!/Heute ist frei/.test(await p.textContent('#today')))fail('Hinweis „Heute ist frei“ fehlt');await ctx.close()}
- // Einkaufen für die nächsten 2 Gerichte: nur deren Zutaten, Zähler passt
- {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(FILE+'#einkauf');
-  const all=await p.$$eval('#shopreq label .w>span',a=>a.length);await p.click('[data-shopn="2"]');await p.waitForTimeout(80);
-  const two=await p.$$eval('#shopreq small',a=>a.map(x=>x.textContent));const nrs=two.flatMap(t=>[...t.matchAll(/Nr\. (\d+)/g)].map(m=>+m[1]));
-  if(two.length>all||nrs.some(n=>n>2))fail('Einkauf für 2 Gerichte zeigt mehr: '+nrs.join(','));
-  const badge=+(await p.textContent('#tb-einkauf')||0);if(badge!==two.length+(await p.$$eval('#shopman label',a=>a.length)))fail('Einkauf-Zähler passt nicht zum Filter');
-  await p.click('[data-shopn="0"]');if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Einkauf für 3 Tage / 1 Woche / 2 Wochen / alles: nur Gerichte im Zeitraum, passt sich dem Kochrhythmus an
+ for(const takt of ['0','1','3']){const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.addInitScript(t=>localStorage.setItem('vorrat-takt',t),takt);await p.goto(FILE+'#einkauf');
+  for(const d of ['3','7','14','0']){await p.click(`[data-shopd="${d}"]`);await p.waitForTimeout(50);
+   const plan=await p.evaluate(()=>window.__PLAN.map(x=>x.date));const lim=new Date('2026-12-09T00:00:00');lim.setDate(lim.getDate()+(+d||999));const L=lim.toISOString().slice(0,10);
+   const sh=await p.evaluate(()=>window.__SHOP);const out=[...sh.now,...sh.later].filter(q=>q.date>=L);if(+d&&out.length)fail(`Einkauf ${d} Tage (Takt ${takt}): ${out.map(q=>q.n+' '+q.date).join(', ')} liegt außerhalb`);
+   const nd=plan.filter(x=>x<L).length;const txt=await p.textContent('#shopsub');if(+d&&nd&&!txt.includes(nd+' Gericht'))fail(`Einkauf ${d} Tage (Takt ${takt}): Text nennt nicht ${nd} Gerichte: ${txt}`);
+   const badge=+(await p.textContent('#tb-einkauf')||0),rows=await p.$$eval('#shopreq label, #shopman label',a=>a.length);if(badge!==rows)fail(`Einkauf-Zähler ${badge} ≠ ${rows} Zeilen (${d} Tage, Takt ${takt})`)}
+  if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Flexibel: früher/später verschiebt den Tag, das Gericht bleibt; nach dem Kochen wieder normal; Dringend-Hinweis mit Frist
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-08T10:00:00')});
+  await p.addInitScript(()=>{if(!sessionStorage.getItem('i')){sessionStorage.setItem('i','1');localStorage.setItem('vorrat-events',JSON.stringify([{id:'c1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-08',at:1}]))}});
+  await p.goto(FILE);const p0=await p.evaluate(()=>window.__PLAN[0]);
+  await p.click('.shiftb:has-text("früher")');await p.waitForTimeout(60);let q=await p.evaluate(()=>window.__PLAN[0]);
+  if(q.id!==p0.id||q.date>=p0.date)fail(`Früher: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
+  await p.click('.shiftb[data-to=""]');await p.click('.shiftb:has-text("später")');await p.waitForTimeout(60);q=await p.evaluate(()=>window.__PLAN[0]);
+  if(q.id!==p0.id||q.date<=p0.date)fail(`Später: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
+  if(!(await p.locator('.urgent').count()))fail('Dringend-Hinweis fehlt');
+  if(errs.length)fail('Verschieben Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Automatik: Ware mit Datum verschwindet 3 Tage nach Ablauf (Gurke: bis 09.12. -> weg am 12.12.), Basics bleiben
+ {const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-11T10:00:00')});await p.goto(FILE);
+  const has=()=>p.evaluate(()=>[window.__STOCK.some(s=>s.split(':')[0]==='gurke'),window.__STOCK.some(s=>s.split(':')[0]==='zwiebeln')]);
+  let [g,z]=await has();if(!g)fail('Austragen: Gurke schon vor Ablauf+3 Tagen weg');
+  await p.clock.runFor(864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));[g,z]=await has();
+  if(g)fail('Austragen: Gurke 3 Tage nach Ablauf noch im Bestand');if(!z)fail('Austragen: Basis (Zwiebeln) wurde entfernt');
+  if(!/Gurke/.test(await p.textContent('#gone')))fail('Austragen: Gurke fehlt unter „Automatisch ausgetragen“');await ctx.close()}
+ // Automatik: Frisches erst ca. 3 Tage vor dem Kochtag auf die Liste, alles andere sofort (an mehreren Tagen geprüft)
+ for(const day of ['2026-12-09','2026-12-12','2026-12-16']){const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date(day+'T10:00:00')});await p.goto(FILE);
+  const sh=await p.evaluate(()=>window.__SHOP);const lim=new Date(day+'T00:00:00');lim.setDate(lim.getDate()+3);const L=lim.toISOString().slice(0,10);
+  const early=sh.now.filter(q=>q.fresh&&q.date>L&&!sh.now.some(o=>o.n===q.n&&o.date<=L));const late=sh.later.filter(q=>!q.fresh||q.date<=L);
+  if(early.length)fail(`Frisch-Regel ${day}: zu früh auf der Liste: ${early.map(q=>q.n+' '+q.date).join(', ')}`);
+  if(late.length)fail(`Frisch-Regel ${day}: gehört schon auf die Liste: ${late.map(q=>q.n+' '+q.date).join(', ')}`);
+  if(!sh.now.length&&!sh.later.length)console.log('  ~ Frisch-Regel '+day+': Liste leer');await ctx.close()}
+ // Automatik: Läuft etwas ab, das in keinem Gericht vorkommt -> Beilagen-Tipp beim Gericht davor, „mitverbraucht“ trägt aus
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.goto(FILE);
+  const w=await p.evaluate(()=>window.__WASTE);const sides=await p.$$eval('.side',a=>a.map(x=>x.textContent));
+  for(const n of w)if(!sides.some(s=>s.includes(n))&&!/Heute verbrauchen/.test(await p.textContent('#today')))fail('Beilagen-Tipp fehlt für '+n);
+  const bt=p.locator('#next .sideok').first();if(await bt.count()){const id=await bt.getAttribute('data-gone');await bt.click();await p.waitForTimeout(60);
+   if(await p.evaluate(id=>window.__STOCK.some(s=>s.split(':')[0]===id),id))fail('„mitverbraucht“ hat nicht ausgetragen')}
+  if(errs.length)fail('Beilagen-Tipp Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // App und build.py --apply rechnen gleich (alle Ereignisarten)
+ {const fs=require('fs'),os=require('os'),cp=require('child_process');const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vorrat-'));
+  for(const f of ['build.py','data.json','template.html','recipes.py'])if(fs.existsSync(path.join(__dirname,f)))fs.copyFileSync(path.join(__dirname,f),path.join(dir,f));
+  const ev=[{id:'a1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-09',at:1},{id:'a2',type:'rate',ref:'gyros_pita',val:1,date:'2026-12-09',at:2},{id:'a3',type:'rate',ref:'moussaka',val:-1,date:'2026-12-09',at:3},
+   {id:'a4',type:'use',ref:'eier',date:'2026-12-09',at:4},{id:'a5',type:'add',ref:'paprika',date:'2026-12-09',at:5,item:{n:'Paprika',k:'paprika',o:'Obst & Gemüse',q:'1',d:7}},
+   {id:'a6',type:'gone',ref:'bananen',date:'2026-12-09',at:6},{id:'a7',type:'pin',ref:'moussaka',date:'2026-12-09',at:7},{id:'a8',type:'skip',ref:'kuerbissuppe',date:'2026-12-09',at:8}];
+  fs.writeFileSync(path.join(dir,'ev.json'),JSON.stringify(ev));
+  try{cp.execFileSync('python3',['build.py','--apply','ev.json'],{cwd:dir,stdio:'pipe'});
+   const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-09T12:00:00')});
+   await p.addInitScript(e=>{if(location.href.includes('vorrat-'))return;localStorage.setItem('vorrat-events',JSON.stringify(e))},ev);
+   await p.goto(FILE);const js=await p.evaluate(()=>[window.__STOCK.slice().sort(),window.__PLAN.map(x=>x.id)]);
+   await p.evaluate(()=>localStorage.clear());await p.goto('file://'+path.join(dir,'index.html').replace(/\\/g,'/'));const py=await p.evaluate(()=>[window.__STOCK.slice().sort(),window.__PLAN.map(x=>x.id)]);
+   const norm=a=>a.map(s=>s.replace(/^add-a5/,'ADD').replace(/^add-add-paprika[^:]*/,'ADD'));
+   if(JSON.stringify(norm(js[0]))!==JSON.stringify(norm(py[0])))fail('App und build.py --apply: Bestand unterschiedlich');
+   if(JSON.stringify(js[1])!==JSON.stringify(py[1]))fail('App und build.py --apply: Plan unterschiedlich '+js[1].join(',')+' / '+py[1].join(','));await ctx.close()}
+  catch(e){fail('build.py --apply fehlgeschlagen: '+String(e.stderr||e.message).slice(0,200))}}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
