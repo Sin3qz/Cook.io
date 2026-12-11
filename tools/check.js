@@ -274,6 +274,24 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.evaluate(()=>location.hash='plan');if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Sofort-Karte fehlt');
   else if(/fehlt nur/.test(await p.textContent('#ready small')))fail('Sofort-Karte zeigt Rezept mit Einkauf, obwohl Vorratsküche geht');
   if(errs.length)fail('Bearbeiten/Schätzung Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Geräte-Abgleich über GitHub-Gist (nachgebildet): Einträge, Einstellungen und Rückgängig kommen auf dem anderen Gerät an
+ {const gists={};const errs=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const dev=async()=>{const ctx=await b.newContext();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+   await ctx.route('https://api.github.com/**',async route=>{const q=route.request(),u=q.url(),m=q.method();if(q.headers()['authorization']!=='Bearer ghp_test')return route.fulfill({status:401,body:'{}'});
+    if(m==='POST'){const id='abc123def456abc123de';gists[id]=JSON.parse(q.postData()).files['vorrat-sync.json'].content;return route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({id})})}
+    const id=u.split('/gists/')[1];if(!(id in gists))return route.fulfill({status:404,body:'{}'});
+    if(m==='GET')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({id,files:{'vorrat-sync.json':{content:gists[id]}}})});
+    gists[id]=JSON.parse(q.postData()).files['vorrat-sync.json'].content;return route.fulfill({status:200,contentType:'application/json',body:'{}'})});
+   await p.clock.install({time:new Date('2026-12-11T12:00:00')});await p.goto(FILE+'#mehr');return{ctx,p}};
+  const A=await dev();await A.p.fill('#gs_in','ghp_test');await A.p.click('#gs_new');await wait(400);await A.p.click('#gs_code');const code=await A.p.inputValue('#gs_codeout');
+  await A.p.evaluate(()=>{location.hash='plan';document.querySelectorAll('.taktbox').forEach(d=>d.open=true)});await A.p.click('.tk[data-r="2"]');
+  const first=await A.p.evaluate(()=>window.__PLAN[0].id);const bt=A.p.locator(`button[data-k="cooked:${first}:0"]`).first();await bt.click();await bt.click();await wait(2200);
+  const B=await dev();await B.p.fill('#gs_in',code);await B.p.click('#gs_join');await wait(700);
+  if((await B.p.evaluate(()=>window.__PLAN[0].takt))!==2)fail('Abgleich: Einstellung (Rhythmus) nicht auf Gerät B');
+  if(await B.p.evaluate(id=>window.__PLAN.some(x=>x.id===id),first))fail('Abgleich: gekochtes Gericht nicht auf Gerät B');
+  await B.p.locator('.undo').first().click();await wait(2200);await A.p.evaluate(()=>location.hash='mehr');await A.p.click('#gs_now');await wait(700);
+  if(!(await A.p.evaluate(id=>window.__PLAN.some(x=>x.id===id),first)))fail('Abgleich: Rückgängig von Gerät B kommt auf A nicht an');
+  if(errs.length)fail('Abgleich Skriptfehler: '+errs.join(' | '));await A.ctx.close();await B.ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
