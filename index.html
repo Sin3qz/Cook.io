@@ -350,6 +350,24 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     </ul>
   </div>
   <div class="box"><h3>Schon gekocht</h3><ul id="done"></ul></div>
+  <div class="box" id="syncbox">
+    <h3>📲 Geräte abgleichen</h3>
+    <p class="note" id="gs_state" style="margin-top:0"></p>
+    <div id="gs_off">
+     <p class="note">So siehst du auf Handy, Tablet und Laptop dasselbe. Die Daten liegen privat in deinem GitHub-Konto (als „Gist“), keine andere Firma ist beteiligt.</p>
+     <ol class="note" style="padding-left:1.2em">
+      <li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Mein%20Vorrat%20Sync" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">Hier einen Schlüssel anlegen</a> – bei GitHub angemeldet sein, nur „gist“ ist angehakt, Ablauf z. B. „No expiration“, unten „Generate token“. Den Schlüssel (beginnt mit ghp_) kopieren.</li>
+      <li>Auf dem <b>ersten Gerät</b>: Schlüssel einfügen → „Neue Ablage anlegen“. Du bekommst einen Verbindungscode.</li>
+      <li>Auf <b>jedem weiteren Gerät</b>: den Verbindungscode einfügen → „Verbinden“.</li></ol>
+     <label class="fl">Schlüssel oder Verbindungscode<input id="gs_in" type="password" autocomplete="off" placeholder="ghp_… oder Verbindungscode"></label>
+     <div class="actions"><button class="btn" type="button" id="gs_new">Neue Ablage anlegen</button><button class="btn sec" type="button" id="gs_join">Verbinden</button></div>
+    </div>
+    <div id="gs_on" hidden>
+     <div class="actions"><button class="btn" type="button" id="gs_now">Jetzt abgleichen</button><button class="btn sec" type="button" id="gs_code">Verbindungscode für weiteres Gerät</button><button class="btn sec" type="button" id="gs_off_btn">Trennen</button></div>
+     <textarea id="gs_codeout" rows="2" hidden readonly style="width:100%;margin-top:8px;font:inherit;font-size:13px"></textarea>
+     <p class="note" style="margin-bottom:0">Der Verbindungscode enthält deinen Schlüssel – nur an deine eigenen Geräte geben.</p>
+    </div>
+  </div>
   <div class="box">
     <h3>Daten sichern</h3>
     <p class="note" style="margin-top:0">Deine Einträge liegen auf diesem Gerät (in Claude zusätzlich im Konto). Zur Sicherheit ab und zu kopieren und z. B. in eine Notiz einfügen – damit ziehst du auch zwischen Claude-Seite und App um.</p>
@@ -11043,7 +11061,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
 
 function render(){
 const DB=applyEvents(BASE,EV),M=DB.meta,GRACE=M.graceDays||3;
-let R=0;try{const v=+localStorage.getItem('vorrat-takt');if(v>=1&&v<=3)R=v}catch(e){}   // 0 = wenn die Reste weg sind (Standard: Gericht reicht 2–3 Tage)
+let R=0;{const v=+getSet('takt','vorrat-takt');if(v>=1&&v<=3)R=v}   // 0 = wenn die Reste weg sind (Standard: Gericht reicht 2–3 Tage)
 const gapOf=r=>R||((r&&r.days)||2);
 const effLeft=x=>x.d==null?null:diff(effD(x),today),left=x=>x.d==null?null:diff(expD(x),today);
 const GR=x=>Math.max(1,x.gr!=null?+x.gr:GRACE);   // Puffer nach Ablauf; gr:0 = verschwindet gleich am Tag danach (z. B. Reste)
@@ -11164,7 +11182,7 @@ const GARNISH=new Set(['petersilie','dill','koriander','basilikum','minze','zitr
   <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${planned!==0?`<button type="button" class="btn sec ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes einplanen</button>`:''}${best.missI.length&&!onList(best.missI[0].k,best.missI[0].n)?`<button type="button" class="btn sec readyshop">🛒 ${esc(best.missI[0].n||best.missI[0].k)} auf die Liste</button>`:best.missI.length?'<span class="onl">✓ steht auf deiner Einkaufsliste</span>':''}</div>`;el.hidden=false;
   const rs=el.querySelector('.readyshop');if(rs)rs.onclick=()=>{const i=best.missI[0];addEvent({type:'shopadd',ref:i.k,date:iso(today),item:{n:i.n||i.k,k:i.k,o:i.o||'Sonstiges',a:i.a||'',src:r.t}})}}
  else el.hidden=true}
-let SHOPD=4;try{const v=localStorage.getItem('vorrat-shopd');if(v!==null)SHOPD=Math.max(0,Math.min(30,+v||0))}catch(e){}   // Standard 4 Tage: 1–2× Einkaufen pro Woche   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
+let SHOPD=4;{const v=getSet('shopd','vorrat-shopd');if(v!==null&&v!==undefined)SHOPD=Math.max(0,Math.min(30,+v||0))}   // Standard 4 Tage: 1–2× Einkaufen pro Woche   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
 const SHOPLIM=addD(today,SHOPD),inShop=d=>!SHOPD||d<SHOPLIM;
 // Kochplan
 const chip=w=>{const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
@@ -11252,11 +11270,11 @@ const ST=(DB.staples||[]).filter(x=>!BYK(x.k)&&!REQ.some(q=>q.k===x.k||q.n===x.b
 document.getElementById('shopstap').innerHTML=ST.length?ST.map(x=>{const key='s:'+x.buy;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(x.buy)}</span><small>${esc(x.a)} · ${esc(x.why)}</small></span></label>`}).join(''):'<p class="empty">Alles da.</p>';
 document.getElementById('stapcnt').textContent=ST.length||'';
 const nReq=merge(REQ).length;
-{const si=document.getElementById('shopdays'),setD=v=>{try{localStorage.setItem('vorrat-shopd',String(v))}catch(e){}render()};
+{const si=document.getElementById('shopdays'),setD=v=>setSet('shopd',v,'vorrat-shopd');
  if(document.activeElement!==si)si.value=SHOPD||'';si.placeholder='alle';document.getElementById('shopdaysl').textContent=SHOPD===1?'Tag':'Tage';
  si.onchange=()=>{const v=Math.max(1,Math.min(30,Math.round(+si.value)||0));setD(v||0)};
  document.querySelectorAll('.sdstep').forEach(b=>b.onclick=()=>setD(Math.max(1,Math.min(30,(SHOPD||7)+(+b.dataset.step)))))}
-document.querySelectorAll('[data-shopd]').forEach(b=>{b.classList.toggle('on',+b.dataset.shopd===SHOPD);b.setAttribute('aria-pressed',+b.dataset.shopd===SHOPD);b.onclick=()=>{try{localStorage.setItem('vorrat-shopd',b.dataset.shopd)}catch(e){}render()}});
+document.querySelectorAll('[data-shopd]').forEach(b=>{b.classList.toggle('on',+b.dataset.shopd===SHOPD);b.setAttribute('aria-pressed',+b.dataset.shopd===SHOPD);b.onclick=()=>setSet('shopd',b.dataset.shopd,'vorrat-shopd')});
 if(SHOPD){const n=merge(REQN).length,nd=PLAN.filter(p=>inShop(p.date)).length,bis=fmtW(addD(SHOPLIM,-1));document.getElementById('shopsub').textContent=!nd?`Bis ${bis} ist kein Kochtag geplant.`:(n?`${n} Sache${n>1?'n':''} für ${nd} Gericht${nd>1?'e':''} bis ${bis} – passend zu deinem Kochrhythmus.`:`Für die ${nd} Gericht${nd>1?'e':''} bis ${bis} ist alles da.`)+(nReq>n?` Für den ganzen Plan fehlen ${nReq}.`:'')+' Frisches erst ca. 3 Tage vorher.'}
 else document.getElementById('shopsub').textContent=nReq?`${nReq} Sache${nReq>1?'n':''} fehlen für die nächsten ${PLAN.length} Gerichte. Die Liste rechnet sich aus Plan, Bestand und Haltbarkeit – Frisches erst ca. 3 Tage vorher.`:'Für den ganzen Plan ist alles da.';
 {const vis=new Set([...document.querySelectorAll('.shop input[type=checkbox]')].map(cb=>cb.dataset.k));let ch=false;Object.keys(ticks).forEach(k=>{if(!vis.has(k)){delete ticks[k];ch=true}});if(ch)save()}
@@ -11295,12 +11313,13 @@ document.getElementById('done').innerHTML=DONE.length?[...DONE].reverse().slice(
  document.getElementById('gone').innerHTML=G.length?G.slice(0,12).map(g=>`<li><span>${esc(g.x.n)}</span><span>seit ${esc(fmt(g.d))}</span></li>`).join('')+(G.length>12?`<li><span class="note" style="margin:0">… und ${G.length-12} weitere in den letzten 30 Tagen</span><span></span></li>`:''):'<li><span>In den letzten 30 Tagen nichts – alles aktuell.</span><span></span></li>'}
 const LG=l=>`<p><time>${esc(fmt(pd(l.d)))}</time> ${esc(l.t)}</p>`;
 document.getElementById('log').innerHTML=DB.log.slice(0,6).map(LG).join('')+(DB.log.length>6?`<details><summary>Ältere Einträge (${DB.log.length-6})</summary>${DB.log.slice(6).map(LG).join('')}</details>`:'');
-const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)&&e.type!=='shopadd'&&e.type!=='shopdel').sort((a,b)=>(b.at||0)-(a.at||0));
+const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)&&e.type!=='shopadd'&&e.type!=='shopdel'&&e.type!=='set').sort((a,b)=>(b.at||0)-(a.at||0));
 document.getElementById('clicks').hidden=!mine.length;
 document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und gespeichert – in deinem Claude-Konto (alle Geräte) und auf diesem Gerät.':'Schon eingerechnet und auf diesem Gerät gespeichert.';
 const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);return e&&e.item?e.item.n:null};
 document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='edit'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' geändert'+(e.until?' (hält bis '+fmt(pd(e.until))+')':e.until===''?' (kein Ablauf)':''):e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
  return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
+{const ti=document.getElementById('icstime'),v=getSet('icstime','vorrat-icstime');if(document.activeElement!==ti&&/^\d\d:\d\d$/.test(v||''))ti.value=v}if(typeof drawAreas==='function'&&!document.querySelector('#arealist :focus'))drawAreas();
 const nShop=merge(NOW).length+MAN.length;   // nur, was jetzt gekauft werden muss (ohne „Später frisch“)
 document.getElementById('tb-einkauf').textContent=nShop||'';
 document.getElementById('tb-bestand').textContent=LIVE.filter(x=>!x.basic&&x.d!=null&&effLeft(x)<=2).length||'';
@@ -11316,7 +11335,7 @@ document.querySelectorAll('.editf').forEach(f=>{f.querySelectorAll('.edq').forEa
 document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
 filterStock();
 document.querySelectorAll('.mdel').forEach(b=>b.onclick=ev=>{ev.preventDefault();addEvent({type:'shopdel',ref:b.dataset.del,date:iso(today)})});
-document.querySelectorAll('.tk[data-r]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('vorrat-takt',b.dataset.r)}catch(e){}render()});
+document.querySelectorAll('.tk[data-r]').forEach(b=>b.onclick=()=>setSet('takt',b.dataset.r,'vorrat-takt'));
 document.querySelectorAll('.ck').forEach(b=>b.onclick=()=>click(b));
 document.querySelectorAll('.undo').forEach(b=>b.onclick=()=>undo(b.dataset.id));
 }
@@ -11499,17 +11518,16 @@ document.getElementById('stockq').addEventListener('input',filterStock);
 document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('qn'),v=inp.value.trim();if(!v)return;const g=addByName(v.replace(/\(\?\)/g,''),iso(today));const m=document.getElementById('qmsg');
  if(g)m.textContent=g.unknown?`✓ ${g.n} eingetragen – neu für mich, Ort/Haltbarkeit geschätzt (${g.o}). Genauer geht's unter Einkauf → Formular.`:`✓ ${v} eingetragen (${g.o}${g.d!=null?', hält ca. '+g.d+' Tage':''}).`;inp.value='';inp.focus()});
 const AREAS0=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank','Sonstiges'];
-function areaOrder(){let a=[];try{a=JSON.parse(localStorage.getItem('vorrat-areas')||'[]')}catch(e){}a=Array.isArray(a)?a.filter(x=>AREAS0.includes(x)):[];return [...new Set([...a,...AREAS0])]}
+function areaOrder(){let a=[];try{a=JSON.parse(getSet('areas','vorrat-areas')||'[]')}catch(e){}a=Array.isArray(a)?a.filter(x=>AREAS0.includes(x)):[];return [...new Set([...a,...AREAS0])]}
 function drawAreas(){const a=areaOrder();document.getElementById('arealist').innerHTML=a.map((x,i)=>`<li><span>${esc(x)}</span><span><button type="button" class="leer amv" data-i="${i}" data-d="-1" aria-label="${esc(x)} nach oben"${i?'':' disabled'}>↑</button> <button type="button" class="leer amv" data-i="${i}" data-d="1" aria-label="${esc(x)} nach unten"${i<a.length-1?'':' disabled'}>↓</button></span></li>`).join('');
- document.querySelectorAll('.amv').forEach(b=>b.onclick=()=>{const a=areaOrder(),i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];try{localStorage.setItem('vorrat-areas',JSON.stringify(a))}catch(e){}render();drawAreas()})}
+ document.querySelectorAll('.amv').forEach(b=>b.onclick=()=>{const a=areaOrder(),i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setSet('areas',JSON.stringify(a),'vorrat-areas');drawAreas()})}
 drawAreas();
 document.getElementById('shform').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('shn'),v=inp.value.trim();if(!v)return;const m=document.getElementById('shmsg');
  const g=guess(v);if(!g)return;const dup=EV.some(x=>x.type==='shopadd'&&x.item&&(x.item.k===g.k||x.item.n.toLowerCase()===v.toLowerCase())&&!EV.some(d=>d.type==='shopdel'&&d.ref===x.id));
  if(dup||(!g.unknown&&CUR.onList&&CUR.onList(g.k,g.n))){m.textContent=`„${g.unknown?v:g.n}“ steht schon auf deiner Liste.`;return}
  addEvent({type:'shopadd',ref:g.k,date:iso(today),item:{n:g.unknown?v:g.n,k:g.k,o:g.o,a:''}});m.textContent=`✓ ${g.unknown?v:g.n} auf der Liste (${g.o}).`;inp.value='';inp.focus()});
 // Kalender (.ics)
-{const ti=document.getElementById('icstime');try{const v=localStorage.getItem('vorrat-icstime');if(/^\d\d:\d\d$/.test(v||''))ti.value=v}catch(e){}
- ti.addEventListener('change',()=>{try{localStorage.setItem('vorrat-icstime',ti.value)}catch(e){}})}
+{const ti=document.getElementById('icstime');ti.addEventListener('change',()=>{if(/^\d\d:\d\d$/.test(ti.value))setSet('icstime',ti.value,'vorrat-icstime')})}
 function icsText(plan,time){const [hh,mm]=(time||'18:00').split(':').map(Number);const p2=n=>String(n).padStart(2,'0');
  const dt=(d,h,m)=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(h)}${p2(m)}00`;
  const ex=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
@@ -11544,22 +11562,64 @@ document.getElementById('libnow').addEventListener('change',e=>{LIBNOW=e.target.
 document.getElementById('libwe').addEventListener('change',e=>{LIBWE=e.target.checked;render()});
 document.getElementById('libfav').addEventListener('change',e=>{LIBFAV=e.target.checked;render()});
 const LKEY='vorrat-events';
+// Einstellungen werden wie Einträge gespeichert ('set') – so gelten sie auf allen verbundenen Geräten und stehen in der Sicherung
+const SETKEYS=['takt','shopd','areas','icstime'];
+const getSet=(k,legacy)=>{let best=null;for(const e of EV)if(e.type==='set'&&e.ref===k&&(!best||(e.at||0)>(best.at||0)))best=e;
+ if(best)return best.val;try{return localStorage.getItem(legacy)}catch(e){return null}};
+const setSet=(k,v,legacy)=>{try{localStorage.setItem(legacy,String(v))}catch(e){}addEvent({type:'set',ref:k,val:String(v),date:iso(today)})};
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem(LKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOCAL))}catch(e){}};
 let LOCAL=loadLocal(),REMOTE=[];
-const valid=e=>!!e&&['cooked','gone','use','freeze','edit','pin','skip','rate','add','shopadd','shopdel','shift'].includes(e.type)&&(e.type!=='edit'||e.until===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.until)))&&(e.type!=='shift'||e.to===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.to)))&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
-const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e))m.set(e.id,e)});EV=[...m.values()]};
+const valid=e=>!!e&&['cooked','gone','use','freeze','edit','pin','skip','rate','add','shopadd','shopdel','shift','set'].includes(e.type)&&(e.type!=='set'||SETKEYS.includes(e.ref)&&typeof e.val==='string'&&e.val.length<=300)&&(e.type!=='edit'||e.until===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.until)))&&(e.type!=='shift'||e.to===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.to)))&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
+const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e)&&!DELETED.has(e.id))m.set(e.id,e)});EV=[...m.values()]};
 const upload=e=>{if(!STORE)return;const{id,synced,...body}=e;STORE.collection('events').doc(id).set(body).then(()=>{e.synced=true;saveLocal()}).catch(()=>msg('Auf diesem Gerät gespeichert – der gemeinsame Speicher ist gerade nicht erreichbar.'))};
 function addEvent(ev){const id=ev.type+'-'+String(ev.ref||'x').replace(/[^a-z0-9_-]/gi,'').slice(0,40)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
- const e={id,...ev,at:Date.now()};LOCAL=[...LOCAL,e];if(BATCH){upload(e);return e}saveLocal();mergeEV();render();upload(e);return e}
-let BATCH=0;function batch(fn){BATCH++;try{return fn()}finally{if(!--BATCH){saveLocal();mergeEV();render()}}}   // viele Einträge -> nur einmal neu rechnen
+ const e={id,...ev,at:Date.now()};LOCAL=[...LOCAL,e];if(BATCH){upload(e);return e}saveLocal();mergeEV();render();upload(e);gsSoon();return e}
+let BATCH=0;function batch(fn){BATCH++;try{return fn()}finally{if(!--BATCH){saveLocal();mergeEV();render();gsSoon()}}}   // viele Einträge -> nur einmal neu rechnen
 function click(b){
  if(ARMED!==b.dataset.k){ARMED=b.dataset.k;const old=b.textContent;b.textContent='Sicher? Nochmal tippen';b.classList.add('armed');
   setTimeout(()=>{if(ARMED===b.dataset.k){ARMED=null;b.textContent=old;b.classList.remove('armed')}},4000);return}
  ARMED=null;const[type,ref,back]=b.dataset.k.split(':');if(!ref)return;addEvent({type,ref,date:iso(addD(today,-(+back||0)))});
 }
-function undo(id){LOCAL=LOCAL.filter(e=>e.id!==id);saveLocal();REMOTE=REMOTE.filter(e=>e.id!==id);mergeEV();render();if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})}
+function undo(id){DELETED.add(id);saveDel();gsSoon();LOCAL=LOCAL.filter(e=>e.id!==id);saveLocal();REMOTE=REMOTE.filter(e=>e.id!==id);mergeEV();render();if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})}
 function msg(t){document.getElementById('syncmsg').textContent=t}
+// ---------- Geräte abgleichen über ein privates GitHub-Gist (nur in der App; in Claude macht das der Claude-Speicher) ----------
+const GKEY='vorrat-gist',DKEY='vorrat-deleted',GFILE='vorrat-sync.json',GAPI='https://api.github.com/gists';
+let GCFG=(()=>{try{const c=JSON.parse(localStorage.getItem(GKEY)||'null');return c&&c.token&&c.gist?c:null}catch(e){return null}})();
+let DELETED=new Set((()=>{try{const d=JSON.parse(localStorage.getItem(DKEY)||'[]');return Array.isArray(d)?d:[]}catch(e){return[]}})());
+const saveDel=()=>{try{localStorage.setItem(DKEY,JSON.stringify([...DELETED].slice(-3000)))}catch(e){}};
+let GSTATE='',GBUSY=false,GAGAIN=false,GTIMER=null;
+const gsSet=t=>{GSTATE=t;const el=document.getElementById('gs_state');if(el)el.textContent=t};
+const gh=(url,opt={})=>fetch(url,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+GCFG.token,...(opt.body?{'Content-Type':'application/json'}:{})}});
+const gPayload=()=>JSON.stringify({v:1,app:'mein-vorrat',events:EV.map(({synced,...e})=>e),deleted:[...DELETED].slice(-3000)});
+async function gsync(){if(!GCFG||STORE)return;if(GBUSY){GAGAIN=true;return}GBUSY=true;
+ try{const res=await gh(GAPI+'/'+GCFG.gist);if(res.status===401||res.status===403)throw new Error('Schlüssel ungültig oder ohne „gist“-Recht');if(res.status===404)throw new Error('Ablage nicht gefunden – Code prüfen');if(!res.ok)throw new Error('GitHub antwortet nicht ('+res.status+')');
+  const j=await res.json();const f=j.files&&j.files[GFILE];let txt=f?(f.truncated?await (await fetch(f.raw_url)).text():f.content):'';let data={};try{data=JSON.parse(txt||'{}')}catch(e){}
+  (Array.isArray(data.deleted)?data.deleted:[]).forEach(id=>{if(typeof id==='string')DELETED.add(id)});saveDel();
+  const have=new Set(LOCAL.map(e=>e.id));let added=0;(Array.isArray(data.events)?data.events:[]).forEach(e=>{if(valid(e)&&typeof e.id==='string'&&!have.has(e.id)&&!DELETED.has(e.id)){LOCAL.push({...e,synced:true});added++}});
+  const before=LOCAL.length;LOCAL=LOCAL.filter(e=>!DELETED.has(e.id));saveLocal();mergeEV();if(added||before!==LOCAL.length)render();
+  const remoteIds=new Set((data.events||[]).map(e=>e&&e.id));const needPush=EV.some(e=>!remoteIds.has(e.id))||(data.events||[]).some(e=>e&&DELETED.has(e.id))||[...DELETED].some(id=>!(data.deleted||[]).includes(id));
+  if(needPush){const p=await gh(GAPI+'/'+GCFG.gist,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:gPayload()}}})});if(!p.ok)throw new Error('Speichern bei GitHub fehlgeschlagen ('+p.status+')')}
+  const n=new Date();gsSet('✓ Abgeglichen um '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+(added?' – '+added+' neue Einträge von anderen Geräten':''))}
+ catch(err){gsSet('⚠️ Abgleich gerade nicht möglich: '+(err&&err.message||'offline?')+'. Alles bleibt auf diesem Gerät gespeichert.')}
+ finally{GBUSY=false;if(GAGAIN){GAGAIN=false;setTimeout(gsync,500)}}}
+const gsSoon=()=>{if(!GCFG||STORE)return;clearTimeout(GTIMER);GTIMER=setTimeout(gsync,1500)};
+function gsDraw(){const inC=!!window.claude;const box=document.getElementById('syncbox');if(!box)return;
+ document.getElementById('gs_off').hidden=!!GCFG||inC;document.getElementById('gs_on').hidden=!GCFG||inC;
+ if(inC)gsSet('In Claude gleicht der Claude-Speicher deine Geräte automatisch ab. In der App (sin3qz.github.io/Cook.io) kannst du hier den Abgleich einrichten.');
+ else if(!GCFG)gsSet('Noch nicht eingerichtet – Einträge und Einstellungen liegen nur auf diesem Gerät.');else if(!GSTATE)gsSet('Verbunden – gleicht ab …')}
+const parseCode=s=>{s=String(s||'').trim();const m=s.match(/^vorrat:([0-9a-f]{20,40}):(\S+)$/i);if(m)return{gist:m[1],token:m[2]};return /^(ghp_|github_pat_)\S+$/.test(s)?{token:s}:null};
+document.getElementById('gs_new').addEventListener('click',async()=>{const c=parseCode(document.getElementById('gs_in').value);if(!c||!c.token){gsSet('Bitte zuerst den Schlüssel (ghp_…) einfügen.');return}
+ if(c.gist){GCFG=c;try{localStorage.setItem(GKEY,JSON.stringify(GCFG))}catch(e){}gsDraw();gsync();return}
+ gsSet('Lege Ablage an …');try{const res=await fetch(GAPI,{method:'POST',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+c.token},body:JSON.stringify({description:'Mein Vorrat – Abgleich (privat)',public:false,files:{[GFILE]:{content:gPayload()}}})});
+  if(!res.ok)throw new Error(res.status===401||res.status===403?'Schlüssel ungültig oder ohne „gist“-Recht':'GitHub antwortet nicht ('+res.status+')');const j=await res.json();
+  GCFG={token:c.token,gist:j.id};localStorage.setItem(GKEY,JSON.stringify(GCFG));document.getElementById('gs_in').value='';gsDraw();gsSet('✓ Ablage angelegt. Tippe „Verbindungscode für weiteres Gerät“ und gib ihn auf dem anderen Gerät ein.')}
+ catch(err){gsSet('⚠️ '+(err&&err.message||'Fehler'))}});
+document.getElementById('gs_join').addEventListener('click',()=>{const c=parseCode(document.getElementById('gs_in').value);if(!c||!c.gist){gsSet('Bitte den ganzen Verbindungscode einfügen (beginnt mit „vorrat:“).');return}
+ GCFG=c;try{localStorage.setItem(GKEY,JSON.stringify(GCFG))}catch(e){}document.getElementById('gs_in').value='';GSTATE='';gsDraw();gsync()});
+document.getElementById('gs_now').addEventListener('click',()=>{gsSet('Gleiche ab …');gsync()});
+document.getElementById('gs_code').addEventListener('click',async()=>{const o=document.getElementById('gs_codeout');o.value='vorrat:'+GCFG.gist+':'+GCFG.token;o.hidden=false;o.select();try{await navigator.clipboard.writeText(o.value);gsSet('✓ Verbindungscode kopiert – auf dem anderen Gerät einfügen und „Verbinden“ tippen.')}catch(e){}});
+document.getElementById('gs_off_btn').addEventListener('click',()=>{GCFG=null;try{localStorage.removeItem(GKEY)}catch(e){}GSTATE='';document.getElementById('gs_codeout').hidden=true;gsDraw()});
 mergeEV();
 // Als eigenständige App (z. B. GitHub Pages): installierbar + offline. In Claude passiert hier nichts.
 if(location.protocol==='https:'&&!/claude/i.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
@@ -11568,7 +11628,8 @@ if(location.protocol==='https:'&&!/claude/i.test(location.hostname)){try{const l
 render();
 // Datumswechsel bei offener Seite (über Nacht, im Hintergrund): neu rechnen
 const tick=()=>{const m=midnight();if(m.getTime()!==today.getTime()){today=m;render()}};
-setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});window.addEventListener('focus',tick);
+setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();gsSoon()}});window.addEventListener('focus',tick);
+gsDraw();gsSoon();setInterval(()=>{if(!document.hidden)gsync()},120000);
 (async()=>{if(!window.claude||!window.claude.use)return;let db=null;try{db=await window.claude.use('db')}catch(e){}if(!db)return;STORE=db;render();
  const t=setTimeout(()=>msg('Gemeinsamer Speicher gerade nicht erreichbar – alles wird auf diesem Gerät gespeichert.'),10000);
  db.collection('events').onSnapshot(sn=>{

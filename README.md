@@ -1,10 +1,11 @@
 # Mein Vorrat
 
 Vorrat, Kochplan und Einkaufsliste in einer Seite – plant automatisch gesunde, abwechslungsreiche
-Gerichte aus 92 bewährten Rezepten (ohne Fleisch, Fisch ca. alle 3 Wochen, meist Pangasius), passend zu dem, was da ist und bald abläuft.
+Gerichte aus 99 bewährten Rezepten (ohne Fleisch, Fisch ca. alle 3 Wochen, meist Pangasius), passend zu dem, was da ist und bald abläuft.
 
-Läuft komplett im Browser, ohne Konto und ohne Abo. Alle Einträge (gekocht, eingekauft, leer …)
-werden **auf dem Gerät** gespeichert. Funktioniert nach dem ersten Öffnen auch offline.
+Läuft komplett im Browser, ohne Abo. Alle Einträge (gekocht, eingekauft, leer, Einstellungen …)
+werden auf dem Gerät gespeichert und – wenn eingerichtet – über eine private GitHub-Ablage
+zwischen Handy, Tablet und Laptop abgeglichen. Funktioniert nach dem ersten Öffnen auch offline.
 
 ## Als App aufs Handy
 
@@ -22,6 +23,22 @@ Kostenlos geht es so:
 2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, Ordner `/ (root)` → Save.**
 3. Nach 1–2 Minuten ist die App erreichbar unter `https://sin3qz.github.io/Cook.io/`.
 
+## Geräte abgleichen (einmalig, ca. 2 Minuten)
+
+Damit alle Geräte denselben Stand haben, legt die App eine **private Ablage (Gist)** in deinem
+GitHub-Konto an. Dafür braucht sie einmal einen Schlüssel:
+
+1. Am Handy oder Laptop bei GitHub angemeldet diesen Link öffnen:
+   <https://github.com/settings/tokens/new?scopes=gist&description=Mein%20Vorrat%20Sync>
+   → Ablauf z. B. „No expiration“ → ganz unten **Generate token** → Schlüssel (`ghp_…`) kopieren.
+2. **Erstes Gerät:** App → **Mehr → Geräte abgleichen** → Schlüssel einfügen → **„Neue Ablage anlegen“**.
+3. Dort **„Verbindungscode für weiteres Gerät“** → Code kopieren (z. B. per Notiz/Messenger an dich selbst).
+4. **Jedes weitere Gerät:** Mehr → Geräte abgleichen → Code einfügen → **„Verbinden“**.
+
+Danach gleicht die App bei jeder Änderung, beim Öffnen und alle 2 Minuten automatisch ab.
+Der Schlüssel darf nur Gists bearbeiten, liegt nur auf deinen Geräten und **nie** im Repository.
+Den Verbindungscode nur an eigene Geräte geben. Widerrufen: GitHub → Settings → Developer settings → Tokens.
+
 ## Umzug von der Claude-Seite in die App
 
 In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“**, in der App bei
@@ -38,6 +55,7 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 - Einkaufsliste: eigenes Eingabefeld, **Reihenfolge im Laden** einstellbar, **teilen** (WhatsApp, Notizen …)
 - **leer** / **−1** / **Hinzufügen** direkt im Bestand, Suche im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
 - Obst, Gemüse, Brot verschwinden 3 Tage nach Ablauf von selbst
+- **Bestand bearbeiten:** auf den Namen tippen → Haltbarkeit, Menge, Ort ändern
 - Ab und zu **„Sicherung kopieren“** und z. B. in einer Notiz ablegen
 
 ## Für Entwickler
