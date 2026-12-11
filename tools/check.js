@@ -189,7 +189,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  // Einkauf für 3 Tage / 1 Woche / 2 Wochen / alles: nur Gerichte im Zeitraum, passt sich dem Kochrhythmus an
  for(const takt of ['0','1','3']){const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.addInitScript(t=>localStorage.setItem('vorrat-takt',t),takt);await p.goto(FILE+'#einkauf');
-  for(const d of ['3','7','14','0']){await p.click(`[data-shopd="${d}"]`);await p.waitForTimeout(50);
+  for(const d of ['3','7','14','0']){if(await p.locator(`[data-shopd="${d}"]`).count())await p.click(`[data-shopd="${d}"]`);else{await p.fill('#shopdays',d);await p.dispatchEvent('#shopdays','change')}await p.waitForTimeout(50);
    const plan=await p.evaluate(()=>window.__PLAN.map(x=>x.date));const lim=new Date('2026-12-09T00:00:00');lim.setDate(lim.getDate()+(+d||999));const L=lim.toISOString().slice(0,10);
    const sh=await p.evaluate(()=>window.__SHOP);const out=[...sh.now,...sh.later].filter(q=>q.date>=L);if(+d&&out.length)fail(`Einkauf ${d} Tage (Takt ${takt}): ${out.map(q=>q.n+' '+q.date).join(', ')} liegt außerhalb`);
    const nd=plan.filter(x=>x<L).length;const txt=await p.textContent('#shopsub');if(+d&&nd&&!txt.includes(nd+' Gericht'))fail(`Einkauf ${d} Tage (Takt ${takt}): Text nennt nicht ${nd} Gerichte: ${txt}`);
@@ -203,7 +203,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   if(q.id!==p0.id||q.date>=p0.date)fail(`Früher: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
   await p.click('.shiftb[data-to=""]');await p.click('.shiftb:has-text("später")');await p.waitForTimeout(60);q=await p.evaluate(()=>window.__PLAN[0]);
   if(q.id!==p0.id||q.date<=p0.date)fail(`Später: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
-  if(!(await p.locator('.urgent').count()))fail('Dringend-Hinweis fehlt');
+  if(!(await p.locator('.urgl').count()))fail('Hinweis „Muss weg“ fehlt');
   if(errs.length)fail('Verschieben Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Automatik: Ware mit Datum verschwindet 3 Tage nach Ablauf (Gurke: bis 09.12. -> weg am 12.12.), Basics bleiben
  {const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-11T10:00:00')});await p.goto(FILE);
@@ -231,7 +231,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   for(const f of ['build.py','data.json','template.html','recipes.py'])if(fs.existsSync(path.join(__dirname,f)))fs.copyFileSync(path.join(__dirname,f),path.join(dir,f));
   const ev=[{id:'a1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-09',at:1},{id:'a2',type:'rate',ref:'gyros_pita',val:1,date:'2026-12-09',at:2},{id:'a3',type:'rate',ref:'moussaka',val:-1,date:'2026-12-09',at:3},
    {id:'a4',type:'use',ref:'eier',date:'2026-12-09',at:4},{id:'a5',type:'add',ref:'paprika',date:'2026-12-09',at:5,item:{n:'Paprika',k:'paprika',o:'Obst & Gemüse',q:'1',d:7}},
-   {id:'a6',type:'gone',ref:'bananen',date:'2026-12-09',at:6},{id:'a7',type:'pin',ref:'moussaka',date:'2026-12-09',at:7},{id:'a8',type:'skip',ref:'kuerbissuppe',date:'2026-12-09',at:8}];
+   {id:'a6',type:'gone',ref:'bananen',date:'2026-12-09',at:6},{id:'a7',type:'pin',ref:'moussaka',date:'2026-12-09',at:7},{id:'a8',type:'skip',ref:'kuerbissuppe',date:'2026-12-09',at:8},{id:'a9',type:'edit',ref:'orangen',until:'2026-12-20',mhd:false,q:'2 Stück',o:'Obst & Gemüse',date:'2026-12-09',at:9},{id:'a10',type:'freeze',ref:'veggiehack',date:'2026-12-09',at:10}];
   fs.writeFileSync(path.join(dir,'ev.json'),JSON.stringify(ev));
   try{cp.execFileSync('python3',['build.py','--apply','ev.json'],{cwd:dir,stdio:'pipe'});
    const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-09T12:00:00')});
@@ -261,6 +261,19 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.fill('#bulk',long+'\n123\nÄpfel 2');await p.click('#bulkbtn');await p.waitForTimeout(100);const n1=await p.evaluate(()=>window.__STOCK.length);
   if(n1!==n0+3)fail(`Sammel-Eintrag: ${n1-n0} statt 3 im Bestand (langer Name/Zahl/2 Äpfel)`);
   if(errs.length)fail('Erkennung Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Bestand bearbeiten: Haltbarkeit/MHD/Menge/Anzahl; Schätzung für Unbekanntes; Mengen-Summen; Sofort-Karte ohne Einkauf
+ {const ctx=await b.newContext({viewport:{width:375,height:812}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-11T12:00:00')});
+  await p.goto(FILE+'#bestand');await p.click('[data-edit="bananen"]');await p.click('.edq[data-add="7"]');await p.click('.editf button[type=submit]');await p.waitForTimeout(80);
+  if(!(await p.evaluate(()=>[...document.querySelectorAll('#stock li')].some(l=>/Bananen/.test(l.textContent)&&/~7 T\./.test(l.textContent)))))fail('Bearbeiten: Haltbarkeit +7 Tage nicht übernommen');
+  await p.click('[data-edit="eier"]');await p.fill('.editf input[name=c]','6');await p.click('.editf button[type=submit]');await p.waitForTimeout(80);
+  if(!(await p.evaluate(()=>window.__STOCK.includes('eier:6'))))fail('Bearbeiten: Anzahl Eier nicht übernommen');
+  const est=await p.evaluate(()=>['Erdbeeren','Vollmilch','H-Milch','Thunfisch Dose','Brötchen'].map(n=>{const g=guess(n);return g.o+':'+g.d}));
+  if(est.join(',')!=='Obst & Gemüse:3,Kühlschrank:7,Vorratsschrank:null,Vorratsschrank:null,Vorratsschrank:4')fail('Schätzung: '+est.join(','));
+  await p.evaluate(()=>location.hash='einkauf');await p.click('[data-shopd="0"]');await p.waitForTimeout(60);
+  if(!(await p.locator('#shopreq .amt').count()))fail('Einkaufsliste: Mengen fehlen');
+  await p.evaluate(()=>location.hash='plan');if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Sofort-Karte fehlt');
+  else if(/fehlt nur/.test(await p.textContent('#ready small')))fail('Sofort-Karte zeigt Rezept mit Einkauf, obwohl Vorratsküche geht');
+  if(errs.length)fail('Bearbeiten/Schätzung Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);

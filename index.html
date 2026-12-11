@@ -170,8 +170,12 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .arealist{margin:0;padding-left:1.4em}.arealist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.amv{min-width:44px}.amv:disabled{opacity:.3}
 .urgent{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--missbg);color:var(--ink);font-size:14px;line-height:1.45}.urgent.hot{outline:1px solid var(--red)}.urgent b{color:var(--red)}
 .side{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--okbg);font-size:14px;line-height:1.45}.side b{color:var(--ok)}.side .leer{margin-left:6px;min-height:34px;padding:0 10px}
-.shopd{gap:6px}.shopd span{flex-basis:100%;margin:0}.shopd .tk{padding:0 9px;font-size:13.5px;white-space:nowrap}
+.shopd{gap:6px}.shopd>span:first-child{flex-basis:100%;margin:0}.shopd #shopdaysl{margin-right:8px}.shopd .tk{padding:0 9px;font-size:13.5px;white-space:nowrap}
 .next.ready{border:2px solid var(--ok)}.next.ready h3{margin:4px 0 6px}
+.facts{line-height:1.5}.urgl{display:inline-block;margin-top:2px;color:var(--ink);font-weight:500}.urgl.hot{color:var(--red);font-weight:600}
+.nmbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}.nmbtn .pen{color:var(--mute);font-size:12px}
+.editrow{display:block!important;background:var(--okbg);border-radius:10px;padding:10px 12px!important;margin:4px 0}.editf .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editf input[type=checkbox]{width:auto;min-height:0;margin-right:6px}.editf input:not([type=checkbox]),.editf select{font:inherit;min-height:40px;width:100%;box-sizing:border-box;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#shopdays{width:3.2em;font:inherit;text-align:center;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.amt{font-weight:600;color:var(--ink);margin-left:4px}
 .other{margin-top:16px}.other select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -233,14 +237,15 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <div class="view" id="v-einkauf" hidden>
 <section class="band" ><div class="wrap">
   <h2>Einkaufsliste</h2>
-  <div class="takt shopd" style="margin:0 0 6px"><span>Einkauf für</span><button type="button" class="tk" data-shopd="3">3 Tage</button><button type="button" class="tk" data-shopd="7">1 Woche</button><button type="button" class="tk" data-shopd="14">2 Wochen</button><button type="button" class="tk" data-shopd="0">alles</button></div>
+  <div class="takt shopd" style="margin:0 0 6px"><span>Einkaufen für die nächsten</span><button type="button" class="tk sdstep" data-step="-1" aria-label="einen Tag weniger">−</button><label class="sr" for="shopdays">Tage</label><input id="shopdays" type="number" min="1" max="30" inputmode="numeric"><button type="button" class="tk sdstep" data-step="1" aria-label="einen Tag mehr">+</button><span id="shopdaysl">Tage</span>
+   <button type="button" class="tk" data-shopd="7">7</button><button type="button" class="tk" data-shopd="14">14</button><button type="button" class="tk" data-shopd="0">alles</button></div>
   <p class="sub" id="shopsub"></p>
   <div class="acts" style="margin:0 0 16px"><label class="btn filebtn" for="scanfile">📷 Bon scannen</label><button type="button" class="btn sec" id="goentry">✍️ Eintragen</button></div>
   <form class="libbar" id="shform" style="flex-wrap:nowrap;gap:10px"><label class="sr" for="shn">Auf die Einkaufsliste</label><input id="shn" list="catalog" maxlength="80" placeholder="Auf die Liste, z. B. Milch" autocomplete="off" style="min-width:0"><button class="btn" type="submit" style="white-space:nowrap">＋ Liste</button></form>
   <p class="note" id="shmsg" role="status" style="margin-top:4px"></p>
   <div class="shop">
     <div class="box"><h3>Von dir hinzugefügt <span class="cnt" id="mancnt"></span></h3><div id="shopman"></div><h3 style="margin-top:22px">Brauchst du für den Plan</h3><div id="shopreq"></div><h3 style="margin-top:22px">Später frisch kaufen</h3><div id="shoplater"></div></div>
-    <div class="box"><h3>Optional – macht's besser</h3><div id="shopopt"></div><h3 style="margin-top:22px">Gesunder Grundvorrat</h3><p class="note" style="margin:0 0 6px">Hält lange, macht Frühstück und Snacks gesünder.</p><div id="shopstap"></div></div>
+    <div class="box"><details class="more" data-open="shopopt" style="border-top:0;margin-top:0;padding-top:0"><summary>Optional – macht's besser <span class="cnt" id="optcnt"></span></summary><div id="shopopt"></div></details><details class="more" data-open="shopstap"><summary>Gesunder Grundvorrat <span class="cnt" id="stapcnt"></span></summary><p class="note" style="margin:0 0 6px">Hält lange, macht Frühstück und Snacks gesünder.</p><div id="shopstap"></div></details></div>
   </div>
   <details class="more" id="orderbox"><summary>Reihenfolge im Laden anpassen</summary><p class="note" style="margin-top:0">So sortiert die Liste die Bereiche – in der Reihenfolge, wie du durch deinen Supermarkt läufst.</p><ol id="arealist" class="arealist"></ol></details>
   <div class="actions"><button class="btn" id="bought" type="button">✓ Abgehakte als gekauft eintragen</button><button class="btn sec" id="copy" type="button">📤 Liste teilen / kopieren</button><button class="btn sec" id="reset" type="button">Häkchen zurücksetzen</button><span id="copied" class="sub" style="margin:auto 0" role="status"></span></div>
@@ -615,7 +620,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "n": "Marinierte Oliven",
    "o": "Kühlschrank",
    "q": "1 Schale",
-   "b": "2026-12-07",
+   "b": "2026-11-28",
    "d": 7
   },
   {
@@ -855,6 +860,10 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   }
  ],
  "log": [
+  {
+   "d": "2026-12-11",
+   "t": "Korrektur: Marinierte Oliven waren schon am 05.12. abgelaufen."
+  },
   {
    "d": "2026-12-09",
    "t": "Reste eingetragen: Raclette-Käse, gekochte Kartoffeln, Tofu- und Mais-Rest. Tofu & Raclette einmalig im Brokkoli-Reis-Auflauf. Diese vier gelten nur heute und morgen. Veggie-Hack eingetragen."
@@ -1256,10 +1265,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C, Rahmspinat antauen lassen.",
-    "Gnocchi roh mit Champignonscheiben, Tomatenwürfeln, Zwiebel und Knoblauch in die Form.",
-    "Rahmspinat mit Brühe, Salz, Pfeffer, Muskat verrühren, unterheben.",
-    "Käse drüberbröseln, 25–30 Min. backen."
+    "Ofen auf 200 °C vorheizen. Rahmspinat in einer Schüssel antauen lassen (oder 2 Min. in der Mikrowelle).",
+    "Champignons in Scheiben, Tomaten in Würfel, Zwiebel und Knoblauch fein schneiden.",
+    "Gnocchi roh direkt aus der Packung mit Pilzen, Tomaten, Zwiebel und Knoblauch in einer Auflaufform mischen.",
+    "Rahmspinat mit der Brühe, Salz, Pfeffer und Muskat verrühren und unter die Gnocchi heben.",
+    "Käse darüberstreuen und 25–30 Min. backen, bis die Gnocchi weich sind und der Käse goldbraun ist."
    ],
    "fam": "gnocchi",
    "days": 2
@@ -1644,9 +1654,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Zwiebelringe in Butter goldbraun braten.",
-    "Kässpatzen in die Form, Röstzwiebeln drauf, 15–20 Min. backen.",
-    "Feldsalat mit Vinaigrette (Essig, Öl, Salz, Prise Zucker, optional Senf) anmachen."
+    "Ofen auf 200 °C vorheizen. Zwiebeln halbieren und in dünne Ringe schneiden.",
+    "Butter in einer Pfanne bei mittlerer Hitze schmelzen, Zwiebeln darin 10–12 Min. goldbraun braten, öfter wenden, zum Schluss leicht salzen.",
+    "Kässpatzen in eine Auflaufform geben, Röstzwiebeln darauf verteilen und 15–20 Min. backen, bis alles heiß ist und der Käse Blasen wirft.",
+    "Währenddessen Feldsalat gründlich waschen und trocken schleudern.",
+    "Vinaigrette aus Essig, Öl, Salz, einer Prise Zucker (und optional Senf) verrühren, erst kurz vor dem Essen über den Salat geben."
    ],
    "fam": "spaetzle",
    "days": 2
@@ -2314,9 +2326,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Kartoffeln vierteln, mit Öl, Rosmarin, Salz aufs Blech, 20 Min.",
-    "Gefrorenen Brokkoli dazu, 15 Min. weiter.",
-    "Quark mit Wasser glatt rühren, mit geriebener Gurke, Kräutern, Knoblauch, Salz und Leinsamen mischen."
+    "Ofen auf 220 °C vorheizen. Kartoffeln waschen und vierteln (Schale bleibt dran).",
+    "Auf einem Blech mit Öl, Rosmarin und Salz mischen und 20 Min. backen.",
+    "Gefrorenen Brokkoli dazugeben, alles einmal wenden und 15 Min. weiterbacken, bis die Kartoffeln goldbraun sind.",
+    "Währenddessen Quark mit 3–4 EL Wasser glatt rühren. Gurke grob reiben und leicht ausdrücken, mit Kräutern, gepresstem Knoblauch, Salz und Leinsamen unter den Quark rühren.",
+    "Kartoffeln und Brokkoli mit dem Kräuterquark servieren."
    ],
    "fam": "blech",
    "days": 2
@@ -2615,9 +2629,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Kartoffeln und Karotten in Scheiben mit Öl und Salz in die Form, 25 Min.",
-    "Erbsen dazu, gefrorenen Fisch salzen und drauflegen.",
-    "Kochcreme mit Senf, Dill, Salz verrühren, drübergießen, 15–18 Min. backen."
+    "Ofen auf 200 °C vorheizen. Fisch in eine Schüssel im Kühlschrank auftauen lassen (am besten am Vorabend).",
+    "Kartoffeln und Karotten schälen und in 0,5 cm dünne Scheiben schneiden, in einer Auflaufform mit Öl und Salz mischen, 25 Min. backen.",
+    "Erbsen darüberstreuen, Fisch trocken tupfen, salzen und auf das Gemüse legen.",
+    "Kochcreme mit Senf, Dill, Salz und Pfeffer verrühren und über Fisch und Gemüse gießen.",
+    "15–18 Min. backen, bis der Fisch innen nicht mehr glasig ist und sich mit der Gabel leicht zerteilen lässt."
    ],
    "fam": "kartoffelauflauf",
    "days": 2
@@ -2716,9 +2732,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Linsen und Reis abspülen, mit Zwiebel, Ingwer, Knoblauch, Gewürzen in die Form.",
-    "Passierte Tomaten, gefrorenen Spinat und 900 ml kochende Brühe dazu.",
-    "Abgedeckt 30–35 Min. backen, einmal umrühren."
+    "Ofen auf 200 °C vorheizen, 900 ml Brühe aufkochen. Zwiebel würfeln, Ingwer und Knoblauch fein reiben.",
+    "Linsen und Reis in einem Sieb abspülen, bis das Wasser klar ist.",
+    "Linsen, Reis, Zwiebel, Ingwer, Knoblauch, Curry, Kurkuma und Kreuzkümmel in eine Auflaufform geben und mischen.",
+    "Passierte Tomaten, gefrorenen Spinat und die kochende Brühe dazugeben, umrühren und fest abdecken.",
+    "30–35 Min. backen, nach 20 Min. einmal umrühren. Fertig, wenn Reis und Linsen weich sind. Optional mit Joghurt und Zitronensaft servieren."
    ],
    "fam": "curry",
    "days": 3
@@ -2803,9 +2821,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Reis, Pilzscheiben, Zwiebel, Knoblauch in die Form, 750 ml kochende Brühe dazu.",
-    "Abgedeckt 25 Min. backen.",
-    "Erbsen, Butter, Parmesan unterrühren, 8–10 Min. offen."
+    "Ofen auf 200 °C vorheizen, 750 ml Brühe im Wasserkocher kochen. Zwiebel und Knoblauch fein würfeln, Champignons in Scheiben schneiden.",
+    "Risottoreis (nicht waschen), Pilze, Zwiebel und Knoblauch in eine Auflaufform (ca. 20 × 30 cm) geben und mischen.",
+    "Kochende Brühe darübergießen, umrühren, Form mit Deckel oder Alufolie fest verschließen und 25 Min. backen.",
+    "Form herausnehmen, gefrorene Erbsen, Butter und den geriebenen Parmesan kräftig unterrühren – durch das Rühren wird es cremig.",
+    "Offen weitere 8–10 Min. backen, bis der Reis weich ist, aber noch leichten Biss hat. Mit Salz und Pfeffer abschmecken."
    ],
    "fam": "reisauflauf",
    "days": 2
@@ -2896,9 +2916,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 210 °C. Kürbis entkernen, mit Schale in Spalten, mit Kichererbsen, Zwiebel, Öl, Rosmarin, Salz aufs Blech, 20 Min.",
-    "Feta und Walnüsse drüber, 10 Min. weiter.",
-    "Auf Feldsalat mit Honig-Senf-Dressing servieren."
+    "Ofen auf 210 °C vorheizen. Hokkaido waschen, halbieren, entkernen und mit Schale in 2 cm breite Spalten schneiden. Rote Zwiebel in Spalten schneiden.",
+    "Kichererbsen abgießen, abspülen und gut abtropfen lassen. Mit Kürbis, Zwiebel, 2 EL Öl, Rosmarin und Salz auf einem Blech mischen, 20 Min. backen.",
+    "Feta zerbröseln, Walnüsse grob hacken, beides darüberstreuen und 10 Min. weiterbacken.",
+    "Dressing: 1 EL Öl, Senf, 1 TL Honig, Salz und 1 EL Wasser verrühren.",
+    "Feldsalat waschen, auf Teller verteilen, Ofengemüse darauf, mit Dressing beträufeln."
    ],
    "fam": "blech",
    "days": 2
@@ -3065,9 +3087,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 190 °C. Teig in die Form, Lauchringe in Öl 5 Min. dünsten, auf dem Teig verteilen.",
-    "Eier mit Kochcreme, Muskat, Salz verquirlen, drübergießen, Käse drüber.",
-    "35 Min. backen. Mit Feldsalat servieren."
+    "Ofen auf 190 °C vorheizen. Teig mit dem Backpapier in eine Quiche- oder Springform (26 cm) legen, Rand 3 cm hochdrücken, Boden mit einer Gabel mehrmals einstechen.",
+    "Lauch längs halbieren, waschen, in feine Ringe schneiden und in Öl 5 Min. weich dünsten, leicht salzen, auf dem Teig verteilen.",
+    "Eier mit Kochcreme, Muskat, Salz und Pfeffer verquirlen und über den Lauch gießen. Käse darüberstreuen.",
+    "Auf der unteren Schiene 35 Min. backen, bis die Füllung in der Mitte fest ist (beim Rütteln nicht mehr wabbelt).",
+    "10 Min. abkühlen lassen, dann schneiden – so zerläuft sie nicht. Mit gewaschenem Feldsalat servieren."
    ],
    "fam": "teig",
    "days": 3
@@ -3541,9 +3565,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 210 °C. Pastinaken, Karotten, Zwiebel grob würfeln, mit Öl und Curry 30 Min. rösten.",
-    "In einen Topf mit Bohnen, Ingwer und Brühe, 5 Min. köcheln, fein pürieren.",
-    "Mit gerösteten Kürbiskernen und Vollkornbrot servieren."
+    "Ofen auf 210 °C vorheizen. Pastinaken, Karotten und Zwiebel schälen und grob würfeln (3 cm).",
+    "Gemüse auf einem Blech mit Öl, Curry und Salz mischen und 30 Min. rösten, bis es weich und leicht gebräunt ist.",
+    "Gemüse in einen Topf geben, abgetropfte weiße Bohnen, geriebenen Ingwer und 800 ml Brühe dazu, 5 Min. köcheln.",
+    "Mit dem Pürierstab sehr fein pürieren, mit Salz abschmecken, bei Bedarf mit Wasser verdünnen.",
+    "Kürbiskerne in einer trockenen Pfanne 2–3 Min. rösten, über die Suppe streuen, Vollkornbrot dazu."
    ],
    "fam": "cremesuppe",
    "days": 3
@@ -3618,9 +3644,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Wirsing in Streifen, Räuchertofu würfeln.",
-    "Mit Gnocchi und Zwiebel in die Form, Kochcreme mit Muskat, Prise Kümmel, Salz drüber.",
-    "Abgedeckt 15 Min., Käse drauf, offen 10 Min."
+    "Ofen auf 200 °C vorheizen. Zwiebel in feine Streifen schneiden.",
+    "Vom Wirsing die äußeren Blätter entfernen, den harten Strunk herausschneiden und den Rest in 1 cm breite Streifen schneiden. Räuchertofu in kleine Würfel schneiden.",
+    "Gnocchi (roh, direkt aus der Packung), Wirsing, Tofu und Zwiebel in einer Auflaufform mischen.",
+    "Kochcreme mit Muskat, einer Prise Kümmel und Salz verrühren und darübergießen. Form abdecken, 15 Min. backen.",
+    "Abdeckung abnehmen, umrühren, Käse darüberstreuen und offen 10 Min. backen, bis er goldbraun ist."
    ],
    "fam": "gnocchi",
    "days": 3
@@ -4028,9 +4056,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 190 °C. Kartoffeln in dünnen Scheiben mit Zwiebel in Öl 10 Min. weich braten.",
-    "Eier verquirlen, salzen, Kartoffeln und Erbsen unterheben, in eine geölte Form.",
-    "20–25 Min. backen, bis die Mitte gestockt ist. Mit Brot servieren."
+    "Ofen auf 190 °C vorheizen. Kartoffeln in dünne Scheiben, Zwiebel in feine Streifen schneiden.",
+    "Öl in einer Pfanne erhitzen, Kartoffeln und Zwiebel darin 10 Min. braten, bis sie weich sind.",
+    "Eier in einer Schüssel mit Salz, Pfeffer und etwas Chili verquirlen, Kartoffeln und gefrorene Erbsen unterheben.",
+    "Masse in eine gefettete Auflaufform (ca. 20 cm) gießen und 20–25 Min. backen, bis die Mitte fest ist (Messerprobe: es bleibt nichts Flüssiges kleben).",
+    "Kurz abkühlen lassen, in Stücke schneiden und mit Brot servieren – schmeckt auch kalt."
    ],
    "fam": "kartoffelauflauf",
    "days": 2
@@ -4237,9 +4267,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 190 °C. Zwiebel, Karotten fein würfeln, mit Knoblauch, Öl in die Form.",
-    "Bohnen, passierte Tomaten, Dill, Oregano, Prise Zimt, Salz unterrühren.",
-    "35–40 Min. backen, bis es sämig ist. Feta drüberbröseln, mit Brot servieren."
+    "Ofen auf 190 °C vorheizen. Zwiebel und Karotten fein würfeln, Knoblauch hacken.",
+    "Alles mit dem Öl in eine Auflaufform geben und mischen.",
+    "Bohnen abgießen und abspülen, mit passierten Tomaten, Dill, Oregano, einer Prise Zimt und Salz in die Form geben und gut umrühren.",
+    "35–40 Min. offen backen, bis die Soße eingedickt ist und die Bohnen leicht gebräunt sind. Zwischendurch einmal umrühren.",
+    "Feta darüberbröseln und mit Brot servieren – das Brot tunkt man in die Soße."
    ],
    "fam": "bohnenofen",
    "days": 3
@@ -4322,9 +4354,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 210 °C. Kürbis mit Schale würfeln, mit Gnocchi, Zwiebel, Butterflocken, Salbei, Salz in die Form.",
-    "Rosenkohl halbieren, dazu, 20 Min. backen, einmal wenden.",
-    "Parmesan und Walnüsse drüber."
+    "Ofen auf 210 °C vorheizen. Hokkaido waschen (die Schale wird mitgegessen), halbieren, entkernen und in 2-cm-Würfel schneiden. Zwiebel in Spalten schneiden.",
+    "Kürbis, Gnocchi und Zwiebel in eine große Form geben, Butter in Flöckchen darauf verteilen, mit Salbei und Salz würzen.",
+    "Rosenkohl putzen, halbieren und dazugeben. Alles einmal durchmischen.",
+    "20–25 Min. backen, nach der Hälfte einmal wenden, bis Kürbis und Rosenkohl weich und an den Rändern gebräunt sind.",
+    "Walnüsse grob hacken, mit dem geriebenen Parmesan darüberstreuen und sofort servieren."
    ],
    "fam": "gnocchi",
    "days": 2
@@ -4418,9 +4452,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Blumenkohlröschen und Kartoffelwürfel mit Öl und Gewürzen 25 Min. rösten.",
-    "Passierte Tomaten mit Ingwer, Knoblauch, Zwiebel verrühren, mit den Erbsen untermischen.",
-    "15 Min. weiter backen. Mit Joghurt servieren."
+    "Ofen auf 220 °C vorheizen. Blumenkohl in kleine Röschen teilen, Kartoffeln schälen und in 2-cm-Würfel schneiden.",
+    "Beides auf einem Blech mit Öl, Curry, Kurkuma, Kreuzkümmel und Salz mischen und 25 Min. rösten.",
+    "Zwiebel fein würfeln, Ingwer und Knoblauch reiben, mit den passierten Tomaten und Garam Masala verrühren.",
+    "Tomatensoße und gefrorene Erbsen unter das Gemüse mischen (am besten in eine Form umfüllen) und 15 Min. weiterbacken.",
+    "Mit Joghurt servieren, der die Schärfe mildert."
    ],
    "fam": "curry",
    "days": 3
@@ -4879,9 +4915,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 230 °C. Teig aufs Blech, passierte Tomaten mit Oregano und Salz drauf.",
-    "Champignons und rote Zwiebel in Scheiben, Mozzarella verteilen.",
-    "15–20 Min. backen, Rucola frisch drüber."
+    "Ofen auf 230 °C (Umluft 210 °C) vorheizen. Teig samt Backpapier auf das Blech legen.",
+    "Passierte Tomaten mit Oregano und einer Prise Salz verrühren und dünn auf dem Teig verstreichen, 1 cm Rand frei lassen.",
+    "Champignons in dünne Scheiben, rote Zwiebel in feine Ringe schneiden und verteilen. Mozzarella abtropfen lassen, zerzupfen und darauflegen, mit etwas Öl beträufeln.",
+    "15–20 Min. auf der untersten Schiene backen, bis der Boden knusprig und der Käse gebräunt ist.",
+    "Rucola erst nach dem Backen darauf verteilen, dann bleibt er frisch."
    ],
    "fam": "teig",
    "days": 2
@@ -5143,9 +5181,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Lauch in Ringe, Kartoffeln und Karotten würfeln, in Öl 5 Min. andünsten.",
-    "1 l Brühe dazu, 20 Min. köcheln, die Hälfte pürieren.",
-    "Räuchertofu-Würfel 5 Min. mitziehen lassen, mit Kochcreme, Majoran, Muskat abschmecken."
+    "Lauch längs halbieren, gründlich waschen und in Ringe schneiden. Kartoffeln und Karotten schälen und würfeln (1–2 cm).",
+    "Öl in einem großen Topf erhitzen, Gemüse darin 5 Min. andünsten, ohne dass es braun wird.",
+    "1 l Brühe angießen, aufkochen und zugedeckt 20 Min. köcheln, bis die Kartoffeln weich sind.",
+    "Etwa die Hälfte mit dem Pürierstab pürieren – so wird die Suppe sämig, behält aber Stücke.",
+    "Räuchertofu würfeln, in der Suppe 5 Min. ziehen lassen, mit Kochcreme, Majoran, Muskat und Salz abschmecken."
    ],
    "fam": "eintopf",
    "days": 3
@@ -5228,9 +5268,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Schälerbsen abspülen, mit Zwiebel, Lorbeer und 1,5 l Brühe 40 Min. köcheln.",
-    "Kartoffeln, Karotten, Lauch klein schneiden, dazu, 20 Min. weiter.",
-    "Würstchen in Scheiben 5 Min. erhitzen, mit Majoran und Salz abschmecken."
+    "Schälerbsen in einem Sieb abspülen. Zwiebel würfeln.",
+    "Erbsen, Zwiebel, Lorbeer und 1,5 l Brühe in einen großen Topf geben, aufkochen und zugedeckt bei kleiner Hitze 40 Min. köcheln, ab und zu umrühren (setzt sonst leicht an).",
+    "Kartoffeln und Karotten schälen und würfeln, Lauch in Ringe schneiden. Alles dazugeben und 20 Min. weiterköcheln, bis die Erbsen zerfallen und die Suppe sämig ist.",
+    "Lorbeer herausnehmen. Würstchen in Scheiben schneiden und 5 Min. in der Suppe erhitzen.",
+    "Mit Majoran und Salz abschmecken. Ist die Suppe zu dick, mit etwas Wasser verdünnen."
    ],
    "fam": "eintopf",
    "days": 3
@@ -5816,9 +5858,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Zwiebel, Knoblauch, Paprikastreifen, Reis, Gewürze mit Öl in die Form.",
-    "1 EL Tomatenmark, Kichererbsen, 750 ml kochende Brühe dazu, abgedeckt 25 Min.",
-    "Erbsen drüber, offen 10–15 Min. backen. Mit Zitronenspalten servieren."
+    "Ofen auf 200 °C vorheizen, 750 ml Brühe aufkochen. Zwiebel und Knoblauch fein würfeln, Paprika in Streifen schneiden.",
+    "Zwiebel, Knoblauch, Paprika, Reis, Paprikapulver und Kurkuma mit dem Öl in einer großen Auflaufform mischen.",
+    "Tomatenmark in der heißen Brühe verrühren, mit den abgetropften Kichererbsen in die Form geben, umrühren, fest abdecken und 25 Min. backen.",
+    "Gefrorene Erbsen darüberstreuen und offen 10–15 Min. weiterbacken, bis der Reis weich ist und oben leicht knusprig wird.",
+    "Mit Zitronenspalten servieren und vor dem Essen Zitronensaft darüberträufeln."
    ],
    "fam": "reisauflauf",
    "days": 3
@@ -5899,9 +5943,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Nudeln kochen.",
-    "Pilze in Scheiben in Öl scharf anbraten, Zwiebel dazu, salzen.",
-    "Kochcreme angießen, 3 Min. köcheln, mit Nudeln, Parmesan, Petersilie mischen."
+    "Einen großen Topf Salzwasser aufsetzen. Zwiebel fein würfeln, Champignons putzen und in Scheiben schneiden, Petersilie hacken.",
+    "Bandnudeln nach Packungsangabe bissfest kochen (meist 8–10 Min.). Vor dem Abgießen eine Tasse Nudelwasser abnehmen.",
+    "Währenddessen Öl in einer großen Pfanne stark erhitzen, Pilze darin 5–6 Min. braten, ohne viel zu rühren – sie sollen braun werden, nicht im eigenen Saft kochen.",
+    "Zwiebel dazu, 2 Min. mitbraten, salzen und pfeffern. Kochcreme angießen und 3 Min. leise köcheln lassen.",
+    "Nudeln in die Pfanne geben, mit 2–4 EL Nudelwasser cremig schwenken, Parmesan und Petersilie unterheben, sofort servieren."
    ],
    "fam": "ofenpasta",
    "days": 2
@@ -5982,9 +6028,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 210 °C. Kartoffeln in dünnen Scheiben mit Öl und Salz 20 Min. backen.",
-    "Lauch und Zwiebel in Ringen dazu, 5 Min.",
-    "Eier mit Majoran, Salz verquirlen, drübergießen, Käse drauf, 10 Min. stocken lassen. Gewürzgurken dazu."
+    "Ofen auf 210 °C vorheizen. Kartoffeln schälen und in 3 mm dünne Scheiben schneiden (oder hobeln).",
+    "Kartoffelscheiben in einer Auflaufform mit Öl und Salz mischen und 20 Min. backen.",
+    "Lauch und Zwiebel in Ringe schneiden, unter die Kartoffeln heben, 5 Min. weiterbacken.",
+    "Eier mit Majoran, Salz und Pfeffer verquirlen, gleichmäßig darübergießen, Käse daraufstreuen.",
+    "10 Min. backen, bis die Eier gestockt sind. Mit Gewürzgurken servieren."
    ],
    "fam": "kartoffelauflauf",
    "days": 2
@@ -6358,9 +6406,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 230 °C. Teig aufs Blech, mit gewürztem Schmand bestreichen.",
-    "Lauch und Zwiebel in feinen Ringen, Speckwürfel drüber.",
-    "12–15 Min. backen. Feldsalat mit Essig und Öl dazu."
+    "Ofen auf 230 °C Ober-/Unterhitze vorheizen. Teig samt Backpapier aufs Blech legen.",
+    "Schmand mit Salz und einer Prise Muskat glatt rühren und dünn bis knapp an den Rand auf den Teig streichen.",
+    "Lauch längs halbieren, gründlich waschen und in sehr feine Ringe schneiden, rote Zwiebel in dünne Ringe. Beides gleichmäßig verteilen, Speckwürfel darüberstreuen.",
+    "12–15 Min. backen, bis der Rand goldbraun und knusprig ist.",
+    "Währenddessen Feldsalat waschen, mit Essig, Öl, Salz und einer Prise Zucker anmachen. Flammkuchen in Stücke schneiden und mit dem Salat servieren."
    ],
    "fam": "teig",
    "days": 2
@@ -6551,9 +6601,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Kartoffeln und Rote Bete in Spalten mit Öl und Gewürzen 20 Min. rösten.",
-    "Brokkoli, Zwiebelspalten und Halloumi-Scheiben dazu, 15 Min. weiter.",
-    "Joghurt mit Kräutern, Salz verrühren, dazu servieren."
+    "Ofen auf 220 °C vorheizen. Kartoffeln waschen und in Spalten schneiden, Rote Bete schälen (Handschuhe) und in dünne Spalten schneiden.",
+    "Beides auf einem Blech mit 2 EL Öl, Rosmarin, Paprikapulver und Salz mischen und 20 Min. rösten.",
+    "Rote Zwiebel in Spalten, Halloumi in 1 cm dicke Scheiben schneiden. Mit dem gefrorenen Brokkoli aufs Blech geben, restliches Öl darüber.",
+    "Weitere 15 Min. backen, bis die Kartoffeln weich und der Halloumi goldbraun ist.",
+    "Joghurt mit Kräutern und Salz verrühren und als Dip dazu servieren."
    ],
    "fam": "blech",
    "days": 2
@@ -7009,9 +7061,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Nudeln kochen. Tofu würfeln und in Öl goldbraun braten.",
-    "Spitzkohl in Streifen und Zuckerschoten 3 Min. mitbraten.",
-    "Erdnussmus, Sojasauce, Limettensaft, Ingwer, Knoblauch und 6 EL Nudelwasser verrühren, alles mischen."
+    "Wasser für die Nudeln aufsetzen. Tofu ausdrücken und in 2-cm-Würfel schneiden, Spitzkohl in feine Streifen schneiden.",
+    "Nudeln nach Packungsangabe kochen, vor dem Abgießen eine Tasse Nudelwasser abnehmen.",
+    "Öl in einer großen Pfanne erhitzen, Tofu darin rundum goldbraun braten (ca. 6 Min.).",
+    "Spitzkohl und gefrorene Zuckerschoten dazugeben und 3 Min. mitbraten, sie sollen bissfest bleiben.",
+    "Soße: Erdnussmus, Sojasauce, Saft der Limette, geriebenen Ingwer, gepressten Knoblauch und 6 EL Nudelwasser glatt rühren. Nudeln und Soße in die Pfanne geben und gut mischen."
    ],
    "fam": "asia",
    "days": 2
@@ -7229,9 +7283,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Rote Bete fein reiben, mit Reis, Zwiebel, Thymian in die Form, 750 ml kochende Brühe dazu.",
-    "Abgedeckt 30 Min. backen, umrühren.",
-    "Ziegenkäse in Flöckchen drauf, Walnüsse und Rucola drüber."
+    "Ofen auf 200 °C vorheizen, 750 ml Brühe aufkochen. Zwiebel fein würfeln.",
+    "Rote Bete schälen (am besten mit Handschuhen – sie färbt stark) und fein reiben.",
+    "Risottoreis, Rote Bete, Zwiebel und Thymian in eine Auflaufform geben, kochende Brühe darübergießen, umrühren.",
+    "Fest abgedeckt 30 Min. backen, dann kräftig umrühren und prüfen: Der Reis soll weich mit leichtem Biss sein, sonst 5 Min. weiter.",
+    "Ziegenkäse in kleinen Flöckchen daraufsetzen, mit gehackten Walnüssen und Rucola bestreuen."
    ],
    "fam": "reisauflauf",
    "days": 2
@@ -7325,9 +7381,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Bulgur mit 200 ml kochendem Wasser übergießen, 15 Min. quellen lassen.",
-    "Petersilie und Minze fein hacken, Gurke und Tomaten würfeln, Kichererbsen abspülen.",
-    "Alles mit Zitronensaft, Öl, Salz und Pfeffer mischen, 10 Min. ziehen lassen."
+    "Bulgur in eine Schüssel geben, mit 200 ml kochendem Wasser übergießen, abdecken und 15 Min. quellen lassen.",
+    "Petersilie und Minze waschen, trocken schütteln und sehr fein hacken – das ist die Hauptzutat, nicht sparen.",
+    "Gurke und Tomaten in kleine Würfel schneiden, Kichererbsen abgießen und abspülen.",
+    "Bulgur mit einer Gabel auflockern, alles dazugeben, mit dem Saft der Zitronen, Öl, Salz, Pfeffer und einer Prise Piment mischen.",
+    "10 Min. ziehen lassen und nochmal abschmecken – meist braucht es noch etwas Zitrone oder Salz."
    ],
    "fam": "getreide",
    "days": 3
@@ -7407,9 +7465,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Zwiebel und Räuchertofu-Würfel in Öl anbraten.",
-    "Kartoffelwürfel, grüne Bohnen, Bohnenkraut und 1 l Brühe dazu, 20 Min. köcheln.",
-    "Weiße Bohnen dazu, 5 Min. ziehen lassen, abschmecken."
+    "Zwiebel würfeln, Räuchertofu in 1-cm-Würfel schneiden, Kartoffeln schälen und in 2-cm-Würfel schneiden.",
+    "Öl in einem großen Topf erhitzen, Zwiebel und Tofu darin 4–5 Min. anbraten, bis der Tofu leicht braun ist.",
+    "Kartoffeln, gefrorene grüne Bohnen, Bohnenkraut und 1 l Brühe dazugeben, aufkochen und zugedeckt 20 Min. köcheln, bis die Kartoffeln weich sind (Gabel gleitet leicht hinein).",
+    "Weiße Bohnen abgießen, abspülen, dazugeben und 5 Min. mitziehen lassen.",
+    "Mit Salz und Pfeffer abschmecken. Wer mag, drückt ein paar Kartoffelstücke am Topfrand an – das bindet den Eintopf."
    ],
    "fam": "eintopf",
    "days": 3
@@ -7586,9 +7646,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Graupen, Zwiebel und Lauch in die Form, 900 ml kochende Brühe dazu, abgedeckt 30 Min.",
-    "Kohl in feinen Streifen unterrühren, abgedeckt 15 Min. weiter.",
-    "Butter und Käse unterrühren, mit Muskat abschmecken."
+    "Ofen auf 200 °C vorheizen, 900 ml Brühe aufkochen. Zwiebel würfeln, Lauch waschen und in feine Ringe schneiden.",
+    "Graupen in einem Sieb abspülen, mit Zwiebel und Lauch in eine Auflaufform geben, kochende Brühe dazu, fest abdecken und 30 Min. backen.",
+    "Wirsing vom Strunk befreien und in feine Streifen schneiden, unter die Graupen rühren und abgedeckt 15 Min. weiterbacken.",
+    "Prüfen: Die Graupen sollen weich sein und noch leicht Biss haben. Ist es zu trocken, einen Schuss heißes Wasser zugeben.",
+    "Butter und Käse kräftig unterrühren, bis es cremig ist, mit Muskat und Salz abschmecken."
    ],
    "fam": "getreide",
    "days": 3
@@ -7672,9 +7734,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 200 °C. Hirse heiß abspülen, mit 450 ml kochender Brühe, Lauchringen und Zucchiniwürfeln in die Form, abgedeckt 20 Min.",
-    "Eier mit Petersilie, Muskat, Salz verquirlen, unterrühren.",
-    "Käse drüber, offen 15 Min. backen."
+    "Ofen auf 200 °C vorheizen, 450 ml Brühe aufkochen. Lauch in Ringe, Zucchini in 1-cm-Würfel schneiden.",
+    "Hirse in einem Sieb heiß abspülen (nimmt Bitterstoffe), mit Lauch, Zucchini und der kochenden Brühe in eine Auflaufform geben, abdecken und 20 Min. backen.",
+    "Eier mit gehackter Petersilie, Muskat und Salz verquirlen.",
+    "Eimischung unter die Hirse rühren, Käse darüberstreuen.",
+    "Offen 15 Min. backen, bis der Käse goldbraun ist und die Masse fest geworden ist."
    ],
    "fam": "getreide",
    "days": 3
@@ -7763,9 +7827,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Ofen 220 °C. Blumenkohl in Röschen, mit Kichererbsen, Zwiebel, Öl und Gewürzen aufs Blech, 30–35 Min. rösten.",
-    "Tahin mit Zitronensaft, Salz und 4–5 EL Wasser cremig rühren.",
-    "Soße drüber, Petersilie drauf, mit warmem Fladenbrot."
+    "Ofen auf 220 °C vorheizen. Blumenkohl in mundgerechte Röschen teilen, rote Zwiebel in Spalten schneiden, Kichererbsen abgießen und trocken tupfen.",
+    "Alles auf einem Blech mit Öl, Kreuzkümmel, Paprikapulver und Salz mischen und 30–35 Min. rösten, bis der Blumenkohl Röstspuren hat.",
+    "Soße: Tahin mit dem Saft der Zitrone, Salz und 4–5 EL Wasser glatt rühren – erst wird es fest, dann cremig.",
+    "Petersilie hacken. Fladenbrot die letzten 3 Min. mit in den Ofen legen.",
+    "Gemüse mit Tahini-Soße beträufeln, Petersilie darüberstreuen, mit warmem Fladenbrot essen."
    ],
    "fam": "blech",
    "days": 2
@@ -7958,9 +8024,11 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     }
    ],
    "steps": [
-    "Brühe mit Ingwerscheiben aufkochen, Pilze und Tofuwürfel 5 Min. darin ziehen lassen.",
-    "Pak Choi und Nudeln dazu, 3 Min. garen.",
-    "Topf vom Herd, Miso und Sojasauce einrühren (nicht mehr kochen), mit Sesam servieren."
+    "Ingwer in dünne Scheiben, Champignons in Scheiben, Tofu in 2-cm-Würfel schneiden. Pak Choi längs vierteln.",
+    "1 l Brühe mit dem Ingwer aufkochen, Hitze reduzieren, Pilze und Tofu 5 Min. darin ziehen lassen.",
+    "Pak Choi und Udon-Nudeln dazugeben und 3 Min. garen.",
+    "Topf vom Herd nehmen. Miso in einer Tasse mit etwas heißer Brühe glatt rühren und mit der Sojasauce in die Suppe geben – nicht mehr kochen, sonst geht das Aroma verloren.",
+    "In Schalen füllen und mit Sesam bestreuen."
    ],
    "fam": "asia",
    "days": 2
@@ -10101,6 +10169,686 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "fam": "gnocchi",
    "days": 2
+  },
+  {
+   "id": "linsen_tomaten_reis",
+   "t": "Linsen-Tomaten-Topf mit Reis",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 35 Min. Topf",
+   "cost": 1,
+   "cuisine": "orientalisch",
+   "protein": "Linsen",
+   "carb": "Reis",
+   "base": "Tomate",
+   "veg": [
+    "Tomate",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: mit einem Schuss Wasser aufwärmen – wird noch würziger.",
+   "note": "Vorratsküche: Linsen, Reis und Tomaten aus dem Schrank, satt und eiweißreich.",
+   "ing": [
+    {
+     "k": "linsen",
+     "a": "150 g",
+     "n": "Linsen (grün/braun)",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "reis",
+     "a": "100 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "tomatenmark",
+     "a": "1 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "700 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Paprikapulver, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "naturjoghurt",
+     "a": "2 EL",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank"
+    }
+   ],
+   "steps": [
+    "Zwiebel und Knoblauch fein würfeln. Linsen in einem Sieb abspülen.",
+    "Öl in einem Topf erhitzen, Zwiebel 3 Min. glasig dünsten, Knoblauch, Tomatenmark, Kreuzkümmel und Paprikapulver 1 Min. mitrösten.",
+    "Linsen, Reis, passierte Tomaten und 700 ml Brühe dazugeben, aufkochen und zugedeckt bei kleiner Hitze 30–35 Min. köcheln, ab und zu umrühren.",
+    "Fertig, wenn Linsen und Reis weich sind und es dick wie ein Eintopf ist – sonst etwas Wasser zugeben. Mit Salz und Pfeffer abschmecken, optional mit einem Klecks Joghurt."
+   ],
+   "fam": "eintopf",
+   "days": 3
+  },
+  {
+   "id": "bohnen_quesadillas",
+   "t": "Bohnen-Käse-Quesadillas aus der Pfanne mit Tomatensalsa",
+   "type": "onepot",
+   "time": "20 Min. Pfanne",
+   "cost": 1,
+   "cuisine": "mexikanisch",
+   "protein": "Kidneybohnen & Käse",
+   "carb": "Wraps",
+   "base": "Tomate-Chili",
+   "veg": [
+    "Zwiebel",
+    "Tomate",
+    "Mais"
+   ],
+   "h": [
+    "huelsen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: in der trockenen Pfanne wieder knusprig braten.",
+   "note": "Vorratsküche in 20 Minuten – Wraps, Bohnen und Käse.",
+   "ing": [
+    {
+     "k": "wraps",
+     "a": "4",
+     "n": "Wraps",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kidney",
+     "a": "1 Dose",
+     "n": "Kidneybohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "passata",
+     "a": "250 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "chili",
+     "a": "1 TL",
+     "n": "Chili-Gewürz",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "mais",
+     "a": "½ Dose",
+     "n": "Mais",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "avocado",
+     "a": "1",
+     "n": "Avocado",
+     "o": "Obst & Gemüse"
+    }
+   ],
+   "steps": [
+    "Zwiebel fein würfeln. Kidneybohnen abgießen, abspülen und mit einer Gabel grob zerdrücken.",
+    "Öl in einer Pfanne erhitzen, die Hälfte der Zwiebel 3 Min. braten, Bohnen, Chili, Kreuzkümmel und 3 EL passierte Tomaten dazu, 3 Min. braten, salzen (optional Mais unterheben).",
+    "Salsa: restliche passierte Tomaten mit der übrigen rohen Zwiebel, gepresstem Knoblauch und Salz verrühren.",
+    "Pfanne auswischen. Je einen Wrap hineinlegen, eine Hälfte mit Bohnenmasse und Käse belegen, zuklappen und bei mittlerer Hitze je Seite 2–3 Min. braten, bis er knusprig und der Käse geschmolzen ist.",
+    "In Dreiecke schneiden und mit der Salsa servieren."
+   ],
+   "fam": "wrap",
+   "days": 2
+  },
+  {
+   "id": "spaetzle_spinat_rahm",
+   "t": "Spätzle in Spinat-Rahm mit Käse",
+   "type": "onepot",
+   "time": "20 Min. Pfanne",
+   "cost": 1,
+   "cuisine": "schwäbisch",
+   "protein": "Käse",
+   "carb": "Spätzle",
+   "base": "Sahne",
+   "veg": [
+    "Spinat",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.",
+   "note": "Vorratsküche: TK-Spätzle und TK-Spinat werden in 20 Minuten zu einem cremigen Pfannengericht.",
+   "ing": [
+    {
+     "k": "spaetzle",
+     "a": "500 g",
+     "n": "Spätzle",
+     "o": "Tiefkühler",
+     "all": true
+    },
+    {
+     "k": "tk_spinat",
+     "a": "6 Nocken",
+     "n": "TK-Blattspinat",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "kochcreme",
+     "a": "200 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank",
+     "all": true
+    },
+    {
+     "k": "kaese",
+     "a": "1 Handvoll",
+     "n": "Geriebener Käse",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Muskat, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Zwiebel und Knoblauch fein würfeln. Spinat in einer Schüssel antauen lassen.",
+    "Öl in einer großen Pfanne erhitzen, Spätzle gefroren hineingeben und 5–6 Min. braten, bis sie heiß und leicht gebräunt sind.",
+    "Zwiebel und Knoblauch dazu, 2 Min. mitbraten. Spinat und Kochcreme dazugeben, mit Muskat, Salz und Pfeffer würzen, 3 Min. köcheln.",
+    "Käse unterrühren, bis er geschmolzen ist, und sofort servieren."
+   ],
+   "fam": "spaetzle",
+   "days": 2
+  },
+  {
+   "id": "kichererbsen_couscous",
+   "t": "Kichererbsen-Spinat-Couscous mit Kreuzkümmel",
+   "type": "onepot",
+   "time": "20 Min., ein Topf",
+   "cost": 1,
+   "cuisine": "orientalisch",
+   "protein": "Kichererbsen",
+   "carb": "Couscous",
+   "base": "Tomate-Kreuzkümmel",
+   "veg": [
+    "Spinat",
+    "Tomate",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen",
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: kalt als Salat oder kurz in der Pfanne.",
+   "note": "Vorratsküche: in 20 Minuten aus dem Schrank, viel Eiweiß und Grün.",
+   "ing": [
+    {
+     "k": "couscous",
+     "a": "150 g",
+     "n": "Couscous",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "tk_spinat",
+     "a": "4 Nocken",
+     "n": "TK-Blattspinat",
+     "o": "Tiefkühler"
+    },
+    {
+     "k": "tomatenmark",
+     "a": "1 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "250 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Paprikapulver, Salz",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "zitrone",
+     "a": "½",
+     "n": "Zitrone",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "naturjoghurt",
+     "a": "3 EL",
+     "n": "Naturjoghurt",
+     "o": "Kühlschrank"
+    }
+   ],
+   "steps": [
+    "Zwiebel und Knoblauch fein würfeln, Kichererbsen abgießen und abspülen.",
+    "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Tomatenmark, Kreuzkümmel und Paprikapulver 1 Min. mitrösten.",
+    "Kichererbsen, gefrorenen Spinat und 250 ml Brühe dazu, aufkochen, bis der Spinat aufgetaut ist (3–4 Min.).",
+    "Topf vom Herd, Couscous einrühren, Deckel drauf und 5 Min. quellen lassen.",
+    "Mit einer Gabel auflockern, salzen, optional mit Zitronensaft und Joghurt servieren."
+   ],
+   "fam": "getreide",
+   "days": 2
+  },
+  {
+   "id": "vorratsreis_ei",
+   "t": "Gebratener Vorratsreis mit Erbsen, Karotten, Bohnen & Ei",
+   "type": "onepot",
+   "time": "25 Min. Pfanne",
+   "cost": 1,
+   "cuisine": "asiatisch",
+   "protein": "Ei",
+   "carb": "Reis",
+   "base": "Curry",
+   "veg": [
+    "Erbsen",
+    "Karotte",
+    "Bohnen",
+    "Zwiebel"
+   ],
+   "h": [
+    "gruen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: in der Pfanne nochmal anbraten.",
+   "note": "Vorratsküche: Gemüse aus Glas und Dose, Reis und Eier – fertig in 25 Minuten.",
+   "ing": [
+    {
+     "k": "reis",
+     "a": "150 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "erbsen_karotten",
+     "a": "1 Glas",
+     "n": "Erbsen & Karotten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "brechbohnen",
+     "a": "1 Dose",
+     "n": "Brechbohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "eier",
+     "a": "2",
+     "n": "Eier",
+     "o": "Kühlschrank",
+     "use": 2
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "1 Zehe",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "2 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Curry, Salz, Pfeffer",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "sojasauce",
+     "a": "2 EL",
+     "n": "Sojasauce",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Reis kochen und auf einem Teller etwas abkühlen lassen (Reis vom Vortag ist ideal).",
+    "Erbsen & Karotten sowie Bohnen abgießen und gut abtropfen lassen, Bohnen halbieren. Zwiebel und Knoblauch fein würfeln.",
+    "Öl in einer großen Pfanne erhitzen, Zwiebel 3 Min. braten, Gemüse und Knoblauch dazu, 3 Min. braten.",
+    "Gemüse zur Seite schieben, Eier in die freie Stelle schlagen, unter Rühren stocken lassen und zerteilen.",
+    "Reis dazugeben, mit Curry, Salz und Pfeffer (optional Sojasauce) würzen und 4 Min. braten, bis er heiß und leicht knusprig ist."
+   ],
+   "fam": "asia",
+   "days": 2
+  },
+  {
+   "id": "tomaten_kichererbsen_suppe",
+   "t": "Schnelle Tomaten-Kichererbsen-Suppe mit Pesto",
+   "type": "onepot",
+   "time": "20 Min. Topf",
+   "cost": 1,
+   "cuisine": "italienisch",
+   "protein": "Kichererbsen",
+   "carb": "Brot",
+   "base": "Tomate",
+   "veg": [
+    "Tomate",
+    "Zwiebel"
+   ],
+   "h": [
+    "huelsen"
+   ],
+   "serv": "2 Portionen",
+   "rest": "Tag 2: aufwärmen, Pesto frisch drauf.",
+   "note": "Vorratsküche: wärmend, schnell, sättigend.",
+   "ing": [
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "kichererbsen",
+     "a": "1 Dose",
+     "n": "Kichererbsen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "pesto",
+     "a": "2 EL",
+     "n": "Pesto",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "bruehe",
+     "a": "400 ml",
+     "n": "Gemüsebrühe",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Oregano, Salz, Pfeffer, Prise Zucker",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "schwarzbrot",
+     "a": "2 Scheiben",
+     "n": "Vollkornbrot",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "kochcreme",
+     "a": "50 ml",
+     "n": "Kochcreme",
+     "o": "Kühlschrank"
+    }
+   ],
+   "steps": [
+    "Zwiebel und Knoblauch fein würfeln, Kichererbsen abgießen und abspülen.",
+    "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch 1 Min. mitdünsten.",
+    "Passierte Tomaten, 400 ml Brühe, Oregano und eine Prise Zucker dazu, aufkochen. Kichererbsen hinein und 10 Min. köcheln.",
+    "Ein Drittel der Suppe pürieren (oder Kichererbsen mit dem Löffel am Topfrand zerdrücken) – so wird sie sämig.",
+    "Mit Salz und Pfeffer abschmecken, in Teller füllen, je 1 EL Pesto darauf, optional mit Brot."
+   ],
+   "fam": "cremesuppe",
+   "days": 2
+  },
+  {
+   "id": "bohnen_chili_reis",
+   "t": "Schnelles Zwei-Bohnen-Chili mit Reis",
+   "type": "onepot",
+   "time": "10 Min. Arbeit · 25 Min. Topf",
+   "cost": 1,
+   "cuisine": "texmex",
+   "protein": "Bohnen",
+   "carb": "Reis",
+   "base": "Tomate-Chili",
+   "veg": [
+    "Tomate",
+    "Zwiebel",
+    "Bohnen"
+   ],
+   "h": [
+    "huelsen",
+    "rot"
+   ],
+   "serv": "3 Portionen",
+   "rest": "Tag 2: schmeckt durchgezogen besser – einfrieren geht auch.",
+   "note": "Vorratsküche: zwei Dosen Bohnen und passierte Tomaten.",
+   "ing": [
+    {
+     "k": "kidney",
+     "a": "1 Dose",
+     "n": "Kidneybohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "schwarze_bohnen",
+     "a": "1 Dose",
+     "n": "Schwarze Bohnen",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "passata",
+     "a": "500 g",
+     "n": "Passierte Tomaten",
+     "o": "Vorratsschrank",
+     "use": 1
+    },
+    {
+     "k": "reis",
+     "a": "150 g",
+     "n": "Reis",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "chili",
+     "a": "2 TL",
+     "n": "Chili-Gewürz",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "tomatenmark",
+     "a": "1 EL",
+     "n": "Tomatenmark",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "zwiebeln",
+     "a": "1",
+     "n": "Zwiebeln",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "knoblauch",
+     "a": "2 Zehen",
+     "n": "Knoblauch",
+     "o": "Obst & Gemüse"
+    },
+    {
+     "k": "olivenoel",
+     "a": "1 EL",
+     "n": "Olivenöl",
+     "o": "Vorratsschrank"
+    },
+    {
+     "k": "gewuerze",
+     "a": "Kreuzkümmel, Salz, etwas Kakao oder Zimt",
+     "n": "Gewürze",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "opt": [
+    {
+     "k": "schmand",
+     "a": "2 EL",
+     "n": "Schmand",
+     "o": "Kühlschrank"
+    },
+    {
+     "k": "mais",
+     "a": "½ Dose",
+     "n": "Mais",
+     "o": "Vorratsschrank"
+    }
+   ],
+   "steps": [
+    "Reis kochen. Zwiebel und Knoblauch fein würfeln, beide Bohnensorten abgießen und abspülen.",
+    "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Tomatenmark, Chili und Kreuzkümmel 1 Min. mitrösten.",
+    "Bohnen, passierte Tomaten und eine Prise Kakao oder Zimt dazu, 15–20 Min. offen köcheln, bis es dick ist.",
+    "Mit Salz abschmecken und mit Reis servieren, optional einen Klecks Schmand drauf."
+   ],
+   "fam": "bohnenofen",
+   "days": 3
   }
  ]
 }</script>
@@ -10111,6 +10859,21 @@ let EV=[],STORE=null,ARMED=null;
 const DAY=864e5,midnight=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 let today=midnight();
 let CUR={plan:[]};
+// Schritte mit Mengen: beim ersten Vorkommen einer Zutat steht ihre Menge dabei, z. B. „Reis (150 g)“
+const STEPC=new Map();
+const ADJ=new Set(['schwarze','weisse','weiße','rote','gruene','grüne','frische','frischer','gehackte','geriebener','vegane','veganer','getrocknete','mini','junge','große','kleine']);
+const stepsOf=r=>{if(STEPC.has(r.id))return STEPC.get(r.id);const L='A-Za-zÄÖÜäöüß';const rx=s=>s.replace(/[.*+?^${}()|[\]\\-]/g,'\\$&');
+ const ings=[...r.ing,...(r.opt||[])].filter(i=>i.k!=='gewuerze'&&i.a&&!/^(rest|vorhanden|basis|zum)/i.test(i.a));const out=r.steps.slice();
+ for(const i of ings){
+  const words=String(i.n||i.k).replace(/^TK-/,'').split(/[\/(,]/)[0].trim().split(/\s+/).map(w=>w.replace(/[^A-Za-zÄÖÜäöüß-]/g,'')).filter(w=>w.length>2);
+  const cand=[...words.filter(w=>!ADJ.has(w.toLowerCase())),...words.filter(w=>ADJ.has(w.toLowerCase())),...({olivenoel:['Öl'],naturjoghurt:['Joghurt'],bruehe:['Brühe'],kochcreme:['Creme'],passata:['Passata']}[i.k]||[])];let hit=null;
+  for(const w of cand){const stem=w.length<4?w:w.slice(0,Math.max(3,w.length-(w.length>5?2:0)));const nx=words[words.indexOf(w)+1];
+   const re=new RegExp('(^|[^'+L+'])('+rx(stem)+'['+L+'-]*'+(nx?'(?:\\s+'+rx(nx.slice(0,Math.max(3,nx.length-2)))+'['+L+'-]*)?':'')+')','i');
+   const si=out.findIndex(s=>re.test(s));if(si>=0){hit={si,re};break}}   // erst das Hauptwort im ganzen Rezept, dann Ausweichwörter
+  if(!hit)continue;const o=out[hit.si];
+  if(new RegExp('(^|[^\\d])'+rx(i.a)+'(?![\\d])').test(o)||/^\d+ [a-zäöü]{3,}$/i.test(i.a)&&!/^(Zehen?|Dosen?|Packungen?|Scheiben|Stück|Bund|Glas|Becher|Kopf|Stangen?|Handvoll|Rolle|Kugeln?|Filets?)$/i.test(i.a.split(' ')[1])&&o.toLowerCase().includes(i.a.split(' ')[1].toLowerCase()))continue;   // Menge steht schon da
+  out[hit.si]=o.replace(hit.re,(all,pre,word)=>pre+word+' ('+i.a+')')}
+ STEPC.set(r.id,out);return out};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PDC=new Map();const pd=t=>{let v=PDC.get(t);if(v===undefined){const[a,b,c]=String(t).split('-').map(Number);v=new Date(a,b-1,c).getTime();PDC.set(t,v)}return new Date(v)};   // Datum lesen, zwischengespeichert (schneller)
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -10150,6 +10913,9 @@ function applyEvents(B,evs){
    if(e.date>D.meta.lastCooked)D.meta.lastCooked=e.date;D.meta.pin=(D.meta.pin||[]).filter(p=>p!==r.id)}
   else if(e.type==='gone'){const x=D.stock.find(s=>s.id===e.ref);if(x)D.stock=D.stock.filter(s=>s!==x)}
   else if(e.type==='freeze'){const x=D.stock.find(s=>s.id===e.ref);if(x){x.o='Tiefkühler';delete x.d;delete x.b;delete x.mhd;delete x.p;delete x.gr;if(!/eingefroren/.test(x.n))x.n+=' (eingefroren)'}}
+  else if(e.type==='edit'){const x=D.stock.find(s=>s.id===e.ref);if(x){
+    if(typeof e.until==='string'){if(!e.until){delete x.b;delete x.d;delete x.mhd;delete x.p;delete x.gr}else{x.b=e.until;x.d=0;if(e.mhd){x.mhd=true;x.p=x.p||3}else{delete x.mhd;delete x.p}}}
+    if(typeof e.q==='string'&&e.q)x.q=e.q.slice(0,40);if(e.c!=null&&x.c!=null){x.c=Math.max(0,+e.c||0);if(!x.c)D.stock=D.stock.filter(s=>s!==x)}if(ORTE_ALL.includes(e.o))x.o=e.o;x.edited=true}}
   else if(e.type==='use'){const x=D.stock.find(s=>s.id===e.ref);if(x&&x.c!=null){x.c-=1;if(x.c<=0)D.stock=D.stock.filter(s=>s!==x)}}
   else if(e.type==='add'&&e.item){const it=e.item,x={id:'add-'+e.id,n:String(it.n).slice(0,80),o:ORTE_ALL.includes(it.o)?it.o:'Vorratsschrank',q:String(it.q||'1').slice(0,40)};
    if(it.k)x.k=String(it.k);if(+it.c>0)x.c=+it.c;if(it.basic)x.basic=true;
@@ -10252,7 +11018,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
  const validSeq=res=>{let lf=histFish,prevR=lastHist;
   for(const p of res){const r=p.r;if(isFish(r)){if(lf&&p.date-lf<GAP)return false;lf=p.date}
    if(prevR&&prevR.protein===r.protein)return false;   // Beilage darf sich zum Retten wiederholen, Eiweiß nicht
-   if(r.type==='weekend'&&!isWE(p.date))return false;if(paused(r,p.date))return false;prevR=r}
+   if(r.type==='weekend'&&!isWE(p.date))return false;if(paused(r,p.date))return false;if(recentDays(r,p.date)<21&&!pinned.has(r.id))return false;prevR=r}   // auch beim Retten: frühestens nach 3 Wochen wieder
   return true};
  const pinned=new Set((M.pin||[]).filter(id=>REC[id]));   // M = übergebene meta (inkl. verschobenem Gericht)
  const wv=res=>wasteOf(res).reduce((a,x)=>a+(SNACKY.has(keyOf(x))?0.4:1),0);   // gewichtete Verschwendung
@@ -10330,14 +11096,17 @@ document.getElementById('libn').textContent=DB.recipes.length;
 // Dringende Zutaten eines Gerichts: wie lange sie ab heute noch halten -> spätestens kochen bis …
 const URG=p=>{const l=p.rows.filter(w=>w.st==='ok'&&w.x&&!w.x.basic&&effD(w.x)).map(w=>({n:w.x.n,d:effD(w.x),left:diff(effD(w.x),today),mhd:!!w.x.mhd})).filter(u=>u.left<=7).sort((a,b)=>a.d-b.d);
  return l.length?{l,dl:l[0].d}:null};
-const urgHTML=p=>{const u=URG(p);if(!u)return '';const tx=u.l.slice(0,4).map((x,i)=>`${esc(x.n)} ${x.left<=0?'nur noch heute':(i?'':'hält noch ')+x.left+(x.left===1?' Tag':' Tage')}${x.mhd?' (MHD)':''}`).join(', ');
- const late=diff(u.dl,today);return `<p class="urgent${late<=1?' hot':''}">⏳ <b>Dringend:</b> ${tx} – <b>spätestens ${late<=0?'heute':late===1?'morgen ('+esc(fmtW(u.dl))+')':esc(fmtW(u.dl))} kochen</b>.</p>`};
+// Kompakt in einem Kasten: was fehlt (🛒) und was weg muss (⏳)
+const urgLine=p=>{const u=URG(p);if(!u)return '';const late=diff(u.dl,today);
+ return `<span class="urgl${late<=1?' hot':''}">⏳ Muss weg: ${u.l.slice(0,4).map(x=>esc(x.n)+' '+(x.left<=0?'heute':x.left+' T.')).join(', ')} → spätestens ${late<=0?'heute':late===1?'morgen':esc(fmtW(u.dl))}</span>`};
+const factsHTML=(p,top)=>{const ul=urgLine(p);const miss=p.need.length?`🛒 Fehlt: ${esc(p.need.join(', '))}${top?'':inShop(p.date)?' <span class="onl">(auf der Liste)</span>':' <span class="onl">(späterer Einkauf)</span>'}`:(top?'✓ Alles da – du kannst direkt loslegen':'✓ Alles da');
+ return `<div class="status facts ${p.ready?'ok':'buy'}">${miss}${ul?'<br>'+ul:''}</div>`};
 const nx=PLAN[0],sinceLast=diff(today,LAST),lastDone=DONE[DONE.length-1];
 if(nx){const dd=diff(nx.date,today);
  const when=dd<=0?(sinceLast>LASTGAP?`Heute dran – letztes Gericht ist ${sinceLast} Tage her`:'Heute kochen'):dd===1?'Morgen kochen':`Nächstes Kochen: ${fmtW(nx.date)}`;
  document.getElementById('next').innerHTML=`<small>${esc(when)}</small><h3>${esc(nx.r.t)}</h3><div class="meta">${typeB(nx.r)}<span class="badge">${esc(nx.r.time)}</span></div>
- <div class="status ${nx.ready?'ok':'buy'}">${nx.ready?'✓ Alles da – du kannst direkt loslegen':'🛒 Erst einkaufen: '+esc(nx.need.join(', '))}</div>
- ${urgHTML(nx)}${noteHTML(nx.r.id)}${sideHTML(nx.r.id)}
+ ${factsHTML(nx,true)}
+ ${noteHTML(nx.r.id)}${sideHTML(nx.r.id)}
  <div class="acts shiftrow" style="align-items:center"><span class="sub" style="margin:0 2px 0 0;font-size:14px">${dd>0?'Einen Tag':''}</span>${dd>0?`<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,-1))}" data-dish="${esc(nx.r.id)}" title="Einen Tag früher kochen">← früher</button>`:''}<button type="button" class="btn sec shiftb" data-to="${iso(addD(nx.date,1))}" data-dish="${esc(nx.r.id)}">${dd<=0?'Heute nicht – morgen':'später →'}${(()=>{const u=URG(nx);return u&&addD(nx.date,1)>u.dl?' ⚠️ dann läuft '+esc(u.l[0].n)+' ab':''})()}</button>${SHIFTTO?`<button type="button" class="leer shiftb" data-to="">wie geplant</button>`:''}</div>
  ${SHIFTTO?`<p class="note" style="margin-top:6px">Von dir verschoben – der restliche Plan, die Einkaufsliste und die Frische-Hinweise rechnen schon damit. Nach dem nächsten Kochen plant die App wieder normal.</p>`:''}
  <details class="more taktbox" data-open="takt"${OPEN.has('takt')?' open':''}><summary>⚙️ Neu kochen: ${R===0?'wenn die Reste weg sind':R===1?'täglich':'alle '+R+' Tage'}</summary>
@@ -10376,25 +11145,26 @@ const SHOPQ={};const DELS=new Set(EV.filter(e=>e.type==='shopdel').map(e=>e.ref)
 const MAN=EV.filter(e=>e.type==='shopadd'&&e.item&&!DELS.has(e.id)).sort((a,b)=>(a.at||0)-(b.at||0));
 const AUTOK=new Set();PLAN.forEach(p=>p.rows.forEach(w=>{if(w.st!=='ok')AUTOK.add(w.i.k)}));
 const onList=(k,n)=>AUTOK.has(k)||MAN.some(e=>e.item.k===k||e.item.n===n);CUR.onList=onList;
+const GARNISH=new Set(['petersilie','dill','koriander','basilikum','minze','zitrone','limette','sesam','kuerbiskerne','walnuesse','kresse','leinsamen','senf']);   // Kleinigkeiten zum Verfeinern – fehlen sie, geht das Rezept trotzdem
 // Immer ein Rezept zeigen, das heute ohne Einkauf geht (bevorzugt eines, das Ablaufendes verbraucht)
 {const el=document.getElementById('ready');const nxReadyToday=nx&&nx.ready&&diff(nx.date,today)<=0;
  const lastCook=id=>DONE.filter(g=>g.id===id).map(g=>pd(g.date)).sort((a,b)=>b-a)[0];
  const cand=DB.recipes.filter(r=>!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
-   const sim=LIVE.map(x=>({...x}));let urg=0;const used=[];const miss=[],missI=[];
-   r.ing.forEach(i=>{const x=find(sim,i.k,today,i.use);if(!x){miss.push(i.n||i.k);missI.push(i);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
-   const s=urg*10-miss.length*25+(M.rate&&M.rate[r.id]===1?6:0)-(r.type==='weekend'&&!isWE(today)?8:0)-(r.cost||1);return{r,miss,missI,used,s}}).sort((a,b)=>b.s-a.s);
+   const sim=LIVE.map(x=>({...x}));let urg=0;const used=[];const miss=[],missI=[],skip=[];
+   r.ing.forEach(i=>{const x=find(sim,i.k,today,i.use);if(!x){if(GARNISH.has(i.k)){skip.push(i.n||i.k);return}miss.push(i.n||i.k);missI.push(i);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
+   const s=urg*10-miss.length*25+(M.rate&&M.rate[r.id]===1?6:0)-(r.type==='weekend'&&!isWE(today)?8:0)-(r.cost||1);return{r,miss,missI,used,skip,s:s-skip.length*2}}).sort((a,b)=>b.s-a.s);
  const best=cand.find(c=>!c.miss.length)||(nxReadyToday?null:cand.find(c=>c.miss.length===1));   // ist das geplante Gericht schon komplett da, nur echte Alternativen
  if(best){const r=best.r,planned=PLAN.findIndex(p=>p.r.id===r.id);
-  el.innerHTML=`<small>${best.miss.length?'🍳 Fast ohne Einkauf – fehlt nur: '+esc(best.miss[0]):(nxReadyToday?'🍳 Oder stattdessen – auch alles da':'🍳 Heute ohne Einkaufen kochbar')}</small><h3>${esc(r.t)}</h3>
+  el.innerHTML=`<small>${best.miss.length?'🍳 Fast ohne Einkauf – fehlt nur: '+esc(best.miss[0]):(nxReadyToday?'🍳 Oder stattdessen – auch alles da':'🍳 Heute ohne Einkaufen kochbar')}</small><h3>${esc(r.t)}</h3>${best.skip.length?`<p class="note" style="margin:0 0 6px">Geht auch ohne ${esc(best.skip.join(', '))}.</p>`:''}
   <div class="meta">${typeB(r)}<span class="badge">${esc(r.time)}</span>${planned>=0?`<span class="badge">im Plan: Nr. ${planned+1}</span>`:''}</div>
   ${best.used.length?`<p class="why" style="margin:8px 0 0"><b>Verbraucht, was bald abläuft:</b> ${esc([...new Set(best.used)].join(', '))}</p>`:''}
   <details class="more" data-open="ready:${esc(r.id)}"${OPEN.has('ready:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary>
   <div class="tags">${r.ing.map(i=>`<span class="tag">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}</div>
-  <ol class="sst" style="margin-top:10px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+  <ol class="sst" style="margin-top:10px">${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
   <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${planned!==0?`<button type="button" class="btn sec ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes einplanen</button>`:''}${best.missI.length&&!onList(best.missI[0].k,best.missI[0].n)?`<button type="button" class="btn sec readyshop">🛒 ${esc(best.missI[0].n||best.missI[0].k)} auf die Liste</button>`:best.missI.length?'<span class="onl">✓ steht auf deiner Einkaufsliste</span>':''}</div>`;el.hidden=false;
   const rs=el.querySelector('.readyshop');if(rs)rs.onclick=()=>{const i=best.missI[0];addEvent({type:'shopadd',ref:i.k,date:iso(today),item:{n:i.n||i.k,k:i.k,o:i.o||'Sonstiges',a:i.a||'',src:r.t}})}}
  else el.hidden=true}
-let SHOPD=7;try{const v=localStorage.getItem('vorrat-shopd');if(v!==null)SHOPD=+v||0}catch(e){}   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
+let SHOPD=4;try{const v=localStorage.getItem('vorrat-shopd');if(v!==null)SHOPD=Math.max(0,Math.min(30,+v||0))}catch(e){}   // Standard 4 Tage: 1–2× Einkaufen pro Woche   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
 const SHOPLIM=addD(today,SHOPD),inShop=d=>!SHOPD||d<SHOPLIM;
 // Kochplan
 const chip=w=>{const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
@@ -10406,14 +11176,14 @@ document.getElementById('plan').innerHTML=DONE.slice(-2).map(g=>`<article class=
  const optTodo=optMiss.filter(x=>!onList(x.k,x.n));
  return `<article class="dish${k===0?' first':''}" id="d-${esc(r.id)}"><div class="day"><strong>${k+1}</strong>${esc(fmtW(p.date))}</div>
  <div class="dbody"><h3>${esc(r.t)}</h3><div class="meta">${RATE[r.id]===1?'<span class="badge fav">♥ Liebling</span>':''}${typeB(r)}<span class="badge">${esc(r.time)}</span><span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span></div>
- <div class="status ${p.ready?'ok':'buy'}">${p.ready?'✓ Alles da':'🛒 Fehlt noch: '+esc(p.need.join(', '))+(inShop(p.date)?' <span class="onl">– steht schon auf deiner Einkaufsliste</span>':' <span class="onl">– kommt beim späteren Einkauf auf die Liste</span>')}</div>
- <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${esc(r.note||'')}</p>${urgHTML(p)}${k?noteHTML(r.id)+sideHTML(r.id):''}
+ ${factsHTML(p)}
+ <p class="why">${r.type==='weekend'&&!isWE(p.date)?'<b style="color:var(--amber)">Wochenend-Rezept an einem Werktag – etwas mehr Zeit einplanen.</b> ':''}${esc(r.note||'')}</p>${k?noteHTML(r.id)+sideHTML(r.id):''}
  ${seasonOf(r,p.date).length?`<p class="seas">🌱 Saison: ${esc(seasonOf(r,p.date).join(', '))}</p>`:''}
  <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${k===0?`<button type="button" class="btn sec ck" data-k="cooked:${esc(r.id)}:1">Gestern gekocht</button>`:''}<button type="button" class="btn sec ck" data-k="skip:${esc(r.id)}:0" title="2 Wochen pausieren, Planer wählt Ersatz">↷ Anderes Gericht</button>${optTodo.length?`<button type="button" class="btn sec shopb" data-shop="o:${esc(r.id)}">🛒 Optionales auf die Liste (${optTodo.length})</button>`:''}</div>
  <details class="more" data-open="p:${esc(r.id)}"${OPEN.has('p:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary><div class="mgrid">
  <div><p class="nut"><span>Eiweiß:</span> ${esc(r.protein)} · <span>Beilage:</span> ${esc(r.carb)} · <span>Soße:</span> ${esc(r.base)} · <span>Gemüse:</span> ${esc((r.veg||[]).join(', '))}</p>
  <div class="tags">${p.rows.map(chip).join('')}${p.opt.map(w=>`<span class="tag opt">+ ${esc(w.i.n||w.i.k)}${w.i.a?' · '+esc(w.i.a):''} (optional)</span>`).join('')}</div></div>
- <div><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div><ol>${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
  <p class="pack"><b>${esc(r.serv)} · reicht ca. ${r.days} Tage</b>${R===1?' – du kochst gerade täglich: halbe Menge oder die Hälfte einfrieren.':''}<br>${esc(r.rest)}</p><div class="acts">${rateBtns(r.id)}</div></div></div></details></div></article>`}).join('');
 const ob=document.getElementById('otherbox');ob.hidden=false;
 {const sel=document.getElementById('other');const cur=sel.value;sel.innerHTML=[...DB.recipes].sort((a,b)=>a.t.localeCompare(b.t,'de')).map(r=>`<option value="${esc(r.id)}">${esc(r.t)}</option>`).join('');if(cur)sel.value=cur;
@@ -10436,7 +11206,7 @@ const ob=document.getElementById('otherbox');ob.hidden=false;
   <span class="st ${miss.length?'buy':'ok'}">${miss.length?'🛒 '+miss.length+' fehlt: '+esc(miss.map(i=>i.n||i.k).join(', ')):'✓ Alles da'}${urg.length?' · verbraucht bald Ablaufendes: '+esc(urg.join(', ')):''}</span></summary>
   <p class="nut"><span>Eiweiß:</span> ${esc(r.protein)} · <span>Beilage:</span> ${esc(r.carb)} · <span>Gemüse:</span> ${esc((r.veg||[]).join(', '))} · <span>Zeit:</span> ${esc(r.time)} · <span>reicht</span> ${r.days} Tage</p>
   <div class="tags">${r.ing.map(i=>`<span class="tag ${find(sim,i.k,today,i.use)?'ok':'buy'}">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}${(r.opt||[]).map(i=>`<span class="tag opt">+ ${esc(i.n||i.k)} (optional)</span>`).join('')}</div>
-  <ol class="sst" style="margin-top:10px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <ol class="sst" style="margin-top:10px">${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <div class="acts">${!planned[r.id]||planned[r.id]>1?`<button type="button" class="btn ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes kochen</button>`:''}${shopBtn}</div><div class="acts">${rateBtns(r.id)}</div></details>`}).join(''):'<p class="empty">Kein Rezept passt zu diesem Filter.</p>'}
 
 // Snacks
@@ -10456,21 +11226,36 @@ const NOW=REQN.filter(r=>!r.fresh||addD(r.date,-3)<=today),NOWN=new Set(NOW.map(
 const LATER=REQN.filter(r=>r.fresh&&addD(r.date,-3)>today&&!NOWN.has(r.k||r.n));NOW.push(...REQN.filter(r=>r.fresh&&addD(r.date,-3)>today&&NOWN.has(r.k||r.n)));
 window.__SHOP={now:NOW.map(q=>({n:q.n,fresh:q.fresh,date:iso(q.date)})),later:LATER.map(q=>({n:q.n,fresh:q.fresh,date:iso(q.date)}))};   // für check.js
 const OPTF=OPT.filter(r=>!REQ.some(q=>q.k===r.k||q.n===r.n)&&!MAN.some(e=>e.item.k===r.k));
+// Mengen mehrerer Gerichte zusammenrechnen (gleiche Einheit), z. B. 500 g + 600 g = 1,1 kg
+const FR={'½':.5,'¼':.25,'¾':.75};
+const parseA=a=>{const m=String(a||'').trim().match(/^(\d+(?:[.,]\d+)?|[½¼¾])\s*(kg|g|ml|l|EL|TL|Dosen?|Bund|Kopf|Köpfe|Stück|Packung(?:en)?|Gläser|Glas|Becher|Handvoll|Stangen?|Zehen?|Filets?|Scheiben|Nocken|Kugeln?|Rollen?)?\b/i);if(!m)return null;
+ let v=FR[m[1]]!=null?FR[m[1]]:parseFloat(m[1].replace(',','.'));let u=(m[2]||'').toLowerCase();if(u==='kg'){v*=1000;u='g'}if(u==='l'){v*=1000;u='ml'}
+ u=u.replace(/^(dose)n?$/,'dose').replace(/^(packung)(en)?$/,'packung').replace(/^(stange)n?$/,'stange').replace(/^(zehe)n?$/,'zehe').replace(/^(filet)s?$/,'filet').replace(/^(kugel)n?$/,'kugel').replace(/^(rolle)n?$/,'rolle').replace(/^gläser$/,'glas').replace(/^köpfe$/,'kopf');return{v,u}};
+const fmtN=v=>String(Math.round(v*100)/100).replace('.',',').replace(/^0,5$/,'½').replace(/^0,25$/,'¼');
+const sumA=rows=>{const ps=rows.map(x=>parseA(x.a));if(ps.some(p=>!p)||new Set(ps.map(p=>p.u)).size>1)return rows.map(x=>x.a).filter(Boolean).join(' + ');
+ const v=ps.reduce((s,p)=>s+p.v,0),u=ps[0].u;if(u==='g'&&v>=1000)return fmtN(v/1000)+' kg';if(u==='ml'&&v>=1000)return fmtN(v/1000)+' l';
+ const PL={dose:['Dose','Dosen'],packung:['Packung','Packungen'],stange:['Stange','Stangen'],zehe:['Zehe','Zehen'],filet:['Filet','Filets'],kugel:['Kugel','Kugeln'],rolle:['Rolle','Rollen'],glas:['Glas','Gläser'],kopf:['Kopf','Köpfe'],bund:['Bund','Bund'],becher:['Becher','Becher'],handvoll:['Handvoll','Handvoll'],scheiben:['Scheiben','Scheiben'],nocken:['Nocken','Nocken'],stück:['Stück','Stück']};
+ const un=PL[u]?PL[u][v>1?1:0]:u==='el'?'EL':u==='tl'?'TL':u||'Stück';return fmtN(v)+(un?' '+un:'')};
 const shopHTML=(L,kind,later)=>{const it=merge(L);if(!it.length)return '<p class="empty">Nichts. ✓</p>';
  return AREA.filter(a=>it.some(r=>r.o===a)).map(a=>`<h4>${esc(a)}</h4>`+it.filter(r=>r.o===a).map(r=>{const key=kind+':'+r.n;const first=r.rows.reduce((m,x)=>x.date<m?x.date:m,r.rows[0].date);
-  const info=r.rows.map(x=>`Nr. ${x.nr}${x.a?' ('+x.a+')':''}${x.why?' – '+x.why:''}`).join(' · ');
+  const why=r.rows.map(x=>x.why).filter(Boolean);const info='für Nr. '+[...new Set(r.rows.map(x=>x.nr))].join(', ')+(why.length?' – '+why[0]:'');const tot=sumA(r.rows);
   const due=later?`kaufen ab ${fmtW(addD(first,-3))}`:first<=today?'für heute':`bis ${fmtW(first)}`;
-  return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}" data-c="${r.rows.length}"${ticks[key]?' checked':''}><span class="w"><span>${esc(r.n)}${r.rows.length>1?` <b class="cnt">${r.rows.length}×</b>`:''}</span><small>${esc(info)} · ${esc(due)}</small></span></label>`}).join('')).join('')};
+  return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}" data-c="${r.rows.length}"${ticks[key]?' checked':''}><span class="w"><span>${esc(r.n)}${tot?` <b class="amt">${esc(tot)}</b>`:''}</span><small>${esc(info)} · ${esc(due)}</small></span></label>`}).join('')).join('')};
 document.getElementById('shopreq').innerHTML=shopHTML(NOW,'r');
 document.getElementById('mancnt').textContent=MAN.length||'';
 const manRow=e=>{const key='m:'+e.id,it=e.item;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(it.n)}</span><small>${esc([it.a,it.src?'für '+it.src:''].filter(Boolean).join(' · '))}</small></span><button type="button" class="leer mdel" data-del="${esc(e.id)}" aria-label="${esc(it.n)} von der Liste nehmen">×</button></label>`};
 const manO=e=>AREA.includes(e.item.o)?e.item.o:'Sonstiges';
 document.getElementById('shopman').innerHTML=MAN.length?AREA.filter(a=>MAN.some(e=>manO(e)===a)).map(a=>`<h4>${esc(a)}</h4>`+MAN.filter(e=>manO(e)===a).map(manRow).join('')).join(''):'<p class="empty">Noch nichts – oben eintippen oder an einem Gericht „🛒 … auf die Liste“.</p>';
 document.getElementById('shoplater').innerHTML=shopHTML(LATER,'l',true);
-document.getElementById('shopopt').innerHTML=shopHTML(OPTF,'o');
+document.getElementById('shopopt').innerHTML=shopHTML(OPTF,'o');document.getElementById('optcnt').textContent=merge(OPTF).length||'';
 const ST=(DB.staples||[]).filter(x=>!BYK(x.k)&&!REQ.some(q=>q.k===x.k||q.n===x.buy)&&!OPTF.some(q=>q.k===x.k));
 document.getElementById('shopstap').innerHTML=ST.length?ST.map(x=>{const key='s:'+x.buy;return `<label class="${ticks[key]?'got':''}"><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span class="w"><span>${esc(x.buy)}</span><small>${esc(x.a)} · ${esc(x.why)}</small></span></label>`}).join(''):'<p class="empty">Alles da.</p>';
+document.getElementById('stapcnt').textContent=ST.length||'';
 const nReq=merge(REQ).length;
+{const si=document.getElementById('shopdays'),setD=v=>{try{localStorage.setItem('vorrat-shopd',String(v))}catch(e){}render()};
+ if(document.activeElement!==si)si.value=SHOPD||'';si.placeholder='alle';document.getElementById('shopdaysl').textContent=SHOPD===1?'Tag':'Tage';
+ si.onchange=()=>{const v=Math.max(1,Math.min(30,Math.round(+si.value)||0));setD(v||0)};
+ document.querySelectorAll('.sdstep').forEach(b=>b.onclick=()=>setD(Math.max(1,Math.min(30,(SHOPD||7)+(+b.dataset.step)))))}
 document.querySelectorAll('[data-shopd]').forEach(b=>{b.classList.toggle('on',+b.dataset.shopd===SHOPD);b.setAttribute('aria-pressed',+b.dataset.shopd===SHOPD);b.onclick=()=>{try{localStorage.setItem('vorrat-shopd',b.dataset.shopd)}catch(e){}render()}});
 if(SHOPD){const n=merge(REQN).length,nd=PLAN.filter(p=>inShop(p.date)).length,bis=fmtW(addD(SHOPLIM,-1));document.getElementById('shopsub').textContent=!nd?`Bis ${bis} ist kein Kochtag geplant.`:(n?`${n} Sache${n>1?'n':''} für ${nd} Gericht${nd>1?'e':''} bis ${bis} – passend zu deinem Kochrhythmus.`:`Für die ${nd} Gericht${nd>1?'e':''} bis ${bis} ist alles da.`)+(nReq>n?` Für den ganzen Plan fehlen ${nReq}.`:'')+' Frisches erst ca. 3 Tage vorher.'}
 else document.getElementById('shopsub').textContent=nReq?`${nReq} Sache${nReq>1?'n':''} fehlen für die nächsten ${PLAN.length} Gerichte. Die Liste rechnet sich aus Plan, Bestand und Haltbarkeit – Frisches erst ca. 3 Tage vorher.`:'Für den ganzen Plan ist alles da.';
@@ -10486,6 +11271,14 @@ document.getElementById('copy').onclick=async()=>{const tk=Object.keys(ticks).fi
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Einkaufsliste',text:t});s.textContent='Geteilt.';return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(t);s.textContent='Kopiert – z. B. in WhatsApp oder Notizen einfügen.'}catch(e){s.textContent='Kopieren nicht möglich – bitte markieren.'}};
 
+// Bestand von Hand ändern: Haltbarkeit, MHD, Menge, Anzahl, Ort
+const editHTML=x=>{const until=expD(x)?iso(expD(x)):'';return `<li class="editrow"><form class="editf" data-id="${esc(x.id)}">
+ <label class="fl">Hält bis<input type="date" name="until" value="${until}"></label>
+ <div class="acts" style="margin:4px 0 8px">${[1,3,7,14].map(n=>`<button type="button" class="leer edq" data-add="${n}">${n===1?'morgen':'+'+n+' T.'}</button>`).join('')}<button type="button" class="leer edq" data-add="none">kein Ablauf</button></div>
+ <label class="chk"><input type="checkbox" name="mhd"${x.mhd?' checked':''}> Ist ein Mindesthaltbarkeitsdatum (darf ein paar Tage drüber)</label>
+ <div class="row2"><label class="fl">Menge<input name="q" value="${esc(x.q||'')}" maxlength="40"></label>${x.c!=null?`<label class="fl">Anzahl<input name="c" type="number" min="0" max="99" value="${x.c}"></label>`:''}
+ <label class="fl">Ort<select name="o">${ORT.map(o=>`<option${o===x.o?' selected':''}>${esc(o)}</option>`).join('')}</select></label></div>
+ <div class="acts"><button class="btn" type="submit">Speichern</button><button class="btn sec" type="button" data-cancel="1">Abbrechen</button></div></form></li>`};
 // Bestand
 const ORT=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank'];
 document.getElementById('stocksub').textContent=`${LIVE.length} Sachen · ${Object.keys(RES).length} im Plan verwendet`;
@@ -10493,7 +11286,7 @@ const life=x=>{const l=left(x),e=effLeft(x);if(l==null)return '';if(e<0)return `
  if(x.mhd)return ` · <span style="color:${col(e)}">${l<0?'MHD vorbei, prüfen':'MHD '+esc(fmt(expD(x)))}</span>`;
  return ` · <span style="color:${col(l)}">${l===0?'heute':'~'+l+' T.'}</span>`};
 document.getElementById('stock').innerHTML=ORT.map(o=>{const it=LIVE.filter(x=>x.o===o);return `<div class="box"><h3>${esc(o)} <span class="cnt">${it.length}</span></h3><ul>${it.map(x=>
- `<li><span>${esc(x.n)}${badges(x)}</span><span>${esc(x.c!=null&&x.c!==1?x.c+' × '+x.q:x.q)}${life(x)}${x.c>1?` <button type="button" class="leer use1" data-use="${esc(x.id)}" aria-label="Ein Stück ${esc(x.n)} verbraucht">−1</button>`:''} <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button></span></li>`).join('')}</ul></div>`}).join('');
+ `<li><span><button type="button" class="nmbtn" data-edit="${esc(x.id)}" aria-label="${esc(x.n)} bearbeiten">${esc(x.n)} <span class="pen" aria-hidden="true">✎</span></button>${badges(x)}</span><span>${esc(x.c!=null&&x.c!==1?x.c+' × '+x.q:x.q)}${life(x)}${x.c>1?` <button type="button" class="leer use1" data-use="${esc(x.id)}" aria-label="Ein Stück ${esc(x.n)} verbraucht">−1</button>`:''} <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button></span></li>${EDIT===x.id?editHTML(x):''}`).join('')}</ul></div>`}).join('');
 
 // Gekocht, Ausgetragen, Verlauf, Klicks
 document.getElementById('done').innerHTML=DONE.length?[...DONE].reverse().slice(0,10).map(g=>`<li><span>✓ ${esc(g.t)}</span><span>${esc(fmt(pd(g.date)))}</span></li>`).join(''):'<li><span>Noch nichts.</span><span></span></li>';
@@ -10506,7 +11299,7 @@ const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)&&e.type!
 document.getElementById('clicks').hidden=!mine.length;
 document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und gespeichert – in deinem Claude-Konto (alle Geräte) und auf diesem Gerät.':'Schon eingerechnet und auf diesem Gerät gespeichert.';
 const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);return e&&e.item?e.item.n:null};
-document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
+document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='edit'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' geändert'+(e.until?' (hält bis '+fmt(pd(e.until))+')':e.until===''?' (kein Ablauf)':''):e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
  return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
 const nShop=merge(NOW).length+MAN.length;   // nur, was jetzt gekauft werden muss (ohne „Später frisch“)
 document.getElementById('tb-einkauf').textContent=nShop||'';
@@ -10516,6 +11309,10 @@ document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const kind=b.
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{const[id,v]=b.dataset.rate.split(':');addEvent({type:'rate',ref:id,val:+v,date:iso(today)})});
 document.querySelectorAll('.shiftb').forEach(b=>b.onclick=()=>addEvent({type:'shift',ref:'plan',to:b.dataset.to,dish:b.dataset.dish||'',date:iso(today)}));
 document.querySelectorAll('.sideok').forEach(b=>b.onclick=()=>addEvent(b.dataset.freeze?{type:'freeze',ref:b.dataset.freeze,date:iso(today)}:{type:'gone',ref:b.dataset.gone,date:iso(today)}));
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{EDIT=EDIT===b.dataset.edit?null:b.dataset.edit;render();const f=document.querySelector('.editf');if(f)f.scrollIntoView({block:'nearest'})});
+document.querySelectorAll('.editf').forEach(f=>{f.querySelectorAll('.edq').forEach(q=>q.onclick=()=>{const u=f.elements.until;if(q.dataset.add==='none'){u.value='';return}u.value=iso(addD(today,+q.dataset.add))});
+ f.querySelector('[data-cancel]').onclick=()=>{EDIT=null;render()};
+ f.onsubmit=ev=>{ev.preventDefault();const E=f.elements;const e={type:'edit',ref:f.dataset.id,date:iso(today),until:E.until.value||'',mhd:E.mhd.checked,q:E.q.value.trim().slice(0,40),o:E.o.value};if(E.c)e.c=Math.max(0,Math.min(99,+E.c.value||0));EDIT=null;addEvent(e)}});
 document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
 filterStock();
 document.querySelectorAll('.mdel').forEach(b=>b.onclick=ev=>{ev.preventDefault();addEvent({type:'shopdel',ref:b.dataset.del,date:iso(today)})});
@@ -10534,7 +11331,18 @@ const COUNT=new Set(BASE.recipes.flatMap(r=>r.ing.filter(i=>i.use).map(i=>i.k)))
 const DAYS={rucola:3,pak_choi:4,basilikum:7,kirschtomaten:7,fenchel:7,sellerie:14,minze:5,brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
  zwiebeln:null,knoblauch:null,ingwer:21,hokkaido:60,rotkohl:21,wirsing:10,blumenkohl:6,aubergine:6,pastinaken:14,apfel:21,orangen:18,bananen:6,avocado:4,zitrone:21,limette:14,kresse:5,
  tofu:30,raeuchertofu:30,feta:30,kochcreme:60,naturjoghurt:21,quark:14,eier:21,schmand:21,mozzarella:14,parmesan:60,kaese:30,haehnchen:2,hack:1,gnocchi:30,pizzateig:21,quicheteig:21,ricotta:10,halloumi:60,flammkuchenteig:21,speckwuerfel:21,sauerkraut:null,
- hummus:10,frischkaese:30,philadelphia:30,butter:45,schwarzbrot:10,toast:7,joghurt_honig:14,streichcreme:14,lyoner:14,salami:14,schupfnudeln:21,wiener:21,kaesspatzen:21};
+ hummus:10,frischkaese:30,philadelphia:30,butter:45,schwarzbrot:10,toast:7,joghurt_honig:14,streichcreme:14,lyoner:14,salami:14,schupfnudeln:21,wiener:21,kaesspatzen:21,
+ weisskohl:21,rote_bete:21,gruenkohl:null,sojahack:7,blaetterteig:21,ziegenkaese:21,raclette:14,wraps:60,baguette:30,miso:180,tahin:null,pesto:null,oliven:null,hafer_drink:null,kokosmilch:null};
+// Haltbarkeit schätzen für Unbekanntes (z. B. vom Kassenzettel): nach Warengruppe, sonst nach Ort
+const EST=[[/^tk|tiefk|gefroren|eiscreme/,null],[/lauchzwiebel|fruehlingszwiebel/,5],[/dose|konserve|\bglas\b|getrocknet|trocken|mehl|zucker|reis\b|nudel|pasta|linsen|bohnen|kichererbs|couscous|bulgur|haferfl|muesli|nuss|nuesse|kerne|oel\b|essig|gewuerz|salz|tee|kaffee|honig|marmelade|senf|ketchup|sauce|sosse/,null],
+ [/salat|rucola|kresse|kraeuter|petersilie|schnittlauch|basilikum|koriander|minze|sprossen/,4],[/beere|erdbeer|himbeer|heidelbeer/,3],[/pilz|champignon/,4],
+ [/fisch|lachs|forelle|garnele|thunfisch frisch/,2],[/hack|haehnchen|huhn|pute|fleisch|schnitzel|steak/,2],[/aufschnitt|wurst|leberkaes|schinken/,7],
+ [/h milch|haltbare milch|hafer|mandel|soja drink|drink/,null],[/milch|buttermilch|kefir/,7],[/joghurt|skyr|quark|pudding/,14],[/frischkaese|mozzarella|burrata|ricotta|feta|hirtenkaese|halloumi/,14],
+ [/kaese|gouda|emmentaler|bergkaese|parmesan|cheddar/,30],[/sahne|creme|schmand|kochcreme/,21],[/tofu|tempeh|seitan|veggie|vegan/,14],[/\beier?\b/,21],
+ [/toast/,7],[/brot|broetchen|baguette|brezel|croissant|kuchen/,4],[/banane/,6],[/apfel|aepfel|birne/,21],[/orange|mandarine|clementine|zitrone|limette|grapefruit/,18],
+ [/traube|kiwi|mango|ananas|melone|pfirsich|nektarine|pflaume/,6],[/avocado/,4],[/tomate|gurke|paprika|zucchini|aubergine|spargel/,7],[/brokkoli|blumenkohl|bohnen frisch/,6],
+ [/kohl|wirsing/,14],[/karotte|moehre|rote bete|sellerie|pastinake|rettich|radieschen/,14],[/kartoffel/,30],[/zwiebel|knoblauch/,null],[/lauch|porree/,10],[/kuerbis|hokkaido/,60]];
+const estDays=(q,o)=>{for(const[re,d]of EST)if(re.test(q))return d;return o==='Obst & Gemüse'?7:o==='Kühlschrank'?10:null};
 const NAMES=Object.values(CAT).sort((a,b)=>a.n.localeCompare(b.n,'de'));
 document.getElementById('catalog').innerHTML=NAMES.map(c=>`<option value="${esc(c.n)}"></option>`).join('');
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
@@ -10549,13 +11357,16 @@ const ALIAS={aepfel:'apfel',apfel:'apfel',moehre:'karotten',moehren:'karotten',k
  passierte:'passata','passierte tomaten':'passata','dosentomaten':'tomaten_dose','gehackte tomaten':'tomaten_dose',kokosmilch:'kokosmilch',haferflocken:'haferflocken',
  zucchinis:'zucchini',paprikas:'paprika',auberginen:'aubergine',bananen:'bananen',banane:'bananen',orange:'orangen',orangen:'orangen',gurken:'gurke',salatgurke:'gurke',
  wraps:'wraps',tortillas:'wraps',fladenbrot:'wraps',vollkornbrot:'schwarzbrot',brot:'schwarzbrot',pangasiusfilet:'pangasius_tk',seelachsfilet:'seelachs_tk',lachsfilet:'lachs_tk'};
+const GENW=new Set(['vegane','veganer','veganes','vegan','bio','frische','frischer','frisches','geriebener','gehackte','getrocknete','weisse','schwarze','rote','gruene','mini','passierte','tk','marinierte','gekochte']);   // zu allgemein für einen Treffer
 function guess(name){const q0=norm(name);if(!q0||!/[a-z]/.test(q0))return null;const q=q0.slice(0,80);   // reine Zahlen sind kein Artikel
- const ak=ALIAS[q]||ALIAS[q.replace(/ /g,'_')];if(ak){const c=NAMES.find(c=>c.k===ak);if(c){const d=c.k in DAYS?DAYS[c.k]:c.o==='Obst & Gemüse'?(c.fresh?5:10):c.o==='Kühlschrank'?10:null;return{k:c.k,n:c.n,o:c.o,d,count:COUNT.has(c.k)}}}
- const hit=NAMES.find(c=>norm(c.n)===q)||NAMES.find(c=>norm(c.k.replace(/_/g,' '))===q)||NAMES.find(c=>norm(c.n).startsWith(q))||NAMES.find(c=>q.startsWith(norm(c.n).split(' ')[0])&&norm(c.n).split(' ')[0].length>3)||NAMES.find(c=>q.length>3&&new RegExp('(^|[ /(-])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(norm(c.n)));   // nur am Wortanfang: „Milch“ ≠ „Kokosmilch“
- if(hit){const d=hit.k in DAYS?DAYS[hit.k]:hit.o==='Obst & Gemüse'?(hit.fresh?5:10):hit.o==='Kühlschrank'?10:null;return{k:hit.k,n:hit.n,o:hit.o,d,count:COUNT.has(hit.k)}}
- const o=/^tk|tiefk|eiscreme|\beis\b/.test(q)?'Tiefkühler':/brot|broetchen|toast|baguette|kern|nudel|mehl|zucker|muesli|flocken|keks|chips|nuss|nuesse/.test(q)?'Vorratsschrank':/milch|joghurt|kaese|quark|sahne|butter|wurst|schinken|aufschnitt|eier?\b|hackfl|fleisch|fisch|lachs|tofu|hefe|pudding/.test(q)&&!/kokos|h-milch|haltbar/.test(q)?'Kühlschrank':
-  /apfel|aepfel|birne|banane|beere|traube|orange|mandarin|clementin|zitron|limette|kiwi|mango|ananas|melone|salat|tomate|gurke|paprika|zucchini|moehre|karotte|lauch|kohl|spinat|pilz|champignon|zwiebel|knoblauch|kartoffel|kraeuter|petersilie|schnittlauch|basilikum|radieschen|sellerie|fenchel|kuerbis|avocado/.test(q)?'Obst & Gemüse':'Vorratsschrank';
- const d=o==='Obst & Gemüse'?7:o==='Kühlschrank'?10:null;
+ const ak=ALIAS[q]||ALIAS[q.replace(/ /g,'_')];if(ak){const c=NAMES.find(c=>c.k===ak);if(c){const d=c.k in DAYS?DAYS[c.k]:estDays(norm(c.n),c.o);return{k:c.k,n:c.n,o:c.o,d,count:COUNT.has(c.k)}}}
+ const hit=NAMES.find(c=>norm(c.n)===q)||NAMES.find(c=>norm(c.k.replace(/_/g,' '))===q)||NAMES.find(c=>norm(c.n).startsWith(q))||NAMES.find(c=>{const w=norm(c.n).split(' ')[0];return w.length>3&&!GENW.has(w)&&q.startsWith(w)&&(q.length===w.length||q[w.length]===' ')})||NAMES.find(c=>q.length>3&&new RegExp('(^|[ /(-])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(norm(c.n)));   // nur am Wortanfang: „Milch“ ≠ „Kokosmilch“
+ if(hit){const d=hit.k in DAYS?DAYS[hit.k]:estDays(norm(hit.n),hit.o);return{k:hit.k,n:hit.n,o:hit.o,d,count:COUNT.has(hit.k)}}
+ const o=/^tk|tiefk|gefroren|eiscreme|\beis\b/.test(q)?'Tiefkühler'
+  :/dose|konserve|\bglas\b|h milch|haltbar|hafer|mandel|soja drink|reisdrink|drink|kokos|brot|broetchen|toast|baguette|kern|nudel|mehl|zucker|muesli|flocken|keks|chips|nuss|nuesse/.test(q)?'Vorratsschrank'
+  :/milch|joghurt|skyr|kefir|kaese|gouda|emmentaler|cheddar|mozzarella|feta|halloumi|ricotta|quark|sahne|creme|schmand|butter|wurst|schinken|aufschnitt|leberkaes|eier?\b|hackfl|fleisch|haehnchen|fisch|lachs|tofu|tempeh|seitan|veggie|vegan|hefe|pudding/.test(q)?'Kühlschrank'
+  :/apfel|aepfel|birne|banane|beere|traube|orange|mandarin|clementin|zitron|limette|kiwi|mango|ananas|melone|pfirsich|nektarin|pflaume|salat|rucola|tomate|gurke|paprika|zucchini|aubergine|spargel|moehre|karotte|lauch|kohl|wirsing|spinat|pilz|champignon|zwiebel|knoblauch|kartoffel|kraeuter|petersilie|schnittlauch|basilikum|koriander|minze|radieschen|rettich|sellerie|fenchel|kuerbis|avocado|ingwer/.test(q)?'Obst & Gemüse':'Vorratsschrank';
+ const d=estDays(q,o);
  return{k:q.replace(/ /g,'_').slice(0,40),n:String(name).trim().slice(0,80),o,d,count:false,unknown:true}}
 const fN=document.getElementById('f_n'),fO=document.getElementById('f_o'),fD=document.getElementById('f_d'),fB=document.getElementById('f_b'),fC=document.getElementById('f_c'),fQ=document.getElementById('f_q'),fM=document.getElementById('f_m');
 fB.value=iso(today);
@@ -10663,7 +11474,7 @@ function prepImage(SRC){const bmp={width:SRC.naturalWidth||SRC.width,height:SRC.
   const p=(y*OW+i)*4;a[p]=a[p+1]=a[p+2]=v;a[p+3]=255}}
  ox.putImageData(im,0,0);return o}
 window.__parseReceipt=x=>parseReceipt(x,CAT);   // für check.js
-window.__CAT=CAT;window.__DAYS=DAYS;window.__SEASON=SEASON;   // für Prüfskripte
+window.__CAT=CAT;window.__DAYS=DAYS;window.__SEASON=SEASON;window.__stepsOf=stepsOf;   // für Prüfskripte
 let TESS=null;
 const loadTess=()=>TESS||(TESS=new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{TESS=null;no(new Error('Laden fehlgeschlagen'))};document.head.appendChild(s)}));
 document.getElementById('scanfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const m=document.getElementById('scanmsg'),bar=document.getElementById('scanbar'),pr=document.getElementById('scanprog');
@@ -10706,7 +11517,7 @@ function icsText(plan,time){const [hh,mm]=(time||'18:00').split(':').map(Number)
  const now=new Date(),stamp=`${now.getUTCFullYear()}${p2(now.getUTCMonth()+1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MeinVorrat//Kochplan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Kochplan'];
  plan.forEach((p,k)=>{const r=p.r,end=new Date(p.date);const eh=hh+1>23?23:hh+1;
-  const desc=(p.ready?'✓ Alles da.':'🛒 Noch kaufen: '+p.need.join(', ')+'.')+'\n\nZutaten: '+r.ing.map(i=>(i.n||i.k)+(i.a?' ('+i.a+')':'')).join(', ')+'\n\n'+r.steps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\n'+r.serv+' – reicht ca. '+r.days+' Tage.';
+  const desc=(p.ready?'✓ Alles da.':'🛒 Noch kaufen: '+p.need.join(', ')+'.')+'\n\nZutaten: '+r.ing.map(i=>(i.n||i.k)+(i.a?' ('+i.a+')':'')).join(', ')+'\n\n'+stepsOf(r).map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\n'+r.serv+' – reicht ca. '+r.days+' Tage.';
   L.push('BEGIN:VEVENT','UID:'+r.id+'-'+iso(p.date)+'@mein-vorrat','DTSTAMP:'+stamp,'DTSTART:'+dt(p.date,hh,mm),'DTEND:'+dt(end,eh,eh===hh?59:mm),'SUMMARY:'+ex('🍳 '+r.t),'DESCRIPTION:'+ex(desc),
    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ex('Heute kochen: '+r.t),'TRIGGER:-PT60M','END:VALARM');
   if(!p.ready)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ex('Morgen: '+r.t+' – noch kaufen: '+p.need.join(', ')),'TRIGGER:-P1D','END:VALARM');
@@ -10719,7 +11530,7 @@ document.getElementById('icsbtn').addEventListener('click',async()=>{const m=doc
  if(!iOS&&navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f],title:'Kochplan'});m.textContent='✓ Geteilt – im Kalender „Hinzufügen“ wählen.';return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
   m.textContent=`✓ ${CUR.plan.length} Termine geladen. Datei öffnen → „Alle hinzufügen“. Tipp: Vorher alte Kochplan-Termine löschen, falls du schon einmal geladen hast.`}catch(e){m.textContent='Download hier nicht möglich – in der App (sin3qz.github.io/Cook.io) geht es.'}});
-let LIBQ='',LIBNOW=false,LIBWE=false,LIBFAV=false;
+let LIBQ='',LIBNOW=false,LIBWE=false,LIBFAV=false,EDIT=null;
 // Seiten (Plan, Einkauf, Bestand, Rezepte, Mehr) über #name
 const VIEWS=['plan','einkauf','bestand','rezepte','mehr'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';VIEWS.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
@@ -10736,7 +11547,7 @@ const LKEY='vorrat-events';
 const loadLocal=()=>{try{const v=JSON.parse(localStorage.getItem(LKEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
 const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOCAL))}catch(e){}};
 let LOCAL=loadLocal(),REMOTE=[];
-const valid=e=>!!e&&['cooked','gone','use','freeze','pin','skip','rate','add','shopadd','shopdel','shift'].includes(e.type)&&(e.type!=='shift'||e.to===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.to)))&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
+const valid=e=>!!e&&['cooked','gone','use','freeze','edit','pin','skip','rate','add','shopadd','shopdel','shift'].includes(e.type)&&(e.type!=='edit'||e.until===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.until)))&&(e.type!=='shift'||e.to===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.to)))&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
 const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e))m.set(e.id,e)});EV=[...m.values()]};
 const upload=e=>{if(!STORE)return;const{id,synced,...body}=e;STORE.collection('events').doc(id).set(body).then(()=>{e.synced=true;saveLocal()}).catch(()=>msg('Auf diesem Gerät gespeichert – der gemeinsame Speicher ist gerade nicht erreichbar.'))};
 function addEvent(ev){const id=ev.type+'-'+String(ev.ref||'x').replace(/[^a-z0-9_-]/gi,'').slice(0,40)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);

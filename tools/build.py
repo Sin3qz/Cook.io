@@ -253,6 +253,32 @@ def apply_events(path):
             if v == -1:
                 db["meta"]["pin"] = [p for p in db["meta"].get("pin", []) if p != e["ref"]]
             db["log"].insert(0, {"d": e["date"], "t": f"{recs[e['ref']]['t']}: " + ("♥ Lieblingsgericht." if v == 1 else "👎 nicht mehr vorschlagen." if v == -1 else "Bewertung entfernt.")})
+        elif e["type"] == "edit":
+            x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
+            if x:
+                u = e.get("until")
+                if isinstance(u, str):
+                    if not u:
+                        for f in ("b", "d", "mhd", "p", "gr"):
+                            x.pop(f, None)
+                    else:
+                        x.update(b=u, d=0)
+                        if e.get("mhd"):
+                            x["mhd"] = True
+                            x["p"] = x.get("p") or 3
+                        else:
+                            x.pop("mhd", None)
+                            x.pop("p", None)
+                if isinstance(e.get("q"), str) and e["q"]:
+                    x["q"] = e["q"][:40]
+                if e.get("c") is not None and x.get("c") is not None:
+                    x["c"] = max(0, int(e["c"]))
+                    if not x["c"]:
+                        db["stock"].remove(x)
+                if e.get("o") in ORTE:
+                    x["o"] = e["o"]
+                x["edited"] = True
+                db["log"].insert(0, {"d": e["date"], "t": f"{x['n']} geändert."})
         elif e["type"] == "freeze":
             x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
             if x:
