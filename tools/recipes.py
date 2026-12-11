@@ -1163,6 +1163,98 @@ g.update(t="Ofen-Seelachs mit Kartoffeln, grünen Bohnen & Zitronen-Dill", prote
          note="Alles auf einem Blech, mild und leicht.", rest="Tag 2: Fisch kalt zerpflückt mit den Kartoffeln als Salat.")
 g["steps"] = [x.replace("gefrorenen Lachs", "gefrorenen Seelachs") for x in g["steps"]]
 
+
+
+# ---------- Vorratsküche: fast nur haltbare Vorräte – damit es (fast) immer etwas ohne Einkauf gibt ----------
+rec(id="linsen_tomaten_reis", t="Linsen-Tomaten-Topf mit Reis", type="onepot", time="10 Min. Arbeit · 35 Min. Topf", cost=1,
+    cuisine="orientalisch", protein="Linsen", carb="Reis", base="Tomate", veg=["Tomate", "Zwiebel"], h=["huelsen"],
+    serv="3 Portionen", rest="Tag 2: mit einem Schuss Wasser aufwärmen – wird noch würziger.", note="Vorratsküche: Linsen, Reis und Tomaten aus dem Schrank, satt und eiweißreich.",
+    ing=[I("linsen", "150 g", "Linsen (grün/braun)", VS), I("reis", "100 g"), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("tomatenmark", "1 EL", "Tomatenmark", VS),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "700 ml"), I("olivenoel", "2 EL"), BASIS("Kreuzkümmel, Paprikapulver, Salz, Pfeffer")],
+    opt=[I("naturjoghurt", "2 EL", "Naturjoghurt", KS)],
+    steps=["Zwiebel und Knoblauch fein würfeln. Linsen in einem Sieb abspülen.",
+           "Öl in einem Topf erhitzen, Zwiebel 3 Min. glasig dünsten, Knoblauch, Tomatenmark, Kreuzkümmel und Paprikapulver 1 Min. mitrösten.",
+           "Linsen, Reis, passierte Tomaten und 700 ml Brühe dazugeben, aufkochen und zugedeckt bei kleiner Hitze 30–35 Min. köcheln, ab und zu umrühren.",
+           "Fertig, wenn Linsen und Reis weich sind und es dick wie ein Eintopf ist – sonst etwas Wasser zugeben. Mit Salz und Pfeffer abschmecken, optional mit einem Klecks Joghurt."])
+
+rec(id="bohnen_quesadillas", t="Bohnen-Käse-Quesadillas aus der Pfanne mit Tomatensalsa", type="onepot", time="20 Min. Pfanne", cost=1,
+    cuisine="mexikanisch", protein="Kidneybohnen & Käse", carb="Wraps", base="Tomate-Chili", veg=["Zwiebel", "Tomate", "Mais"], h=["huelsen"],
+    serv="2 Portionen", rest="Tag 2: in der trockenen Pfanne wieder knusprig braten.", note="Vorratsküche in 20 Minuten – Wraps, Bohnen und Käse.",
+    ing=[I("wraps", "4", "Wraps", VS), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("passata", "250 g", "Passierte Tomaten", VS, use=1),
+         I("chili", "1 TL", "Chili-Gewürz", VS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("olivenoel", "1 EL"), BASIS("Kreuzkümmel, Salz")],
+    opt=[I("mais", "½ Dose", "Mais", VS), I("avocado", "1", "Avocado", OG)],
+    steps=["Zwiebel fein würfeln. Kidneybohnen abgießen, abspülen und mit einer Gabel grob zerdrücken.",
+           "Öl in einer Pfanne erhitzen, die Hälfte der Zwiebel 3 Min. braten, Bohnen, Chili, Kreuzkümmel und 3 EL passierte Tomaten dazu, 3 Min. braten, salzen (optional Mais unterheben).",
+           "Salsa: restliche passierte Tomaten mit der übrigen rohen Zwiebel, gepresstem Knoblauch und Salz verrühren.",
+           "Pfanne auswischen. Je einen Wrap hineinlegen, eine Hälfte mit Bohnenmasse und Käse belegen, zuklappen und bei mittlerer Hitze je Seite 2–3 Min. braten, bis er knusprig und der Käse geschmolzen ist.",
+           "In Dreiecke schneiden und mit der Salsa servieren."])
+
+rec(id="spaetzle_spinat_rahm", t="Spätzle in Spinat-Rahm mit Käse", type="onepot", time="20 Min. Pfanne", cost=1,
+    cuisine="schwäbisch", protein="Käse", carb="Spätzle", base="Sahne", veg=["Spinat", "Zwiebel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.", note="Vorratsküche: TK-Spätzle und TK-Spinat werden in 20 Minuten zu einem cremigen Pfannengericht.",
+    ing=[I("spaetzle", "500 g", "Spätzle", TK, all=True), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK), I("kochcreme", "200 ml", "Kochcreme", KS, all=True),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("olivenoel", "1 EL"), BASIS("Muskat, Salz, Pfeffer")],
+    steps=["Zwiebel und Knoblauch fein würfeln. Spinat in einer Schüssel antauen lassen.",
+           "Öl in einer großen Pfanne erhitzen, Spätzle gefroren hineingeben und 5–6 Min. braten, bis sie heiß und leicht gebräunt sind.",
+           "Zwiebel und Knoblauch dazu, 2 Min. mitbraten. Spinat und Kochcreme dazugeben, mit Muskat, Salz und Pfeffer würzen, 3 Min. köcheln.",
+           "Käse unterrühren, bis er geschmolzen ist, und sofort servieren."])
+
+rec(id="kichererbsen_couscous", t="Kichererbsen-Spinat-Couscous mit Kreuzkümmel", type="onepot", time="20 Min., ein Topf", cost=1,
+    cuisine="orientalisch", protein="Kichererbsen", carb="Couscous", base="Tomate-Kreuzkümmel", veg=["Spinat", "Tomate", "Zwiebel"], h=["huelsen", "gruen"],
+    serv="2 Portionen", rest="Tag 2: kalt als Salat oder kurz in der Pfanne.", note="Vorratsküche: in 20 Minuten aus dem Schrank, viel Eiweiß und Grün.",
+    ing=[I("couscous", "150 g", "Couscous", VS), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK),
+         I("tomatenmark", "1 EL", "Tomatenmark", VS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("bruehe", "250 ml"), I("olivenoel", "2 EL"), BASIS("Kreuzkümmel, Paprikapulver, Salz")],
+    opt=[I("zitrone", "½", "Zitrone", OG), I("naturjoghurt", "3 EL", "Naturjoghurt", KS)],
+    steps=["Zwiebel und Knoblauch fein würfeln, Kichererbsen abgießen und abspülen.",
+           "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Tomatenmark, Kreuzkümmel und Paprikapulver 1 Min. mitrösten.",
+           "Kichererbsen, gefrorenen Spinat und 250 ml Brühe dazu, aufkochen, bis der Spinat aufgetaut ist (3–4 Min.).",
+           "Topf vom Herd, Couscous einrühren, Deckel drauf und 5 Min. quellen lassen.",
+           "Mit einer Gabel auflockern, salzen, optional mit Zitronensaft und Joghurt servieren."])
+
+rec(id="vorratsreis_ei", t="Gebratener Vorratsreis mit Erbsen, Karotten, Bohnen & Ei", type="onepot", time="25 Min. Pfanne", cost=1,
+    cuisine="asiatisch", protein="Ei", carb="Reis", base="Curry", veg=["Erbsen", "Karotte", "Bohnen", "Zwiebel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne nochmal anbraten.", note="Vorratsküche: Gemüse aus Glas und Dose, Reis und Eier – fertig in 25 Minuten.",
+    ing=[I("reis", "150 g"), I("erbsen_karotten", "1 Glas", "Erbsen & Karotten", VS, use=1), I("brechbohnen", "1 Dose", "Brechbohnen", VS, use=1), I("eier", "2", "Eier", KS, use=2),
+         I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("olivenoel", "2 EL"), BASIS("Curry, Salz, Pfeffer")],
+    opt=[I("sojasauce", "2 EL", "Sojasauce", VS)],
+    steps=["Reis kochen und auf einem Teller etwas abkühlen lassen (Reis vom Vortag ist ideal).",
+           "Erbsen & Karotten sowie Bohnen abgießen und gut abtropfen lassen, Bohnen halbieren. Zwiebel und Knoblauch fein würfeln.",
+           "Öl in einer großen Pfanne erhitzen, Zwiebel 3 Min. braten, Gemüse und Knoblauch dazu, 3 Min. braten.",
+           "Gemüse zur Seite schieben, Eier in die freie Stelle schlagen, unter Rühren stocken lassen und zerteilen.",
+           "Reis dazugeben, mit Curry, Salz und Pfeffer (optional Sojasauce) würzen und 4 Min. braten, bis er heiß und leicht knusprig ist."])
+
+rec(id="tomaten_kichererbsen_suppe", t="Schnelle Tomaten-Kichererbsen-Suppe mit Pesto", type="onepot", time="20 Min. Topf", cost=1,
+    cuisine="italienisch", protein="Kichererbsen", carb="Brot", base="Tomate", veg=["Tomate", "Zwiebel"], h=["huelsen"],
+    serv="2 Portionen", rest="Tag 2: aufwärmen, Pesto frisch drauf.", note="Vorratsküche: wärmend, schnell, sättigend.",
+    ing=[I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("pesto", "2 EL", "Pesto", VS),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "400 ml"), I("olivenoel", "1 EL"), BASIS("Oregano, Salz, Pfeffer, Prise Zucker")],
+    opt=[I("schwarzbrot", "2 Scheiben", "Vollkornbrot", KS), I("kochcreme", "50 ml", "Kochcreme", KS)],
+    steps=["Zwiebel und Knoblauch fein würfeln, Kichererbsen abgießen und abspülen.",
+           "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch 1 Min. mitdünsten.",
+           "Passierte Tomaten, 400 ml Brühe, Oregano und eine Prise Zucker dazu, aufkochen. Kichererbsen hinein und 10 Min. köcheln.",
+           "Ein Drittel der Suppe pürieren (oder Kichererbsen mit dem Löffel am Topfrand zerdrücken) – so wird sie sämig.",
+           "Mit Salz und Pfeffer abschmecken, in Teller füllen, je 1 EL Pesto darauf, optional mit Brot."])
+
+rec(id="bohnen_chili_reis", t="Schnelles Zwei-Bohnen-Chili mit Reis", type="onepot", time="10 Min. Arbeit · 25 Min. Topf", cost=1,
+    cuisine="texmex", protein="Bohnen", carb="Reis", base="Tomate-Chili", veg=["Tomate", "Zwiebel", "Bohnen"], h=["huelsen", "rot"],
+    serv="3 Portionen", rest="Tag 2: schmeckt durchgezogen besser – einfrieren geht auch.", note="Vorratsküche: zwei Dosen Bohnen und passierte Tomaten.",
+    ing=[I("kidney", "1 Dose", "Kidneybohnen", VS, use=1), I("schwarze_bohnen", "1 Dose", "Schwarze Bohnen", VS, use=1), I("passata", "500 g", "Passierte Tomaten", VS, use=1),
+         I("reis", "150 g"), I("chili", "2 TL", "Chili-Gewürz", VS), I("tomatenmark", "1 EL", "Tomatenmark", VS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "1 EL"),
+         BASIS("Kreuzkümmel, Salz, etwas Kakao oder Zimt")],
+    opt=[I("schmand", "2 EL", "Schmand", KS), I("mais", "½ Dose", "Mais", VS)],
+    steps=["Reis kochen. Zwiebel und Knoblauch fein würfeln, beide Bohnensorten abgießen und abspülen.",
+           "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Tomatenmark, Chili und Kreuzkümmel 1 Min. mitrösten.",
+           "Bohnen, passierte Tomaten und eine Prise Kakao oder Zimt dazu, 15–20 Min. offen köcheln, bis es dick ist.",
+           "Mit Salz abschmecken und mit Reis servieren, optional einen Klecks Schmand drauf."])
+for _rid, _fam in {"linsen_tomaten_reis": "eintopf", "tomaten_kichererbsen_suppe": "cremesuppe", "bohnen_chili_reis": "bohnenofen", "bohnen_quesadillas": "wrap",
+                   "spaetzle_spinat_rahm": "spaetzle", "kichererbsen_couscous": "getreide", "vorratsreis_ei": "asia"}.items():
+    get(_rid)["fam"] = _fam
+
+# ---------- Anleitungen ausführlicher (die 30 knappsten) ----------
+exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "steps_detail.py"), encoding="utf-8").read())
+for _rid, _st in STEPS.items():
+    get(_rid)["steps"] = _st
+
 # Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
 import re as _re
 for _r in R:
