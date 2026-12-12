@@ -34,8 +34,14 @@ def eff(x):
     return d(x["b"]) + dt.timedelta(days=x["d"] + (x.get("p", 0) if x.get("mhd") else 0))
 
 
+# Ersatz aus dem Bestand (gleiche Liste wie ALT in template.html)
+ALT = {"tk_brokkoli": ["brokkoli"], "brokkoli": ["tk_brokkoli"], "gruene_bohnen": ["brechbohnen"], "tomaten_dose": ["passata"], "passata": ["tomaten_dose"],
+       "vollkornnudeln": ["spaghetti", "bandnudeln"], "spaghetti": ["vollkornnudeln", "bandnudeln"], "bandnudeln": ["vollkornnudeln", "spaghetti"],
+       "kaese": ["raclette", "mozzarella"], "tomaten": ["kirschtomaten"], "kirschtomaten": ["tomaten"], "soja": ["sojahack"], "sojahack": ["soja"]}
+
+
 def find(stock, k, day, use=None):
-    c = [x for x in stock if key(x) == k and (x.get("c") is None or x["c"] >= (use or 1))
+    c = [x for x in stock if (key(x) == k or key(x) in ALT.get(k, [])) and (x.get("c") is None or x["c"] >= (use or 1))
          and (eff(x) is None or eff(x) >= day)]
     c.sort(key=lambda x: eff(x) or dt.date.max)
     return c[0] if c else None

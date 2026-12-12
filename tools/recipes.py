@@ -1250,6 +1250,156 @@ for _rid, _fam in {"linsen_tomaten_reis": "eintopf", "tomaten_kichererbsen_suppe
                    "spaetzle_spinat_rahm": "spaetzle", "kichererbsen_couscous": "getreide", "vorratsreis_ei": "asia"}.items():
     get(_rid)["fam"] = _fam
 
+# ---------- Rettungsrezepte: für Zutaten, die bisher nur in einem Rezept vorkamen (Veggie-Hack, Brokkoli, Schupfnudeln, Kässpatzen, Oliven …) ----------
+rec(id="veggiehack_bolo", t="One-Pot-Nudeln Bolognese mit Veggie-Hack, Karotten & Zucchini", type="onepot", time="10 Min. Arbeit · 20 Min. Topf", cost=1,
+    cuisine="italienisch", protein="Veggie-Hack", carb="Nudeln", base="Tomate", veg=["Karotte", "Zucchini", "Tomate", "Zwiebel"], h=["soja", "gruen", "rot"],
+    serv="3 Portionen", rest="Tag 2: mit einem Schuss Wasser in der Pfanne aufwärmen.", note="Die Nudeln garen direkt in der Soße – nur ein Topf, schnell und kindheitsklassisch.",
+    ing=[I("sojahack", "250 g", "Veggie-Hack (Kühlregal)", KS, all=True), I("vollkornnudeln", "250 g", "Vollkorn-Penne", VS), I("passata", "500 g", "Passierte Tomaten", VS, use=1),
+         I("karotten", "2", "Karotten", OG, fresh=True), I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("tomatenmark", "1 EL", "Tomatenmark", VS),
+         I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("bruehe", "600 ml"), I("olivenoel", "2 EL"), BASIS("Oregano, Salz, Pfeffer, Prise Zucker")],
+    opt=[I("parmesan", "2 EL", "Parmesan/Hartkäse", KS)],
+    steps=["Zwiebel und Knoblauch fein würfeln. Karotten schälen und fein raspeln oder würfeln, Zucchini in kleine Würfel schneiden.",
+           "Öl in einem großen Topf erhitzen, Veggie-Hack darin 5 Min. krümelig und braun anbraten. Zwiebel und Karotten dazu, 3 Min. mitbraten.",
+           "Knoblauch und Tomatenmark 1 Min. mitrösten. Passierte Tomaten, 600 ml Brühe, Oregano und eine Prise Zucker dazugeben und aufkochen.",
+           "Nudeln roh in die Soße geben, umrühren und offen 10–12 Min. köcheln, dabei alle 2 Min. umrühren, damit nichts ansetzt. Ist es zu dick, einen Schuss Wasser dazu.",
+           "Zucchini in den letzten 4 Min. mitgaren. Mit Salz und Pfeffer abschmecken, optional mit Parmesan servieren."])
+
+rec(id="veggiehack_paprika", t="Gefüllte Ofen-Paprika mit Veggie-Hack, Reis & Tomatensoße", type="onepot", time="20 Min. Arbeit · 35 Min. Ofen", cost=2,
+    cuisine="ungarisch", protein="Veggie-Hack", carb="Reis", base="Tomate", veg=["Paprika", "Zucchini", "Tomate", "Zwiebel"], h=["soja", "rot", "gruen"],
+    serv="2–3 Portionen", rest="Tag 2: abgedeckt bei 180 °C 15 Min. oder in der Mikrowelle.", note="Klassiker aus Omas Küche – mit Veggie-Hack und alles in einer Form.",
+    ing=[I("paprika", "4", "Paprika", OG, all=True, fresh=True), I("sojahack", "250 g", "Veggie-Hack (Kühlregal)", KS, all=True), I("reis", "80 g"), I("zucchini", "1 kleine", "Zucchini", OG, all=True, fresh=True),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"),
+         I("bruehe", "150 ml"), I("olivenoel", "1 EL"), BASIS("Paprikapulver, Majoran, Salz, Pfeffer")],
+    opt=[I("schmand", "2 EL", "Schmand", KS)],
+    steps=["Ofen auf 200 °C vorheizen. Reis 10 Min. in Salzwasser vorkochen und abgießen (er gart im Ofen fertig).",
+           "Zwiebel, Knoblauch und Zucchini fein würfeln. Öl in einer Pfanne erhitzen, Veggie-Hack 5 Min. krümelig anbraten, Zwiebel, Knoblauch und Zucchini 3 Min. mitbraten, mit Paprikapulver, Majoran, Salz und Pfeffer kräftig würzen.",
+           "Hack-Mischung mit dem Reis und 3 EL passierten Tomaten verrühren.",
+           "Von den Paprika einen Deckel abschneiden, Kerne entfernen. Paprika füllen, aufrecht in eine Auflaufform stellen. Restliche passierte Tomaten mit 150 ml Brühe verrühren und drumherum gießen.",
+           "Deckel wieder auflegen, 25 Min. backen. Deckel abnehmen, Käse auf die Füllung streuen und 10 Min. weiterbacken, bis die Paprika weich sind. Optional mit Schmand servieren."])
+
+rec(id="veggiehack_bauernpfanne", t="Bauernpfanne mit Veggie-Hack, Kartoffeln, Paprika & Schmand", type="onepot", time="30 Min. Pfanne", cost=1,
+    cuisine="deutsch", protein="Veggie-Hack", carb="Kartoffeln", base="Schmand", veg=["Paprika", "Gurke", "Zwiebel"], h=["soja", "rot", "gruen", "deftig"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne knusprig aufbraten.", note="Alles in einer Pfanne – verbraucht Veggie-Hack und Schmand.",
+    ing=[I("sojahack", "250 g", "Veggie-Hack (Kühlregal)", KS, all=True), I("kartoffeln", "600 g", "Kartoffeln", OG), I("paprika", "1", "Paprika", OG, all=True, fresh=True),
+         I("schmand", "1 Becher", "Schmand", KS, all=True), I("gurke", "1", "Gurke", OG, all=True, fresh=True), I("essig", "2 EL", "Essig", VS), I("zwiebeln", "1"), I("olivenoel", "3 EL"), BASIS("Paprikapulver, Kümmel, Dill, Salz, Pfeffer, Prise Zucker")],
+    opt=[I("petersilie", "½ Bund", "Petersilie", OG)],
+    steps=["Kartoffeln waschen, ungeschält in 1 cm große Würfel schneiden. Paprika und Zwiebel würfeln. Gurke in dünne Scheiben hobeln, mit Essig, Salz, einer Prise Zucker und Dill mischen und ziehen lassen.",
+           "2 EL Öl in einer großen Pfanne erhitzen, Kartoffeln mit Deckel 10 Min. bei mittlerer Hitze garen, dann ohne Deckel 8 Min. knusprig braten, ab und zu wenden.",
+           "Kartoffeln an den Rand schieben, 1 EL Öl in die Mitte, Veggie-Hack darin 5 Min. krümelig braten. Zwiebel und Paprika dazu, 3 Min. mitbraten.",
+           "Mit Paprikapulver, Kümmel, Salz und Pfeffer würzen und alles vermengen.",
+           "Schmand mit 2 EL Wasser glatt rühren und als Klecks auf jede Portion geben, optional Petersilie drüber. Den Gurkensalat dazu servieren."])
+
+rec(id="veggiehack_lasagne", t="Lasagne mit Veggie-Hack-Bolognese & Spinat", type="weekend", time="30 Min. Arbeit · 40 Min. Ofen", cost=2,
+    cuisine="italienisch", protein="Veggie-Hack", carb="Lasagne", base="Tomate-Sahne", veg=["Spinat", "Karotte", "Tomate", "Zwiebel"], h=["soja", "gruen"],
+    serv="3 Portionen", rest="Tag 2: in Stücken abgedeckt bei 180 °C 15 Min. – schmeckt aufgewärmt noch besser.", note="Wochenend-Klassiker: Bolognese mit Veggie-Hack, eine Lage Spinat, cremig überbacken.",
+    ing=[I("lasagneplatten", "9–12", "Vollkorn-Lasagneplatten", VS), I("sojahack", "250 g", "Veggie-Hack (Kühlregal)", KS, all=True), I("passata", "500 g", "Passierte Tomaten", VS, use=1),
+         I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK), I("karotten", "1", "Karotten", OG, fresh=True), I("kochcreme", "250 ml", "Kochcreme", KS, all=True),
+         I("kaese", "2 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "2 EL"), BASIS("Oregano, Muskat, Salz, Pfeffer")],
+    steps=["Ofen auf 190 °C vorheizen. Spinat in einer Schüssel antauen lassen. Zwiebel, Knoblauch und Karotte fein würfeln.",
+           "Öl in einem Topf erhitzen, Veggie-Hack 5 Min. krümelig braten, Zwiebel und Karotte 3 Min. mitbraten, Knoblauch 1 Min. Passierte Tomaten und 150 ml Wasser dazu, mit Oregano, Salz und Pfeffer würzen, 10 Min. köcheln.",
+           "Kochcreme mit Muskat, Salz und der Hälfte des Käses verrühren. Spinat gut ausdrücken und salzen.",
+           "In die Form schichten: etwas Bolognese, Lasagneplatten, Bolognese, Spinat, etwas Sahnesoße, Platten – so weiter, bis alles verbraucht ist. Oben Platten, darauf Sahnesoße und restlicher Käse.",
+           "40 Min. backen, bis die Oberfläche goldbraun ist und ein Messer leicht durch die Platten geht. 5 Min. ruhen lassen, dann schneiden."])
+
+rec(id="brokkoli_kartoffel_gratin", t="Brokkoli-Kartoffel-Gratin mit Käse", type="onepot", time="15 Min. Arbeit · 45 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Käse & Ei", carb="Kartoffeln", base="Sahne", veg=["Brokkoli", "Zwiebel"], h=["gruen"],
+    serv="3 Portionen", rest="Tag 2: abgedeckt bei 180 °C 15 Min. aufwärmen.", note="Kartoffeln und Brokkoli garen zusammen in der Eier-Sahne – mild und sättigend.",
+    ing=[I("brokkoli", "1 Kopf", "Brokkoli", OG, all=True, fresh=True), I("kartoffeln", "700 g", "Kartoffeln", OG), I("kochcreme", "250 ml", "Kochcreme", KS, all=True),
+         I("eier", "2", "Eier", KS, use=2), I("kaese", "2 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), BASIS("Muskat, Salz, Pfeffer")],
+    steps=["Ofen auf 200 °C vorheizen. Kartoffeln schälen und in 3 mm dünne Scheiben hobeln oder schneiden. Zwiebel in dünne Ringe schneiden.",
+           "Brokkoli in kleine Röschen teilen, den Stiel schälen und in Scheiben schneiden.",
+           "Kartoffelscheiben, Zwiebel und Brokkoli in einer Auflaufform mischen und leicht salzen.",
+           "Kochcreme mit Eiern, gepresstem Knoblauch, Muskat, Salz, Pfeffer und der Hälfte des Käses verquirlen und darübergießen. Die Form abdecken (Deckel oder Alufolie).",
+           "30 Min. abgedeckt backen, dann restlichen Käse darüberstreuen und offen 15 Min. backen, bis die Kartoffeln weich sind (mit einem Messer prüfen) und die Oberfläche goldbraun ist."])
+
+rec(id="brokkoli_zitronen_nudeln", t="Brokkoli-Zitronen-Nudeln mit Feta & Walnüssen", type="onepot", time="20 Min. Topf", cost=1,
+    cuisine="italienisch", protein="Feta", carb="Nudeln", base="Zitrone-Öl", veg=["Brokkoli", "Zwiebel"], h=["gruen", "nuesse"],
+    serv="2 Portionen", rest="Tag 2: kalt als Nudelsalat mit etwas Zitronensaft.", note="Schnell und frisch: Brokkoli gart mit den Nudeln im selben Topf.",
+    ing=[I("vollkornnudeln", "250 g", "Vollkorn-Penne", VS), I("brokkoli", "1 Kopf", "Brokkoli", OG, all=True, fresh=True), I("feta", "150 g", "Feta/Hirtenkäse", KS, all=True),
+         I("zitrone", "1", "Zitrone", OG), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "3 EL"), BASIS("Chiliflocken, Salz, Pfeffer")],
+    opt=[I("walnuesse", "1 Handvoll", "Walnüsse", VS)],
+    steps=["Einen großen Topf Salzwasser aufkochen. Brokkoli in kleine Röschen teilen, den Stiel schälen und klein würfeln. Zwiebel und Knoblauch fein würfeln.",
+           "Nudeln ins kochende Wasser geben. 4 Min. vor Ende der Garzeit den Brokkoli dazugeben und mitkochen.",
+           "Währenddessen Öl in einer Pfanne erhitzen, Zwiebel 3 Min. dünsten, Knoblauch und Chiliflocken 1 Min. mitdünsten (optional Walnüsse grob hacken und mitrösten).",
+           "Eine Tasse Nudelwasser abnehmen, dann Nudeln und Brokkoli abgießen und in die Pfanne geben.",
+           "Zitronenschale fein abreiben, Saft auspressen. Beides mit 3–4 EL Nudelwasser unterrühren, Feta drüberbröseln, mit Salz und Pfeffer abschmecken."])
+
+rec(id="brokkoli_kichererbsen_curry", t="Brokkoli-Kichererbsen-Curry mit Kokos, Ingwer & Reis", type="onepot", time="10 Min. Arbeit · 20 Min. Topf", cost=1,
+    cuisine="indisch", protein="Kichererbsen", carb="Reis", base="Kokos-Curry", veg=["Brokkoli", "Zwiebel", "Tomate"], h=["gruen", "huelsen"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen, schmeckt durchgezogen noch besser.", note="Mild-würziges Curry, das Brokkoli und Ingwer verbraucht.",
+    ing=[I("brokkoli", "1 Kopf", "Brokkoli", OG, all=True, fresh=True), I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("kokosmilch", "1 Dose", "Kokosmilch", VS, all=True),
+         I("ingwer", "1 daumengroßes Stück", "Ingwer", OG), I("tomatenmark", "1 EL", "Tomatenmark", VS), I("reis", "150 g"), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"),
+         I("olivenoel", "1 EL"), BASIS("Currypulver, Kurkuma, Salz")],
+    opt=[I("limette", "½", "Limette", OG), I("koriander", "½ Bund", "Koriander", OG)],
+    steps=["Reis nach Packung kochen. Zwiebel, Knoblauch und geschälten Ingwer fein würfeln. Brokkoli in Röschen teilen, Kichererbsen abgießen und abspülen.",
+           "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten. Knoblauch, Ingwer, Tomatenmark, 2 TL Currypulver und ½ TL Kurkuma 1 Min. mitrösten.",
+           "Kokosmilch und 150 ml Wasser dazugeben, aufkochen. Kichererbsen und Brokkoli hineingeben, zugedeckt 8–10 Min. köcheln, bis der Brokkoli bissfest ist.",
+           "Mit Salz abschmecken (optional Limettensaft und Koriander) und mit dem Reis servieren."])
+
+rec(id="schupfnudeln_rahmspinat", t="Schupfnudeln mit Rahmspinat & Käse aus der Pfanne", type="onepot", time="20 Min. Pfanne", cost=1,
+    cuisine="schwäbisch", protein="Käse", carb="Schupfnudeln", base="Sahne", veg=["Spinat", "Zwiebel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.", note="Schnell aus der Pfanne – Schupfnudeln werden knusprig, Spinat macht's grün.",
+    ing=[I("schupfnudeln", "500 g", "Schupfnudeln", KS, all=True), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK), I("kochcreme", "150 ml", "Kochcreme", KS, all=True),
+         I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("olivenoel", "2 EL"), BASIS("Muskat, Salz, Pfeffer")],
+    steps=["Spinat in einer Schüssel antauen lassen. Zwiebel und Knoblauch fein würfeln.",
+           "Öl in einer großen Pfanne erhitzen, Schupfnudeln darin 6–8 Min. rundum goldbraun braten, dann herausnehmen.",
+           "Zwiebel in der Pfanne 3 Min. dünsten, Knoblauch 1 Min. mitdünsten. Spinat und Kochcreme dazu, mit Muskat, Salz und Pfeffer würzen und 3 Min. köcheln.",
+           "Schupfnudeln zurück in die Pfanne geben, Käse darüberstreuen, Deckel drauf und 2 Min. schmelzen lassen."])
+
+rec(id="kaesspatzen_spinat", t="Kässpatzen-Pfanne mit Spinat & Röstzwiebeln", type="onepot", time="20 Min. Pfanne", cost=1,
+    cuisine="schwäbisch", protein="Käse", carb="Spätzle", base="Käse", veg=["Spinat", "Zwiebel"], h=["gruen"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.", note="Fertige Kässpatzen aus dem Kühlregal, mit Spinat aufgewertet – in 20 Minuten.",
+    ing=[I("kaesspatzen", "1 Packung", "Kässpatzen (Kühlregal)", KS, all=True), I("tk_spinat", "4 Nocken", "TK-Blattspinat", TK), I("zwiebeln", "2"),
+         I("butter", "1 EL"), I("olivenoel", "1 EL"), BASIS("Muskat, Salz, Pfeffer")],
+    opt=[I("feldsalat", "100 g", "Feldsalat", OG)],
+    steps=["Spinat in einer Schüssel antauen lassen. Zwiebeln in feine Ringe schneiden.",
+           "Öl in einer Pfanne erhitzen, Zwiebelringe bei mittlerer Hitze 10 Min. goldbraun und knusprig rösten, herausnehmen und leicht salzen.",
+           "Butter in die Pfanne geben, Kässpatzen darin 5 Min. braten, bis sie heiß sind und der Käse schmilzt.",
+           "Spinat gut ausdrücken, unterheben und 2 Min. mitbraten, mit Muskat und Pfeffer würzen.",
+           "Mit den Röstzwiebeln obendrauf servieren, optional mit Feldsalat."])
+
+rec(id="oliven_ofennudeln", t="Ofen-Nudeln mit Oliven, Feta, Tomaten & Zucchini", type="onepot", time="10 Min. Arbeit · 30 Min. Ofen", cost=2,
+    cuisine="griechisch", protein="Feta", carb="Nudeln", base="Tomate", veg=["Zucchini", "Tomate", "Zwiebel"], h=["gruen"],
+    serv="3 Portionen", rest="Tag 2: aufwärmen oder kalt als Nudelsalat.", note="Alles roh in die Form – die Nudeln garen in der Tomatensoße. Verbraucht offene Oliven.",
+    ing=[I("vollkornnudeln", "250 g", "Vollkorn-Penne", VS), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("oliven", "1 Glas oder Rest", "Oliven", KS, all=True),
+         I("feta", "150 g", "Feta/Hirtenkäse", KS, all=True), I("zucchini", "1", "Zucchini", OG, all=True, fresh=True), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"),
+         I("bruehe", "400 ml"), I("olivenoel", "2 EL"), BASIS("Oregano, Salz, Pfeffer")],
+    opt=[I("kapern", "1 EL", "Kapern", VS)],
+    steps=["Ofen auf 200 °C vorheizen. Zwiebel in Streifen, Knoblauch in Scheiben, Zucchini in Würfel schneiden. Oliven abtropfen lassen und halbieren.",
+           "Nudeln roh mit Zwiebel, Knoblauch, Zucchini und Oliven in einer Auflaufform verteilen.",
+           "Passierte Tomaten mit 400 ml heißer Brühe, Öl, Oregano und Pfeffer verrühren und darübergießen. Alle Nudeln müssen bedeckt sein.",
+           "Abgedeckt 20 Min. backen, einmal umrühren, Feta drüberbröseln und offen 10 Min. weiterbacken, bis die Nudeln weich sind. Optional Kapern drüber."])
+
+rec(id="wuerstchen_gulasch", t="Paprika-Kartoffel-Gulasch mit veganen Würstchen", type="onepot", time="10 Min. Arbeit · 30 Min. Topf", cost=1,
+    cuisine="ungarisch", protein="vegane Würstchen", carb="Kartoffeln", base="Tomate-Paprika", veg=["Paprika", "Zwiebel", "Tomate"], h=["rot", "deftig"],
+    serv="3 Portionen", rest="Tag 2: schmeckt aufgewärmt noch besser – einfrieren geht auch.", note="Deftiger Eintopf, der vegane Würstchen verbraucht.",
+    ing=[I("wiener", "1 Packung", "Vegane Würstchen", KS, all=True), I("kartoffeln", "700 g", "Kartoffeln", OG), I("paprika", "2", "Paprika", OG, all=True, fresh=True),
+         I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("tomatenmark", "1 EL", "Tomatenmark", VS), I("zwiebeln", "2"), I("knoblauch", "1 Zehe"),
+         I("bruehe", "600 ml"), I("olivenoel", "1 EL"), BASIS("Paprika edelsüß, Kümmel, Majoran, Salz")],
+    opt=[I("schmand", "2 EL", "Schmand", KS)],
+    steps=["Zwiebeln würfeln, Kartoffeln schälen und in 2 cm große Würfel schneiden, Paprika in Stücke schneiden, Würstchen in Scheiben.",
+           "Öl in einem Topf erhitzen, Zwiebeln 4 Min. goldgelb braten. Tomatenmark und 1 EL Paprikapulver 1 Min. mitrösten (nicht zu heiß, sonst wird Paprika bitter).",
+           "Kartoffeln, Paprika, passierte Tomaten, 600 ml Brühe, Kümmel und Majoran dazu, aufkochen und zugedeckt 20 Min. köcheln.",
+           "Würstchen und gepressten Knoblauch dazugeben, 5 Min. ziehen lassen. Mit Salz abschmecken, optional mit einem Klecks Schmand."])
+
+rec(id="suesskartoffel_linsen_suppe", t="Süßkartoffel-Linsen-Suppe mit Ingwer & Kokos", type="onepot", time="10 Min. Arbeit · 25 Min. Topf", cost=1,
+    cuisine="orientalisch", protein="Rote Linsen", carb="Brot", base="Kokos", veg=["Süßkartoffel", "Zwiebel", "Karotte"], h=["huelsen", "orange"],
+    serv="3 Portionen", rest="Tag 2: mit einem Schuss Wasser aufwärmen – dickt nach.", note="Samtige Suppe, die Süßkartoffeln und Ingwer verbraucht.",
+    ing=[I("suesskartoffel", "2", "Süßkartoffel", OG, all=True, fresh=True), I("rote_linsen", "150 g", "Rote Linsen", VS), I("kokosmilch", "1 Dose", "Kokosmilch", VS, all=True),
+         I("ingwer", "1 daumengroßes Stück", "Ingwer", OG), I("karotten", "1", "Karotten", OG, fresh=True), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"),
+         I("bruehe", "700 ml"), I("olivenoel", "1 EL"), BASIS("Currypulver, Kreuzkümmel, Salz")],
+    opt=[I("schwarzbrot", "2 Scheiben", "Vollkornbrot", KS), I("limette", "½", "Limette", OG)],
+    steps=["Süßkartoffeln und Karotte schälen und in 2 cm große Würfel schneiden. Zwiebel, Knoblauch und geschälten Ingwer fein würfeln. Linsen in einem Sieb abspülen.",
+           "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Ingwer, 1 TL Currypulver und ½ TL Kreuzkümmel 1 Min. mitrösten.",
+           "Süßkartoffeln, Karotte, Linsen und 700 ml Brühe dazugeben, aufkochen und zugedeckt 20 Min. köcheln, bis alles weich ist.",
+           "Kokosmilch dazugeben und alles fein pürieren. Ist die Suppe zu dick, etwas Wasser zugeben. Mit Salz (optional Limettensaft) abschmecken, mit Brot servieren."])
+
+for _rid, _fam in {"veggiehack_bolo": "ofenpasta", "veggiehack_paprika": "blech", "veggiehack_bauernpfanne": "kartoffelauflauf", "veggiehack_lasagne": "ofenpasta",
+                   "brokkoli_kartoffel_gratin": "kartoffelauflauf", "brokkoli_zitronen_nudeln": "ofenpasta", "brokkoli_kichererbsen_curry": "curry",
+                   "schupfnudeln_rahmspinat": "spaetzle", "kaesspatzen_spinat": "spaetzle", "oliven_ofennudeln": "ofenpasta", "wuerstchen_gulasch": "eintopf",
+                   "suesskartoffel_linsen_suppe": "cremesuppe"}.items():
+    get(_rid)["fam"] = _fam
+
 # ---------- Anleitungen ausführlicher (die 30 knappsten) ----------
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "steps_detail.py"), encoding="utf-8").read())
 for _rid, _st in STEPS.items():

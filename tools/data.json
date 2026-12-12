@@ -796,7 +796,7 @@
       "buy": "Naturjoghurt oder Skyr",
       "o": "Kühlschrank",
       "a": "500 g",
-      "why": "Eiweiß, Dips (G7, G8), Frühstück ohne Zucker",
+      "why": "Eiweiß, für Dips und als Frühstück ohne Zucker",
       "k": "naturjoghurt"
     },
     {
@@ -10483,6 +10483,1212 @@
         "Mit Salz abschmecken und mit Reis servieren, optional einen Klecks Schmand drauf."
       ],
       "fam": "bohnenofen",
+      "days": 3
+    },
+    {
+      "id": "veggiehack_bolo",
+      "t": "One-Pot-Nudeln Bolognese mit Veggie-Hack, Karotten & Zucchini",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 20 Min. Topf",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Veggie-Hack",
+      "carb": "Nudeln",
+      "base": "Tomate",
+      "veg": [
+        "Karotte",
+        "Zucchini",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "soja",
+        "gruen",
+        "rot"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: mit einem Schuss Wasser in der Pfanne aufwärmen.",
+      "note": "Die Nudeln garen direkt in der Soße – nur ein Topf, schnell und kindheitsklassisch.",
+      "ing": [
+        {
+          "k": "sojahack",
+          "a": "250 g",
+          "n": "Veggie-Hack (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Penne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "tomatenmark",
+          "a": "1 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "600 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Salz, Pfeffer, Prise Zucker",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "parmesan",
+          "a": "2 EL",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Zwiebel und Knoblauch fein würfeln. Karotten schälen und fein raspeln oder würfeln, Zucchini in kleine Würfel schneiden.",
+        "Öl in einem großen Topf erhitzen, Veggie-Hack darin 5 Min. krümelig und braun anbraten. Zwiebel und Karotten dazu, 3 Min. mitbraten.",
+        "Knoblauch und Tomatenmark 1 Min. mitrösten. Passierte Tomaten, 600 ml Brühe, Oregano und eine Prise Zucker dazugeben und aufkochen.",
+        "Nudeln roh in die Soße geben, umrühren und offen 10–12 Min. köcheln, dabei alle 2 Min. umrühren, damit nichts ansetzt. Ist es zu dick, einen Schuss Wasser dazu.",
+        "Zucchini in den letzten 4 Min. mitgaren. Mit Salz und Pfeffer abschmecken, optional mit Parmesan servieren."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "veggiehack_paprika",
+      "t": "Gefüllte Ofen-Paprika mit Veggie-Hack, Reis & Tomatensoße",
+      "type": "onepot",
+      "time": "20 Min. Arbeit · 35 Min. Ofen",
+      "cost": 2,
+      "cuisine": "ungarisch",
+      "protein": "Veggie-Hack",
+      "carb": "Reis",
+      "base": "Tomate",
+      "veg": [
+        "Paprika",
+        "Zucchini",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "soja",
+        "rot",
+        "gruen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: abgedeckt bei 180 °C 15 Min. oder in der Mikrowelle.",
+      "note": "Klassiker aus Omas Küche – mit Veggie-Hack und alles in einer Form.",
+      "ing": [
+        {
+          "k": "paprika",
+          "a": "4",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "sojahack",
+          "a": "250 g",
+          "n": "Veggie-Hack (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "reis",
+          "a": "80 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zucchini",
+          "a": "1 kleine",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "150 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprikapulver, Majoran, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "schmand",
+          "a": "2 EL",
+          "n": "Schmand",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Ofen auf 200 °C vorheizen. Reis 10 Min. in Salzwasser vorkochen und abgießen (er gart im Ofen fertig).",
+        "Zwiebel, Knoblauch und Zucchini fein würfeln. Öl in einer Pfanne erhitzen, Veggie-Hack 5 Min. krümelig anbraten, Zwiebel, Knoblauch und Zucchini 3 Min. mitbraten, mit Paprikapulver, Majoran, Salz und Pfeffer kräftig würzen.",
+        "Hack-Mischung mit dem Reis und 3 EL passierten Tomaten verrühren.",
+        "Von den Paprika einen Deckel abschneiden, Kerne entfernen. Paprika füllen, aufrecht in eine Auflaufform stellen. Restliche passierte Tomaten mit 150 ml Brühe verrühren und drumherum gießen.",
+        "Deckel wieder auflegen, 25 Min. backen. Deckel abnehmen, Käse auf die Füllung streuen und 10 Min. weiterbacken, bis die Paprika weich sind. Optional mit Schmand servieren."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "veggiehack_bauernpfanne",
+      "t": "Bauernpfanne mit Veggie-Hack, Kartoffeln, Paprika & Schmand",
+      "type": "onepot",
+      "time": "30 Min. Pfanne",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Veggie-Hack",
+      "carb": "Kartoffeln",
+      "base": "Schmand",
+      "veg": [
+        "Paprika",
+        "Gurke",
+        "Zwiebel"
+      ],
+      "h": [
+        "soja",
+        "rot",
+        "gruen",
+        "deftig"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Pfanne knusprig aufbraten.",
+      "note": "Alles in einer Pfanne – verbraucht Veggie-Hack und Schmand.",
+      "ing": [
+        {
+          "k": "sojahack",
+          "a": "250 g",
+          "n": "Veggie-Hack (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "schmand",
+          "a": "1 Becher",
+          "n": "Schmand",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "gurke",
+          "a": "1",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "essig",
+          "a": "2 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprikapulver, Kümmel, Dill, Salz, Pfeffer, Prise Zucker",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Kartoffeln waschen, ungeschält in 1 cm große Würfel schneiden. Paprika und Zwiebel würfeln. Gurke in dünne Scheiben hobeln, mit Essig, Salz, einer Prise Zucker und Dill mischen und ziehen lassen.",
+        "2 EL Öl in einer großen Pfanne erhitzen, Kartoffeln mit Deckel 10 Min. bei mittlerer Hitze garen, dann ohne Deckel 8 Min. knusprig braten, ab und zu wenden.",
+        "Kartoffeln an den Rand schieben, 1 EL Öl in die Mitte, Veggie-Hack darin 5 Min. krümelig braten. Zwiebel und Paprika dazu, 3 Min. mitbraten.",
+        "Mit Paprikapulver, Kümmel, Salz und Pfeffer würzen und alles vermengen.",
+        "Schmand mit 2 EL Wasser glatt rühren und als Klecks auf jede Portion geben, optional Petersilie drüber. Den Gurkensalat dazu servieren."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 2
+    },
+    {
+      "id": "veggiehack_lasagne",
+      "t": "Lasagne mit Veggie-Hack-Bolognese & Spinat",
+      "type": "weekend",
+      "time": "30 Min. Arbeit · 40 Min. Ofen",
+      "cost": 2,
+      "cuisine": "italienisch",
+      "protein": "Veggie-Hack",
+      "carb": "Lasagne",
+      "base": "Tomate-Sahne",
+      "veg": [
+        "Spinat",
+        "Karotte",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "soja",
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: in Stücken abgedeckt bei 180 °C 15 Min. – schmeckt aufgewärmt noch besser.",
+      "note": "Wochenend-Klassiker: Bolognese mit Veggie-Hack, eine Lage Spinat, cremig überbacken.",
+      "ing": [
+        {
+          "k": "lasagneplatten",
+          "a": "9–12",
+          "n": "Vollkorn-Lasagneplatten",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "sojahack",
+          "a": "250 g",
+          "n": "Veggie-Hack (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "karotten",
+          "a": "1",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "kochcreme",
+          "a": "250 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "2 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Muskat, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen auf 190 °C vorheizen. Spinat in einer Schüssel antauen lassen. Zwiebel, Knoblauch und Karotte fein würfeln.",
+        "Öl in einem Topf erhitzen, Veggie-Hack 5 Min. krümelig braten, Zwiebel und Karotte 3 Min. mitbraten, Knoblauch 1 Min. Passierte Tomaten und 150 ml Wasser dazu, mit Oregano, Salz und Pfeffer würzen, 10 Min. köcheln.",
+        "Kochcreme mit Muskat, Salz und der Hälfte des Käses verrühren. Spinat gut ausdrücken und salzen.",
+        "In die Form schichten: etwas Bolognese, Lasagneplatten, Bolognese, Spinat, etwas Sahnesoße, Platten – so weiter, bis alles verbraucht ist. Oben Platten, darauf Sahnesoße und restlicher Käse.",
+        "40 Min. backen, bis die Oberfläche goldbraun ist und ein Messer leicht durch die Platten geht. 5 Min. ruhen lassen, dann schneiden."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "brokkoli_kartoffel_gratin",
+      "t": "Brokkoli-Kartoffel-Gratin mit Käse",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 45 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Käse & Ei",
+      "carb": "Kartoffeln",
+      "base": "Sahne",
+      "veg": [
+        "Brokkoli",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: abgedeckt bei 180 °C 15 Min. aufwärmen.",
+      "note": "Kartoffeln und Brokkoli garen zusammen in der Eier-Sahne – mild und sättigend.",
+      "ing": [
+        {
+          "k": "brokkoli",
+          "a": "1 Kopf",
+          "n": "Brokkoli",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "700 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "kochcreme",
+          "a": "250 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "eier",
+          "a": "2",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 2
+        },
+        {
+          "k": "kaese",
+          "a": "2 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen auf 200 °C vorheizen. Kartoffeln schälen und in 3 mm dünne Scheiben hobeln oder schneiden. Zwiebel in dünne Ringe schneiden.",
+        "Brokkoli in kleine Röschen teilen, den Stiel schälen und in Scheiben schneiden.",
+        "Kartoffelscheiben, Zwiebel und Brokkoli in einer Auflaufform mischen und leicht salzen.",
+        "Kochcreme mit Eiern, gepresstem Knoblauch, Muskat, Salz, Pfeffer und der Hälfte des Käses verquirlen und darübergießen. Die Form abdecken (Deckel oder Alufolie).",
+        "30 Min. abgedeckt backen, dann restlichen Käse darüberstreuen und offen 15 Min. backen, bis die Kartoffeln weich sind (mit einem Messer prüfen) und die Oberfläche goldbraun ist."
+      ],
+      "fam": "kartoffelauflauf",
+      "days": 3
+    },
+    {
+      "id": "brokkoli_zitronen_nudeln",
+      "t": "Brokkoli-Zitronen-Nudeln mit Feta & Walnüssen",
+      "type": "onepot",
+      "time": "20 Min. Topf",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Feta",
+      "carb": "Nudeln",
+      "base": "Zitrone-Öl",
+      "veg": [
+        "Brokkoli",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "nuesse"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt als Nudelsalat mit etwas Zitronensaft.",
+      "note": "Schnell und frisch: Brokkoli gart mit den Nudeln im selben Topf.",
+      "ing": [
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Penne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "brokkoli",
+          "a": "1 Kopf",
+          "n": "Brokkoli",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta/Hirtenkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Chiliflocken, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Einen großen Topf Salzwasser aufkochen. Brokkoli in kleine Röschen teilen, den Stiel schälen und klein würfeln. Zwiebel und Knoblauch fein würfeln.",
+        "Nudeln ins kochende Wasser geben. 4 Min. vor Ende der Garzeit den Brokkoli dazugeben und mitkochen.",
+        "Währenddessen Öl in einer Pfanne erhitzen, Zwiebel 3 Min. dünsten, Knoblauch und Chiliflocken 1 Min. mitdünsten (optional Walnüsse grob hacken und mitrösten).",
+        "Eine Tasse Nudelwasser abnehmen, dann Nudeln und Brokkoli abgießen und in die Pfanne geben.",
+        "Zitronenschale fein abreiben, Saft auspressen. Beides mit 3–4 EL Nudelwasser unterrühren, Feta drüberbröseln, mit Salz und Pfeffer abschmecken."
+      ],
+      "fam": "ofenpasta",
+      "days": 2
+    },
+    {
+      "id": "brokkoli_kichererbsen_curry",
+      "t": "Brokkoli-Kichererbsen-Curry mit Kokos, Ingwer & Reis",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 20 Min. Topf",
+      "cost": 1,
+      "cuisine": "indisch",
+      "protein": "Kichererbsen",
+      "carb": "Reis",
+      "base": "Kokos-Curry",
+      "veg": [
+        "Brokkoli",
+        "Zwiebel",
+        "Tomate"
+      ],
+      "h": [
+        "gruen",
+        "huelsen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen, schmeckt durchgezogen noch besser.",
+      "note": "Mild-würziges Curry, das Brokkoli und Ingwer verbraucht.",
+      "ing": [
+        {
+          "k": "brokkoli",
+          "a": "1 Kopf",
+          "n": "Brokkoli",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "kokosmilch",
+          "a": "1 Dose",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "ingwer",
+          "a": "1 daumengroßes Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "tomatenmark",
+          "a": "1 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Currypulver, Kurkuma, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "limette",
+          "a": "½",
+          "n": "Limette",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "koriander",
+          "a": "½ Bund",
+          "n": "Koriander",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Reis nach Packung kochen. Zwiebel, Knoblauch und geschälten Ingwer fein würfeln. Brokkoli in Röschen teilen, Kichererbsen abgießen und abspülen.",
+        "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten. Knoblauch, Ingwer, Tomatenmark, 2 TL Currypulver und ½ TL Kurkuma 1 Min. mitrösten.",
+        "Kokosmilch und 150 ml Wasser dazugeben, aufkochen. Kichererbsen und Brokkoli hineingeben, zugedeckt 8–10 Min. köcheln, bis der Brokkoli bissfest ist.",
+        "Mit Salz abschmecken (optional Limettensaft und Koriander) und mit dem Reis servieren."
+      ],
+      "fam": "curry",
+      "days": 3
+    },
+    {
+      "id": "schupfnudeln_rahmspinat",
+      "t": "Schupfnudeln mit Rahmspinat & Käse aus der Pfanne",
+      "type": "onepot",
+      "time": "20 Min. Pfanne",
+      "cost": 1,
+      "cuisine": "schwäbisch",
+      "protein": "Käse",
+      "carb": "Schupfnudeln",
+      "base": "Sahne",
+      "veg": [
+        "Spinat",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.",
+      "note": "Schnell aus der Pfanne – Schupfnudeln werden knusprig, Spinat macht's grün.",
+      "ing": [
+        {
+          "k": "schupfnudeln",
+          "a": "500 g",
+          "n": "Schupfnudeln",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "kochcreme",
+          "a": "150 ml",
+          "n": "Kochcreme",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Spinat in einer Schüssel antauen lassen. Zwiebel und Knoblauch fein würfeln.",
+        "Öl in einer großen Pfanne erhitzen, Schupfnudeln darin 6–8 Min. rundum goldbraun braten, dann herausnehmen.",
+        "Zwiebel in der Pfanne 3 Min. dünsten, Knoblauch 1 Min. mitdünsten. Spinat und Kochcreme dazu, mit Muskat, Salz und Pfeffer würzen und 3 Min. köcheln.",
+        "Schupfnudeln zurück in die Pfanne geben, Käse darüberstreuen, Deckel drauf und 2 Min. schmelzen lassen."
+      ],
+      "fam": "spaetzle",
+      "days": 2
+    },
+    {
+      "id": "kaesspatzen_spinat",
+      "t": "Kässpatzen-Pfanne mit Spinat & Röstzwiebeln",
+      "type": "onepot",
+      "time": "20 Min. Pfanne",
+      "cost": 1,
+      "cuisine": "schwäbisch",
+      "protein": "Käse",
+      "carb": "Spätzle",
+      "base": "Käse",
+      "veg": [
+        "Spinat",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.",
+      "note": "Fertige Kässpatzen aus dem Kühlregal, mit Spinat aufgewertet – in 20 Minuten.",
+      "ing": [
+        {
+          "k": "kaesspatzen",
+          "a": "1 Packung",
+          "n": "Kässpatzen (Kühlregal)",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "4 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "2",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "butter",
+          "a": "1 EL",
+          "n": "Butter",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "feldsalat",
+          "a": "100 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Spinat in einer Schüssel antauen lassen. Zwiebeln in feine Ringe schneiden.",
+        "Öl in einer Pfanne erhitzen, Zwiebelringe bei mittlerer Hitze 10 Min. goldbraun und knusprig rösten, herausnehmen und leicht salzen.",
+        "Butter in die Pfanne geben, Kässpatzen darin 5 Min. braten, bis sie heiß sind und der Käse schmilzt.",
+        "Spinat gut ausdrücken, unterheben und 2 Min. mitbraten, mit Muskat und Pfeffer würzen.",
+        "Mit den Röstzwiebeln obendrauf servieren, optional mit Feldsalat."
+      ],
+      "fam": "spaetzle",
+      "days": 2
+    },
+    {
+      "id": "oliven_ofennudeln",
+      "t": "Ofen-Nudeln mit Oliven, Feta, Tomaten & Zucchini",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Ofen",
+      "cost": 2,
+      "cuisine": "griechisch",
+      "protein": "Feta",
+      "carb": "Nudeln",
+      "base": "Tomate",
+      "veg": [
+        "Zucchini",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: aufwärmen oder kalt als Nudelsalat.",
+      "note": "Alles roh in die Form – die Nudeln garen in der Tomatensoße. Verbraucht offene Oliven.",
+      "ing": [
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Penne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "oliven",
+          "a": "1 Glas oder Rest",
+          "n": "Oliven",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "feta",
+          "a": "150 g",
+          "n": "Feta/Hirtenkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zucchini",
+          "a": "1",
+          "n": "Zucchini",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "2 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "400 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "2 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "kapern",
+          "a": "1 EL",
+          "n": "Kapern",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen auf 200 °C vorheizen. Zwiebel in Streifen, Knoblauch in Scheiben, Zucchini in Würfel schneiden. Oliven abtropfen lassen und halbieren.",
+        "Nudeln roh mit Zwiebel, Knoblauch, Zucchini und Oliven in einer Auflaufform verteilen.",
+        "Passierte Tomaten mit 400 ml heißer Brühe, Öl, Oregano und Pfeffer verrühren und darübergießen. Alle Nudeln müssen bedeckt sein.",
+        "Abgedeckt 20 Min. backen, einmal umrühren, Feta drüberbröseln und offen 10 Min. weiterbacken, bis die Nudeln weich sind. Optional Kapern drüber."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "wuerstchen_gulasch",
+      "t": "Paprika-Kartoffel-Gulasch mit veganen Würstchen",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 30 Min. Topf",
+      "cost": 1,
+      "cuisine": "ungarisch",
+      "protein": "vegane Würstchen",
+      "carb": "Kartoffeln",
+      "base": "Tomate-Paprika",
+      "veg": [
+        "Paprika",
+        "Zwiebel",
+        "Tomate"
+      ],
+      "h": [
+        "rot",
+        "deftig"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: schmeckt aufgewärmt noch besser – einfrieren geht auch.",
+      "note": "Deftiger Eintopf, der vegane Würstchen verbraucht.",
+      "ing": [
+        {
+          "k": "wiener",
+          "a": "1 Packung",
+          "n": "Vegane Würstchen",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "700 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "passata",
+          "a": "500 g",
+          "n": "Passierte Tomaten",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "tomatenmark",
+          "a": "1 EL",
+          "n": "Tomatenmark",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "2",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "600 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprika edelsüß, Kümmel, Majoran, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "schmand",
+          "a": "2 EL",
+          "n": "Schmand",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Zwiebeln würfeln, Kartoffeln schälen und in 2 cm große Würfel schneiden, Paprika in Stücke schneiden, Würstchen in Scheiben.",
+        "Öl in einem Topf erhitzen, Zwiebeln 4 Min. goldgelb braten. Tomatenmark und 1 EL Paprikapulver 1 Min. mitrösten (nicht zu heiß, sonst wird Paprika bitter).",
+        "Kartoffeln, Paprika, passierte Tomaten, 600 ml Brühe, Kümmel und Majoran dazu, aufkochen und zugedeckt 20 Min. köcheln.",
+        "Würstchen und gepressten Knoblauch dazugeben, 5 Min. ziehen lassen. Mit Salz abschmecken, optional mit einem Klecks Schmand."
+      ],
+      "fam": "eintopf",
+      "days": 3
+    },
+    {
+      "id": "suesskartoffel_linsen_suppe",
+      "t": "Süßkartoffel-Linsen-Suppe mit Ingwer & Kokos",
+      "type": "onepot",
+      "time": "10 Min. Arbeit · 25 Min. Topf",
+      "cost": 1,
+      "cuisine": "orientalisch",
+      "protein": "Rote Linsen",
+      "carb": "Brot",
+      "base": "Kokos",
+      "veg": [
+        "Süßkartoffel",
+        "Zwiebel",
+        "Karotte"
+      ],
+      "h": [
+        "huelsen",
+        "orange"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: mit einem Schuss Wasser aufwärmen – dickt nach.",
+      "note": "Samtige Suppe, die Süßkartoffeln und Ingwer verbraucht.",
+      "ing": [
+        {
+          "k": "suesskartoffel",
+          "a": "2",
+          "n": "Süßkartoffel",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "rote_linsen",
+          "a": "150 g",
+          "n": "Rote Linsen",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kokosmilch",
+          "a": "1 Dose",
+          "n": "Kokosmilch",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "ingwer",
+          "a": "1 daumengroßes Stück",
+          "n": "Ingwer",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "karotten",
+          "a": "1",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "bruehe",
+          "a": "700 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Currypulver, Kreuzkümmel, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "limette",
+          "a": "½",
+          "n": "Limette",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Süßkartoffeln und Karotte schälen und in 2 cm große Würfel schneiden. Zwiebel, Knoblauch und geschälten Ingwer fein würfeln. Linsen in einem Sieb abspülen.",
+        "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Ingwer, 1 TL Currypulver und ½ TL Kreuzkümmel 1 Min. mitrösten.",
+        "Süßkartoffeln, Karotte, Linsen und 700 ml Brühe dazugeben, aufkochen und zugedeckt 20 Min. köcheln, bis alles weich ist.",
+        "Kokosmilch dazugeben und alles fein pürieren. Ist die Suppe zu dick, etwas Wasser zugeben. Mit Salz (optional Limettensaft) abschmecken, mit Brot servieren."
+      ],
+      "fam": "cremesuppe",
       "days": 3
     }
   ]
