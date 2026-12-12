@@ -58,7 +58,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const afterSkip=await p.evaluate(()=>window.__PLAN.map(g=>g.id));if(afterSkip.includes(p0))fail(`Skip: ${p0} noch im Plan`);
   const want=await p.evaluate(()=>{const ids=window.__PLAN.map(g=>g.id);return [...document.querySelectorAll('#lib button[data-k^="pin:"]')].map(b=>b.dataset.k.split(':')[1]).find(id=>!ids.includes(id))});
   await go(p,'rezepte');if(want){await p.locator('#lib details').filter({has:p.locator(`button[data-k="pin:${want}:0"]`)}).locator('summary').click();
-   const pb=p.locator(`button[data-k="pin:${want}:0"]`);await pb.click();await pb.click();await p.waitForTimeout(150);
+   const pb=p.locator(`#lib button[data-k="pin:${want}:0"]`);await pb.click();await pb.click();await p.waitForTimeout(150);
    const first2=await p.evaluate(()=>window.__PLAN[0].id);if(first2!==want)fail(`Pin: ${want} nicht als Nächstes (sondern ${first2})`)}else fail('Pin: kein Knopf gefunden');
   await p.fill('#libq','linsen');const lc=await p.locator('#lib details').count();if(!lc)fail('Suche „linsen“ findet nichts');
   if(errs.length)fail('Knopf-Test Skriptfehler: '+errs.join(' | '));await ctx.close()}
@@ -115,7 +115,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   if(!(await ub.count()))fail('−1-Taste fehlt bei Vorräten mit Stückzahl');else{const id=await ub.getAttribute('data-use');const c0=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||'').split(':')[1],id);
    await ub.click();await p.waitForTimeout(80);const c1=await p.evaluate(id=>(window.__STOCK.find(s=>s.startsWith(id+':'))||id+':0').split(':')[1],id);if(+c1!==+c0-1)fail(`−1: ${id} ${c0} -> ${c1}`)}
   {const n0=await p.evaluate(()=>window.__STOCK.length);await p.fill('#qn','Paprika 2');await p.press('#qn','Enter');await p.waitForTimeout(120);
-   const n1=await p.evaluate(()=>window.__STOCK.length);if(n1!==n0+2)fail(`Schnell hinzufügen: ${n0} -> ${n1}`);
+   const n1=await p.evaluate(()=>window.__STOCK.length);if(n1!==n0+1||!(await p.evaluate(()=>window.__STOCK.some(s=>/^add-.*paprika.*:2$/.test(s)))))fail(`Schnell hinzufügen: „Paprika 2“ soll 1 Eintrag mit 2 Stück sein (${n0} -> ${n1})`);
    const lb=p.locator('#stock button.ck[data-k^="gone:add-"]').first();await lb.click();await lb.click();await p.waitForTimeout(120);
    const n2=await p.evaluate(()=>window.__STOCK.length);if(n2!==n1-1)fail(`leer im Bestand: ${n1} -> ${n2}`)}
   await p.fill('#stockq','passier');await p.waitForTimeout(50);const vis=await p.$$eval('#stock li',a=>a.filter(l=>!l.hidden).map(l=>l.firstElementChild.textContent));
@@ -206,12 +206,12 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   if(q.id!==p0.id||q.date<=p0.date)fail(`Später: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
   if(!(await p.locator('.urgl').count()))fail('Hinweis „Muss weg“ fehlt');
   if(errs.length)fail('Verschieben Skriptfehler: '+errs.join(' | '));await ctx.close()}
- // Automatik: Ware mit Datum verschwindet 3 Tage nach Ablauf (Gurke: bis 09.12. -> weg am 12.12.), Basics bleiben
- {const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-11T10:00:00')});await p.goto(FILE);
-  const has=()=>p.evaluate(()=>[window.__STOCK.some(s=>s.split(':')[0]==='gurke'),window.__STOCK.some(s=>s.split(':')[0]==='zwiebeln')]);
-  let [g,z]=await has();if(!g)fail('Austragen: Gurke schon vor Ablauf+3 Tagen weg');
-  await p.clock.runFor(864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));[g,z]=await has();
-  if(g)fail('Austragen: Gurke 3 Tage nach Ablauf noch im Bestand');if(!z)fail('Austragen: Basis (Zwiebeln) wurde entfernt');
+ // Automatik: Obst & Gemüse verschwindet am Tag nach Ablauf (Gurke: bis 09.12. -> weg am 10.12.), Käse erst 3 Tage danach, Basics bleiben
+ {const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.goto(FILE);
+  const has=()=>p.evaluate(()=>[window.__STOCK.some(s=>s.split(':')[0]==='gurke'),window.__STOCK.some(s=>s.split(':')[0]==='zwiebeln'),window.__STOCK.some(s=>s.split(':')[0]==='hirtenkaese')]);
+  let [g,z,h]=await has();if(!g)fail('Austragen: Gurke schon am letzten Tag weg');
+  await p.clock.runFor(864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));[g,z,h]=await has();
+  if(g)fail('Austragen: Gurke am Tag nach Ablauf noch im Bestand');if(!h)fail('Austragen: Hirtenkäse (Kühlschrank) schon am Tag nach Ablauf weg – soll 3 Tage bleiben');if(!z)fail('Austragen: Basis (Zwiebeln) wurde entfernt');
   if(!/Gurke/.test(await p.textContent('#gone')))fail('Austragen: Gurke fehlt unter „Automatisch ausgetragen“');await ctx.close()}
  // Automatik: Frisches erst ca. 3 Tage vor dem Kochtag auf die Liste, alles andere sofort (an mehreren Tagen geprüft)
  for(const day of ['2026-12-09','2026-12-12','2026-12-16']){const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date(day+'T10:00:00')});await p.goto(FILE);
@@ -260,7 +260,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   if(await p.evaluate(()=>guess('123')!==null))fail('Erkennung: reine Zahl wird als Artikel genommen');
   const long='X'.repeat(120);await p.evaluate(()=>location.hash='einkauf');const n0=await p.evaluate(()=>window.__STOCK.length);
   await p.fill('#bulk',long+'\n123\nÄpfel 2');await p.click('#bulkbtn');await p.waitForTimeout(100);const n1=await p.evaluate(()=>window.__STOCK.length);
-  if(n1!==n0+3)fail(`Sammel-Eintrag: ${n1-n0} statt 3 im Bestand (langer Name/Zahl/2 Äpfel)`);
+  if(n1!==n0+2||!(await p.evaluate(()=>window.__STOCK.some(s=>/^add-.*apfel.*:2$/.test(s)))))fail(`Sammel-Eintrag: ${n1-n0} statt 2 Einträge (langer Name + 2 Äpfel als ein Eintrag mit 2 Stück)`);
   if(errs.length)fail('Erkennung Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Bestand bearbeiten: Haltbarkeit/MHD/Menge/Anzahl; Schätzung für Unbekanntes; Mengen-Summen; Sofort-Karte ohne Einkauf
  {const ctx=await b.newContext({viewport:{width:375,height:812}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-11T12:00:00')});
@@ -269,7 +269,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.click('[data-edit="eier"]');await p.fill('.editf input[name=c]','6');await p.click('.editf button[type=submit]');await p.waitForTimeout(80);
   if(!(await p.evaluate(()=>window.__STOCK.includes('eier:6'))))fail('Bearbeiten: Anzahl Eier nicht übernommen');
   const est=await p.evaluate(()=>['Erdbeeren','Vollmilch','H-Milch','Thunfisch Dose','Brötchen'].map(n=>{const g=guess(n);return g.o+':'+g.d}));
-  if(est.join(',')!=='Obst & Gemüse:3,Kühlschrank:7,Vorratsschrank:null,Vorratsschrank:null,Vorratsschrank:4')fail('Schätzung: '+est.join(','));
+  if(est.join(',')!=='Obst & Gemüse:3,Kühlschrank:7,Vorratsschrank:null,Vorratsschrank:null,Vorratsschrank:2')fail('Schätzung: '+est.join(','));
   await p.evaluate(()=>location.hash='einkauf');await p.click('[data-shopd="0"]');await p.waitForTimeout(60);
   if(!(await p.locator('#shopreq .amt').count()))fail('Einkaufsliste: Mengen fehlen');
   await p.evaluate(()=>location.hash='plan');if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Sofort-Karte fehlt');
@@ -291,6 +291,27 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   for(const sel of ['[data-shopm="n"]','[data-shopm="d"]']){await p.evaluate(()=>location.hash='einkauf');await p.click(sel);await p.waitForTimeout(40)}
   if(!(await p.isVisible('#shopdays')))fail('Einkauf: zurück auf „Tage“ klappt nicht');
   if(errs.length)fail('Einkauf-Auswahl Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Kassenzettel (echter EDEKA-Bon): alles erkannt, sinnvolle Mengen, Obst/Gemüse/Frühstück am Tag nach Ablauf weg
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-12T11:00:00')});await p.goto(FILE+'#einkauf');
+  const bon='EDEKA Schöck\nHerrenberger Str. 38\nBIO E.HAFERDR 0,90 € x 2 1,80 B\nMILDE.SAUERKRAUT 2,69 A\nG&G SONNENMAIS 0,89 A\nHERZ.MINI LAUGEN 3,99 A\nG&G FRISCHKAESE 1,69 A\nHERZ.VEG.SALAMI 1,29 A\nHERZ.VEG.LYONER 0,95 A\nG&G VOLLKORNTOAST 0,89 A\nSPITZPAPRIKA 1,49 AW\nHERZ.ORANGEN 2,49 AW\nAEPFEL LOSE 1,55 A\n0,518 kg x 2,99 €/kg\nPosten: 12\nSUMME € 19,72';
+  const r=await p.evaluate(t=>window.__parseReceipt(t),bon);
+  const want='hafer_drink:2,sauerkraut:1,mais:1,minilaugen:1,frischkaese:1,salami:1,lyoner:1,toast:1,paprika:1,orangen:1,apfel:1';
+  if(r.map(x=>x.k+':'+x.c).join(',')!==want||r.some(x=>x.unsure))fail('Bon: nicht alles erkannt: '+JSON.stringify(r));
+  if((r.find(x=>x.k==='apfel')||{}).g!==518)fail('Bon: Gewicht der Äpfel fehlt');if((r.find(x=>x.k==='frischkaese')||{}).n!=='Frischkäse')fail('Bon: Frischkäse mit Markenname aus dem Bestand benannt');
+  await p.fill('#bulk','Äpfel 518 g\nMais 2\nHaferdrink 2\nSpitzpaprika\nFrischkäse\nVollkorntoast');await p.click('#bulkbtn');await p.waitForTimeout(100);await p.evaluate(()=>location.hash='bestand');
+  const row=async n=>p.evaluate(n=>{const li=[...document.querySelectorAll('#stock li')].reverse().find(l=>l.querySelector('.nmbtn')&&l.querySelector('.nmbtn').textContent.replace('✎','').trim()===n);return li?li.closest('.box').querySelector('h3').firstChild.textContent.trim()+' | '+li.lastElementChild.textContent.replace(/\s+/g,' '):null},n);
+  for(const[n,re]of [['Äpfel',/^Obst & Gemüse \| 3 Stück/],['Mais',/^Vorratsschrank \| 2 Dosen/],['Haferdrink',/^Vorratsschrank \| 2 × 1 l/],['Spitzpaprika',/^Obst & Gemüse \| 1 Beutel/],['Frischkäse',/^Kühlschrank \| 1 Becher/],['Vollkorntoast',/^Vorratsschrank \| 1 Packung/]]){const t=await row(n);if(!t||!re.test(t))fail(`Bon→Bestand: ${n} = ${t}`)}
+  // Tag nach Ablauf: Obst/Gemüse und Frühstück weg (ohne MHD-Puffer), Käse/Kühlregal-Ware erst nach 3 Tagen
+  await p.evaluate(()=>{batch(()=>{addEvent({type:'add',ref:'banane',date:'2026-12-01',item:{n:'Testbanane',k:'bananen',o:'Obst & Gemüse',q:'Stück',c:2,d:10}});addEvent({type:'add',ref:'aufs',date:'2026-12-01',item:{n:'Test-Aufstrich',k:'streichcreme',o:'Kühlschrank',q:'1 Becher',mhd:'2026-12-11'}});addEvent({type:'add',ref:'kaese',date:'2026-12-01',item:{n:'Testkäse',k:'feta',o:'Kühlschrank',q:'1 Packung',d:10}})})});
+  const names=await p.evaluate(()=>[...document.querySelectorAll('#stock .nmbtn')].map(b=>b.textContent.replace('✎','').trim()));
+  if(names.includes('Testbanane'))fail('Obst/Gemüse: bleibt nach Ablauf im Bestand');if(names.includes('Test-Aufstrich'))fail('Frühstück: MHD gestern, trotzdem noch im Bestand');if(!names.includes('Testkäse'))fail('Käse: sollte 3 Tage Puffer haben');
+  // Stückware: Rezept mit „2“ nimmt 2 von 6 Paprika, nicht den ganzen Beutel
+  const left=await p.evaluate(()=>{const st=[{id:'pp',k:'paprika',n:'Paprika',o:'Obst & Gemüse',q:'Stück',c:6,b:'2026-12-12',d:7}];const x=window.__find(st,'paprika',new Date(2026,11,13));window.__consume(st,{k:'paprika',a:'2',all:true},x);return st.length?st[0].c:0});
+  if(left!==4)fail('Stückware: nach Rezept mit 2 Paprika sind '+left+' statt 4 übrig');
+  const agg=await p.evaluate(()=>{const mk=()=>[{id:'a',k:'suesskartoffel',n:'S alt',o:'Obst & Gemüse',q:'Stück',c:1,b:'2026-11-15',d:28},{id:'b',k:'suesskartoffel',n:'S neu',o:'Obst & Gemüse',q:'Stück',c:1,b:'2026-11-28',d:28}];const d=new Date(2026,11,13);
+   let st=mk();const x=window.__find(st,'suesskartoffel',d,2);window.__consume(st,{a:'2',all:true},x);return [x&&x.id,st.length,!!window.__find(mk(),'suesskartoffel',d,3)].join(',')});
+  if(agg!=='a,0,false')fail('Stückware über mehrere Einträge: '+agg+' (erwartet: älteste zuerst, beide verbraucht, 3 nicht vorhanden)');
+  if(errs.length)fail('Bon/Mengen Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
  {const ctx=await b.newContext();const A=await ctx.newPage(),B=await ctx.newPage();const errs=[];[A,B].forEach(q=>q.on('pageerror',e=>errs.push(e.message)));
   await A.goto(FILE+'#einkauf');await B.goto(FILE+'#einkauf');

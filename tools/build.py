@@ -28,10 +28,27 @@ def key(x):
     return x.get("k") or x["id"]
 
 
+# Obst, Gemüse und Frühstückssachen: genau bis zum Datum, am Tag danach weg (gleiche Regel wie isShort in template.html)
+FRUEHK = {"toast", "schwarzbrot", "broetchen", "croissant", "baguette", "frischkaese", "philadelphia", "streichcreme", "lyoner", "salami", "aufschnitt",
+          "joghurt_honig", "naturjoghurt", "skyr", "milch", "quark"}
+FRUEHRX = re.compile(r"toast|brot|broetchen|croissant|aufstrich|streichcreme|aufschnitt|salami|lyoner|frischkaese|philadelphia|joghurt|skyr|(^| )milch")
+NOFRUEH = re.compile(r"knoedel|semmelbroesel|paniermehl")
+
+
+def nrm(s):
+    s = str(s or "").lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    return re.sub(r"[^a-z0-9]+", " ", s)
+
+
+def short(x):
+    return bool(x) and not x.get("basic") and (x.get("o") == "Obst & Gemüse" or (x.get("k") or x["id"]) in FRUEHK
+                                                or (FRUEHRX.search(nrm(x.get("n"))) is not None and not NOFRUEH.search(nrm(x.get("n")))))
+
+
 def eff(x):
     if x.get("d") is None:
         return None
-    return d(x["b"]) + dt.timedelta(days=x["d"] + (x.get("p", 0) if x.get("mhd") else 0))
+    return d(x["b"]) + dt.timedelta(days=x["d"] + (x.get("p", 0) if x.get("mhd") and not short(x) else 0))
 
 
 # Ersatz aus dem Bestand (gleiche Liste wie ALT in template.html)
@@ -41,19 +58,39 @@ ALT = {"tk_brokkoli": ["brokkoli"], "brokkoli": ["tk_brokkoli"], "gruene_bohnen"
 
 
 def find(stock, k, day, use=None):
-    c = [x for x in stock if (key(x) == k or key(x) in ALT.get(k, [])) and (x.get("c") is None or x["c"] >= (use or 1))
+    c = [x for x in stock if (key(x) == k or key(x) in ALT.get(k, [])) and (x.get("c") is None or x["c"] >= 1)
          and (eff(x) is None or eff(x) >= day)]
     c.sort(key=lambda x: eff(x) or dt.date.max)
-    return c[0] if c else None
+    if not c or (use or 1) <= 1:
+        return c[0] if c else None
+    # mehrere Stück: alle Einträge derselben Zutat zählen zusammen (gleiche Regel wie in template.html)
+    return c[0] if any(x.get("c") is None for x in c) or sum(x["c"] for x in c) >= use else None
+
+
+LEAD = re.compile(r"^(\d+|½|¼|¾)(?!\s*(g|kg|ml|l|EL|TL|cm)(\b|$))(?![\d,.])")
+
+
+def lead_count(a):
+    """Stückzahl aus der Menge: „2“, „1 Dose“, „½ Dose“ (=1), „2–4“ (=2) – keine Gewichte (gleiche Regel wie leadCount in template.html)."""
+    m = LEAD.match(str(a or "").strip())
+    return (int(m.group(1)) if m.group(1).isdigit() else 1) if m else 0
 
 
 def consume(stock, i, x):
     if not x or x.get("basic"):
         return False
-    if x.get("c") is not None and i.get("use"):
-        x["c"] -= i["use"]
-        if x["c"] <= 0:
-            stock.remove(x)
+    n_use = i.get("use") or (lead_count(i.get("a")) if i.get("all") and x.get("c") is not None else 0)
+    if x.get("c") is not None and n_use:
+        need, cur = n_use, x
+        while need > 0 and cur is not None:
+            t = min(need, cur["c"])
+            cur["c"] -= t
+            need -= t
+            if cur["c"] <= 0:
+                stock.remove(cur)
+            if need > 0:
+                rest = sorted([y for y in stock if y.get("c") is not None and y["c"] > 0 and key(y) == key(x)], key=lambda y: eff(y) or dt.date.max)
+                cur = rest[0] if rest else None
         return True
     if i.get("all"):
         stock.remove(x)
@@ -153,7 +190,7 @@ def prune(db):
     keep, gone = [], []
     for x in db["stock"]:
         e = eff(x)
-        if not x.get("basic") and e and (today - (e + dt.timedelta(days=grace))).days > 14:
+        if not x.get("basic") and e and (today - (e + dt.timedelta(days=1 if short(x) else grace))).days > 14:
             gone.append(x["n"])
         else:
             keep.append(x)
@@ -238,7 +275,7 @@ def apply_events(path):
                 continue
             day, used = d(e["date"]), []
             for i in r["ing"]:
-                x = find(db["stock"], i["k"], day, i.get("use"))
+                x = find(db["stock"], i["k"], day, i.get("use") or (lead_count(i.get("a")) if i.get("all") else 0) or None)
                 if x and consume(db["stock"], i, x):
                     used.append(x["n"])
             for n in db["meta"].get("notes", []):   # einmalige Extras (gleiche Logik wie in der Seite)

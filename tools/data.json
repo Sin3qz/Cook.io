@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-07",
+    "updated": "2026-12-12",
     "lastCooked": "2026-12-06",
     "rhythmDays": 2,
     "graceDays": 3,
@@ -42,17 +42,19 @@
       "id": "bananen",
       "n": "Bananen",
       "o": "Obst & Gemüse",
-      "q": "ca. 0,5 kg",
+      "q": "Stück",
       "b": "2026-12-05",
-      "d": 6
+      "d": 6,
+      "c": 4
     },
     {
       "id": "orangen",
       "n": "Orangen",
       "o": "Obst & Gemüse",
-      "q": "ca. 3 (kühl lagern)",
+      "q": "Stück",
       "b": "2026-11-29",
-      "d": 18
+      "d": 18,
+      "c": 3
     },
     {
       "id": "ingwer",
@@ -66,18 +68,20 @@
       "id": "suesskartoffel_alt",
       "n": "Süßkartoffel (ältere)",
       "o": "Obst & Gemüse",
-      "q": "1 Stück, 2–3 Wochen alt",
+      "q": "Stück",
       "b": "2026-11-15",
       "d": 28,
-      "k": "suesskartoffel"
+      "k": "suesskartoffel",
+      "c": 1
     },
     {
       "id": "suesskartoffel",
       "n": "Süßkartoffel",
       "o": "Obst & Gemüse",
-      "q": "1 Stück, seit 28.11.",
+      "q": "Stück",
       "b": "2026-11-28",
-      "d": 28
+      "d": 28,
+      "c": 1
     },
     {
       "id": "zwiebeln",
@@ -97,7 +101,7 @@
       "id": "hirtenkaese",
       "n": "Hirtenkäse",
       "o": "Kühlschrank",
-      "q": "½ in Lake",
+      "q": "½ Packung (in Lake)",
       "b": "2026-12-06",
       "d": 4,
       "open": true,
@@ -181,7 +185,7 @@
       "id": "schmand",
       "n": "Schmand",
       "o": "Kühlschrank",
-      "q": "1 Becher (MHD unbekannt – geschätzt)",
+      "q": "1 Becher",
       "b": "2026-12-05",
       "d": 21
     },
@@ -204,7 +208,7 @@
       "id": "buko",
       "n": "Buko Frischkäse",
       "o": "Kühlschrank",
-      "q": "1 Packung",
+      "q": "1 Becher",
       "b": "2026-12-05",
       "d": 30,
       "k": "frischkaese"
@@ -229,9 +233,10 @@
       "id": "lyoner",
       "n": "Vegane Lyoner",
       "o": "Kühlschrank",
-      "q": "2 Packungen",
+      "q": "Packung",
       "b": "2026-12-05",
-      "d": 14
+      "d": 14,
+      "c": 2
     },
     {
       "id": "salami",
@@ -274,13 +279,14 @@
       "id": "spaetzle",
       "n": "Spätzle",
       "o": "Tiefkühler",
-      "q": "eingefroren 06.12."
+      "q": "1 Packung (eingefroren am 06.12.)"
     },
     {
       "id": "wraps",
       "n": "Dürüm-Wraps",
       "o": "Vorratsschrank",
-      "q": "8 Stück"
+      "q": "Stück",
+      "c": 8
     },
     {
       "id": "brechbohnen",
@@ -349,7 +355,7 @@
       "id": "pesto",
       "n": "Pesto rosso",
       "o": "Vorratsschrank",
-      "q": "1 Glas, 190 g"
+      "q": "1 Glas (190 g)"
     },
     {
       "id": "kapern",
@@ -398,13 +404,13 @@
       "id": "staerke",
       "n": "Speisestärke",
       "o": "Vorratsschrank",
-      "q": "vorhanden"
+      "q": "1 Packung"
     },
     {
       "id": "chili",
       "n": "Chili-Gewürzmix",
       "o": "Vorratsschrank",
-      "q": "vorhanden"
+      "q": "1 Packung"
     },
     {
       "id": "essig",
@@ -476,11 +482,105 @@
     {
       "id": "veggiehack",
       "k": "sojahack",
-      "n": "Veggie-Hack",
+      "n": "Veggie-Hack (dm, haltbar)",
+      "o": "Vorratsschrank",
+      "q": "1 Packung"
+    },
+    {
+      "id": "haferdrink_1212",
+      "k": "hafer_drink",
+      "n": "Bio-Haferdrink",
+      "o": "Vorratsschrank",
+      "q": "1 l",
+      "c": 2
+    },
+    {
+      "id": "sauerkraut_1212",
+      "k": "sauerkraut",
+      "n": "Mildes Sauerkraut",
+      "o": "Vorratsschrank",
+      "q": "1 Beutel"
+    },
+    {
+      "id": "mais_1212",
+      "k": "mais",
+      "n": "Mais",
+      "o": "Vorratsschrank",
+      "q": "Dose",
+      "c": 2
+    },
+    {
+      "id": "minilaugen_1212",
+      "k": "minilaugen",
+      "n": "Mini-Laugen-Kreationen",
+      "o": "Tiefkühler",
+      "q": "1 Packung (15 Stück)"
+    },
+    {
+      "id": "frischkaese_1212",
+      "k": "frischkaese",
+      "n": "Frischkäse (300 g)",
+      "o": "Kühlschrank",
+      "q": "1 Becher",
+      "b": "2026-12-12",
+      "d": 30
+    },
+    {
+      "id": "salami_1212",
+      "k": "salami",
+      "n": "Vegane Salami",
       "o": "Kühlschrank",
       "q": "1 Packung",
-      "b": "2026-12-09",
-      "d": 5
+      "b": "2026-12-12",
+      "d": 14
+    },
+    {
+      "id": "lyoner_1212",
+      "k": "lyoner",
+      "n": "Vegane Lyoner",
+      "o": "Kühlschrank",
+      "q": "1 Packung",
+      "b": "2026-12-12",
+      "d": 14
+    },
+    {
+      "id": "toast_1212",
+      "k": "toast",
+      "n": "Vollkorntoast (500 g)",
+      "o": "Vorratsschrank",
+      "q": "1 Packung",
+      "b": "2026-12-12",
+      "d": 7
+    },
+    {
+      "id": "spitzpaprika_1212",
+      "k": "paprika",
+      "n": "Spitzpaprika",
+      "o": "Obst & Gemüse",
+      "q": "Stück",
+      "c": 6,
+      "b": "2026-12-12",
+      "d": 7
+    },
+    {
+      "id": "orangen_1212",
+      "k": "orangen",
+      "n": "Orangen (1,5-kg-Netz)",
+      "o": "Obst & Gemüse",
+      "q": "Stück",
+      "c": 7,
+      "b": "2026-12-12",
+      "d": 18
+    },
+    {
+      "id": "aepfel_1212",
+      "k": "apfel",
+      "n": "Äpfel",
+      "o": "Obst & Gemüse",
+      "q": "Stück",
+      "c": 3,
+      "b": "2026-12-12",
+      "d": 21
     }
   ],
   "done": [
@@ -495,6 +595,10 @@
     }
   ],
   "log": [
+    {
+      "d": "2026-12-12",
+      "t": "Einkauf vom 12.12. eingetragen (Haferdrink, Sauerkraut, Mais (jetzt 2 Dosen), Mini-Laugen, Frischkäse, vegane Salami & Lyoner, Vollkorntoast, Spitzpaprika, Orangen, Äpfel). Veggie-Hack ist eine haltbare Packung (dm) – jetzt im Vorratsschrank ohne Ablaufdatum. Mengen im Bestand vereinheitlicht (Stück, Dose, Becher, Packung)."
+    },
     {
       "d": "2026-12-11",
       "t": "Korrektur: Marinierte Oliven waren schon am 05.12. abgelaufen."
@@ -8704,8 +8808,8 @@
         {
           "k": "hafer_drink",
           "a": "250 ml",
-          "n": "Milch oder Haferdrink",
-          "o": "Kühlschrank"
+          "n": "Haferdrink oder Milch",
+          "o": "Vorratsschrank"
         },
         {
           "k": "eier",
@@ -10513,7 +10617,7 @@
         {
           "k": "sojahack",
           "a": "250 g",
-          "n": "Veggie-Hack (Kühlregal)",
+          "n": "Veggie-Hack (Kühlregal oder haltbar)",
           "o": "Kühlschrank",
           "all": true
         },
@@ -10592,7 +10696,7 @@
       ],
       "steps": [
         "Zwiebel und Knoblauch fein würfeln. Karotten schälen und fein raspeln oder würfeln, Zucchini in kleine Würfel schneiden.",
-        "Öl in einem großen Topf erhitzen, Veggie-Hack darin 5 Min. krümelig und braun anbraten. Zwiebel und Karotten dazu, 3 Min. mitbraten.",
+        "Öl in einem großen Topf erhitzen, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) darin 5 Min. krümelig und braun anbraten. Zwiebel und Karotten dazu, 3 Min. mitbraten.",
         "Knoblauch und Tomatenmark 1 Min. mitrösten. Passierte Tomaten, 600 ml Brühe, Oregano und eine Prise Zucker dazugeben und aufkochen.",
         "Nudeln roh in die Soße geben, umrühren und offen 10–12 Min. köcheln, dabei alle 2 Min. umrühren, damit nichts ansetzt. Ist es zu dick, einen Schuss Wasser dazu.",
         "Zucchini in den letzten 4 Min. mitgaren. Mit Salz und Pfeffer abschmecken, optional mit Parmesan servieren."
@@ -10636,7 +10740,7 @@
         {
           "k": "sojahack",
           "a": "250 g",
-          "n": "Veggie-Hack (Kühlregal)",
+          "n": "Veggie-Hack (Kühlregal oder haltbar)",
           "o": "Kühlschrank",
           "all": true
         },
@@ -10708,7 +10812,7 @@
       ],
       "steps": [
         "Ofen auf 200 °C vorheizen. Reis 10 Min. in Salzwasser vorkochen und abgießen (er gart im Ofen fertig).",
-        "Zwiebel, Knoblauch und Zucchini fein würfeln. Öl in einer Pfanne erhitzen, Veggie-Hack 5 Min. krümelig anbraten, Zwiebel, Knoblauch und Zucchini 3 Min. mitbraten, mit Paprikapulver, Majoran, Salz und Pfeffer kräftig würzen.",
+        "Zwiebel, Knoblauch und Zucchini fein würfeln. Öl in einer Pfanne erhitzen, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) 5 Min. krümelig anbraten, Zwiebel, Knoblauch und Zucchini 3 Min. mitbraten, mit Paprikapulver, Majoran, Salz und Pfeffer kräftig würzen.",
         "Hack-Mischung mit dem Reis und 3 EL passierten Tomaten verrühren.",
         "Von den Paprika einen Deckel abschneiden, Kerne entfernen. Paprika füllen, aufrecht in eine Auflaufform stellen. Restliche passierte Tomaten mit 150 ml Brühe verrühren und drumherum gießen.",
         "Deckel wieder auflegen, 25 Min. backen. Deckel abnehmen, Käse auf die Füllung streuen und 10 Min. weiterbacken, bis die Paprika weich sind. Optional mit Schmand servieren."
@@ -10744,7 +10848,7 @@
         {
           "k": "sojahack",
           "a": "250 g",
-          "n": "Veggie-Hack (Kühlregal)",
+          "n": "Veggie-Hack (Kühlregal oder haltbar)",
           "o": "Kühlschrank",
           "all": true
         },
@@ -10813,7 +10917,7 @@
       "steps": [
         "Kartoffeln waschen, ungeschält in 1 cm große Würfel schneiden. Paprika und Zwiebel würfeln. Gurke in dünne Scheiben hobeln, mit Essig, Salz, einer Prise Zucker und Dill mischen und ziehen lassen.",
         "2 EL Öl in einer großen Pfanne erhitzen, Kartoffeln mit Deckel 10 Min. bei mittlerer Hitze garen, dann ohne Deckel 8 Min. knusprig braten, ab und zu wenden.",
-        "Kartoffeln an den Rand schieben, 1 EL Öl in die Mitte, Veggie-Hack darin 5 Min. krümelig braten. Zwiebel und Paprika dazu, 3 Min. mitbraten.",
+        "Kartoffeln an den Rand schieben, 1 EL Öl in die Mitte, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) darin 5 Min. krümelig braten. Zwiebel und Paprika dazu, 3 Min. mitbraten.",
         "Mit Paprikapulver, Kümmel, Salz und Pfeffer würzen und alles vermengen.",
         "Schmand mit 2 EL Wasser glatt rühren und als Klecks auf jede Portion geben, optional Petersilie drüber. Den Gurkensalat dazu servieren."
       ],
@@ -10853,7 +10957,7 @@
         {
           "k": "sojahack",
           "a": "250 g",
-          "n": "Veggie-Hack (Kühlregal)",
+          "n": "Veggie-Hack (Kühlregal oder haltbar)",
           "o": "Kühlschrank",
           "all": true
         },
@@ -10917,7 +11021,7 @@
       ],
       "steps": [
         "Ofen auf 190 °C vorheizen. Spinat in einer Schüssel antauen lassen. Zwiebel, Knoblauch und Karotte fein würfeln.",
-        "Öl in einem Topf erhitzen, Veggie-Hack 5 Min. krümelig braten, Zwiebel und Karotte 3 Min. mitbraten, Knoblauch 1 Min. Passierte Tomaten und 150 ml Wasser dazu, mit Oregano, Salz und Pfeffer würzen, 10 Min. köcheln.",
+        "Öl in einem Topf erhitzen, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) 5 Min. krümelig braten, Zwiebel und Karotte 3 Min. mitbraten, Knoblauch 1 Min. Passierte Tomaten und 150 ml Wasser dazu, mit Oregano, Salz und Pfeffer würzen, 10 Min. köcheln.",
         "Kochcreme mit Muskat, Salz und der Hälfte des Käses verrühren. Spinat gut ausdrücken und salzen.",
         "In die Form schichten: etwas Bolognese, Lasagneplatten, Bolognese, Spinat, etwas Sahnesoße, Platten – so weiter, bis alles verbraucht ist. Oben Platten, darauf Sahnesoße und restlicher Käse.",
         "40 Min. backen, bis die Oberfläche goldbraun ist und ein Messer leicht durch die Platten geht. 5 Min. ruhen lassen, dann schneiden."
