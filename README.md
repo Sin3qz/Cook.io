@@ -70,7 +70,8 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 - Einkaufsliste: eigenes Eingabefeld, **Reihenfolge im Laden** einstellbar, **teilen** (WhatsApp, Notizen …)
 - **leer** / **−1** / **Hinzufügen** direkt im Bestand, Suche im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
 - **Nichts verderben lassen:** Der Plan nimmt zuerst, was bald abläuft – notfalls auch mit Ersatz (frischer statt TK-Brokkoli, jede Nudelsorte). Passt etwas in keinen Kochtag, schlägt die App ein schnelles Extra-Essen vor oder „Heute einfrieren“
-- Obst, Gemüse, Brot verschwinden 3 Tage nach Ablauf von selbst
+- Obst, Gemüse und Frühstückssachen (Brot, Toast, Aufstrich, Aufschnitt, Joghurt …) verschwinden am Tag nach Ablauf von selbst, alles andere 3 Tage danach
+- Mengen im Bestand: Obst & Gemüse in Stück (beim Bon aus dem Gewicht geschätzt), sonst Dose, Glas, Becher, Beutel oder Packung – ein Rezept mit „2 Paprika“ nimmt 2 Stück
 - **Bestand bearbeiten:** auf den Namen tippen → Haltbarkeit, Menge, Ort ändern
 - Ab und zu **„Sicherung kopieren“** und z. B. in einer Notiz ablegen
 

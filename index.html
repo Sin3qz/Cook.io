@@ -300,7 +300,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   <p class="note" id="qmsg" role="status" style="margin-top:4px">Verbraucht? Neben dem Artikel <b>−1</b> (eins weniger) oder <b>leer</b> (2× tippen). Vertippt? Unter <a href="#mehr" style="color:var(--ok);font-weight:600">Mehr</a> rückgängig machen.</p>
   <div class="libbar"><label class="sr" for="stockq">Im Bestand suchen</label><input type="search" id="stockq" placeholder="🔍 Im Bestand suchen …" autocomplete="off"></div>
   <div class="grid" id="stock"></div>
-  <p class="note"><em class="for">Nr. 2</em> = im Plan für Gericht Nr. 2 · <em class="mhd">MHD</em> = Mindesthaltbarkeit, Puffer eingerechnet · <em class="off">offen</em> = angebrochen · Alles mit Datum verschwindet 3 Tage nach Ablauf von selbst; Basics (Gewürze, Öl, Reis …) bleiben. Haltbarkeiten ohne MHD sind Schätzungen ab Kaufdatum.</p>
+  <p class="note"><em class="for">Nr. 2</em> = im Plan für Gericht Nr. 2 · <em class="mhd">MHD</em> = Mindesthaltbarkeit, Puffer eingerechnet · <em class="off">offen</em> = angebrochen · Obst, Gemüse und Frühstückssachen verschwinden am Tag nach Ablauf von selbst, alles andere 3 Tage danach; Basics (Gewürze, Öl, Reis …) bleiben. Haltbarkeiten ohne MHD sind Schätzungen ab Kaufdatum.</p>
 <div class="grid" style="margin-top:16px">
   <div class="box">
     <h3>Automatisch ausgetragen <span class="cnt" id="gonecnt"></span></h3>
@@ -377,7 +377,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
       <li><span>Bibliothek: „Als Nächstes kochen“</span><span>kommt zuerst</span></li>
       <li><span>„↷ Anderes Gericht“</span><span>2 Wochen Pause</span></li>
     </ul>
-    <p class="note">Obst, Gemüse, Brot und Frühstückssachen musst du nicht melden – sie verschwinden 3 Tage nach Ablauf von selbst.</p>
+    <p class="note">Obst, Gemüse, Brot und Frühstückssachen musst du nicht melden – sie verschwinden am Tag nach Ablauf von selbst.</p>
   </div>
   <div class="box">
     <h3>MHD oder Verbrauchsdatum?</h3>
@@ -404,7 +404,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 
 <script type="application/json" id="db">{
  "meta": {
-  "updated": "2026-12-07",
+  "updated": "2026-12-12",
   "lastCooked": "2026-12-06",
   "rhythmDays": 2,
   "graceDays": 3,
@@ -446,17 +446,19 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "bananen",
    "n": "Bananen",
    "o": "Obst & Gemüse",
-   "q": "ca. 0,5 kg",
+   "q": "Stück",
    "b": "2026-12-05",
-   "d": 6
+   "d": 6,
+   "c": 4
   },
   {
    "id": "orangen",
    "n": "Orangen",
    "o": "Obst & Gemüse",
-   "q": "ca. 3 (kühl lagern)",
+   "q": "Stück",
    "b": "2026-11-29",
-   "d": 18
+   "d": 18,
+   "c": 3
   },
   {
    "id": "ingwer",
@@ -470,18 +472,20 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "suesskartoffel_alt",
    "n": "Süßkartoffel (ältere)",
    "o": "Obst & Gemüse",
-   "q": "1 Stück, 2–3 Wochen alt",
+   "q": "Stück",
    "b": "2026-11-15",
    "d": 28,
-   "k": "suesskartoffel"
+   "k": "suesskartoffel",
+   "c": 1
   },
   {
    "id": "suesskartoffel",
    "n": "Süßkartoffel",
    "o": "Obst & Gemüse",
-   "q": "1 Stück, seit 28.11.",
+   "q": "Stück",
    "b": "2026-11-28",
-   "d": 28
+   "d": 28,
+   "c": 1
   },
   {
    "id": "zwiebeln",
@@ -501,7 +505,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "hirtenkaese",
    "n": "Hirtenkäse",
    "o": "Kühlschrank",
-   "q": "½ in Lake",
+   "q": "½ Packung (in Lake)",
    "b": "2026-12-06",
    "d": 4,
    "open": true,
@@ -585,7 +589,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "schmand",
    "n": "Schmand",
    "o": "Kühlschrank",
-   "q": "1 Becher (MHD unbekannt – geschätzt)",
+   "q": "1 Becher",
    "b": "2026-12-05",
    "d": 21
   },
@@ -608,7 +612,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "buko",
    "n": "Buko Frischkäse",
    "o": "Kühlschrank",
-   "q": "1 Packung",
+   "q": "1 Becher",
    "b": "2026-12-05",
    "d": 30,
    "k": "frischkaese"
@@ -633,9 +637,10 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "lyoner",
    "n": "Vegane Lyoner",
    "o": "Kühlschrank",
-   "q": "2 Packungen",
+   "q": "Packung",
    "b": "2026-12-05",
-   "d": 14
+   "d": 14,
+   "c": 2
   },
   {
    "id": "salami",
@@ -678,13 +683,14 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "spaetzle",
    "n": "Spätzle",
    "o": "Tiefkühler",
-   "q": "eingefroren 06.12."
+   "q": "1 Packung (eingefroren am 06.12.)"
   },
   {
    "id": "wraps",
    "n": "Dürüm-Wraps",
    "o": "Vorratsschrank",
-   "q": "8 Stück"
+   "q": "Stück",
+   "c": 8
   },
   {
    "id": "brechbohnen",
@@ -753,7 +759,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "pesto",
    "n": "Pesto rosso",
    "o": "Vorratsschrank",
-   "q": "1 Glas, 190 g"
+   "q": "1 Glas (190 g)"
   },
   {
    "id": "kapern",
@@ -802,13 +808,13 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "id": "staerke",
    "n": "Speisestärke",
    "o": "Vorratsschrank",
-   "q": "vorhanden"
+   "q": "1 Packung"
   },
   {
    "id": "chili",
    "n": "Chili-Gewürzmix",
    "o": "Vorratsschrank",
-   "q": "vorhanden"
+   "q": "1 Packung"
   },
   {
    "id": "essig",
@@ -880,11 +886,105 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   {
    "id": "veggiehack",
    "k": "sojahack",
-   "n": "Veggie-Hack",
+   "n": "Veggie-Hack (dm, haltbar)",
+   "o": "Vorratsschrank",
+   "q": "1 Packung"
+  },
+  {
+   "id": "haferdrink_1212",
+   "k": "hafer_drink",
+   "n": "Bio-Haferdrink",
+   "o": "Vorratsschrank",
+   "q": "1 l",
+   "c": 2
+  },
+  {
+   "id": "sauerkraut_1212",
+   "k": "sauerkraut",
+   "n": "Mildes Sauerkraut",
+   "o": "Vorratsschrank",
+   "q": "1 Beutel"
+  },
+  {
+   "id": "mais_1212",
+   "k": "mais",
+   "n": "Mais",
+   "o": "Vorratsschrank",
+   "q": "Dose",
+   "c": 2
+  },
+  {
+   "id": "minilaugen_1212",
+   "k": "minilaugen",
+   "n": "Mini-Laugen-Kreationen",
+   "o": "Tiefkühler",
+   "q": "1 Packung (15 Stück)"
+  },
+  {
+   "id": "frischkaese_1212",
+   "k": "frischkaese",
+   "n": "Frischkäse (300 g)",
+   "o": "Kühlschrank",
+   "q": "1 Becher",
+   "b": "2026-12-12",
+   "d": 30
+  },
+  {
+   "id": "salami_1212",
+   "k": "salami",
+   "n": "Vegane Salami",
    "o": "Kühlschrank",
    "q": "1 Packung",
-   "b": "2026-12-09",
-   "d": 5
+   "b": "2026-12-12",
+   "d": 14
+  },
+  {
+   "id": "lyoner_1212",
+   "k": "lyoner",
+   "n": "Vegane Lyoner",
+   "o": "Kühlschrank",
+   "q": "1 Packung",
+   "b": "2026-12-12",
+   "d": 14
+  },
+  {
+   "id": "toast_1212",
+   "k": "toast",
+   "n": "Vollkorntoast (500 g)",
+   "o": "Vorratsschrank",
+   "q": "1 Packung",
+   "b": "2026-12-12",
+   "d": 7
+  },
+  {
+   "id": "spitzpaprika_1212",
+   "k": "paprika",
+   "n": "Spitzpaprika",
+   "o": "Obst & Gemüse",
+   "q": "Stück",
+   "c": 6,
+   "b": "2026-12-12",
+   "d": 7
+  },
+  {
+   "id": "orangen_1212",
+   "k": "orangen",
+   "n": "Orangen (1,5-kg-Netz)",
+   "o": "Obst & Gemüse",
+   "q": "Stück",
+   "c": 7,
+   "b": "2026-12-12",
+   "d": 18
+  },
+  {
+   "id": "aepfel_1212",
+   "k": "apfel",
+   "n": "Äpfel",
+   "o": "Obst & Gemüse",
+   "q": "Stück",
+   "c": 3,
+   "b": "2026-12-12",
+   "d": 21
   }
  ],
  "done": [
@@ -899,6 +999,10 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
   }
  ],
  "log": [
+  {
+   "d": "2026-12-12",
+   "t": "Einkauf vom 12.12. eingetragen (Haferdrink, Sauerkraut, Mais (jetzt 2 Dosen), Mini-Laugen, Frischkäse, vegane Salami & Lyoner, Vollkorntoast, Spitzpaprika, Orangen, Äpfel). Veggie-Hack ist eine haltbare Packung (dm) – jetzt im Vorratsschrank ohne Ablaufdatum. Mengen im Bestand vereinheitlicht (Stück, Dose, Becher, Packung)."
+  },
   {
    "d": "2026-12-11",
    "t": "Korrektur: Marinierte Oliven waren schon am 05.12. abgelaufen."
@@ -9108,8 +9212,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "hafer_drink",
      "a": "250 ml",
-     "n": "Milch oder Haferdrink",
-     "o": "Kühlschrank"
+     "n": "Haferdrink oder Milch",
+     "o": "Vorratsschrank"
     },
     {
      "k": "eier",
@@ -10917,7 +11021,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "sojahack",
      "a": "250 g",
-     "n": "Veggie-Hack (Kühlregal)",
+     "n": "Veggie-Hack (Kühlregal oder haltbar)",
      "o": "Kühlschrank",
      "all": true
     },
@@ -10996,7 +11100,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "steps": [
     "Zwiebel und Knoblauch fein würfeln. Karotten schälen und fein raspeln oder würfeln, Zucchini in kleine Würfel schneiden.",
-    "Öl in einem großen Topf erhitzen, Veggie-Hack darin 5 Min. krümelig und braun anbraten. Zwiebel und Karotten dazu, 3 Min. mitbraten.",
+    "Öl in einem großen Topf erhitzen, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) darin 5 Min. krümelig und braun anbraten. Zwiebel und Karotten dazu, 3 Min. mitbraten.",
     "Knoblauch und Tomatenmark 1 Min. mitrösten. Passierte Tomaten, 600 ml Brühe, Oregano und eine Prise Zucker dazugeben und aufkochen.",
     "Nudeln roh in die Soße geben, umrühren und offen 10–12 Min. köcheln, dabei alle 2 Min. umrühren, damit nichts ansetzt. Ist es zu dick, einen Schuss Wasser dazu.",
     "Zucchini in den letzten 4 Min. mitgaren. Mit Salz und Pfeffer abschmecken, optional mit Parmesan servieren."
@@ -11040,7 +11144,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "sojahack",
      "a": "250 g",
-     "n": "Veggie-Hack (Kühlregal)",
+     "n": "Veggie-Hack (Kühlregal oder haltbar)",
      "o": "Kühlschrank",
      "all": true
     },
@@ -11112,7 +11216,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "steps": [
     "Ofen auf 200 °C vorheizen. Reis 10 Min. in Salzwasser vorkochen und abgießen (er gart im Ofen fertig).",
-    "Zwiebel, Knoblauch und Zucchini fein würfeln. Öl in einer Pfanne erhitzen, Veggie-Hack 5 Min. krümelig anbraten, Zwiebel, Knoblauch und Zucchini 3 Min. mitbraten, mit Paprikapulver, Majoran, Salz und Pfeffer kräftig würzen.",
+    "Zwiebel, Knoblauch und Zucchini fein würfeln. Öl in einer Pfanne erhitzen, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) 5 Min. krümelig anbraten, Zwiebel, Knoblauch und Zucchini 3 Min. mitbraten, mit Paprikapulver, Majoran, Salz und Pfeffer kräftig würzen.",
     "Hack-Mischung mit dem Reis und 3 EL passierten Tomaten verrühren.",
     "Von den Paprika einen Deckel abschneiden, Kerne entfernen. Paprika füllen, aufrecht in eine Auflaufform stellen. Restliche passierte Tomaten mit 150 ml Brühe verrühren und drumherum gießen.",
     "Deckel wieder auflegen, 25 Min. backen. Deckel abnehmen, Käse auf die Füllung streuen und 10 Min. weiterbacken, bis die Paprika weich sind. Optional mit Schmand servieren."
@@ -11148,7 +11252,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "sojahack",
      "a": "250 g",
-     "n": "Veggie-Hack (Kühlregal)",
+     "n": "Veggie-Hack (Kühlregal oder haltbar)",
      "o": "Kühlschrank",
      "all": true
     },
@@ -11217,7 +11321,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    "steps": [
     "Kartoffeln waschen, ungeschält in 1 cm große Würfel schneiden. Paprika und Zwiebel würfeln. Gurke in dünne Scheiben hobeln, mit Essig, Salz, einer Prise Zucker und Dill mischen und ziehen lassen.",
     "2 EL Öl in einer großen Pfanne erhitzen, Kartoffeln mit Deckel 10 Min. bei mittlerer Hitze garen, dann ohne Deckel 8 Min. knusprig braten, ab und zu wenden.",
-    "Kartoffeln an den Rand schieben, 1 EL Öl in die Mitte, Veggie-Hack darin 5 Min. krümelig braten. Zwiebel und Paprika dazu, 3 Min. mitbraten.",
+    "Kartoffeln an den Rand schieben, 1 EL Öl in die Mitte, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) darin 5 Min. krümelig braten. Zwiebel und Paprika dazu, 3 Min. mitbraten.",
     "Mit Paprikapulver, Kümmel, Salz und Pfeffer würzen und alles vermengen.",
     "Schmand mit 2 EL Wasser glatt rühren und als Klecks auf jede Portion geben, optional Petersilie drüber. Den Gurkensalat dazu servieren."
    ],
@@ -11257,7 +11361,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     {
      "k": "sojahack",
      "a": "250 g",
-     "n": "Veggie-Hack (Kühlregal)",
+     "n": "Veggie-Hack (Kühlregal oder haltbar)",
      "o": "Kühlschrank",
      "all": true
     },
@@ -11321,7 +11425,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
    ],
    "steps": [
     "Ofen auf 190 °C vorheizen. Spinat in einer Schüssel antauen lassen. Zwiebel, Knoblauch und Karotte fein würfeln.",
-    "Öl in einem Topf erhitzen, Veggie-Hack 5 Min. krümelig braten, Zwiebel und Karotte 3 Min. mitbraten, Knoblauch 1 Min. Passierte Tomaten und 150 ml Wasser dazu, mit Oregano, Salz und Pfeffer würzen, 10 Min. köcheln.",
+    "Öl in einem Topf erhitzen, Veggie-Hack (trockenes aus der haltbaren Packung vorher 10 Min. in heißer Brühe einweichen und gut ausdrücken) 5 Min. krümelig braten, Zwiebel und Karotte 3 Min. mitbraten, Knoblauch 1 Min. Passierte Tomaten und 150 ml Wasser dazu, mit Oregano, Salz und Pfeffer würzen, 10 Min. köcheln.",
     "Kochcreme mit Muskat, Salz und der Hälfte des Käses verrühren. Spinat gut ausdrücken und salzen.",
     "In die Form schichten: etwas Bolognese, Lasagneplatten, Bolognese, Spinat, etwas Sahnesoße, Platten – so weiter, bis alles verbraucht ist. Oben Platten, darauf Sahnesoße und restlicher Käse.",
     "40 Min. backen, bis die Oberfläche goldbraun ist und ein Messer leicht durch die Platten geht. 5 Min. ruhen lassen, dann schneiden."
@@ -12141,21 +12245,33 @@ const keyOf=x=>x.k||x.id;
 const isFish=r=>!!r&&(r.h||[]).some(h=>h==='fisch'||h==='omega3');
 // Haltbarkeit: Ablauf (bzw. MHD) und realistisch nutzbar bis (MHD + Puffer)
 const expD=x=>x.d==null?null:addD(pd(x.b),x.d);
-const effD=x=>x.d==null?null:addD(pd(x.b),x.d+((x.mhd&&x.p)||0));
+// Obst, Gemüse und Frühstückssachen: gelten genau bis zum Datum (kein MHD-Puffer) und verschwinden am Tag danach (gleiche Regel in build.py)
+const FRUEHK=new Set(['toast','schwarzbrot','broetchen','croissant','baguette','frischkaese','philadelphia','streichcreme','lyoner','salami','aufschnitt','joghurt_honig','naturjoghurt','skyr','milch','quark']);
+const FRUEHRX=/toast|brot|broetchen|croissant|aufstrich|streichcreme|aufschnitt|salami|lyoner|frischkaese|philadelphia|joghurt|skyr|(^| )milch/,NOFRUEH=/knoedel|semmelbroesel|paniermehl/;
+const nrm=s=>String(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ');
+const isShort=x=>!!x&&!x.basic&&(x.o==='Obst & Gemüse'||FRUEHK.has(x.k||x.id)||(FRUEHRX.test(nrm(x.n))&&!NOFRUEH.test(nrm(x.n))));
+const effD=x=>x.d==null?null:addD(pd(x.b),x.d+((x.mhd&&x.p&&!isShort(x))?x.p:0));
 const urgD=x=>x.mhd?effD(x):expD(x);   // Dringlichkeit: Frisches nach Datum, MHD-Ware mit Puffer (MHD ist kein Wegwerfdatum)
 // passende Packung im (simulierten) Bestand: gleicher Schlüssel, noch nicht abgelaufen am Tag, genug Stück – die am frühesten ablaufende zuerst
 // Ersatz aus dem Bestand: z. B. frischer statt TK-Brokkoli, jede Nudelsorte, Raclette-Rest als Reibekäse (gleiche Liste in build.py)
 const ALT={tk_brokkoli:['brokkoli'],brokkoli:['tk_brokkoli'],gruene_bohnen:['brechbohnen'],tomaten_dose:['passata'],passata:['tomaten_dose'],vollkornnudeln:['spaghetti','bandnudeln'],spaghetti:['vollkornnudeln','bandnudeln'],bandnudeln:['vollkornnudeln','spaghetti'],kaese:['raclette','mozzarella'],tomaten:['kirschtomaten'],kirschtomaten:['tomaten'],soja:['sojahack'],sojahack:['soja']};
-const find=(st,k,day,use)=>st.filter(x=>(keyOf(x)===k||(ALT[k]&&ALT[k].includes(keyOf(x))))&&(x.c==null||x.c>=(use||1))&&(!effD(x)||effD(x)>=day)).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15))[0];
-window.__find=find;   // für check.js
-const consume=(st,i,x)=>{if(!x||x.basic)return false;if(x.c!=null&&i.use){x.c-=i.use;if(x.c<=0)st.splice(st.indexOf(x),1);return true}if(i.all){st.splice(st.indexOf(x),1);return true}return false};
+// Braucht ein Rezept mehrere Stück, zählen alle Einträge derselben Zutat zusammen, z. B. 2 Süßkartoffeln von verschiedenen Einkäufen. Gleiche Regel in build.py
+const find=(st,k,day,use)=>{const c=st.filter(x=>(keyOf(x)===k||(ALT[k]&&ALT[k].includes(keyOf(x))))&&(x.c==null||x.c>=1)&&(!effD(x)||effD(x)>=day)).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15));
+ if(!c.length||(use||1)<=1)return c[0];return c.some(x=>x.c==null)||c.reduce((s,x)=>s+x.c,0)>=use?c[0]:undefined};
+window.__find=find;window.__consume=(st,i,x)=>consume(st,i,x);   // für check.js
+// Stückzahl aus der Menge: „2“, „1 Dose“, „½ Dose“ zählt als 1, „2–4“ als 2. Gewichte wie „500 g“ oder „2 EL“ zählen nicht. Gleiche Regel in build.py
+const leadCount=a=>{const m=String(a||'').trim().match(/^(\d+|½|¼|¾)(?!\s*(g|kg|ml|l|EL|TL|cm)(\b|$))(?![\d,.])/);return m?(/\d/.test(m[1])?+m[1]:1):0};
+const needN=i=>i.use||(i.all?leadCount(i.a):0)||undefined;   // so viele Stück braucht das Rezept (für Ware mit Stückzahl)
+const consume=(st,i,x)=>{if(!x||x.basic)return false;const nUse=i.use||(i.all&&x.c!=null?leadCount(i.a):0);if(x.c!=null&&nUse){let need=nUse,cur=x;const k=keyOf(x);   // reicht ein Eintrag nicht, geht es mit dem nächstältesten weiter
+ while(need>0&&cur){const t=Math.min(need,cur.c);cur.c-=t;need-=t;if(cur.c<=0)st.splice(st.indexOf(cur),1);if(need>0)cur=st.filter(y=>y.c!=null&&y.c>0&&keyOf(y)===k).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15))[0]}
+ return true}if(i.all){st.splice(st.indexOf(x),1);return true}return false};
 
 // Klicks (Gekocht / leer) – gleiche Logik wie build.py --apply
 function applyEvents(B,evs){
  const D=JSON.parse(JSON.stringify(B));const done=new Set(D.meta.applied||[]);
  evs.filter(e=>!done.has(e.id)).sort((a,b)=>(a.at||0)-(b.at||0)).forEach(e=>{
   if(e.type==='cooked'){const r=REC[e.ref];if(!r)return;const day=pd(e.date),used=[];
-   r.ing.forEach(i=>{const x=find(D.stock,i.k,day,i.use);if(x&&consume(D.stock,i,x))used.push(x.n)});
+   r.ing.forEach(i=>{const x=find(D.stock,i.k,day,needN(i));if(x&&consume(D.stock,i,x))used.push(x.n)});
    (D.meta.notes||[]).filter(n=>n.dish===r.id&&e.date<=n.until).forEach(n=>(n.uses||[]).forEach(id=>{const x=D.stock.find(s=>s.id===id);if(x){D.stock=D.stock.filter(s=>s!==x);used.push(x.n)}}));   // einmalige Extras
    D.done.push({id:r.id,t:r.t,date:e.date,used:used.join(', ')||'–',h:r.h,ev:e.id});
    if(e.date>D.meta.lastCooked)D.meta.lastCooked=e.date;D.meta.pin=(D.meta.pin||[]).filter(p=>p!==r.id)}
@@ -12184,7 +12300,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
  let lastFish=hist.filter(h=>isFish(h.r)).map(h=>h.date).sort((a,b)=>b-a)[0]||null;
  const pins=(M.pin||[]).filter(id=>REC[id]);const paused=(r,D)=>!!(M.rate&&M.rate[r.id]===-1)||!!(M.skip&&M.skip[r.id]&&pd(M.skip[r.id])>=D);const out=[],taken=new Set();let D=new Date(START);
  const score=(r,D,prev)=>{let v=0;const why=[];
-  r.ing.forEach(i=>{const x=find(st,i.k,D,i.use);
+  r.ing.forEach(i=>{const x=find(st,i.k,D,needN(i));
    if(x){if(x.basic){v+=.5;return}v+=x.d==null?1:3;   // lang Haltbares (TK, Dosen, Gewürze) drängt sich nicht vor
     const l=urgD(x)?diff(urgD(x),D):null;   // Dringlichkeit: Frisches nach echtem Datum, MHD-Ware mit Puffer
     if(l!=null){const u=l<0?34:l<=2?26:l<=4?15:l<=7?6:l<=10?2:0;v+=u;if(u)why.push(x.n)}}
@@ -12206,14 +12322,14 @@ function planner(DB,LIVE,DONE,START,gapOf){
   if(r.type==='weekend')v+=isWE(D)?16:-30;   // am Wochenende darf's aufwendiger sein
   if(isFish(r)&&r.ing.some(i=>i.k==='pangasius_tk'))v+=10;   // wenn Fisch, dann fast immer Pangasius
   if(isFish(r)&&(!lastFish||D-lastFish>=GAP))v+=14+Math.min(26,2*(lastFish?Math.round((D-lastFish-GAP)/DAY):0));   // Fisch fällig (ca. alle 3 Wochen) – je länger her, desto stärker
-  const rescues=r.ing.some(i=>{const x=find(st,i.k,D,i.use);return x&&!x.basic&&urgD(x)&&urgD(x)<=addD(D,gapOf(r))});   // rettet etwas vor dem Ablauf
+  const rescues=r.ing.some(i=>{const x=find(st,i.k,D,needN(i));return x&&!x.basic&&urgD(x)&&urgD(x)<=addD(D,gapOf(r))});   // rettet etwas vor dem Ablauf
   if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
   v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
   if(r.fam&&!rescues)v-=10*prev.slice(0,4).filter(q=>q&&q.fam===r.fam).length;   // gleiche Gerichtsfamilie (z. B. zwei Cremesuppen) nicht kurz hintereinander
   {const hs=r.h||[],had=tag=>prev.slice(0,2).some(q=>q&&(q.h||[]).includes(tag));   // Grünes/Hülsenfrüchte: Bonus, mehr wenn die letzten zwei ohne waren
    if(hs.includes('gruen'))v+=had('gruen')?2:6;if(hs.includes('huelsen'))v+=had('huelsen')?2:4}
   {const s=seasonOf(r,D).length;v+=Math.min(4,2*s);   // Saison: leichter Vorzug
-   v-=r.ing.filter(i=>SEASON[i.k]&&!inSeason(i.k,D)&&!find(st,i.k,D,i.use)).length}   // außerhalb der Saison kaufen: kleiner Abzug
+   v-=r.ing.filter(i=>SEASON[i.k]&&!inSeason(i.k,D)&&!find(st,i.k,D,needN(i))).length}   // außerhalb der Saison kaufen: kleiner Abzug
   return{v,why}};
  const recentDays=(r,D)=>{const l=hist.filter(h=>h.r.id===r.id).map(h=>h.date).sort((a,b)=>b-a)[0];return l?diff(D,l):999};
  while(out.length<H){
@@ -12223,7 +12339,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
   if(pins.length){pick=REC[pins.shift()];const s=score(pick,D,prev);best=s.v;why=s.why}
   else{const p1=out.length?prev[0]:(hist.length&&diff(D,hist[hist.length-1].date)<=4?prev[0]:null);
    // dringend: Gericht nutzt etwas aus dem Bestand, das vor dem nächsten Kochtag sein (MHD-)Datum erreicht
-   const urgent=r=>r.ing.some(i=>{const x=find(st,i.k,D,i.use);return x&&!x.basic&&urgD(x)&&urgD(x)<=addD(D,gapOf(r))});
+   const urgent=r=>r.ing.some(i=>{const x=find(st,i.k,D,needN(i));return x&&!x.basic&&urgD(x)&&urgD(x)<=addD(D,gapOf(r))});
    const anyUrgent=DB.recipes.some(r=>!taken.has(r.id)&&!paused(r,D)&&!(isFish(r)&&lastFish&&D-lastFish<GAP)&&urgent(r));
    // Rangfolge: dringend+abwechslungsreich, dann abwechslungsreich, dann dringend, dann notfalls irgendeins
    for(const[needUrg,needVar] of [[true,true],[false,true],[true,false],[false,false]]){
@@ -12235,7 +12351,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
      const s=score(r,D,prev);if(s.v>best){best=s.v;pick=r;why=s.why}}
     if(pick)break}}
   if(!pick)break;
-  const rows=pick.ing.map(i=>{const x=find(st,i.k,D,i.use);
+  const rows=pick.ing.map(i=>{const x=find(st,i.k,D,needN(i));
    if(x){const l=effD(x)?diff(effD(x),D):null;consume(st,i,x);return{i,st:'ok',x,l}}
    const left=st.find(y=>keyOf(y)===i.k);            // noch da, aber bis dahin abgelaufen
    if(left)return{i,st:'exp',x:left};
@@ -12252,7 +12368,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
  const histFish=hist.filter(h=>isFish(h.r)).map(h=>h.date).sort((a,b)=>b-a)[0]||null;
  const lastHist=hist.length&&diff(START,hist[hist.length-1].date)<=4?hist[hist.length-1].r:null;   // nur ein kürzlich gekochtes Gericht zählt für die Abwechslung
  const evalSeq=seq=>{const s2=LIVE.map(x=>({...x}));let D2=new Date(START);const res=[];
-  for(const r of seq){const rows=r.ing.map(i=>{const x=find(s2,i.k,D2,i.use);
+  for(const r of seq){const rows=r.ing.map(i=>{const x=find(s2,i.k,D2,needN(i));
     if(x){const l=effD(x)?diff(effD(x),D2):null;consume(s2,i,x);return{i,st:'ok',x,l}}
     const left=s2.find(y=>keyOf(y)===i.k);if(left)return{i,st:'exp',x:left};
     const mine=new Set(LIVE.filter(y=>keyOf(y)===i.k).map(y=>y.id));
@@ -12295,7 +12411,7 @@ const DB=applyEvents(BASE,EV),M=DB.meta,GRACE=M.graceDays||3;
 let R=0;{const v=+getSet('takt','vorrat-takt');if(v>=1&&v<=3)R=v}   // 0 = wenn die Reste weg sind (Standard: Gericht reicht 2–3 Tage)
 const gapOf=r=>R||((r&&r.days)||2);
 const effLeft=x=>x.d==null?null:diff(effD(x),today),left=x=>x.d==null?null:diff(expD(x),today);
-const GR=x=>Math.max(1,x.gr!=null?+x.gr:GRACE);   // Puffer nach Ablauf; gr:0 = verschwindet gleich am Tag danach (z. B. Reste)
+const GR=x=>isShort(x)?1:Math.max(1,x.gr!=null?+x.gr:GRACE);   // Puffer nach Ablauf; gr:0 = verschwindet gleich am Tag danach (z. B. Reste)
 const gone=x=>!x.basic&&x.d!=null&&effLeft(x)<=-GR(x);
 const GONE=DB.stock.filter(gone),LIVE=DB.stock.filter(x=>!gone(x));
 const DONE=[...DB.done].sort((a,b)=>pd(a.date)-pd(b.date));
@@ -12326,7 +12442,7 @@ const SIDE={gurke:'Gurkensalat: hobeln, mit Essig, Salz, einer Prise Zucker und 
 // Hauptzutaten ohne Beilagen-Idee (Kässpatzen, Schupfnudeln, Würstchen …): schnelles Extra-Essen vorschlagen, für das (fast) alles da ist – sonst einfrieren
 const EXTRA=[];{const inPlan=new Set(PLAN.map(p=>p.r.id));WASTE.forEach(x=>{const k=keyOf(x);if(SNACKY.has(k)||(SIDE[k]&&!/einfrieren/.test(SIDE[k])))return;
  const opts=DB.recipes.filter(r=>!inPlan.has(r.id)&&!(M.rate&&M.rate[r.id]===-1)&&r.ing.some(i=>i.k===k||(ALT[i.k]||[]).includes(k))).map(r=>{const sim=LIVE.map(y=>({...y}));const miss=[];
-  r.ing.forEach(i=>{const y=find(sim,i.k,today,i.use);if(y)consume(sim,i,y);else miss.push(i.n||i.k)});return{r,miss}}).sort((a,b)=>a.miss.length-b.miss.length||a.r.t.length-b.r.t.length);
+  r.ing.forEach(i=>{const y=find(sim,i.k,today,needN(i));if(y)consume(sim,i,y);else miss.push(i.n||i.k)});return{r,miss}}).sort((a,b)=>a.miss.length-b.miss.length||a.r.t.length-b.r.t.length);
  const opt=opts[0]&&opts[0].miss.length<=1?opts[0]:null;if(opt||!SIDE[k])EXTRA.push({x,left:diff(effD(x),today),opt})})}   // ohne Idee und mit Einfrier-Tipp: bleibt „Heute einfrieren“
 const EXTRAID=new Set(EXTRA.map(e=>e.x.id));
 const SIDES={};WASTE.filter(x=>!EXTRAID.has(x.id)).forEach(x=>{const dl=effD(x);const how=SIDE[keyOf(x)]||'als Snack oder Beilage';const before=PLAN.filter(p=>p.date<=dl);const p=/einfrieren/.test(how)?null:before.length?before[before.length-1]:null;   // letztes Gericht vor dem Ablauf; Einfrieren gleich heute
@@ -12381,7 +12497,7 @@ else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</sma
 // Frische-Leiste
 const per=LIVE.filter(x=>x.d!=null&&!x.basic).map(x=>({x,l:left(x),e:effLeft(x)})).filter(o=>o.e<=10).sort((a,b)=>a.e-b.e).slice(0,10);
 const badges=x=>(x.open?'<em class="off">offen</em>':'')+(x.mhd?'<em class="mhd">MHD</em>':'')+(RES[x.id]?RES[x.id].map(n=>`<em class="for">Nr. ${n}</em>`).join(''):'');
-const lab=o=>{const{x,l,e}=o;if(e<0)return 'abgelaufen';if(x.mhd)return 'MHD '+(l<0?'vorbei':l+' T.');return l===0?'heute':'~'+l+(l===1?' Tag':' Tage')};
+const lab=o=>{const{x,l,e}=o;if(e<0)return 'abgelaufen';if(x.mhd)return l<0?'MHD vorbei':'bis '+fmt(expD(x));return l===0?'heute':'~'+l+(l===1?' Tag':' Tage')};
 {const frz=new Set((SIDES._heute||[]).map(v=>v.x.id)),rest=WASTE.filter(x=>!EXTRAID.has(x.id)&&!frz.has(x.id));
  document.getElementById('waste').innerHTML=[...EXTRA.map(e=>`⚠️ <b>${esc(e.x.n)}</b> (${e.x.mhd?'MHD '+esc(fmt(expD(e.x))):e.left<=0?'nur noch heute':'noch '+e.left+(e.left===1?' Tag':' Tage')}) passt in keinen Kochtag: ${e.opt?`zwischendurch <b>${esc(e.opt.r.t)}</b> (${e.opt.miss.length?'fehlt nur '+esc(e.opt.miss[0]):'alles da'}) – oder `:''}einfrieren. <button type="button" class="leer sideok" data-freeze="${esc(e.x.id)}">❄️ eingefroren</button>`),
   ...(rest.length?[`💡 In keinem geplanten Gericht: <b>${esc(rest.map(x=>x.n).join(', '))}</b> – Beilagen-Ideen stehen unten bei den Gerichten (🥗), sonst als Snack oder einfrieren.`]:[])].join('<br>')}
@@ -12408,7 +12524,7 @@ const GARNISH=new Set(['petersilie','dill','koriander','basilikum','minze','zitr
  const lastCook=id=>DONE.filter(g=>g.id===id).map(g=>pd(g.date)).sort((a,b)=>b-a)[0];
  const cand=DB.recipes.filter(r=>!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
    const sim=LIVE.map(x=>({...x}));let urg=0;const used=[];const miss=[],missI=[],skip=[];
-   r.ing.forEach(i=>{const x=find(sim,i.k,today,i.use);if(!x){if(GARNISH.has(i.k)){skip.push(i.n||i.k);return}miss.push(i.n||i.k);missI.push(i);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
+   r.ing.forEach(i=>{const x=find(sim,i.k,today,needN(i));if(!x){if(GARNISH.has(i.k)){skip.push(i.n||i.k);return}miss.push(i.n||i.k);missI.push(i);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
    const s=urg*10-miss.length*25+(M.rate&&M.rate[r.id]===1?6:0)-(r.type==='weekend'&&!isWE(today)?8:0)-(r.cost||1);return{r,miss,missI,used,skip,s:s-skip.length*2}}).sort((a,b)=>b.s-a.s);
  const best=cand.find(c=>!c.miss.length)||(nxReadyToday?null:cand.find(c=>c.miss.length===1));   // ist das geplante Gericht schon komplett da, nur echte Alternativen
  if(best){const r=best.r,planned=PLAN.findIndex(p=>p.r.id===r.id);
@@ -12455,7 +12571,7 @@ const ob=document.getElementById('otherbox');ob.hidden=false;
 // Rezept-Bibliothek
 {const q=LIBQ.toLowerCase().trim(),planned=Object.fromEntries(PLAN.map((p,k)=>[p.r.id,k+1]));
  const sim=LIVE.map(x=>({...x}));
- const L=DB.recipes.map(r=>{const miss=r.ing.filter(i=>!find(sim,i.k,today,i.use));const urg=r.ing.map(i=>find(sim,i.k,today,i.use)).filter(x=>x&&!x.basic&&urgD(x)&&diff(urgD(x),today)<=5).map(x=>x.n);
+ const L=DB.recipes.map(r=>{const miss=r.ing.filter(i=>!find(sim,i.k,today,needN(i)));const urg=r.ing.map(i=>find(sim,i.k,today,needN(i))).filter(x=>x&&!x.basic&&urgD(x)&&diff(urgD(x),today)<=5).map(x=>x.n);
   const last=DONE.filter(d=>d.id===r.id).map(d=>pd(d.date)).sort((a,b)=>b-a)[0];return{r,miss,urg,last}})
   .filter(o=>(!LIBNOW||!o.miss.length)&&(!LIBWE||o.r.type==='weekend')&&(!LIBFAV||RATE[o.r.id]===1)&&(!q||(o.r.t+' '+o.r.cuisine+' '+o.r.protein+' '+(o.r.veg||[]).join(' ')+' '+o.r.ing.map(i=>i.n||i.k).join(' ')).toLowerCase().includes(q)))
   .sort((a,b)=>(RATE[a.r.id]===-1)-(RATE[b.r.id]===-1)||b.urg.length-a.urg.length||a.miss.length-b.miss.length||a.r.t.localeCompare(b.r.t,'de'));
@@ -12468,7 +12584,7 @@ const ob=document.getElementById('otherbox');ob.hidden=false;
   return `<details class="box rc" data-open="l:${esc(r.id)}"${OPEN.has('l:'+r.id)?' open':''}><summary><span class="rt">${esc(r.t)}</span><span class="meta">${typeB(r)}<span class="badge">${esc(r.cuisine)}</span><span class="badge">${'€'.repeat(r.cost||1)}</span>${state}</span>
   <span class="st ${miss.length?'buy':'ok'}">${miss.length?'🛒 '+miss.length+' fehlt: '+esc(miss.map(i=>i.n||i.k).join(', ')):'✓ Alles da'}${urg.length?' · verbraucht bald Ablaufendes: '+esc(urg.join(', ')):''}</span></summary>
   <p class="nut"><span>Eiweiß:</span> ${esc(r.protein)} · <span>Beilage:</span> ${esc(r.carb)} · <span>Gemüse:</span> ${esc((r.veg||[]).join(', '))} · <span>Zeit:</span> ${esc(r.time)} · <span>reicht</span> ${r.days} Tage</p>
-  <div class="tags">${r.ing.map(i=>`<span class="tag ${find(sim,i.k,today,i.use)?'ok':'buy'}">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}${(r.opt||[]).map(i=>`<span class="tag opt">+ ${esc(i.n||i.k)} (optional)</span>`).join('')}</div>
+  <div class="tags">${r.ing.map(i=>`<span class="tag ${find(sim,i.k,today,needN(i))?'ok':'buy'}">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}${(r.opt||[]).map(i=>`<span class="tag opt">+ ${esc(i.n||i.k)} (optional)</span>`).join('')}</div>
   <ol class="sst" style="margin-top:10px">${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <div class="acts">${!planned[r.id]||planned[r.id]>1?`<button type="button" class="btn ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes kochen</button>`:''}${shopBtn}</div><div class="acts">${rateBtns(r.id)}</div></details>`}).join(''):'<p class="empty">Kein Rezept passt zu diesem Filter.</p>'}
 
@@ -12557,11 +12673,14 @@ const editHTML=x=>{const until=expD(x)?iso(expD(x)):'';return `<li class="editro
 // Bestand
 const ORT=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank'];
 document.getElementById('stocksub').textContent=`${LIVE.length} Sachen · ${Object.keys(RES).length} im Plan verwendet`;
+const PLU={Stück:'Stück',Dose:'Dosen',Glas:'Gläser',Becher:'Becher',Packung:'Packungen',Beutel:'Beutel',Netz:'Netze',Kopf:'Köpfe',Bund:'Bund',Flasche:'Flaschen',Tube:'Tuben',Knolle:'Knollen'};
+const qtyText=x=>{const q=String(x.q||'').trim(),m=q.match(/^1 (\S+)$/),u=PLU[q]?q:(m&&PLU[m[1]]?m[1]:null);
+ if(x.c!=null&&u)return x.c+' '+(x.c===1?u:PLU[u]);if(x.c!=null&&x.c!==1)return x.c+' × '+q;return q};
 const life=x=>{const l=left(x),e=effLeft(x);if(l==null)return '';if(e<0)return ` · <span class="lf" style="color:var(--red)">abgelaufen, weg ${esc(fmt(addD(effD(x),GR(x))))}</span>`;
  if(x.mhd)return ` · <span class="lf" style="color:${col(e)}">${l<0?'MHD vorbei, prüfen':'MHD '+esc(fmt(expD(x)))}</span>`;
  return ` · <span class="lf" style="color:${col(l)}">${l===0?'heute':'~'+l+' T.'}</span>`};
 document.getElementById('stock').innerHTML=ORT.map(o=>{const it=LIVE.filter(x=>x.o===o);return `<div class="box"><h3>${esc(o)} <span class="cnt">${it.length}</span></h3><ul>${it.map(x=>
- `<li><span><button type="button" class="nmbtn" data-edit="${esc(x.id)}" aria-label="${esc(x.n)} bearbeiten">${esc(x.n).replace(/ (%|g\b|ml\b)/g,"&nbsp;$1")}&nbsp;<span class="pen" aria-hidden="true">✎</span></button>${badges(x)}</span><span>${esc(x.c!=null&&x.c!==1?x.c+' × '+x.q:x.q)}${life(x)}${x.c>1?` <button type="button" class="leer use1" data-use="${esc(x.id)}" aria-label="Ein Stück ${esc(x.n)} verbraucht">−1</button>`:''} <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button></span></li>${EDIT===x.id?editHTML(x):''}`).join('')}</ul></div>`}).join('');
+ `<li><span><button type="button" class="nmbtn" data-edit="${esc(x.id)}" aria-label="${esc(x.n)} bearbeiten">${esc(x.n).replace(/ (%|g\b|ml\b)/g,"&nbsp;$1")}&nbsp;<span class="pen" aria-hidden="true">✎</span></button>${badges(x)}</span><span>${esc(qtyText(x))}${life(x)}${x.c>1?` <button type="button" class="leer use1" data-use="${esc(x.id)}" aria-label="Ein Stück ${esc(x.n)} verbraucht">−1</button>`:''} <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button></span></li>${EDIT===x.id?editHTML(x):''}`).join('')}</ul></div>`}).join('');
 
 // Gekocht, Ausgetragen, Verlauf, Klicks
 document.getElementById('done').innerHTML=DONE.length?[...DONE].reverse().slice(0,10).map(g=>`<li><span>✓ ${esc(g.t)}</span><span>${esc(fmt(pd(g.date)))}</span></li>`).join(''):'<li><span>Noch nichts.</span><span></span></li>';
@@ -12603,12 +12722,15 @@ BASE.recipes.forEach(r=>[...r.ing,...(r.opt||[])].forEach(i=>addCat(i.k,i.n,i.o,
 (BASE.snacks||[]).forEach(s=>s.ing.forEach(i=>addCat(i.k,i.n,null,false)));
 (BASE.staples||[]).forEach(s=>addCat(s.k,s.buy,s.o,false));
 BASE.stock.forEach(x=>addCat(x.k||x.id,x.n,x.o,false));
-const COUNT=new Set(BASE.recipes.flatMap(r=>r.ing.filter(i=>i.use).map(i=>i.k)));
+[['toast','Toast','Vorratsschrank'],['broetchen','Brötchen','Vorratsschrank'],['croissant','Croissants','Vorratsschrank'],['skyr','Skyr','Kühlschrank'],
+ ['aufschnitt','Veganer Aufschnitt','Kühlschrank'],['marmelade','Marmelade','Vorratsschrank'],['honig','Honig','Vorratsschrank'],['muesli','Müsli','Vorratsschrank'],
+ ['birnen','Birnen','Obst & Gemüse'],['trauben','Weintrauben','Obst & Gemüse'],['kiwi','Kiwis','Obst & Gemüse'],['mandarinen','Mandarinen','Obst & Gemüse'],['beeren','Beeren','Obst & Gemüse']].forEach(([k,n,o])=>addCat(k,n,o,false));
+const COUNT=new Set([...BASE.recipes.flatMap(r=>r.ing.filter(i=>i.use||(i.all&&leadCount(i.a))).map(i=>i.k)),'apfel','orangen','bananen','birnen','kiwi','mandarinen','avocado','zitrone','limette','eier']);   // in Stück gezählt
 const DAYS={rucola:3,pak_choi:4,basilikum:7,kirschtomaten:7,fenchel:7,sellerie:14,minze:5,brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
  zwiebeln:null,knoblauch:null,ingwer:21,hokkaido:60,rotkohl:21,wirsing:10,blumenkohl:6,aubergine:6,pastinaken:14,apfel:21,orangen:18,bananen:6,avocado:4,zitrone:21,limette:14,kresse:5,
  tofu:30,raeuchertofu:30,feta:30,kochcreme:60,naturjoghurt:21,quark:14,eier:21,schmand:21,mozzarella:14,parmesan:60,kaese:30,haehnchen:2,hack:1,gnocchi:30,pizzateig:21,quicheteig:21,ricotta:10,halloumi:60,flammkuchenteig:21,speckwuerfel:21,sauerkraut:null,
  hummus:10,frischkaese:30,philadelphia:30,butter:45,schwarzbrot:10,toast:7,joghurt_honig:14,streichcreme:14,lyoner:14,salami:14,schupfnudeln:21,wiener:21,kaesspatzen:21,
- weisskohl:21,rote_bete:21,gruenkohl:null,sojahack:7,blaetterteig:21,ziegenkaese:21,raclette:14,wraps:60,baguette:30,miso:180,tahin:null,pesto:null,oliven:null,hafer_drink:null,kokosmilch:null};
+ weisskohl:21,rote_bete:21,gruenkohl:null,sojahack:7,broetchen:2,croissant:2,milch:7,skyr:21,aufschnitt:14,marmelade:null,honig:null,muesli:null,birnen:10,trauben:7,kiwi:10,mandarinen:14,beeren:3,blaetterteig:21,ziegenkaese:21,raclette:14,wraps:60,baguette:30,miso:180,tahin:null,pesto:null,oliven:null,hafer_drink:null,kokosmilch:null};
 // Haltbarkeit schätzen für Unbekanntes (z. B. vom Kassenzettel): nach Warengruppe, sonst nach Ort
 const EST=[[/^tk|tiefk|gefroren|eiscreme/,null],[/lauchzwiebel|fruehlingszwiebel/,5],[/dose|konserve|\bglas\b|getrocknet|trocken|mehl|zucker|reis\b|nudel|pasta|linsen|bohnen|kichererbs|couscous|bulgur|haferfl|muesli|nuss|nuesse|kerne|oel\b|essig|gewuerz|salz|tee|kaffee|honig|marmelade|senf|ketchup|sauce|sosse/,null],
  [/salat|rucola|kresse|kraeuter|petersilie|schnittlauch|basilikum|koriander|minze|sprossen/,4],[/beere|erdbeer|himbeer|heidelbeer/,3],[/pilz|champignon/,4],
@@ -12632,10 +12754,11 @@ const ALIAS={aepfel:'apfel',apfel:'apfel',moehre:'karotten',moehren:'karotten',k
  eier:'eier',ei:'eier',bohnen:'weisse_bohnen','weisse bohnen':'weisse_bohnen',kidneybohnen:'kidney','kidney bohnen':'kidney','schwarze bohnen':'schwarze_bohnen',
  passierte:'passata','passierte tomaten':'passata','dosentomaten':'tomaten_dose','gehackte tomaten':'tomaten_dose',kokosmilch:'kokosmilch',haferflocken:'haferflocken',
  zucchinis:'zucchini',paprikas:'paprika',auberginen:'aubergine',bananen:'bananen',banane:'bananen',orange:'orangen',orangen:'orangen',gurken:'gurke',salatgurke:'gurke',
- wraps:'wraps',tortillas:'wraps',fladenbrot:'wraps',vollkornbrot:'schwarzbrot',brot:'schwarzbrot',pangasiusfilet:'pangasius_tk',seelachsfilet:'seelachs_tk',lachsfilet:'lachs_tk'};
+ wraps:'wraps',tortillas:'wraps',fladenbrot:'wraps',vollkornbrot:'schwarzbrot',brot:'schwarzbrot',vollkorntoast:'toast',toastbrot:'toast',toast:'toast',spitzpaprika:'paprika',snackpaprika:'paprika',haferdrink:'hafer_drink','hafer drink':'hafer_drink',milch:'hafer_drink',haferdr:'hafer_drink',hafermilch:'hafer_drink',frischkaese:'frischkaese',
+ broetchen:'broetchen',semmeln:'broetchen',clementinen:'mandarinen',mandarinen:'mandarinen',birne:'birnen',birnen:'birnen',weintrauben:'trauben',trauben:'trauben',kiwis:'kiwi',erdbeeren:'beeren',heidelbeeren:'beeren',himbeeren:'beeren',sonnenmais:'mais',pangasiusfilet:'pangasius_tk',seelachsfilet:'seelachs_tk',lachsfilet:'lachs_tk'};
 const GENW=new Set(['vegane','veganer','veganes','vegan','bio','frische','frischer','frisches','geriebener','gehackte','getrocknete','weisse','schwarze','rote','gruene','mini','passierte','tk','marinierte','gekochte']);   // zu allgemein für einen Treffer
 function guess(name){const q0=norm(name);if(!q0||!/[a-z]/.test(q0))return null;const q=q0.slice(0,80);   // reine Zahlen sind kein Artikel
- const ak=ALIAS[q]||ALIAS[q.replace(/ /g,'_')];if(ak){const c=NAMES.find(c=>c.k===ak);if(c){const d=c.k in DAYS?DAYS[c.k]:estDays(norm(c.n),c.o);return{k:c.k,n:c.n,o:c.o,d,count:COUNT.has(c.k)}}}
+ const ak=ALIAS[q]||ALIAS[q.replace(/ /g,'_')];if(ak){const c=NAMES.find(c=>c.k===ak);if(c){const d=c.k in DAYS?DAYS[c.k]:estDays(norm(c.n),c.o);const t=String(name).trim();return{k:c.k,n:t.length>=3?t[0].toUpperCase()+t.slice(1):c.n,o:c.o,d,count:COUNT.has(c.k)}}}
  const hit=NAMES.find(c=>norm(c.n)===q)||NAMES.find(c=>norm(c.k.replace(/_/g,' '))===q)||NAMES.find(c=>norm(c.n).startsWith(q))||NAMES.find(c=>{const w=norm(c.n).split(' ')[0];return w.length>3&&!GENW.has(w)&&q.startsWith(w)&&(q.length===w.length||q[w.length]===' ')})||NAMES.find(c=>q.length>3&&new RegExp('(^|[ /(-])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(norm(c.n)));   // nur am Wortanfang: „Milch“ ≠ „Kokosmilch“
  if(hit){const d=hit.k in DAYS?DAYS[hit.k]:estDays(norm(hit.n),hit.o);return{k:hit.k,n:hit.n,o:hit.o,d,count:COUNT.has(hit.k)}}
  const o=/^tk|tiefk|gefroren|eiscreme|\beis\b/.test(q)?'Tiefkühler'
@@ -12648,14 +12771,35 @@ const fN=document.getElementById('f_n'),fO=document.getElementById('f_o'),fD=doc
 fB.value=iso(today);
 fN.addEventListener('change',()=>{const g=guess(fN.value);if(!g)return;fO.value=g.o;fD.value=g.d==null?'':g.d;if(g.unknown)document.getElementById('addmsg').textContent='Neu für mich – bitte Ort und Haltbarkeit prüfen.';else document.getElementById('addmsg').textContent=''});
 document.getElementById('addform').addEventListener('submit',e=>{e.preventDefault();const g=guess(fN.value);if(!g)return;
- const c=+fC.value||0,item={n:g.unknown?g.n:(fN.value.trim()||g.n),k:g.k,o:fO.value,q:fQ.value.trim()||'1',d:fD.value===''?null:+fD.value};
- if(c&&g.count)item.c=c;if(fM.value)item.mhd=fM.value;
-batch(()=>{for(let i=0;i<(c>1&&!g.count?Math.min(c,8):1);i++)addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item:{...item}})});   // mehrere Packungen = mehrere Einträge
+ const c=+fC.value||0,Q=qtyOf({...g,o:fO.value},c,0),item={n:g.unknown?g.n:(fN.value.trim()||g.n),k:g.k,o:fO.value,q:fQ.value.trim()||Q.q,d:fD.value===''?null:+fD.value};
+ if(Q.c!=null){item.c=Q.c}else if(c&&g.count)item.c=c;if(fM.value)item.mhd=fM.value;
+batch(()=>{for(let i=0;i<(c>1&&item.c==null?Math.min(c,8):1);i++)addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item:{...item}})});   // mehrere Packungen = mehrere Einträge
  document.getElementById('addmsg').textContent=`✓ ${c>1?c+' × ':''}${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
+// Sinnvolle Menge: Obst & Gemüse in Stück (aus dem Gewicht geschätzt), sonst Dose, Glas, Becher, Beutel, Netz, Bund, Kopf oder Packung
+const PW={apfel:170,birnen:180,orangen:200,mandarinen:80,bananen:120,paprika:150,zucchini:250,gurke:400,aubergine:300,suesskartoffel:300,karotten:80,tomaten:100,zitrone:100,limette:60,kiwi:80,avocado:200,kartoffeln:100};
+const unitOf=g=>{const n=norm(g.n),k=g.k;
+ if(g.o==='Tiefkühler')return 'Packung';
+ if(/kohl\b|kohl |brokkoli|blumenkohl|wirsing|kopfsalat|eisberg/.test(n))return 'Kopf';
+ if(/petersilie|dill|koriander|basilikum|minze|schnittlauch|radieschen|lauchzwiebel|fruehlingszwiebel/.test(n))return 'Bund';
+ if(/feldsalat|rucola|salatmix|spitzpaprika|snack paprika|sauerkraut/.test(n))return 'Beutel';
+ if(/^orangen|^mandarinen|^clementinen/.test(n))return 'Netz';
+ if(g.o==='Obst & Gemüse'||/^eier?$/.test(n)||k==='eier')return 'Stück';
+ if(['mais','kidney','schwarze_bohnen','weisse_bohnen','kichererbsen','kokosmilch','tomaten_dose','brechbohnen','linsen_dose','dosenwurst'].includes(k)||/dose|thunfisch/.test(n))return 'Dose';
+ if(/glas|pesto|oliven|kapern|marmelade|konfituere|honig|gurken|senf/.test(n))return 'Glas';
+ if(/joghurt|skyr|quark|schmand|frischkaese|philadelphia|streichcreme|aufstrich|creme fraiche|saure sahne|hummus/.test(n))return 'Becher';
+ if(/drink|milch/.test(n)&&!/kokosmilch/.test(n))return 'l';
+ return 'Packung'};
+const qtyOf=(g,cnt,grams)=>{const u=unitOf(g),pw=PW[g.k];
+ if(grams&&pw)return{q:'Stück',c:Math.max(1,Math.round(grams/pw))};   // 518 g Äpfel -> 3 Stück
+ if(grams)return{q:grams>=1000?String(Math.round(grams/100)/10).replace('.',',')+' kg':grams+' g'};
+ if(u==='l')return{q:'1 l',c:cnt||1};
+ if(u==='Stück'||u==='Dose'||u==='Glas'||g.count)return{q:u==='Stück'||u==='Dose'||u==='Glas'?u:'1 '+u,c:cnt||1};
+ return{q:'1 '+u}};   // nicht zählbar: mehrere Packungen = mehrere Einträge
 function addByName(line,date){if(/\(\?\)/.test(line))return{skip:true,n:String(line).replace(/\(\?\)/g,'').trim()};   // unsicher erkannt: erst nach Korrektur
- const m=String(line).trim().match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
- const g=guess(m[1].trim());if(!g)return null;const c=m[2]?+m[2]:0;const item={n:g.n,k:g.k,o:g.o,q:'1',d:g.d};
- if(c&&g.count){item.c=c;addEvent({type:'add',ref:g.k,date,item})}
+ let s0=String(line).trim(),grams=0;const wm=s0.match(/\s+(\d+(?:[.,]\d+)?)\s*(kg|g)\s*$/i);if(wm){grams=Math.round(parseFloat(wm[1].replace(',','.'))*(/kg/i.test(wm[2])?1000:1));s0=s0.slice(0,wm.index)}   // „Äpfel 518 g“
+ const m=s0.match(/^(.*?)(?:\s+(\d{1,2})\s*(?:x|stk\.?|st\.?|stück|dosen?|packungen?|pck\.?|gläser|glas|beutel)?)?$/i);if(!m||!m[1].trim())return null;
+ const g=guess(m[1].trim());if(!g)return null;const c=m[2]?+m[2]:0;const Q=qtyOf(g,c,grams);const item={n:g.n,k:g.k,o:g.o,q:Q.q,d:g.d};
+ if(Q.c!=null){item.c=Q.c;addEvent({type:'add',ref:g.k,date,item})}
  else for(let i=0;i<Math.min(Math.max(c,1),8);i++)addEvent({type:'add',ref:g.k,date,item:{...item}});   // 2 Packungen = 2 Einträge, jedes Gericht verbraucht eine
  return g}
 document.getElementById('bulkbtn').addEventListener('click',()=>{const lines=document.getElementById('bulk').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);
@@ -12699,7 +12843,15 @@ function parseReceipt(text,CAT){
   SCHUPFNUDELN:'schupfnudeln',SPAETZLE:'spaetzle',KAESSPAETZLE:'kaesspatzen',HAEHNCHEN:'haehnchen',HACK:'hack',HACKFLEISCH:'hack',ERBSEN:'tk_erbsen',OLIVEN:'oliven',KAPERN:'kapern',
   PESTO:'pesto',TOMATENMARK:'tomatenmark',SENF:'senf',WALNUESSE:'walnuesse',HUMMUS:'hummus',HALLOUMI:'halloumi',RICOTTA:'ricotta',PETERSILIE:'petersilie',RUCOLA:'rucola',
   LYON:'lyoner',LYONER:'lyoner',SALAMI:'salami',SCHIN:'speckwuerfel',SCHINKEN:'speckwuerfel',SPECK:'speckwuerfel',TOAST:'toast',BROT:'schwarzbrot',VOLLKORNBROT:'schwarzbrot',
-  HAF:'hafer_drink',MAND:'hafer_drink',KOKOSMAKRONEN:'kokosmakronen',STR:'streichcreme',STREICHCREME:'streichcreme'};
+  HAF:'hafer_drink',MAND:'hafer_drink',KOKOSMAKRONEN:'kokosmakronen',STR:'streichcreme',STREICHCREME:'streichcreme',
+  HAFERDR:'hafer_drink',HAFERMILCH:'hafer_drink',HAFERGETRAENK:'hafer_drink',VOLLKORNTOAST:'toast',TOASTBROT:'toast',BUTTERTOAST:'toast',SANDWICHTOAST:'toast',
+  SPITZPAPRIKA:'paprika',SNACKPAPRIKA:'paprika',BROETCHEN:'broetchen',SEMMELN:'broetchen',CROISSANT:'croissant',CROISSANTS:'croissant',BIRNEN:'birnen',BIRNE:'birnen',
+  TRAUBEN:'trauben',WEINTRAUBEN:'trauben',KIWI:'kiwi',MANDARINEN:'mandarinen',CLEMENTINEN:'mandarinen',HEIDELBEEREN:'beeren',ERDBEEREN:'beeren',HIMBEEREN:'beeren',
+  MARMELADE:'marmelade',KONFITUERE:'marmelade',HONIG:'honig',MUESLI:'muesli',SKYR:'skyr',AUFSCHNITT:'aufschnitt'};
+ // Anzeigename für den Bon: Wort vom Bon (Vollkorntoast, Spitzpaprika) vor allgemeinem Namen, Markenname aus dem Bestand nicht übernehmen
+ const TOKN={VOLLKORNTOAST:'Vollkorntoast',SPITZPAPRIKA:'Spitzpaprika',SNACKPAPRIKA:'Snack-Paprika',SONNENMAIS:'Mais',HAFERDR:'Haferdrink',HAFERDRINK:'Haferdrink',CLEMENTINEN:'Clementinen'};
+ const NICE={frischkaese:'Frischkäse',hafer_drink:'Haferdrink',toast:'Toast',broetchen:'Brötchen',croissant:'Croissants',birnen:'Birnen',trauben:'Weintrauben',kiwi:'Kiwis',mandarinen:'Mandarinen',
+  beeren:'Beeren',marmelade:'Marmelade',honig:'Honig',muesli:'Müsli',skyr:'Skyr',aufschnitt:'Veganer Aufschnitt',haehnchen:'Hähnchen',hack:'Hackfleisch',paprika:'Paprika',apfel:'Äpfel',orangen:'Orangen'};
  const KEYS=Object.keys(SYN);
  const lev=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
@@ -12714,7 +12866,9 @@ function parseReceipt(text,CAT){
  const out=[];let last=null,started=false;
  for(const raw of String(text).split(/\n/)){let L=up(raw).trim();if(!L)continue;
   const mult=L.match(/X\s*_?\s*(\d{1,2})\b/);   // "0,95 € x 2"
-  if(/^\s*[\d.,]+\s*KG\s*X/.test(L)||/^[\d\s.,€*xX-]+$/.test(L)){continue}
+  const kg=L.match(/^\s*(\d+[.,]\d+)\s*KG\s*X/);if(kg){const lo=out.find(o=>o.k===last);if(lo)lo.g=(lo.g||0)+Math.round(parseFloat(kg[1].replace(',','.'))*1000);continue}   // "0,518 kg x 2,99 €/kg" gehört zum Artikel davor
+  if(/^\s*[\d.,]+\s*KG\s*X/.test(L))continue;
+  if(/^[\d\s.,€*xX-]+$/.test(L)){continue}
   if(started&&/^\W*(SUMME|ZU ZAHLEN|ZWISCHENSUMME)/.test(L))break;   // Ende der Artikelliste
   if(SKIP.test(L)||(!started&&HEAD.test(L)))continue;
   if(L.split(/[^A-Z]+/).some(w=>w.length>=4&&SKIPW.some(s=>lev(w,s)<=1)))continue;   // auch mit Lesefehlern (IEERGUT)
@@ -12729,8 +12883,8 @@ function parseReceipt(text,CAT){
   let key=pool.length?pool[0].k:null;
   if(!key)for(let i=0;i<toks.length-1&&!key;i++)key=match(toks[i]+toks[i+1]);
   const count=mult?+mult[1]:1;
-  if(key){const ex=out.find(o=>o.k===key);if(ex)ex.c+=count;else out.push({k:key,n:(CAT[key]&&CAT[key].n)||{haehnchen:'Hähnchen',hack:'Hackfleisch',toast:'Toast'}[key]||key,c:count});last=key}
-  else if(priced&&toks.join('').length>=5)out.push({k:null,n:toks.map(t=>t[0]+t.slice(1).toLowerCase()).join(' '),c:count,unsure:true});
+  if(key){const tk=toks.find(t=>TOKN[t]);const ex=out.find(o=>o.k===key);if(ex)ex.c+=count;else out.push({k:key,n:(tk&&TOKN[tk])||NICE[key]||(CAT[key]&&CAT[key].n)||key,c:count});last=key}
+  else if(priced&&toks.join('').length>=5){out.push({k:null,n:toks.map(t=>t[0]+t.slice(1).toLowerCase()).join(' '),c:count,unsure:true});last=null}
  }
  return out}
 
@@ -12763,7 +12917,7 @@ document.getElementById('scanfile').addEventListener('change',async e=>{const f=
   const {data}=await w.recognize(cv);await w.terminate();
   const res=parseReceipt(data.text,CAT);bar.hidden=true;
   if(!res.length){m.textContent='Leider nichts erkannt. Tipp: Bon glatt hinlegen, von oben fotografieren, dunkler Untergrund – oder unten abtippen.';return}
-  const ta=document.getElementById('bulk');const lines=res.map(o=>o.n+(o.c>1?' '+o.c:'')+(o.unsure?' (?)':''));ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+lines.join('\n');
+  const ta=document.getElementById('bulk');const lines=res.map(o=>o.n+(o.g?' '+(o.g>=1000?String(o.g/1000).replace('.',',')+' kg':o.g+' g'):o.c>1?' '+o.c:'')+(o.unsure?' (?)':''));ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+lines.join('\n');
   const sig=res.map(o=>(o.k||o.n)+o.c).sort().join(',');let dup=false;try{dup=localStorage.getItem('vorrat-lastscan')===sig;localStorage.setItem('vorrat-lastscan',sig)}catch(_){}   // gleicher Bon zweimal?
   const uns=res.filter(o=>o.unsure).length;m.textContent=(dup?'⚠️ Diesen Bon hast du gerade schon gescannt – nicht doppelt eintragen! ':'')+`✓ ${res.length} Artikel erkannt${uns?`, ${uns} unsicher (mit „(?)“ markiert)`:''}. Bitte unten prüfen, korrigieren, dann „Alle eintragen“.`;
   ta.scrollIntoView({behavior:'smooth',block:'center'})}
