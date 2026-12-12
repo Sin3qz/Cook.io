@@ -167,6 +167,26 @@ def lint_comments(html):
     return err
 
 
+def syntax_check(html):
+    """Ein einziger Tippfehler im Skript legt die ganze App lahm – darum vor dem Schreiben mit node prüfen (falls vorhanden)."""
+    import shutil, subprocess, tempfile
+    node = shutil.which("node")
+    if not node:
+        return []
+    err = []
+    html = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), html, flags=re.S)
+    for i, m in enumerate(re.finditer(r"<script(?![^>]*\b(?:src|type)=)[^>]*>(.*?)</script>", html, re.S)):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+            f.write(m.group(1))
+        r = subprocess.run([node, "--check", f.name], capture_output=True, text=True)
+        pathlib.Path(f.name).unlink()
+        if r.returncode:
+            line = html[: m.start(1)].count("\n")
+            msg = "\n".join(x for x in r.stderr.splitlines() if x.strip() and not x.startswith("    at "))[-400:]
+            err.append(f"Skript {i + 1} (ab Zeile {line + 1}) hat einen Syntaxfehler:\n{msg}")
+    return err
+
+
 def build():
     db = json.loads((HERE / "data.json").read_text(encoding="utf-8"))
     if prune(db):
@@ -186,7 +206,13 @@ def build():
     if lerr:
         sys.exit(1)
     assert tpl.count("/*DATA*/") == 1
-    (HERE / "index.html").write_text(tpl.replace("/*DATA*/", js), encoding="utf-8")
+    out = tpl.replace("/*DATA*/", js)
+    serr = syntax_check(out)
+    for e in serr:
+        print("FEHLER:", e)
+    if serr:
+        sys.exit(1)
+    (HERE / "index.html").write_text(out, encoding="utf-8")
     print(f"OK: {len(db['stock'])} Bestand, {len(db['recipes'])} Rezepte, {len(db['done'])} gekocht -> index.html")
 
 

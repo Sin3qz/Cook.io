@@ -158,6 +158,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .rc[open] summary{margin-bottom:10px}
 .addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
 .fl{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.gsteps{padding-left:1.3em}.gsteps li{margin-bottom:6px;font-size:14px;line-height:1.45}
 .fl input,.fl select,.fl textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
 .fl textarea{min-height:0;resize:vertical}
 .fl input:focus-visible,.fl select:focus-visible,.fl textarea:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
@@ -320,6 +321,33 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <ul id="clicklist"></ul>
     <p class="note" id="savednote">Schon eingerechnet und auf diesem Gerät gespeichert.</p>
   </div>
+  <div class="box" id="syncbox">
+    <h3>📲 Geräte abgleichen</h3>
+    <p class="note" id="gs_state" role="status" style="margin-top:0"></p>
+    <div id="gs_off">
+     <p class="note">Damit Handy, Tablet und Laptop dasselbe zeigen. Die Daten liegen privat in deinem GitHub-Konto. Pro Gerät einmal einrichten, ca. 2 Minuten:</p>
+     <ol class="note gsteps">
+      <li><b>Schlüssel holen:</b> <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Mein%20Vorrat%20Sync" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">diesen Link öffnen</a>. Es öffnet sich GitHub mit „New personal access token (classic)“. Falls gefragt, anmelden – mit demselben Konto wie für Cook.io.</li>
+      <li>Bei „Note“ steht schon „Mein Vorrat Sync“, und nur das Häkchen bei <b>gist</b> ist gesetzt – so lassen. Bei „Expiration“ <b>No expiration</b> auswählen (sonst hört der Abgleich nach 30 Tagen auf).</li>
+      <li>Ganz nach unten scrollen und den grünen Knopf <b>Generate token</b> tippen.</li>
+      <li>Oben erscheint ein grün hinterlegter Code, der mit <b>ghp_</b> beginnt. Rechts daneben das Kopieren-Symbol (zwei Kästchen) tippen. GitHub zeigt ihn nur dieses eine Mal – geht er verloren, einfach einen neuen anlegen.</li>
+      <li>Zurück in diese App wechseln, unten ins Feld tippen, gedrückt halten → <b>Einfügen</b> → <b>Verbinden</b>. Fertig, sobald hier „✓ Abgeglichen“ steht.</li>
+     </ol>
+     <p class="note"><b>Jedes weitere Gerät:</b> dort genauso Schritt 1–5 machen (ein zweiter Schlüssel ist in Ordnung) – die App findet die Ablage von selbst. Oder auf dem ersten Gerät „Verbindungscode“ tippen, ihn dir z. B. per Messenger selbst schicken und hier einfügen.</p>
+     <p class="note"><b>iPhone:</b> Liegt die App auf dem Home-Bildschirm, dort einrichten – nicht in Safari. Beide haben getrennte Speicher.</p>
+     <label class="fl">Schlüssel (ghp_…) oder Verbindungscode<input id="gs_in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_… hier einfügen"></label>
+     <div class="actions"><button class="btn" type="button" id="gs_join">Verbinden</button></div>
+    </div>
+    <div id="gs_choice" hidden>
+     <p class="note" id="gs_choice_t" style="margin-top:0"></p>
+     <div class="actions"><button class="btn" type="button" id="gs_merge">Zusammenführen</button><button class="btn sec" type="button" id="gs_take">Nur Stand der Ablage</button><button class="btn sec" type="button" id="gs_cancel">Abbrechen</button></div>
+    </div>
+    <div id="gs_on" hidden>
+     <div class="actions"><button class="btn" type="button" id="gs_now">Jetzt abgleichen</button><button class="btn sec" type="button" id="gs_code">Verbindungscode</button><button class="btn sec" type="button" id="gs_off_btn">Trennen</button></div>
+     <textarea id="gs_codeout" rows="3" hidden readonly aria-label="Verbindungscode" style="width:100%;margin-top:8px;font:inherit;font-size:13px;word-break:break-all"></textarea>
+     <p class="note" style="margin-bottom:0">Gleicht automatisch ab: bei jeder Änderung, beim Öffnen und alle 2 Minuten. Der Verbindungscode enthält deinen Schlüssel – nur an eigene Geräte geben. „Trennen“ löscht nichts, nur dieses Gerät gleicht nicht mehr ab.</p>
+    </div>
+  </div>
   <div class="box cmd">
     <h3>So hältst du alles aktuell</h3>
     <ul>
@@ -350,24 +378,6 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     </ul>
   </div>
   <div class="box"><h3>Schon gekocht</h3><ul id="done"></ul></div>
-  <div class="box" id="syncbox">
-    <h3>📲 Geräte abgleichen</h3>
-    <p class="note" id="gs_state" style="margin-top:0"></p>
-    <div id="gs_off">
-     <p class="note">So siehst du auf Handy, Tablet und Laptop dasselbe. Die Daten liegen privat in deinem GitHub-Konto (als „Gist“), keine andere Firma ist beteiligt.</p>
-     <ol class="note" style="padding-left:1.2em">
-      <li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Mein%20Vorrat%20Sync" target="_blank" rel="noopener" style="color:var(--ok);font-weight:600">Hier einen Schlüssel anlegen</a> – bei GitHub angemeldet sein, nur „gist“ ist angehakt, Ablauf z. B. „No expiration“, unten „Generate token“. Den Schlüssel (beginnt mit ghp_) kopieren.</li>
-      <li>Auf dem <b>ersten Gerät</b>: Schlüssel einfügen → „Neue Ablage anlegen“. Du bekommst einen Verbindungscode.</li>
-      <li>Auf <b>jedem weiteren Gerät</b>: den Verbindungscode einfügen → „Verbinden“.</li></ol>
-     <label class="fl">Schlüssel oder Verbindungscode<input id="gs_in" type="password" autocomplete="off" placeholder="ghp_… oder Verbindungscode"></label>
-     <div class="actions"><button class="btn" type="button" id="gs_new">Neue Ablage anlegen</button><button class="btn sec" type="button" id="gs_join">Verbinden</button></div>
-    </div>
-    <div id="gs_on" hidden>
-     <div class="actions"><button class="btn" type="button" id="gs_now">Jetzt abgleichen</button><button class="btn sec" type="button" id="gs_code">Verbindungscode für weiteres Gerät</button><button class="btn sec" type="button" id="gs_off_btn">Trennen</button></div>
-     <textarea id="gs_codeout" rows="2" hidden readonly style="width:100%;margin-top:8px;font:inherit;font-size:13px"></textarea>
-     <p class="note" style="margin-bottom:0">Der Verbindungscode enthält deinen Schlüssel – nur an deine eigenen Geräte geben.</p>
-    </div>
-  </div>
   <div class="box">
     <h3>Daten sichern</h3>
     <p class="note" style="margin-top:0">Deine Einträge liegen auf diesem Gerät (in Claude zusätzlich im Konto). Zur Sicherheit ab und zu kopieren und z. B. in eine Notiz einfügen – damit ziehst du auch zwischen Claude-Seite und App um.</p>
@@ -11590,36 +11600,61 @@ let DELETED=new Set((()=>{try{const d=JSON.parse(localStorage.getItem(DKEY)||'[]
 const saveDel=()=>{try{localStorage.setItem(DKEY,JSON.stringify([...DELETED].slice(-3000)))}catch(e){}};
 let GSTATE='',GBUSY=false,GAGAIN=false,GTIMER=null;
 const gsSet=t=>{GSTATE=t;const el=document.getElementById('gs_state');if(el)el.textContent=t};
-const gh=(url,opt={})=>fetch(url,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+GCFG.token,...(opt.body?{'Content-Type':'application/json'}:{})}});
-const gPayload=()=>JSON.stringify({v:1,app:'mein-vorrat',events:EV.map(({synced,...e})=>e),deleted:[...DELETED].slice(-3000)});
-async function gsync(){if(!GCFG||STORE)return;if(GBUSY){GAGAIN=true;return}GBUSY=true;
- try{const res=await gh(GAPI+'/'+GCFG.gist);if(res.status===401||res.status===403)throw new Error('Schlüssel ungültig oder ohne „gist“-Recht');if(res.status===404)throw new Error('Ablage nicht gefunden – Code prüfen');if(!res.ok)throw new Error('GitHub antwortet nicht ('+res.status+')');
-  const j=await res.json();const f=j.files&&j.files[GFILE];let txt=f?(f.truncated?await (await fetch(f.raw_url)).text():f.content):'';let data={};try{data=JSON.parse(txt||'{}')}catch(e){}
-  (Array.isArray(data.deleted)?data.deleted:[]).forEach(id=>{if(typeof id==='string')DELETED.add(id)});saveDel();
-  const have=new Set(LOCAL.map(e=>e.id));let added=0;(Array.isArray(data.events)?data.events:[]).forEach(e=>{if(valid(e)&&typeof e.id==='string'&&!have.has(e.id)&&!DELETED.has(e.id)){LOCAL.push({...e,synced:true});added++}});
+const gerr=st=>new Error(st===401||st===403?'Schlüssel ungültig, abgelaufen oder ohne Häkchen bei „gist“ – bitte neuen Schlüssel anlegen':st===404?'Ablage nicht gefunden – Code prüfen oder neu verbinden':'GitHub antwortet gerade nicht ('+st+')');
+// cache:'no-store': GitHub erlaubt sonst 60 s Zwischenspeicher – ein Gerät sähe kurz den alten Stand und würde ihn zurückschreiben
+const gh=(tok,url,opt={})=>fetch(url,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+tok,...(opt.body?{'Content-Type':'application/json'}:{})}});
+let GEXTRA=[];
+const gPayload=()=>{const ids=new Set(EV.map(e=>e.id));return JSON.stringify({v:1,app:'mein-vorrat',events:[...EV.map(({synced,...e})=>e),...GEXTRA.filter(e=>!ids.has(e.id)&&!DELETED.has(e.id))],deleted:[...DELETED].slice(-3000)})};
+async function gRead(c){const res=await gh(c.token,GAPI+'/'+c.gist);if(!res.ok)throw gerr(res.status);
+ const j=await res.json();const f=j.files&&j.files[GFILE];let txt=f?(f.truncated?await (await fetch(f.raw_url,{cache:'no-store'})).text():f.content):'';let d={};try{d=JSON.parse(txt||'{}')}catch(e){}
+ return{events:Array.isArray(d.events)?d.events.filter(e=>e&&typeof e.id==='string'):[],deleted:Array.isArray(d.deleted)?d.deleted.filter(x=>typeof x==='string'):[]}}
+async function gFind(tok){let best=null;for(let pg=1;pg<=10;pg++){const res=await gh(tok,GAPI+'?per_page=100&page='+pg);if(!res.ok)throw gerr(res.status);const l=await res.json();if(!Array.isArray(l))break;
+  l.forEach(g=>{if(g&&g.files&&g.files[GFILE]&&(!best||String(g.updated_at)>String(best.updated_at)))best=g});if(l.length<100)break}
+ return best&&best.id}
+let GVERIFY=null;
+async function gsync(){if(!GCFG||STORE)return;if(GBUSY){GAGAIN=true;return}GBUSY=true;const cfg=GCFG;
+ try{const data=await gRead(cfg);if(GCFG!==cfg)return;
+  data.deleted.forEach(id=>DELETED.add(id));saveDel();
+  const have=new Set(LOCAL.map(e=>e.id));let added=0;GEXTRA=[];data.events.forEach(e=>{if(DELETED.has(e.id)||have.has(e.id))return;if(valid(e)){LOCAL.push({...e,synced:true});have.add(e.id);added++}else GEXTRA.push(e)});
   const before=LOCAL.length;LOCAL=LOCAL.filter(e=>!DELETED.has(e.id));saveLocal();mergeEV();if(added||before!==LOCAL.length)render();
-  const remoteIds=new Set((data.events||[]).map(e=>e&&e.id));const needPush=EV.some(e=>!remoteIds.has(e.id))||(data.events||[]).some(e=>e&&DELETED.has(e.id))||[...DELETED].some(id=>!(data.deleted||[]).includes(id));
-  if(needPush){const p=await gh(GAPI+'/'+GCFG.gist,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:gPayload()}}})});if(!p.ok)throw new Error('Speichern bei GitHub fehlgeschlagen ('+p.status+')')}
+  const rIds=new Set(data.events.map(e=>e.id)),rDel=new Set(data.deleted);
+  const needPush=EV.some(e=>!rIds.has(e.id))||data.events.some(e=>DELETED.has(e.id))||[...DELETED].slice(-3000).some(id=>!rDel.has(id));
+  if(needPush){const p=await gh(cfg.token,GAPI+'/'+cfg.gist,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:gPayload()}}})});if(!p.ok)throw gerr(p.status);
+   // falls ein anderes Gerät genau gleichzeitig gespeichert hat: kurz danach nochmal nachsehen
+   clearTimeout(GVERIFY);GVERIFY=setTimeout(gsync,15000+Math.random()*10000)}
   const n=new Date();gsSet('✓ Abgeglichen um '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+(added?' – '+added+' neue Einträge von anderen Geräten':''))}
- catch(err){gsSet('⚠️ Abgleich gerade nicht möglich: '+(err&&err.message||'offline?')+'. Alles bleibt auf diesem Gerät gespeichert.')}
+ catch(err){if(GCFG===cfg)gsSet('⚠️ Abgleich gerade nicht möglich: '+(err&&err.message&&!/fetch|network/i.test(err.message)?err.message:'keine Verbindung')+'. Alles bleibt auf diesem Gerät gespeichert.')}
  finally{GBUSY=false;if(GAGAIN){GAGAIN=false;setTimeout(gsync,500)}}}
 const gsSoon=()=>{if(!GCFG||STORE)return;clearTimeout(GTIMER);GTIMER=setTimeout(gsync,1500)};
+let GPEND=null;
 function gsDraw(){const inC=!!window.claude;const box=document.getElementById('syncbox');if(!box)return;
- document.getElementById('gs_off').hidden=!!GCFG||inC;document.getElementById('gs_on').hidden=!GCFG||inC;
+ document.getElementById('gs_off').hidden=!!GCFG||!!GPEND||inC;document.getElementById('gs_on').hidden=!GCFG||inC;document.getElementById('gs_choice').hidden=!GPEND||inC;
  if(inC)gsSet('In Claude gleicht der Claude-Speicher deine Geräte automatisch ab. In der App (sin3qz.github.io/Cook.io) kannst du hier den Abgleich einrichten.');
- else if(!GCFG)gsSet('Noch nicht eingerichtet – Einträge und Einstellungen liegen nur auf diesem Gerät.');else if(!GSTATE)gsSet('Verbunden – gleicht ab …')}
-const parseCode=s=>{s=String(s||'').trim();const m=s.match(/^vorrat:([0-9a-f]{20,40}):(\S+)$/i);if(m)return{gist:m[1],token:m[2]};return /^(ghp_|github_pat_)\S+$/.test(s)?{token:s}:null};
-document.getElementById('gs_new').addEventListener('click',async()=>{const c=parseCode(document.getElementById('gs_in').value);if(!c||!c.token){gsSet('Bitte zuerst den Schlüssel (ghp_…) einfügen.');return}
- if(c.gist){GCFG=c;try{localStorage.setItem(GKEY,JSON.stringify(GCFG))}catch(e){}gsDraw();gsync();return}
- gsSet('Lege Ablage an …');try{const res=await fetch(GAPI,{method:'POST',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+c.token},body:JSON.stringify({description:'Mein Vorrat – Abgleich (privat)',public:false,files:{[GFILE]:{content:gPayload()}}})});
-  if(!res.ok)throw new Error(res.status===401||res.status===403?'Schlüssel ungültig oder ohne „gist“-Recht':'GitHub antwortet nicht ('+res.status+')');const j=await res.json();
-  GCFG={token:c.token,gist:j.id};localStorage.setItem(GKEY,JSON.stringify(GCFG));document.getElementById('gs_in').value='';gsDraw();gsSet('✓ Ablage angelegt. Tippe „Verbindungscode für weiteres Gerät“ und gib ihn auf dem anderen Gerät ein.')}
- catch(err){gsSet('⚠️ '+(err&&err.message||'Fehler'))}});
-document.getElementById('gs_join').addEventListener('click',()=>{const c=parseCode(document.getElementById('gs_in').value);if(!c||!c.gist){gsSet('Bitte den ganzen Verbindungscode einfügen (beginnt mit „vorrat:“).');return}
- GCFG=c;try{localStorage.setItem(GKEY,JSON.stringify(GCFG))}catch(e){}document.getElementById('gs_in').value='';GSTATE='';gsDraw();gsync()});
+ else if(GPEND)gsSet('Fast fertig – eine Frage:');
+ else if(!GCFG)gsSet(GSTATE||'Noch nicht eingerichtet – Einträge und Einstellungen liegen nur auf diesem Gerät.');else if(!GSTATE)gsSet('Verbunden – gleicht ab …')}
+const parseCode=s=>{s=String(s||'').replace(/\s+/g,'');const m=s.match(/^vorrat:([0-9a-f]{20,40}):(\S+)$/i);if(m)return{gist:m[1],token:m[2]};return /^(ghp_|github_pat_)[A-Za-z0-9_]{20,}$/.test(s)?{token:s}:null};
+function gsFinish(cfg){GCFG=cfg;GPEND=null;try{localStorage.setItem(GKEY,JSON.stringify(GCFG))}catch(e){}document.getElementById('gs_in').value='';GSTATE='';gsDraw();gsSet('Verbunden – gleicht ab …');gsync()}
+document.getElementById('gs_join').addEventListener('click',async ev=>{const btn=ev.currentTarget;const c=parseCode(document.getElementById('gs_in').value);
+ if(!c){GSTATE='⚠️ Das sieht nicht nach einem Schlüssel aus. Er beginnt mit „ghp_“ (der Verbindungscode mit „vorrat:“) – bitte vollständig einfügen.';gsDraw();return}
+ btn.disabled=true;try{let gist=c.gist,data=null;
+  if(!gist){gsSet('Suche deine Ablage bei GitHub …');gist=await gFind(c.token)}
+  if(gist){gsSet('Lese Ablage …');data=await gRead({token:c.token,gist})}
+  else{gsSet('Lege deine private Ablage an …');const res=await fetch(GAPI,{method:'POST',cache:'no-store',headers:{Accept:'application/vnd.github+json','Content-Type':'application/json',Authorization:'Bearer '+c.token},body:JSON.stringify({description:'Mein Vorrat – Abgleich (privat)',public:false,files:{[GFILE]:{content:gPayload()}}})});
+   if(!res.ok)throw gerr(res.status);gist=(await res.json()).id;if(!gist)throw gerr(500)}
+  const cfg={token:c.token,gist};
+  if(data&&data.events.length){const known=new Set([...data.events.map(e=>e.id),...data.deleted]);const own=LOCAL.filter(e=>!known.has(e.id)),main=own.filter(e=>e.type!=='set').length;
+   if(main){GPEND={cfg,own:new Set(own.map(e=>e.id))};document.getElementById('gs_choice_t').innerHTML='Die Ablage hat schon Einträge von einem anderen Gerät. Auf <b>diesem</b> Gerät gibt es '+main+(main===1?' Eintrag, der':' Einträge, die')+' dort fehl'+(main===1?'t':'en')+'.<br><b>Zusammenführen</b> = beides behalten. <b>Nur Stand der Ablage</b> = die Einträge dieses Geräts verwerfen – richtig, wenn du dasselbe schon auf dem anderen Gerät eingetragen hast (sonst zählt z. B. ein Einkauf doppelt).';GSTATE='';gsDraw();return}}
+  gsFinish(cfg)}
+ catch(err){GSTATE='⚠️ '+(err&&err.message&&!/fetch|network/i.test(err.message)?err.message:'Keine Verbindung zu GitHub – Internet prüfen und nochmal tippen.');gsDraw()}
+ finally{btn.disabled=false}});
+document.getElementById('gs_merge').addEventListener('click',()=>{if(GPEND)gsFinish(GPEND.cfg)});
+document.getElementById('gs_take').addEventListener('click',()=>{if(!GPEND)return;const own=GPEND.own;LOCAL=LOCAL.filter(e=>!own.has(e.id));saveLocal();mergeEV();render();gsFinish(GPEND.cfg)});
+document.getElementById('gs_cancel').addEventListener('click',()=>{GPEND=null;GSTATE='';gsDraw()});
+document.getElementById('gs_in').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('gs_join').click()});
 document.getElementById('gs_now').addEventListener('click',()=>{gsSet('Gleiche ab …');gsync()});
-document.getElementById('gs_code').addEventListener('click',async()=>{const o=document.getElementById('gs_codeout');o.value='vorrat:'+GCFG.gist+':'+GCFG.token;o.hidden=false;o.select();try{await navigator.clipboard.writeText(o.value);gsSet('✓ Verbindungscode kopiert – auf dem anderen Gerät einfügen und „Verbinden“ tippen.')}catch(e){}});
-document.getElementById('gs_off_btn').addEventListener('click',()=>{GCFG=null;try{localStorage.removeItem(GKEY)}catch(e){}GSTATE='';document.getElementById('gs_codeout').hidden=true;gsDraw()});
+document.getElementById('gs_code').addEventListener('click',async()=>{const o=document.getElementById('gs_codeout');o.value='vorrat:'+GCFG.gist+':'+GCFG.token;o.hidden=false;o.select();
+ try{await navigator.clipboard.writeText(o.value);gsSet('✓ Verbindungscode kopiert. Auf dem anderen Gerät: Mehr → Geräte abgleichen → ins Feld einfügen → Verbinden.')}catch(e){gsSet('Code unten markieren und kopieren. Auf dem anderen Gerät: Mehr → Geräte abgleichen → einfügen → Verbinden.')}});
+document.getElementById('gs_off_btn').addEventListener('click',()=>{GCFG=null;clearTimeout(GVERIFY);try{localStorage.removeItem(GKEY)}catch(e){}GSTATE='';document.getElementById('gs_codeout').hidden=true;gsDraw()});
 mergeEV();
 // Als eigenständige App (z. B. GitHub Pages): installierbar + offline. In Claude passiert hier nichts.
 if(location.protocol==='https:'&&!/claude/i.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);

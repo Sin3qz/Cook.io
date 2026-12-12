@@ -23,21 +23,35 @@ Kostenlos geht es so:
 2. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, Ordner `/ (root)` → Save.**
 3. Nach 1–2 Minuten ist die App erreichbar unter `https://sin3qz.github.io/Cook.io/`.
 
-## Geräte abgleichen (einmalig, ca. 2 Minuten)
+## Geräte abgleichen (pro Gerät einmal, ca. 2 Minuten)
 
 Damit alle Geräte denselben Stand haben, legt die App eine **private Ablage (Gist)** in deinem
-GitHub-Konto an. Dafür braucht sie einmal einen Schlüssel:
+GitHub-Konto an. Dafür braucht sie einen Schlüssel. So geht's auf jedem Gerät:
 
-1. Am Handy oder Laptop bei GitHub angemeldet diesen Link öffnen:
-   <https://github.com/settings/tokens/new?scopes=gist&description=Mein%20Vorrat%20Sync>
-   → Ablauf z. B. „No expiration“ → ganz unten **Generate token** → Schlüssel (`ghp_…`) kopieren.
-2. **Erstes Gerät:** App → **Mehr → Geräte abgleichen** → Schlüssel einfügen → **„Neue Ablage anlegen“**.
-3. Dort **„Verbindungscode für weiteres Gerät“** → Code kopieren (z. B. per Notiz/Messenger an dich selbst).
-4. **Jedes weitere Gerät:** Mehr → Geräte abgleichen → Code einfügen → **„Verbinden“**.
+1. In der App unten auf **Mehr** tippen → Kasten **„📲 Geräte abgleichen“** (ganz oben).
+2. Dort auf **„diesen Link öffnen“** tippen. GitHub öffnet „New personal access token (classic)“.
+   Falls gefragt, anmelden – mit demselben Konto wie für Cook.io.
+3. „Note“ ist schon ausgefüllt („Mein Vorrat Sync“), nur das Häkchen bei **gist** ist gesetzt – so lassen.
+   Bei **Expiration** „No expiration“ wählen (sonst stoppt der Abgleich nach 30 Tagen).
+4. Ganz nach unten scrollen → grüner Knopf **Generate token**.
+5. Oben erscheint ein grün hinterlegter Code, der mit `ghp_` beginnt. Rechts daneben auf das
+   **Kopieren-Symbol** (zwei Kästchen) tippen. GitHub zeigt ihn nur einmal – sonst einfach neu anlegen.
+6. Zurück in die App wechseln → ins Feld „Schlüssel oder Verbindungscode“ tippen, gedrückt halten →
+   **Einfügen** → **Verbinden**. Fertig, sobald „✓ Abgeglichen um …“ dasteht.
 
-Danach gleicht die App bei jeder Änderung, beim Öffnen und alle 2 Minuten automatisch ab.
-Der Schlüssel darf nur Gists bearbeiten, liegt nur auf deinen Geräten und **nie** im Repository.
-Den Verbindungscode nur an eigene Geräte geben. Widerrufen: GitHub → Settings → Developer settings → Tokens.
+**Weitere Geräte:** genauso Schritt 1–6 (ein eigener Schlüssel pro Gerät ist in Ordnung). Die App findet
+die vorhandene Ablage von selbst. Alternativ auf dem ersten Gerät **„Verbindungscode“** tippen, den Code
+z. B. per Messenger an dich selbst schicken und auf dem neuen Gerät einfügen → Verbinden.
+
+Hat das neue Gerät schon eigene Einträge, fragt die App einmal nach:
+**Zusammenführen** (beides behalten) oder **Nur Stand der Ablage** (Einträge dieses Geräts verwerfen –
+richtig, wenn du dasselbe schon auf dem anderen Gerät eingetragen hast).
+
+**iPhone:** Liegt die App auf dem Home-Bildschirm, dort einrichten – nicht in Safari. Beide haben getrennte Speicher.
+
+Danach gleicht die App bei jeder Änderung, beim Öffnen und alle 2 Minuten ab. Der Schlüssel darf nur Gists
+bearbeiten, liegt nur auf deinen Geräten und **nie** im Repository. Den Verbindungscode nur an eigene Geräte
+geben. Widerrufen: GitHub → Settings → Developer settings → Personal access tokens.
 
 ## Umzug von der Claude-Seite in die App
 
