@@ -11,7 +11,7 @@ HERE = pathlib.Path(__file__).parent
 ORTE = {"Obst & Gemüse", "Kühlschrank", "Tiefkühler", "Vorratsschrank"}
 SHOP_ORTE = ORTE | {"Sonstiges"}
 H_TAGS = {"gruen", "huelsen", "fisch", "omega3", "nuesse", "rot", "orange", "vollkorn", "soja", "deftig"}
-MENTIONS = {"Feta": {"feta"}, "Spinat": {"tk_spinat", "tk_rahmspinat"}, "Karotte": {"karotten", "erbsen_karotten"}, "Paprika": {"paprika"},
+MENTIONS = {"Feta": {"feta"}, "Spinat": {"tk_spinat", "tk_rahmspinat"}, "Karotte": {"karotten", "erbsen_karotten"}, "Paprika": {"paprika", "paprika_gross", "spitzpaprika"},
             "Brokkoli": {"brokkoli", "tk_brokkoli"}, "Zucchini": {"zucchini"}, "Aubergine": {"aubergine"}, "Kichererbsen": {"kichererbsen"},
             "Lachs": {"lachs_tk"}, "Seelachs": {"seelachs_tk"}, "Pangasius": {"pangasius_tk"}, "Hähnchen": {"haehnchen"}, "Tofu": {"tofu", "raeuchertofu"}, "Champignons": {"champignons"},
             "Rosenkohl": {"rosenkohl"}, "Kürbis": {"hokkaido"}, "Halloumi": {"halloumi"}, "Ricotta": {"ricotta"}, "Mozzarella": {"mozzarella"},
@@ -51,8 +51,9 @@ def eff(x):
     return d(x["b"]) + dt.timedelta(days=x["d"] + (x.get("p", 0) if x.get("mhd") and not short(x) else 0))
 
 
+ALTF = {"paprika": {"spitzpaprika": 2}}   # 1 Paprika entspricht etwa 2 Spitzpaprika
 # Ersatz aus dem Bestand (gleiche Liste wie ALT in template.html)
-ALT = {"tk_brokkoli": ["brokkoli"], "brokkoli": ["tk_brokkoli"], "gruene_bohnen": ["brechbohnen"], "tomaten_dose": ["passata"], "passata": ["tomaten_dose"],
+ALT = {"paprika": ["spitzpaprika"], "paprika_gross": ["paprika"], "tk_brokkoli": ["brokkoli"], "brokkoli": ["tk_brokkoli"], "gruene_bohnen": ["brechbohnen"], "tomaten_dose": ["passata"], "passata": ["tomaten_dose"],
        "vollkornnudeln": ["spaghetti", "bandnudeln"], "spaghetti": ["vollkornnudeln", "bandnudeln"], "bandnudeln": ["vollkornnudeln", "spaghetti"],
        "kaese": ["raclette", "mozzarella"], "tomaten": ["kirschtomaten"], "kirschtomaten": ["tomaten"], "soja": ["sojahack"], "sojahack": ["soja"]}
 
@@ -79,7 +80,7 @@ def lead_count(a):
 def consume(stock, i, x):
     if not x or x.get("basic"):
         return False
-    n_use = i.get("use") or (lead_count(i.get("a")) if i.get("all") and x.get("c") is not None else 0)
+    n_use = (i.get("use") or (lead_count(i.get("a")) if i.get("all") and x.get("c") is not None else 0)) * ALTF.get(i.get("k"), {}).get(key(x), 1)
     if x.get("c") is not None and n_use:
         need, cur = n_use, x
         while need > 0 and cur is not None:

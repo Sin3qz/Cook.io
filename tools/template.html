@@ -417,13 +417,17 @@ const stepsOf=r=>{if(STEPC.has(r.id))return STEPC.get(r.id);const L='A-Za-zÄÖ�
  const ings=[...r.ing,...(r.opt||[])].filter(i=>i.k!=='gewuerze'&&i.a&&!/^(rest|vorhanden|basis|zum)/i.test(i.a));const out=r.steps.slice();
  for(const i of ings){
   const words=String(i.n||i.k).replace(/^TK-/,'').split(/[\/(,]/)[0].trim().split(/\s+/).map(w=>w.replace(/[^A-Za-zÄÖÜäöüß-]/g,'')).filter(w=>w.length>2);
-  const cand=[...words.filter(w=>!ADJ.has(w.toLowerCase())),...words.filter(w=>ADJ.has(w.toLowerCase())),...({olivenoel:['Öl'],naturjoghurt:['Joghurt'],bruehe:['Brühe'],kochcreme:['Creme'],passata:['Passata'],tk_spinat:['Spinat'],tk_rahmspinat:['Spinat'],vollkornnudeln:['Nudeln'],spaghetti:['Nudeln'],bandnudeln:['Nudeln'],kaese:['Käse'],champignons:['Pilz'],sellerie:['Sellerie'],weisskohl:['Kohl'],apfel:['Apfel'],graupen:['Graupen'],risottoreis:['Reis'],suesskartoffel:['Süßkartoffel']}[i.k]||[])];let hit=null;
+  const cand=i.k==='olivenoel'?['Öl']:[...words.filter(w=>!ADJ.has(w.toLowerCase())),...words.filter(w=>ADJ.has(w.toLowerCase())),...({olivenoel:['Öl'],naturjoghurt:['Joghurt'],bruehe:['Brühe'],kochcreme:['Creme'],passata:['Passata'],tk_spinat:['Spinat'],tk_rahmspinat:['Spinat'],vollkornnudeln:['Nudeln'],spaghetti:['Nudeln'],bandnudeln:['Nudeln'],kaese:['Käse'],champignons:['Pilz'],sellerie:['Sellerie'],weisskohl:['Kohl'],apfel:['Apfel'],graupen:['Graupen'],risottoreis:['Reis'],suesskartoffel:['Süßkartoffel'],
+   pangasius_tk:['Fisch'],seelachs_tk:['Seelachs','Fisch'],lachs_tk:['Lachs'],chili:['Chili'],wraps:['Fladen','Wraps'],schwarzbrot:['Brot'],hokkaido:['Kürbis','Hokkaido'],quark:['Quark'],pizzateig:['Teig'],flammkuchenteig:['Teig'],
+   weisse_bohnen:['Bohnen'],kidney:['Bohnen'],gruene_bohnen:['Bohnen'],brechbohnen:['Bohnen'],ziegenkaese:['Ziegen'],miso:['Miso'],lasagneplatten:['Platten'],zitrone:['Zitrone']}[i.k]||[])];let hit=null;
   for(const w of cand){const stem=w.length<4?w:w.slice(0,Math.max(3,w.length-(w.length>5?2:0)));const nx=words[words.indexOf(w)+1];
    const re=new RegExp('(^|[^'+L+'])('+rx(stem)+'['+L+'-]*'+(nx?'(?:\\s+'+rx(nx.slice(0,Math.max(3,nx.length-2)))+'['+L+'-]*)?':'')+')','i');
    const si=out.findIndex(s=>re.test(s));if(si>=0){hit={si,re};break}}   // erst das Hauptwort im ganzen Rezept, dann Ausweichwörter
-  if(!hit)continue;const o=out[hit.si],orig=r.steps[hit.si];if(/(saft|schale|abrieb)$/i.test((o.match(hit.re)||[])[2]||''))continue;   // „Zitronensaft (1)“ wäre missverständlich
-  if(new RegExp('(^|[^\\d])'+rx(i.a)+'(?![\\d])'+(/^\d+$/.test(i.a)?'(?!\\s*(cm|mm|°|Min|Std|EL|TL|ml|g\\b|kg|l\\b))':'')).test(orig)||/^\d+ [a-zäöü]{3,}$/i.test(i.a)&&!/^(Zehen?|Dosen?|Packungen?|Scheiben|Stück|Bund|Glas|Becher|Kopf|Stangen?|Handvoll|Rolle|Kugeln?|Filets?)$/i.test(i.a.split(' ')[1])&&o.toLowerCase().includes(i.a.split(' ')[1].toLowerCase()))continue;   // Menge steht schon da
-  out[hit.si]=o.replace(hit.re,(all,pre,word)=>pre+word+' ('+i.a+')')}
+  if(!hit)continue;const o=out[hit.si],orig=r.steps[hit.si];{const at=o.search(hit.re);if(at>=0&&/(\d|½|¼|¾)\s*(EL|TL|g|kg|ml|l|Prise|Handvoll|Bund|Stück|Scheiben?|Zehen?)?\s*$/.test(o.slice(0,at+1)))continue}   // „2 EL Öl“ steht schon da: keine Gesamtmenge dahinter
+ if(/(saft|schale|abrieb)$/i.test((o.match(hit.re)||[])[2]||''))continue;   // „Zitronensaft (1)“ wäre missverständlich
+  const wd=((o.match(hit.re)||[])[2]||'').slice(0,4);if(new RegExp('(^|[^\\d])'+rx(i.a)+'(?![\\d])'+(/^\d+$/.test(i.a)?'(?!\\s*(cm|mm|°|Min|Std|EL|TL|ml|g\\b|kg|l\\b))':'')+'[^.,;|]{0,25}'+rx(wd),'i').test(orig)||/^\d+ [a-zäöü]{3,}$/i.test(i.a)&&!/^(Zehen?|Dosen?|Packungen?|Scheiben|Stück|Bund|Glas|Becher|Kopf|Stangen?|Handvoll|Rolle|Kugeln?|Filets?)$/i.test(i.a.split(' ')[1])&&o.toLowerCase().includes(i.a.split(' ')[1].toLowerCase()))continue;   // Menge steht schon da
+  {const nx=o.replace(hit.re,(all,pre,word)=>pre+word+' ('+i.a+')'),mm=nx.match(new RegExp('\\('+rx(i.a)+'\\) \\(([^()]*)\\)'));   // direkt dahinter schon eine Klammer?
+   if(!mm)out[hit.si]=nx;else if(orig.includes('('+mm[1]+')'))out[hit.si]=nx.replace(mm[0],'('+i.a+', '+mm[1]+')')}}   // nur in Original-Klammern einfügen, sonst bleibt die erste Angabe
  STEPC.set(r.id,out);return out};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PDC=new Map();const pd=t=>{let v=PDC.get(t);if(v===undefined){const[a,b,c]=String(t).split('-').map(Number);v=new Date(a,b-1,c).getTime();PDC.set(t,v)}return new Date(v)};   // Datum lesen, zwischengespeichert (schneller)
@@ -438,7 +442,7 @@ const REC=Object.fromEntries(BASE.recipes.map(r=>[r.id,r]));
 const ORTE_ALL=['Obst & Gemüse','Kühlschrank','Tiefkühler','Vorratsschrank'];
 // Saisonkalender (regionaler Anbau/Lager, Deutschland) – nur ein leichter Vorzug, keine Regel. Ganzjähriges (Karotten, Kartoffeln, Pilze) zählt nicht.
 const SEASON={gruenkohl:[11,12,1,2],rosenkohl:[10,11,12,1,2],rotkohl:[9,10,11,12,1,2,3],wirsing:[9,10,11,12,1,2,3],feldsalat:[10,11,12,1,2,3],lauch:[8,9,10,11,12,1,2,3,4],
- hokkaido:[9,10,11,12,1],pastinaken:[10,11,12,1,2,3],apfel:[8,9,10,11,12,1,2,3,4],blumenkohl:[6,7,8,9,10],brokkoli:[6,7,8,9,10],paprika:[7,8,9],
+ hokkaido:[9,10,11,12,1],pastinaken:[10,11,12,1,2,3],apfel:[8,9,10,11,12,1,2,3,4],blumenkohl:[6,7,8,9,10],brokkoli:[6,7,8,9,10],paprika:[7,8,9],spitzpaprika:[7,8,9],paprika_gross:[7,8,9],
  zucchini:[6,7,8,9],aubergine:[7,8,9],tomaten:[7,8,9],gurke:[6,7,8,9],petersilie:[5,6,7,8,9,10],koriander:[6,7,8,9],weisskohl:[9,10,11,12,1,2,3],kirschtomaten:[7,8,9],sellerie:[7,8,9,10],gruene_bohnen:[7,8,9],rote_bete:[9,10,11,12,1,2,3],minze:[6,7,8,9],rucola:[5,6,7,8,9,10],pak_choi:[6,7,8,9,10]};
 const SEASON_N={gruenkohl:'Grünkohl',rosenkohl:'Rosenkohl',rotkohl:'Rotkohl',wirsing:'Wirsing',feldsalat:'Feldsalat',lauch:'Lauch',hokkaido:'Kürbis',pastinaken:'Pastinaken',apfel:'Äpfel',blumenkohl:'Blumenkohl',brokkoli:'Brokkoli',paprika:'Paprika',zucchini:'Zucchini',aubergine:'Aubergine',tomaten:'Tomaten',gurke:'Gurke',petersilie:'Petersilie',koriander:'Koriander',weisskohl:'Kohl',kirschtomaten:'Kirschtomaten',sellerie:'Sellerie',gruene_bohnen:'Grüne Bohnen',rote_bete:'Rote Bete',minze:'Minze',rucola:'Rucola',pak_choi:'Pak Choi'};
 const inSeason=(k,d)=>!!SEASON[k]&&SEASON[k].includes(d.getMonth()+1);
@@ -456,7 +460,7 @@ const effD=x=>x.d==null?null:addD(pd(x.b),x.d+((x.mhd&&x.p&&!isShort(x))?x.p:0))
 const urgD=x=>x.mhd?effD(x):expD(x);   // Dringlichkeit: Frisches nach Datum, MHD-Ware mit Puffer (MHD ist kein Wegwerfdatum)
 // passende Packung im (simulierten) Bestand: gleicher Schlüssel, noch nicht abgelaufen am Tag, genug Stück – die am frühesten ablaufende zuerst
 // Ersatz aus dem Bestand: z. B. frischer statt TK-Brokkoli, jede Nudelsorte, Raclette-Rest als Reibekäse (gleiche Liste in build.py)
-const ALT={tk_brokkoli:['brokkoli'],brokkoli:['tk_brokkoli'],gruene_bohnen:['brechbohnen'],tomaten_dose:['passata'],passata:['tomaten_dose'],vollkornnudeln:['spaghetti','bandnudeln'],spaghetti:['vollkornnudeln','bandnudeln'],bandnudeln:['vollkornnudeln','spaghetti'],kaese:['raclette','mozzarella'],tomaten:['kirschtomaten'],kirschtomaten:['tomaten'],soja:['sojahack'],sojahack:['soja']};
+const ALT={paprika:['spitzpaprika'],paprika_gross:['paprika'],tk_brokkoli:['brokkoli'],brokkoli:['tk_brokkoli'],gruene_bohnen:['brechbohnen'],tomaten_dose:['passata'],passata:['tomaten_dose'],vollkornnudeln:['spaghetti','bandnudeln'],spaghetti:['vollkornnudeln','bandnudeln'],bandnudeln:['vollkornnudeln','spaghetti'],kaese:['raclette','mozzarella'],tomaten:['kirschtomaten'],kirschtomaten:['tomaten'],soja:['sojahack'],sojahack:['soja']};
 // Braucht ein Rezept mehrere Stück, zählen alle Einträge derselben Zutat zusammen, z. B. 2 Süßkartoffeln von verschiedenen Einkäufen. Gleiche Regel in build.py
 const find=(st,k,day,use)=>{const c=st.filter(x=>(keyOf(x)===k||(ALT[k]&&ALT[k].includes(keyOf(x))))&&(x.c==null||x.c>=1)&&(!effD(x)||effD(x)>=day)).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15));
  if(!c.length||(use||1)<=1)return c[0];return c.some(x=>x.c==null)||c.reduce((s,x)=>s+x.c,0)>=use?c[0]:undefined};
@@ -464,7 +468,13 @@ window.__find=find;window.__consume=(st,i,x)=>consume(st,i,x);   // für check.j
 // Stückzahl aus der Menge: „2“, „1 Dose“, „½ Dose“ zählt als 1, „2–4“ als 2. Gewichte wie „500 g“ oder „2 EL“ zählen nicht. Gleiche Regel in build.py
 const leadCount=a=>{const m=String(a||'').trim().match(/^(\d+|½|¼|¾)(?!\s*(g|kg|ml|l|EL|TL|cm)(\b|$))(?![\d,.])/);return m?(/\d/.test(m[1])?+m[1]:1):0};
 const needN=i=>i.use||(i.all?leadCount(i.a):0)||undefined;   // so viele Stück braucht das Rezept (für Ware mit Stückzahl)
-const consume=(st,i,x)=>{if(!x||x.basic)return false;const nUse=i.use||(i.all&&x.c!=null?leadCount(i.a):0);if(x.c!=null&&nUse){let need=nUse,cur=x;const k=keyOf(x);   // reicht ein Eintrag nicht, geht es mit dem nächstältesten weiter
+// Was nach dem Plan übrig bleibt: gezählte Ware stückgenau (z. B. 5 von 6 Spitzpaprika), dazu alle Schlüssel, die Rezepte direkt oder als Ersatz verwenden
+const leftAfter=(live,plan)=>{const s3=live.map(x=>({...x}));plan.forEach(p=>p.rows.forEach(w=>{if(w.st==='ok'&&w.x){const y=s3.find(z=>z.id===w.x.id)||find(s3,keyOf(w.x),p.date,needN(w.i));if(y)consume(s3,w.i,y)}}));return new Map(s3.map(y=>[y.id,y]))};
+const usedKeys=recs=>{const k=new Set();recs.forEach(r=>r.ing.forEach(i=>{k.add(i.k);(ALT[i.k]||[]).forEach(a=>k.add(a))}));return k};
+const isLeft=(x,used,L)=>x.c!=null?!!(L.get(x.id)&&L.get(x.id).c>0):!used.has(x.id);
+const ALTF={paprika:{spitzpaprika:2}};   // 1 Paprika entspricht etwa 2 Spitzpaprika (gleiche Liste in build.py)
+const altF=(i,x)=>x&&keyOf(x)!==i.k&&ALTF[i.k]&&ALTF[i.k][keyOf(x)]||1;
+const consume=(st,i,x)=>{if(!x||x.basic)return false;const nUse=(i.use||(i.all&&x.c!=null?leadCount(i.a):0))*altF(i,x);if(x.c!=null&&nUse){let need=nUse,cur=x;const k=keyOf(x);   // reicht ein Eintrag nicht, geht es mit dem nächstältesten weiter
  while(need>0&&cur){const t=Math.min(need,cur.c);cur.c-=t;need-=t;if(cur.c<=0)st.splice(st.indexOf(cur),1);if(need>0)cur=st.filter(y=>y.c!=null&&y.c>0&&keyOf(y)===k).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15))[0]}
  return true}if(i.all){st.splice(st.indexOf(x),1);return true}return false};
 
@@ -493,7 +503,8 @@ function applyEvents(B,evs){
  });return D}
 
 // Was man notfalls als Snack, Salat oder Beilage isst, wiegt beim Retten weniger als eine Hauptzutat (Veggie-Hack, Tofu, Kässpatzen …)
-const SNACKY=new Set(['gurke','tomaten','kirschtomaten','karotten','paprika','feldsalat','rucola','avocado','oliven','apfel','orangen','bananen','petersilie','dill','koriander','basilikum','minze','schwarzbrot','mais','kartoffeln','naturjoghurt','schmand','zitrone','limette','toast']);
+const GARN=new Set(['petersilie','dill','koriander','basilikum','minze','zitrone','limette','sesam','kuerbiskerne','walnuesse','kresse','leinsamen','senf']);   // Kleinigkeiten zum Verfeinern
+const SNACKY=new Set(['gurke','tomaten','kirschtomaten','karotten','paprika','spitzpaprika','feldsalat','rucola','avocado','oliven','apfel','orangen','bananen','petersilie','dill','koriander','basilikum','minze','schwarzbrot','mais','kartoffeln','naturjoghurt','schmand','zitrone','limette','toast']);
 // ---------- Planer ----------
 function planner(DB,LIVE,DONE,START,gapOf){
  const M=DB.meta,GAP=(M.fishEveryDays||14)*DAY,H=M.horizon||7;
@@ -506,7 +517,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
    if(x){if(x.basic){v+=.5;return}v+=x.d==null?1:3;   // lang Haltbares (TK, Dosen, Gewürze) drängt sich nicht vor
     const l=urgD(x)?diff(urgD(x),D):null;   // Dringlichkeit: Frisches nach echtem Datum, MHD-Ware mit Puffer
     if(l!=null){const u=l<0?34:l<=2?26:l<=4?15:l<=7?6:l<=10?2:0;v+=u;if(u)why.push(x.n)}}
-   else v-=(i.fresh?5:4)*(diff(D,today)<=1?2:1)});   // für heute/morgen erst einkaufen müssen zählt doppelt
+   else{const dd=diff(D,today);v-=GARN.has(i.k)?1:dd<=1?14:dd<=3?8:5}});   // jede fehlende Hauptzutat kostet – für heute/morgen besonders viel, Kräuter/Zitrone kaum
   v-=2*(r.cost||1);if(M.rate&&M.rate[r.id]===1){v+=4;why.push('♥')}
   const[p1,p2]=prev;
   if(p1){if(p1.protein===r.protein)v-=15;if(p1.carb===r.carb)v-=10;if(p1.base&&p1.base===r.base)v-=8;if(p1.cuisine===r.cuisine)v-=12;
@@ -566,7 +577,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
   taken.add(pick.id);if(isFish(pick))lastFish=new Date(D);D=addD(D,gapOf(pick));
  }
  // ---------- Rettungsdurchgang: Tauschen, wenn sonst etwas verdirbt ----------
- const USEDK=new Set(DB.recipes.flatMap(r=>r.ing.map(i=>i.k)));
+ const USEDK=usedKeys(DB.recipes);
  const histFish=hist.filter(h=>isFish(h.r)).map(h=>h.date).sort((a,b)=>b-a)[0]||null;
  const lastHist=hist.length&&diff(START,hist[hist.length-1].date)<=4?hist[hist.length-1].r:null;   // nur ein kürzlich gekochtes Gericht zählt für die Abwechslung
  const evalSeq=seq=>{const s2=LIVE.map(x=>({...x}));let D2=new Date(START);const res=[];
@@ -580,7 +591,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
    res.push({r,date:new Date(D2),rows,opt,need,ready:!need.length,why:[],score:0});D2=addD(D2,gapOf(r))}
   return res};
  const wasteOf=res=>{const used=new Set(res.flatMap(p=>p.rows.filter(w=>w.st==='ok'&&w.x).map(w=>w.x.id)));const end=res.length?res[res.length-1].date:today;
-  return LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&!used.has(x.id)&&effD(x)<=end&&effD(x)>=today)};
+  const L=leftAfter(LIVE,res);return LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&isLeft(x,used,L)&&effD(x)<=end&&effD(x)>=today)};
  // relax: zweite Runde, wenn sonst etwas verdirbt – dann darf sich das Eiweiß wiederholen und ein Gericht schon nach 2 Wochen wiederkommen
  const validSeq=(res,relax)=>{let lf=histFish,prevR=lastHist;
   for(const p of res){const r=p.r;if(isFish(r)){if(lf&&p.date-lf<GAP)return false;lf=p.date}
@@ -588,12 +599,13 @@ function planner(DB,LIVE,DONE,START,gapOf){
    if(r.type==='weekend'&&!isWE(p.date))return false;if(paused(r,p.date))return false;if(recentDays(r,p.date)<(relax?14:21)&&!pinned.has(r.id))return false;prevR=r}   // auch beim Retten: frühestens nach 3 Wochen wieder
   return true};
  const pinned=new Set((M.pin||[]).filter(id=>REC[id]));   // M = übergebene meta (inkl. verschobenem Gericht)
- const wv=res=>wasteOf(res).reduce((a,x)=>a+(SNACKY.has(keyOf(x))?0.4:1),0);   // gewichtete Verschwendung
+ const FRZ=new Set(['sojahack','tofu','wiener','schupfnudeln','kaesspatzen','gnocchi','spaetzle','hack']);   // lässt sich einfrieren (App schlägt das dann vor)
+ const wv=res=>{const L=leftAfter(LIVE,res);return wasteOf(res).reduce((a,x)=>a+(SNACKY.has(keyOf(x))?0.4:FRZ.has(keyOf(x))?0.5:1)*(x.c?((L.get(x.id)||{}).c||0)/x.c:1),0)};   // gewichtete Verschwendung, Stückware anteilig
  let seq=out.map(o=>o.r),cur=out,curW=wv(out);
  const n=seq.length;
  for(const relax of [false,true])for(let iter=0;iter<12&&curW>0.01;iter++){let found=null;
   const tryIt=trial=>{if(new Set(trial.map(x=>x.id)).size!==trial.length)return;if(trial.some((r,k)=>pinned.has(r.id)&&seq.indexOf(r)!==k&&seq.indexOf(r)>=0&&k>seq.indexOf(r)))return;   // Wunschgerichte nicht nach hinten schieben
-   const res=evalSeq(trial);if(!validSeq(res,relax))return;if(res[0]&&cur[0]&&res[0].need.length>cur[0].need.length)return;   // nächstes Gericht nicht einkaufsbedürftiger machen
+   const res=evalSeq(trial);if(!validSeq(res,relax))return;const nb=a=>a.slice(0,2).reduce((s,p)=>s+p.need.length,0);if(res[0]&&cur[0]&&(res[0].need.length>cur[0].need.length||nb(res)>nb(cur)))return;   // die nächsten zwei Gerichte nicht einkaufsbedürftiger machen
    const w=wv(res);const buys=res.reduce((a,p)=>a+p.need.length,0);
    if(w<curW-0.01&&(!found||w<found.w-0.01||(Math.abs(w-found.w)<0.01&&buys<found.buys)))found={seq:trial,res,w,buys}};
   // 1) Reihenfolge ändern: zwei tauschen, eins nach vorne ziehen
@@ -601,7 +613,10 @@ function planner(DB,LIVE,DONE,START,gapOf){
   // 2) Gericht, das das Gefährdete verbraucht, austauschen oder einschieben
   const wkeys=new Set(wasteOf(cur).map(keyOf));
   for(const c of DB.recipes){if(seq.some(x=>x.id===c.id)||!c.ing.some(i=>wkeys.has(i.k)||(ALT[i.k]||[]).some(a=>wkeys.has(a))))continue;   // nach id vergleichen: Wunschgerichte kommen als eigene Kopie
-   for(let s=0;s<n;s++){if(!pinned.has(seq[s].id)){const a2=seq.slice();a2[s]=c;tryIt(a2)}
+   for(let s=0;s<n;s++){if(!pinned.has(seq[s].id)){const a2=seq.slice();a2[s]=c;tryIt(a2);
+     // Doppeltausch: rettet c etwas, lässt aber dafür anderes liegen -> zweites Gericht dafür einsetzen
+     if(s<4){const nk=new Set(wasteOf(evalSeq(a2)).map(keyOf).filter(k=>!wkeys.has(k)));if(nk.size)for(const c2 of DB.recipes){if(a2.some(x=>x.id===c2.id)||!c2.ing.some(i=>nk.has(i.k)||(ALT[i.k]||[]).some(a=>nk.has(a))))continue;
+      for(let t=0;t<Math.min(n,5);t++){if(t===s||pinned.has(a2[t].id))continue;const a3=a2.slice();a3[t]=c2;tryIt(a3)}}}}
     for(let j=0;j<n;j++){if(pinned.has(seq[j].id))continue;   // einschieben und dafür ein beliebiges (nicht festes) Gericht herausnehmen
      const b2=seq.slice();b2.splice(j,1);b2.splice(Math.min(s,b2.length),0,c);tryIt(b2)}}}
   if(!found)break;seq=found.seq;cur=found.res;curW=found.w}
@@ -630,14 +645,15 @@ const PLAN=planner(PINS.length?{...DB,meta:{...M,pin:PINS}}:DB,LIVE,DONE,START,g
 window.__STOCK=LIVE.map(x=>x.id+(x.c!=null?':'+x.c:'')).sort();
 CUR.plan=PLAN;window.__PLAN=PLAN.map(p=>({fam:p.r.fam,heavy:(p.r.h||[]).includes('deftig'),cuisine:p.r.cuisine,days:p.r.days,takt:R,id:p.r.id,date:iso(p.date),type:p.r.type,protein:p.r.protein,carb:p.r.carb,base:p.r.base,fish:isFish(p.r),need:p.need,score:p.score,rescue:p.rows.some(w=>w.st==='ok'&&w.x&&!w.x.basic&&urgD(w.x)&&urgD(w.x)<=addD(p.date,gapOf(p.r)))}));
 // Was verdirbt, obwohl es Rezepte dafür gäbe? (nicht im Plan, läuft vor dem letzten geplanten Kochtag ab)
-const USEDK=new Set(DB.recipes.flatMap(r=>r.ing.map(i=>i.k)));const INPLAN=new Set(PLAN.flatMap(p=>p.rows.filter(w=>w.st==='ok'&&w.x).map(w=>w.x.id)));
+const USEDK=usedKeys(DB.recipes);const LP=leftAfter(LIVE,PLAN);const INPLAN=new Set(PLAN.flatMap(p=>p.rows.filter(w=>w.st==='ok'&&w.x).map(w=>w.x.id)));
 const LASTD=PLAN.length?PLAN[PLAN.length-1].date:today;
 const NOTEUSE=new Set((M.notes||[]).filter(n=>iso(today)<=n.until&&PLAN.some(p=>p.r.id===n.dish)).flatMap(n=>n.uses||[]));
-const WASTE=LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&!INPLAN.has(x.id)&&!NOTEUSE.has(x.id)&&effD(x)<=LASTD&&effD(x)>=today);
+const WASTE=LIVE.filter(x=>!x.basic&&x.d!=null&&USEDK.has(keyOf(x))&&isLeft(x,INPLAN,LP)&&!NOTEUSE.has(x.id)&&effD(x)<=LASTD&&effD(x)>=today)
+ .map(x=>x.c!=null&&LP.get(x.id).c<x.c?{...x,n:x.n+' ('+LP.get(x.id).c+' übrig)'}:x);   // teils verplant: nur der Rest
 window.__WASTE=WASTE.map(x=>x.n);window.__EXP=LIVE.filter(x=>!x.basic&&x.d!=null&&effLeft(x)<0).map(x=>x.id+"|"+x.n);   // für Tests: abgelaufen, nicht verbraucht
 // Was in keinem Gericht vorkommt, aber bald abläuft: als schnelle Beilage zum Gericht davor vorschlagen
 const SIDE={gurke:'Gurkensalat: hobeln, mit Essig, Salz, einer Prise Zucker und Dill – 5 Min.',tomaten:'Tomatensalat mit Zwiebel, Öl und Salz',kirschtomaten:'halbiert mit aufs Gericht oder als Salat',
- karotten:'Rohkost mit Zitrone und Öl – oder in Stücken mit in die Form',paprika:'als Rohkost-Sticks oder gewürfelt mit in die Form',zucchini:'gewürfelt mit in die Form',aubergine:'gewürfelt mit aufs Blech',
+ karotten:'Rohkost mit Zitrone und Öl – oder in Stücken mit in die Form',paprika:'als Rohkost-Sticks oder gewürfelt mit in die Form',spitzpaprika:'als Rohkost-Sticks oder in Streifen mit in die Form',zucchini:'gewürfelt mit in die Form',aubergine:'gewürfelt mit aufs Blech',
  champignons:'in Scheiben mit in die Form',brokkoli:'Röschen mit in die Form',blumenkohl:'Röschen mit aufs Blech',fenchel:'dünn gehobelt als Salat mit Zitrone',feldsalat:'als Salat mit Essig und Öl dazu',rucola:'als Salat dazu oder drüber',
  avocado:'zerdrückt mit Limette und Salz drauf',oliven:'als Vorspeise oder gehackt drüber',feta:'drüberbröseln',mozzarella:'in Stücken drauf',ricotta:'als Klecks drauf',halloumi:'in Scheiben angebraten dazu',schmand:'als Dip mit Kräutern',
  naturjoghurt:'als Dip mit Salz und Kräutern',kochcreme:'zum Schluss unterrühren',apfel:'als Nachtisch',orangen:'als Nachtisch',bananen:'als Nachtisch oder Snack',petersilie:'frisch drüberstreuen',dill:'frisch drüberstreuen',koriander:'frisch drüberstreuen',basilikum:'frisch drüberstreuen',lauch:'in Ringen mit in die Form',kartoffeln:'als Bratkartoffeln dazu',mais:'drüberstreuen oder in den Salat',raclette:'drüber schmelzen',sojahack:'heute einfrieren – hält dann Monate, später einfach in den Soja-Hack-Auflauf',tofu:'einfrieren (wird danach sogar fester) oder gewürfelt anbraten und drüber',wiener:'einfrieren oder in Scheiben angebraten dazu',schupfnudeln:'einfrieren – hält dann Monate',kaesspatzen:'einfrieren – hält dann Monate',gnocchi:'einfrieren – direkt gefroren in die Pfanne',spaetzle:'einfrieren',hack:'einfrieren',lachs_tk:'zurück in den Tiefkühler'};
@@ -748,7 +764,8 @@ const SHOPLIM=addD(today,SHOPD);
 const SHOPNR=new Set(PLAN.map((p,k)=>[p,k+1]).filter(([p,nr])=>SHOPM==='n'?(!SHOPN||nr<=SHOPN):SHOPM==='s'?SHOPSEL.has(p.r.id):(!SHOPD||p.date<SHOPLIM)).map(x=>x[1]));
 const inShopP=p=>SHOPNR.has(PLAN.indexOf(p)+1);
 // Kochplan
-const chip=w=>{const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
+const chip=w=>{if(w.st==='ok'&&w.x&&keyOf(w.x)!==w.i.k){const f=altF(w.i,w.x),c=leadCount(w.i.a);return `<span class="tag ok">${esc(w.x.n)} (statt ${esc(w.i.n||w.i.k)})${w.i.a?' · '+esc(f>1&&c?String(c*f):w.i.a):''}</span>`}   // Ersatz aus dem Bestand klar benennen
+ const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
  return `<span class="tag ${w.st}">${esc(n)}${w.i.a?' · '+esc(w.i.a):''}${t?' – '+t:''}</span>`};
 const RATE=M.rate||{};const rateBtns=id=>`<span class="rateb"><button type="button" class="leer rate${RATE[id]===1?' on':''}" data-rate="${esc(id)}:${RATE[id]===1?0:1}" aria-pressed="${RATE[id]===1}">♥ ${RATE[id]===1?'Liebling':'Lieblingsgericht'}</button><button type="button" class="leer rate${RATE[id]===-1?' on':''}" data-rate="${esc(id)}:${RATE[id]===-1?0:-1}" aria-pressed="${RATE[id]===-1}">👎 ${RATE[id]===-1?'aussortiert – zurückholen':'nicht mehr vorschlagen'}</button></span>`;
 document.getElementById('plan').innerHTML=DONE.slice(-1).map(g=>`<article class="dish isdone"><div class="day"><strong>✓</strong>${esc(fmtW(pd(g.date)))}</div><div><h3>${esc(g.t)}</h3><p class="why">Gekocht. Verbraucht: ${esc(g.used)}</p>${REC[g.id]?`<div class="acts" style="margin-top:6px"><span class="sub" style="margin:auto 4px auto 0;font-size:14px">Wie war's?</span>${rateBtns(g.id)}</div>`:''}</div><div></div></article>`).join('')+
@@ -926,9 +943,9 @@ BASE.recipes.forEach(r=>[...r.ing,...(r.opt||[])].forEach(i=>addCat(i.k,i.n,i.o,
 BASE.stock.forEach(x=>addCat(x.k||x.id,x.n,x.o,false));
 [['toast','Toast','Vorratsschrank'],['broetchen','Brötchen','Vorratsschrank'],['croissant','Croissants','Vorratsschrank'],['skyr','Skyr','Kühlschrank'],
  ['aufschnitt','Veganer Aufschnitt','Kühlschrank'],['marmelade','Marmelade','Vorratsschrank'],['honig','Honig','Vorratsschrank'],['muesli','Müsli','Vorratsschrank'],
- ['birnen','Birnen','Obst & Gemüse'],['trauben','Weintrauben','Obst & Gemüse'],['kiwi','Kiwis','Obst & Gemüse'],['mandarinen','Mandarinen','Obst & Gemüse'],['beeren','Beeren','Obst & Gemüse']].forEach(([k,n,o])=>addCat(k,n,o,false));
+ ['spitzpaprika','Spitzpaprika','Obst & Gemüse'],['birnen','Birnen','Obst & Gemüse'],['trauben','Weintrauben','Obst & Gemüse'],['kiwi','Kiwis','Obst & Gemüse'],['mandarinen','Mandarinen','Obst & Gemüse'],['beeren','Beeren','Obst & Gemüse']].forEach(([k,n,o])=>addCat(k,n,o,false));
 const COUNT=new Set([...BASE.recipes.flatMap(r=>r.ing.filter(i=>i.use||(i.all&&leadCount(i.a))).map(i=>i.k)),'apfel','orangen','bananen','birnen','kiwi','mandarinen','avocado','zitrone','limette','eier']);   // in Stück gezählt
-const DAYS={rucola:3,pak_choi:4,basilikum:7,kirschtomaten:7,fenchel:7,sellerie:14,minze:5,brokkoli:5,gurke:7,paprika:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
+const DAYS={rucola:3,pak_choi:4,basilikum:7,kirschtomaten:7,fenchel:7,sellerie:14,minze:5,brokkoli:5,gurke:7,paprika:7,spitzpaprika:7,paprika_gross:7,zucchini:7,feldsalat:4,champignons:4,tomaten:6,petersilie:5,koriander:5,rosenkohl:7,lauch:10,karotten:21,kartoffeln:30,suesskartoffel:21,
  zwiebeln:null,knoblauch:null,ingwer:21,hokkaido:60,rotkohl:21,wirsing:10,blumenkohl:6,aubergine:6,pastinaken:14,apfel:21,orangen:18,bananen:6,avocado:4,zitrone:21,limette:14,kresse:5,
  tofu:30,raeuchertofu:30,feta:30,kochcreme:60,naturjoghurt:21,quark:14,eier:21,schmand:21,mozzarella:14,parmesan:60,kaese:30,haehnchen:2,hack:1,gnocchi:30,pizzateig:21,quicheteig:21,ricotta:10,halloumi:60,flammkuchenteig:21,speckwuerfel:21,sauerkraut:null,
  hummus:10,frischkaese:30,philadelphia:30,butter:45,schwarzbrot:10,toast:7,joghurt_honig:14,streichcreme:14,lyoner:14,salami:14,schupfnudeln:21,wiener:21,kaesspatzen:21,
@@ -956,7 +973,7 @@ const ALIAS={aepfel:'apfel',apfel:'apfel',moehre:'karotten',moehren:'karotten',k
  eier:'eier',ei:'eier',bohnen:'weisse_bohnen','weisse bohnen':'weisse_bohnen',kidneybohnen:'kidney','kidney bohnen':'kidney','schwarze bohnen':'schwarze_bohnen',
  passierte:'passata','passierte tomaten':'passata','dosentomaten':'tomaten_dose','gehackte tomaten':'tomaten_dose',kokosmilch:'kokosmilch',haferflocken:'haferflocken',
  zucchinis:'zucchini',paprikas:'paprika',auberginen:'aubergine',bananen:'bananen',banane:'bananen',orange:'orangen',orangen:'orangen',gurken:'gurke',salatgurke:'gurke',
- wraps:'wraps',tortillas:'wraps',fladenbrot:'wraps',vollkornbrot:'schwarzbrot',brot:'schwarzbrot',vollkorntoast:'toast',toastbrot:'toast',toast:'toast',spitzpaprika:'paprika',snackpaprika:'paprika',haferdrink:'hafer_drink','hafer drink':'hafer_drink',milch:'hafer_drink',haferdr:'hafer_drink',hafermilch:'hafer_drink',frischkaese:'frischkaese',
+ wraps:'wraps',tortillas:'wraps',fladenbrot:'wraps',vollkornbrot:'schwarzbrot',brot:'schwarzbrot',vollkorntoast:'toast',toastbrot:'toast',toast:'toast',spitzpaprika:'spitzpaprika',snackpaprika:'spitzpaprika',haferdrink:'hafer_drink','hafer drink':'hafer_drink',milch:'hafer_drink',haferdr:'hafer_drink',hafermilch:'hafer_drink',frischkaese:'frischkaese',
  broetchen:'broetchen',semmeln:'broetchen',clementinen:'mandarinen',mandarinen:'mandarinen',birne:'birnen',birnen:'birnen',weintrauben:'trauben',trauben:'trauben',kiwis:'kiwi',erdbeeren:'beeren',heidelbeeren:'beeren',himbeeren:'beeren',sonnenmais:'mais',pangasiusfilet:'pangasius_tk',seelachsfilet:'seelachs_tk',lachsfilet:'lachs_tk'};
 const GENW=new Set(['vegane','veganer','veganes','vegan','bio','frische','frischer','frisches','geriebener','gehackte','getrocknete','weisse','schwarze','rote','gruene','mini','passierte','tk','marinierte','gekochte']);   // zu allgemein für einen Treffer
 function guess(name){const q0=norm(name);if(!q0||!/[a-z]/.test(q0))return null;const q=q0.slice(0,80);   // reine Zahlen sind kein Artikel
@@ -978,7 +995,7 @@ document.getElementById('addform').addEventListener('submit',e=>{e.preventDefaul
 batch(()=>{for(let i=0;i<(c>1&&item.c==null?Math.min(c,8):1);i++)addEvent({type:'add',ref:g.k,date:fB.value||iso(today),item:{...item}})});   // mehrere Packungen = mehrere Einträge
  document.getElementById('addmsg').textContent=`✓ ${c>1?c+' × ':''}${item.n} eingetragen.`;fN.value=fQ.value=fC.value=fD.value=fM.value='';fB.value=iso(today);fN.focus()});
 // Sinnvolle Menge: Obst & Gemüse in Stück (aus dem Gewicht geschätzt), sonst Dose, Glas, Becher, Beutel, Netz, Bund, Kopf oder Packung
-const PW={apfel:170,birnen:180,orangen:200,mandarinen:80,bananen:120,paprika:150,zucchini:250,gurke:400,aubergine:300,suesskartoffel:300,karotten:80,tomaten:100,zitrone:100,limette:60,kiwi:80,avocado:200,kartoffeln:100};
+const PW={apfel:170,birnen:180,orangen:200,mandarinen:80,bananen:120,paprika:150,spitzpaprika:80,zucchini:250,gurke:400,aubergine:300,suesskartoffel:300,karotten:80,tomaten:100,zitrone:100,limette:60,kiwi:80,avocado:200,kartoffeln:100};
 const unitOf=g=>{const n=norm(g.n),k=g.k;
  if(g.o==='Tiefkühler')return 'Packung';
  if(/kohl\b|kohl |brokkoli|blumenkohl|wirsing|kopfsalat|eisberg/.test(n))return 'Kopf';
@@ -1047,7 +1064,7 @@ function parseReceipt(text,CAT){
   LYON:'lyoner',LYONER:'lyoner',SALAMI:'salami',SCHIN:'speckwuerfel',SCHINKEN:'speckwuerfel',SPECK:'speckwuerfel',TOAST:'toast',BROT:'schwarzbrot',VOLLKORNBROT:'schwarzbrot',
   HAF:'hafer_drink',MAND:'hafer_drink',KOKOSMAKRONEN:'kokosmakronen',STR:'streichcreme',STREICHCREME:'streichcreme',
   HAFERDR:'hafer_drink',HAFERMILCH:'hafer_drink',HAFERGETRAENK:'hafer_drink',VOLLKORNTOAST:'toast',TOASTBROT:'toast',BUTTERTOAST:'toast',SANDWICHTOAST:'toast',
-  SPITZPAPRIKA:'paprika',SNACKPAPRIKA:'paprika',BROETCHEN:'broetchen',SEMMELN:'broetchen',CROISSANT:'croissant',CROISSANTS:'croissant',BIRNEN:'birnen',BIRNE:'birnen',
+  SPITZPAPRIKA:'spitzpaprika',SNACKPAPRIKA:'spitzpaprika',BROETCHEN:'broetchen',SEMMELN:'broetchen',CROISSANT:'croissant',CROISSANTS:'croissant',BIRNEN:'birnen',BIRNE:'birnen',
   TRAUBEN:'trauben',WEINTRAUBEN:'trauben',KIWI:'kiwi',MANDARINEN:'mandarinen',CLEMENTINEN:'mandarinen',HEIDELBEEREN:'beeren',ERDBEEREN:'beeren',HIMBEEREN:'beeren',
   MARMELADE:'marmelade',KONFITUERE:'marmelade',HONIG:'honig',MUESLI:'muesli',SKYR:'skyr',AUFSCHNITT:'aufschnitt'};
  // Anzeigename für den Bon: Wort vom Bon (Vollkorntoast, Spitzpaprika) vor allgemeinem Namen, Markenname aus dem Bestand nicht übernehmen
