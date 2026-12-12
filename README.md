@@ -1,7 +1,7 @@
 # Mein Vorrat
 
 Vorrat, Kochplan und Einkaufsliste in einer Seite – plant automatisch gesunde, abwechslungsreiche
-Gerichte aus 99 bewährten Rezepten (ohne Fleisch, Fisch ca. alle 3 Wochen, meist Pangasius), passend zu dem, was da ist und bald abläuft.
+Gerichte aus 111 bewährten Rezepten (ohne Fleisch, Fisch ca. alle 3 Wochen, meist Pangasius), passend zu dem, was da ist und bald abläuft.
 
 Läuft komplett im Browser, ohne Abo. Alle Einträge (gekocht, eingekauft, leer, Einstellungen …)
 werden auf dem Gerät gespeichert und – wenn eingerichtet – über eine private GitHub-Ablage
@@ -66,8 +66,10 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 - Einkaufsliste abhaken → **„Abgehakte als gekauft eintragen“**
 - **♥ Lieblingsgericht** (kommt öfter) / **👎 nicht mehr vorschlagen** am Rezept
 - **📅 In den Kalender**: Kochtage mit Erinnerung (und Einkaufs-Erinnerung am Vortag)
+- Einkaufsliste **„Einkaufen für“**: nächste *Tage* (z. B. 4), nächste *Gerichte* (1, 2, 3 …) oder *Auswahl* – einzelne Gerichte anhaken
 - Einkaufsliste: eigenes Eingabefeld, **Reihenfolge im Laden** einstellbar, **teilen** (WhatsApp, Notizen …)
 - **leer** / **−1** / **Hinzufügen** direkt im Bestand, Suche im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
+- **Nichts verderben lassen:** Der Plan nimmt zuerst, was bald abläuft – notfalls auch mit Ersatz (frischer statt TK-Brokkoli, jede Nudelsorte). Passt etwas in keinen Kochtag, schlägt die App ein schnelles Extra-Essen vor oder „Heute einfrieren“
 - Obst, Gemüse, Brot verschwinden 3 Tage nach Ablauf von selbst
 - **Bestand bearbeiten:** auf den Namen tippen → Haltbarkeit, Menge, Ort ändern
 - Ab und zu **„Sicherung kopieren“** und z. B. in einer Notiz ablegen

@@ -1,5 +1,5 @@
 // Seite: erst Netz (Updates sofort), offline aus dem Speicher. Rest: Speicher zuerst, im Hintergrund aktualisieren.
-const CACHE = 'vorrat-v5';
+const CACHE = 'vorrat-v6';
 const FONT = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {

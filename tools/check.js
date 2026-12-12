@@ -29,7 +29,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    if(dd<today)fail(`${label}: ${g.id} liegt in der Vergangenheit`);
    if(ids.has(g.id))fail(`${label}: ${g.id} doppelt`);ids.add(g.id);
    if(prev){const gap=Math.round((dd-pd(prev.date))/DAY),want=c.takt||prev.days;if(gap!==want)fail(`${label}: Abstand ${gap} statt ${want} vor ${g.id}`);
-    if(prev.protein===g.protein)fail(`${label}: gleiche Eiweißquelle hintereinander (${g.protein})`);
+    if(prev.protein===g.protein){if(g.rescue||prev.rescue)console.log(`  ~ ${label}: gleiche Eiweißquelle hintereinander (${g.protein}) – erlaubt, weil sonst etwas verdirbt`);else fail(`${label}: gleiche Eiweißquelle hintereinander (${g.protein})`)}
     if(prev.carb===g.carb)console.log(`  ~ ${label}: gleiche Beilage hintereinander (${g.carb}) – nur erlaubt, um etwas vor dem Verderben zu retten`);
     if(prev.base===g.base)console.log(`  ~ ${label}: gleiche Soße hintereinander (${g.base}) ${prev.id}/${g.id}`)}
    const done=db.done.find(d=>d.id===g.id&&(dd-pd(d.date))/DAY<14);if(done)fail(`${label}: ${g.id} wurde vor <14 Tagen gekocht`);
@@ -78,6 +78,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.fill('#bulk','Kokosmilch\nPassierte Tomaten 2\nFantasiezeug');await p.click('#bulkbtn');await p.waitForTimeout(80);
   const st=await p.evaluate(()=>window.__STOCK);if(!st.some(s=>/^add-add-passata.*:2$/.test(s)))fail('Schnelleingabe: 2× passierte Tomaten fehlen: '+st.filter(s=>s.startsWith('add-')).join(' '));
   // Einkaufsliste abhaken -> Bestand
+  await p.click('[data-shopd="0"]');await p.waitForTimeout(80);   // ganzer Plan, damit sicher etwas auf der Liste steht
   const cb=p.locator('#shopreq input[type=checkbox]').first();const nm=await p.locator('#shopreq label .w>span').first().textContent();await cb.check();await p.click('#bought');await p.waitForTimeout(80);
   if((await p.$$eval('#shopreq label .w>span',a=>a.map(x=>x.textContent))).includes(nm))fail(`Abhaken: „${nm}“ steht noch auf der Liste`);
   // Sicherung & Wiederherstellen auf frischem Gerät
@@ -192,7 +193,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   for(const d of ['3','7','14','0']){if(await p.locator(`[data-shopd="${d}"]`).count())await p.click(`[data-shopd="${d}"]`);else{await p.fill('#shopdays',d);await p.dispatchEvent('#shopdays','change')}await p.waitForTimeout(50);
    const plan=await p.evaluate(()=>window.__PLAN.map(x=>x.date));const lim=new Date('2026-12-09T00:00:00');lim.setDate(lim.getDate()+(+d||999));const L=lim.toISOString().slice(0,10);
    const sh=await p.evaluate(()=>window.__SHOP);const out=[...sh.now,...sh.later].filter(q=>q.date>=L);if(+d&&out.length)fail(`Einkauf ${d} Tage (Takt ${takt}): ${out.map(q=>q.n+' '+q.date).join(', ')} liegt außerhalb`);
-   const nd=plan.filter(x=>x<L).length;const txt=await p.textContent('#shopsub');if(+d&&nd&&!txt.includes(nd+' Gericht'))fail(`Einkauf ${d} Tage (Takt ${takt}): Text nennt nicht ${nd} Gerichte: ${txt}`);
+   const nd=plan.filter(x=>x<L).length;const txt=await p.textContent('#shopsub');const named=/[Ff]ür den ganzen Plan \(/.test(txt)?plan.length:((txt.match(/[Ff]ür Nr\. ([\d, und]+) \(/)||['',''])[1].match(/\d+/g)||[]).length;if(+d&&nd&&named!==nd)fail(`Einkauf ${d} Tage (Takt ${takt}): Text nennt nicht ${nd} Gerichte: ${txt}`);
    const badge=+(await p.textContent('#tb-einkauf')||0),rows=await p.$$eval('#shopreq label, #shopman label',a=>a.length);if(badge!==rows)fail(`Einkauf-Zähler ${badge} ≠ ${rows} Zeilen (${d} Tage, Takt ${takt})`)}
   if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Flexibel: früher/später verschiebt den Tag, das Gericht bleibt; nach dem Kochen wieder normal; Dringend-Hinweis mit Frist
@@ -222,7 +223,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  // Automatik: Läuft etwas ab, das in keinem Gericht vorkommt -> Beilagen-Tipp beim Gericht davor, „mitverbraucht“ trägt aus
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.goto(FILE);
   const w=await p.evaluate(()=>window.__WASTE);const sides=await p.$$eval('.side',a=>a.map(x=>x.textContent));
-  const td=await p.textContent('#today');for(const n of w)if(!sides.some(s=>s.includes(n))&&!td.includes(n))fail('Beilagen-/Einfrier-Tipp fehlt für '+n);
+  const td=await p.textContent('#today')+' '+await p.textContent('#waste');for(const n of w)if(!sides.some(s=>s.includes(n))&&!td.includes(n))fail('Beilagen-/Einfrier-Tipp fehlt für '+n);
   const bt=p.locator('#next .sideok').first();if(await bt.count()){const id=await bt.getAttribute('data-gone');await bt.click();await p.waitForTimeout(60);
    if(await p.evaluate(id=>window.__STOCK.some(s=>s.split(':')[0]===id),id))fail('„mitverbraucht“ hat nicht ausgetragen')}
   if(errs.length)fail('Beilagen-Tipp Skriptfehler: '+errs.join(' | '));await ctx.close()}
@@ -274,6 +275,37 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.evaluate(()=>location.hash='plan');if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Sofort-Karte fehlt');
   else if(/fehlt nur/.test(await p.textContent('#ready small')))fail('Sofort-Karte zeigt Rezept mit Einkauf, obwohl Vorratsküche geht');
   if(errs.length)fail('Bearbeiten/Schätzung Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Einkaufen für: Tage / nächste Gerichte / eigene Auswahl – Liste, Untertitel und Plan-Hinweise passen zusammen
+ {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.clock.install({time:new Date('2026-12-12T18:00:00')});await p.goto(FILE+'#einkauf');
+  await p.click('[data-shopm="n"]');await p.click('[data-shopn="1"]');await p.waitForTimeout(60);
+  if(!/[Ff]ür Nr\. 1 \(/.test(await p.textContent('#shopsub')))fail('Einkauf „1 Gericht“: Untertitel passt nicht: '+await p.textContent('#shopsub'));
+  await p.click('[data-shopm="s"]');await p.waitForTimeout(60);
+  if(!(await p.locator('[data-pick]:checked').count()))fail('Einkauf „Auswahl“: nicht mit bisheriger Auswahl vorbelegt');
+  const n=await p.locator('[data-pick]').count();const want=Math.min(3,n-1);
+  for(let i=0;i<n;i++){const cb=p.locator('[data-pick]').nth(i);if(i===want)await cb.check();else if(await cb.isChecked())await cb.uncheck();await p.waitForTimeout(40)}
+  if(!new RegExp('[Ff]ür Nr\\. '+(want+1)+' \\(').test(await p.textContent('#shopsub')))fail('Einkauf „Auswahl“: Untertitel passt nicht: '+await p.textContent('#shopsub'));
+  await p.reload();await p.waitForTimeout(60);if(!(await p.locator(`[data-pick]:checked`).count()===1))fail('Einkauf „Auswahl“: nach Neuladen weg');
+  await p.evaluate(()=>location.hash='plan');const f=await p.locator('#plan .dish:not(.isdone)').nth(want).locator('.facts').textContent();
+  if(/Fehlt/.test(f)&&!/auf der Liste/.test(f))fail('Plan-Hinweis passt nicht zur Auswahl: '+f);
+  for(const sel of ['[data-shopm="n"]','[data-shopm="d"]']){await p.evaluate(()=>location.hash='einkauf');await p.click(sel);await p.waitForTimeout(40)}
+  if(!(await p.isVisible('#shopdays')))fail('Einkauf: zurück auf „Tage“ klappt nicht');
+  if(errs.length)fail('Einkauf-Auswahl Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
+ {const ctx=await b.newContext();const A=await ctx.newPage(),B=await ctx.newPage();const errs=[];[A,B].forEach(q=>q.on('pageerror',e=>errs.push(e.message)));
+  await A.goto(FILE+'#einkauf');await B.goto(FILE+'#einkauf');
+  await A.evaluate(()=>addEvent({type:'shopadd',ref:'t1',item:{n:'Fenster A'},date:'2026-12-12'}));await B.evaluate(()=>addEvent({type:'shopadd',ref:'t2',item:{n:'Fenster B'},date:'2026-12-12'}));
+  await A.evaluate(()=>addEvent({type:'shopadd',ref:'t3',item:{n:'Fenster A2'},date:'2026-12-12'}));await A.waitForTimeout(150);
+  const names=async q=>q.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).filter(e=>e.item).map(e=>e.item.n).sort().join(','));
+  if(await names(A)!=='Fenster A,Fenster A2,Fenster B')fail('Zwei Fenster: Einträge verloren: '+await names(A));
+  if(!(await B.textContent('#shopman')).includes('Fenster A2'))fail('Zwei Fenster: Eintrag aus Fenster A erscheint nicht in B');
+  const id=await B.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).find(e=>e.item&&e.item.n==='Fenster A').id);await B.evaluate(id=>undo(id),id);await A.waitForTimeout(150);
+  await A.evaluate(()=>addEvent({type:'shopadd',ref:'t4',item:{n:'Fenster A3'},date:'2026-12-12'}));
+  if(await names(A)!=='Fenster A2,Fenster A3,Fenster B')fail('Zwei Fenster: Rückgängig aus B kommt zurück oder Eintrag fehlt: '+await names(A));
+  if(errs.length)fail('Zwei Fenster Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Ersatz aus dem Bestand: Rezept mit TK-Brokkoli nimmt frischen Brokkoli, der bald abläuft
+ {const p=await b.newPage();await p.goto(FILE);const r=await p.evaluate(()=>{const st=[{id:'b1',k:'brokkoli',n:'Brokkoli',b:'2026-12-10',d:3},{id:'t1',k:'tk_brokkoli',n:'TK-Brokkoli'}];return (window.__find(st,'tk_brokkoli',new Date(2026,11,11))||{}).id});
+  if(r!=='b1')fail('Ersatz: TK-Brokkoli-Rezept nimmt nicht den frischen, bald ablaufenden Brokkoli ('+r+')');await p.close()}
  // Geräte-Abgleich über GitHub-Gist (nachgebildet): Ablage wird angelegt bzw. mit dem Schlüssel wiedergefunden, Einträge/Einstellungen/Rückgängig wandern
  {const gists={};const errs=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));let patches=0;
   const dev=async(pre)=>{const ctx=await b.newContext();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
