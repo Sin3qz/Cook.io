@@ -194,6 +194,8 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    const plan=await p.evaluate(()=>window.__PLAN.map(x=>x.date));const lim=new Date('2026-12-09T00:00:00');lim.setDate(lim.getDate()+(+d||999));const L=lim.toISOString().slice(0,10);
    const sh=await p.evaluate(()=>window.__SHOP);const out=[...sh.now,...sh.later].filter(q=>q.date>=L);if(+d&&out.length)fail(`Einkauf ${d} Tage (Takt ${takt}): ${out.map(q=>q.n+' '+q.date).join(', ')} liegt außerhalb`);
    const nd=plan.filter(x=>x<L).length;const txt=await p.textContent('#shopsub');const named=/[Ff]ür den ganzen Plan \(/.test(txt)?plan.length:((txt.match(/[Ff]ür Nr\. ([\d, und]+) \(/)||['',''])[1].match(/\d+/g)||[]).length;if(+d&&nd&&named!==nd)fail(`Einkauf ${d} Tage (Takt ${takt}): Text nennt nicht ${nd} Gerichte: ${txt}`);
+   {const exp=await p.evaluate(L=>[...new Set(window.__PLAN.filter(g=>!L||g.date<L).flatMap(g=>g.need))].sort().join('|'),+d?L:'');const act=[...new Set([...sh.now,...sh.later].map(q=>q.n))].sort().join('|');
+    if(exp!==act)fail(`Einkauf ${d} Tage (Takt ${takt}): Liste ≠ „Fehlt“ der Gerichte – Liste: ${act} / Gerichte: ${exp}`)}
    const badge=+(await p.textContent('#tb-einkauf')||0),rows=await p.$$eval('#shopreq label, #shopman label',a=>a.length);if(badge!==rows)fail(`Einkauf-Zähler ${badge} ≠ ${rows} Zeilen (${d} Tage, Takt ${takt})`)}
   if(errs.length)fail('Einkaufsfilter Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Flexibel: früher/später verschiebt den Tag, das Gericht bleibt; nach dem Kochen wieder normal; Dringend-Hinweis mit Frist
@@ -295,7 +297,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-12T11:00:00')});await p.goto(FILE+'#einkauf');
   const bon='EDEKA Schöck\nHerrenberger Str. 38\nBIO E.HAFERDR 0,90 € x 2 1,80 B\nMILDE.SAUERKRAUT 2,69 A\nG&G SONNENMAIS 0,89 A\nHERZ.MINI LAUGEN 3,99 A\nG&G FRISCHKAESE 1,69 A\nHERZ.VEG.SALAMI 1,29 A\nHERZ.VEG.LYONER 0,95 A\nG&G VOLLKORNTOAST 0,89 A\nSPITZPAPRIKA 1,49 AW\nHERZ.ORANGEN 2,49 AW\nAEPFEL LOSE 1,55 A\n0,518 kg x 2,99 €/kg\nPosten: 12\nSUMME € 19,72';
   const r=await p.evaluate(t=>window.__parseReceipt(t),bon);
-  const want='hafer_drink:2,sauerkraut:1,mais:1,minilaugen:1,frischkaese:1,salami:1,lyoner:1,toast:1,paprika:1,orangen:1,apfel:1';
+  const want='hafer_drink:2,sauerkraut:1,mais:1,minilaugen:1,frischkaese:1,salami:1,lyoner:1,toast:1,spitzpaprika:1,orangen:1,apfel:1';
   if(r.map(x=>x.k+':'+x.c).join(',')!==want||r.some(x=>x.unsure))fail('Bon: nicht alles erkannt: '+JSON.stringify(r));
   if((r.find(x=>x.k==='apfel')||{}).g!==518)fail('Bon: Gewicht der Äpfel fehlt');if((r.find(x=>x.k==='frischkaese')||{}).n!=='Frischkäse')fail('Bon: Frischkäse mit Markenname aus dem Bestand benannt');
   await p.fill('#bulk','Äpfel 518 g\nMais 2\nHaferdrink 2\nSpitzpaprika\nFrischkäse\nVollkorntoast');await p.click('#bulkbtn');await p.waitForTimeout(100);await p.evaluate(()=>location.hash='bestand');
@@ -311,6 +313,10 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const agg=await p.evaluate(()=>{const mk=()=>[{id:'a',k:'suesskartoffel',n:'S alt',o:'Obst & Gemüse',q:'Stück',c:1,b:'2026-11-15',d:28},{id:'b',k:'suesskartoffel',n:'S neu',o:'Obst & Gemüse',q:'Stück',c:1,b:'2026-11-28',d:28}];const d=new Date(2026,11,13);
    let st=mk();const x=window.__find(st,'suesskartoffel',d,2);window.__consume(st,{a:'2',all:true},x);return [x&&x.id,st.length,!!window.__find(mk(),'suesskartoffel',d,3)].join(',')});
   if(agg!=='a,0,false')fail('Stückware über mehrere Einträge: '+agg+' (erwartet: älteste zuerst, beide verbraucht, 3 nicht vorhanden)');
+  const pap=await p.evaluate(()=>{const d=new Date(2026,11,13),sp=[{id:'s',k:'spitzpaprika',n:'Spitzpaprika',o:'Obst & Gemüse',q:'Stück',c:6,b:'2026-12-12',d:7}],gp=[{id:'g',k:'paprika',n:'Paprika',o:'Obst & Gemüse',q:'Stück',c:4,b:'2026-12-12',d:7}];
+   const st=sp.map(x=>({...x}));const x=window.__find(st,'paprika',d,1);window.__consume(st,{k:'paprika',a:'1',all:true},x);
+   return [!!window.__find(sp,'paprika',d,1),!window.__find(sp,'paprika_gross',d,4),!!window.__find(gp,'paprika_gross',d,4),st[0].c].join(',')});
+  if(pap!=='true,true,true,4')fail('Paprika-Regel (Spitzpaprika ersetzt Paprika 2:1, aber nicht zum Füllen): '+pap);
   if(errs.length)fail('Bon/Mengen Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
  {const ctx=await b.newContext();const A=await ctx.newPage(),B=await ctx.newPage();const errs=[];[A,B].forEach(q=>q.on('pageerror',e=>errs.push(e.message)));

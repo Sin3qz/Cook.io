@@ -554,7 +554,7 @@
     },
     {
       "id": "spitzpaprika_1212",
-      "k": "paprika",
+      "k": "spitzpaprika",
       "n": "Spitzpaprika",
       "o": "Obst & Gemüse",
       "q": "Stück",
@@ -1095,10 +1095,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Reis, Zwiebelwürfel und 400 ml kochende Brühe in die Form, fest abdecken, 25 Min. backen.",
-        "Brokkoliröschen (optional Erbsen) unter den Reis heben.",
-        "Kochcreme mit Dill, Knoblauch, Salz (und optional Zitronenabrieb) verrühren, drübergießen, Feta drüberbröseln.",
-        "10 Min. abgedeckt, dann 10–15 Min. offen backen."
+        "Ofen auf 200 °C (Ober-/Unterhitze) vorheizen. Zwiebel fein würfeln. Brühe aufkochen.",
+        "Reis und Zwiebel in eine Auflaufform geben, die kochende Brühe darübergießen, umrühren. Form mit Deckel oder Alufolie fest abdecken und 25 Min. backen.",
+        "Inzwischen den Brokkoli in kleine Röschen teilen, den Stiel schälen und klein würfeln. Kochcreme mit Dill, gepresstem Knoblauch, Salz und Pfeffer (optional etwas Zitronenabrieb) verrühren.",
+        "Form herausnehmen, Brokkoli (optional Erbsen) unter den Reis heben, die Dill-Sahne darübergießen und den Feta darüberbröseln.",
+        "Abgedeckt 10 Min., dann ohne Deckel 10–15 Min. backen, bis der Reis weich ist und der Feta leicht Farbe hat."
       ],
       "fam": "reisauflauf",
       "opt": [
@@ -1188,9 +1189,11 @@
         }
       ],
       "steps": [
-        "Ofen 210 °C. Sauerkraut abtropfen, mit Zwiebelstreifen, Apfelwürfeln und Kümmel mischen.",
-        "Mit Schupfnudeln und Würstchenscheiben in die Form, etwas Öl drüber.",
-        "25–30 Min. backen, nach 15 Min. umrühren, bis die Schupfnudeln goldbraun sind."
+        "Ofen auf 210 °C vorheizen. Sauerkraut in einem Sieb abtropfen lassen und leicht ausdrücken.",
+        "Zwiebel in Streifen schneiden. Apfel vierteln, entkernen und klein würfeln. Würstchen in Scheiben schneiden.",
+        "Sauerkraut, Zwiebel, Apfel, Kümmel und eine Prise Paprikapulver in einer Auflaufform mischen, leicht salzen.",
+        "Schupfnudeln und Würstchen daraufverteilen, mit dem Öl beträufeln.",
+        "25–30 Min. backen, nach 15 Min. einmal umrühren. Fertig, wenn die Schupfnudeln goldbraun und knusprig sind."
       ],
       "fam": "spaetzle",
       "days": 2
@@ -1536,10 +1539,12 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Süßkartoffel und Paprika würfeln, mit Reis, Bohnen, Mais, Zwiebel, Knoblauch in die Form.",
-        "Passierte Tomaten, Tomatenmark, Brühe, Chili, Kreuzkümmel, Salz verrühren, dazugießen.",
-        "40 Min. abgedeckt backen, umrühren, Käse drüber, 10 Min. offen.",
-        "Mit Schmand, optional Limette und Koriander servieren."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Süßkartoffel schälen und in 1–2 cm große Würfel schneiden, Paprika würfeln, Zwiebel und Knoblauch fein hacken.",
+        "Schwarze Bohnen, Kidneybohnen und Mais in einem Sieb abspülen und abtropfen lassen.",
+        "Reis, Süßkartoffel, Paprika, Bohnen, Mais, Zwiebel und Knoblauch in einer großen Auflaufform mischen.",
+        "Passierte Tomaten, Tomatenmark, die heiße Brühe, Chili, Kreuzkümmel und Salz verrühren und darübergießen – alles sollte knapp bedeckt sein.",
+        "Abgedeckt 40 Min. backen, dann umrühren. Ist der Reis weich und die Flüssigkeit aufgesogen, Käse darüberstreuen und offen 10 Min. backen.",
+        "Mit einem Klecks Schmand servieren, optional mit Limettensaft und Koriander."
       ],
       "fam": "reisauflauf",
       "days": 3
@@ -1651,10 +1656,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Zwiebel, Ingwer, Knoblauch mit Öl, Tomatenmark und Gewürzen in der Form mischen.",
-        "Kichererbsen, Kokosmilch, gefrorenen Spinat dazu, salzen.",
-        "30–35 Min. offen backen, nach 15 Min. umrühren.",
-        "Reis nach Packung kochen und dazu servieren."
+        "Ofen auf 200 °C vorheizen. Zwiebel, Knoblauch und geschälten Ingwer fein würfeln. Kichererbsen abgießen und abspülen.",
+        "Zwiebel, Knoblauch, Ingwer, Öl, Tomatenmark, Curry, Kreuzkümmel und Kurkuma in einer Auflaufform verrühren.",
+        "Kichererbsen, Kokosmilch, die Brühe und den gefrorenen Spinat dazugeben, salzen und umrühren.",
+        "Offen 30–35 Min. backen, nach 15 Min. umrühren, damit sich der aufgetaute Spinat verteilt. Fertig, wenn die Soße sämig ist.",
+        "Währenddessen den Reis nach Packungsangabe kochen. Curry mit Reis servieren, optional mit einem Klecks Joghurt und Kürbiskernen."
       ],
       "fam": "curry",
       "days": 2
@@ -1766,10 +1772,11 @@
         }
       ],
       "steps": [
-        "Zwiebel, Paprika, Zucchini in Öl 8–10 Min. weich braten, Knoblauch und Gewürze 1 Min. mitrösten.",
-        "Passierte Tomaten dazu, salzen, 10 Min. köcheln.",
-        "Mulden drücken, Eier hinein, Deckel drauf, 6–8 Min. stocken lassen.",
-        "Feta drüber, mit gerösteten Fladen servieren."
+        "Zwiebel würfeln, Paprika und Zucchini in kleine Stücke schneiden, Knoblauch fein hacken.",
+        "Öl in einer großen Pfanne erhitzen, Zwiebel, Paprika und Zucchini bei mittlerer Hitze 8–10 Min. weich braten. Knoblauch, Kreuzkümmel, Paprikapulver und Chili 1 Min. mitrösten.",
+        "Passierte Tomaten dazugießen, salzen und offen 10 Min. köcheln lassen, bis die Soße etwas eindickt.",
+        "Mit einem Löffel 4 Mulden in die Soße drücken und je ein Ei hineinschlagen. Deckel auflegen und bei kleiner Hitze 6–8 Min. garen – das Eiweiß soll fest, das Eigelb noch weich sein.",
+        "Feta darüberbröseln. Fladenbrot kurz in einer trockenen Pfanne oder im Toaster rösten und zum Tunken dazu servieren, optional mit Petersilie."
       ],
       "days": 2
     },
@@ -1869,9 +1876,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Karotten und Zucchini klein würfeln, mit Zwiebel und Knoblauch in die Form.",
-        "Nudeln roh und Linsen dazu, passierte Tomaten, Tomatenmark, 600 ml heiße Brühe, Oregano, Salz unterrühren (alles muss bedeckt sein).",
-        "Abgedeckt 20 Min. backen, umrühren, Käse drüber, offen 10 Min."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Karotten und Zucchini sehr klein würfeln, Zwiebel und Knoblauch fein hacken.",
+        "Gemüse, Zwiebel und Knoblauch in eine große Auflaufform geben. Rote Linsen in einem Sieb abspülen und mit den rohen Nudeln dazugeben.",
+        "Passierte Tomaten, Tomatenmark, die heiße Brühe, Oregano, Salz und Pfeffer unterrühren. Alle Nudeln müssen mit Flüssigkeit bedeckt sein.",
+        "Form abdecken und 20 Min. backen. Dann gut umrühren – ist es zu trocken, einen Schuss Wasser dazugeben.",
+        "Käse darüberstreuen und offen 10 Min. backen, bis die Nudeln weich sind und der Käse geschmolzen ist."
       ],
       "fam": "ofenpasta",
       "days": 3
@@ -1977,9 +1986,11 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Paprika, Zucchini, Zwiebel und Kichererbsen mit Öl und Gewürzen aufs Blech, 20 Min. rösten.",
-        "Feta drüberbröseln, 10 Min. weiter.",
-        "Couscous mit kochender Brühe übergießen, mit Zitronensaft, Öl und Petersilie mischen, Gemüse drauf."
+        "Ofen auf 220 °C vorheizen. Paprika und Zucchini in mundgerechte Stücke, rote Zwiebel in Spalten schneiden. Kichererbsen abgießen, abspülen und trockentupfen.",
+        "Gemüse und Kichererbsen auf einem Blech mit 3 EL Öl, Kreuzkümmel, Paprikapulver und Salz mischen und 20 Min. rösten.",
+        "Feta darüberbröseln und weitere 10 Min. rösten, bis das Gemüse Röstspuren hat.",
+        "Inzwischen den Couscous in eine Schüssel geben, mit der kochenden Brühe übergießen, abdecken und 5 Min. quellen lassen.",
+        "Couscous mit einer Gabel auflockern, mit Zitronensaft, 1 EL Öl und gehackter Petersilie mischen. Gemüse und Feta daraufgeben."
       ],
       "fam": "blech",
       "days": 2
@@ -2179,9 +2190,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
-        "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Tofu, Paprika, Zuckerschoten und Brokkoli auf den Reis, Soße drüber.",
-        "Offen 15 Min. backen, mit Limette servieren."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Reis in eine Auflaufform geben, kochende Brühe darübergießen, abdecken und 25 Min. backen.",
+        "Inzwischen Tofu abtropfen lassen, gut ausdrücken und in 2 cm große Würfel schneiden. Paprika in Streifen schneiden, Ingwer und Knoblauch fein reiben.",
+        "Kokosmilch mit Currypaste, Ingwer und Knoblauch verrühren.",
+        "Tofu, Paprika, gefrorene Zuckerschoten und Brokkoli auf dem Reis verteilen, die Currysoße darübergießen.",
+        "Offen 15 Min. backen, bis das Gemüse gar ist und die Soße blubbert. Mit Limettensaft und optional Koriander servieren."
       ],
       "fam": "curry",
       "days": 3
@@ -2279,9 +2292,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Karotten, Zucchini und Lauch klein schneiden, mit Bohnen, Knoblauch, Oregano und passierten Tomaten in eine große Form.",
-        "800 ml kochende Brühe dazu, abgedeckt 25 Min. backen.",
-        "Nudeln einrühren, 12–15 Min. weiter. Mit Pesto servieren."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Karotten und Zucchini würfeln, Lauch in dünne Ringe schneiden und waschen, Knoblauch hacken.",
+        "Gemüse, abgespülte weiße Bohnen, Knoblauch, Oregano und passierte Tomaten in eine große, hohe Auflaufform oder einen Bräter geben.",
+        "Die kochende Brühe dazugießen, umrühren, abdecken und 25 Min. backen.",
+        "Nudeln einrühren und weitere 12–15 Min. backen, bis sie weich sind. Mit Salz abschmecken.",
+        "In Teller füllen und je einen Klecks Pesto daraufgeben."
       ],
       "fam": "eintopf",
       "days": 3
@@ -2688,9 +2703,9 @@
       "note": "Die Paprika ist der Topf.",
       "ing": [
         {
-          "k": "paprika",
+          "k": "paprika_gross",
           "a": "4",
-          "n": "Paprika",
+          "n": "Paprika, groß (zum Füllen)",
           "o": "Obst & Gemüse",
           "all": true,
           "fresh": true
@@ -2742,9 +2757,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Couscous mit 150 ml kochendem Wasser 5 Min. quellen lassen, mit Bohnen, Mais, Gewürzen mischen.",
-        "Paprika halbieren, füllen, in die Form auf die gewürzten passierten Tomaten setzen.",
-        "Abgedeckt 25 Min., Käse drauf, offen 10 Min."
+        "Ofen auf 200 °C vorheizen. Couscous in einer Schüssel mit 150 ml kochendem Wasser übergießen, abdecken und 5 Min. quellen lassen.",
+        "Kidneybohnen und Mais abspülen und abtropfen lassen. Zwiebel fein würfeln. Alles mit dem Couscous, Paprikapulver, Kreuzkümmel und Salz mischen.",
+        "Große Paprika längs halbieren, Kerne und weiße Häute entfernen.",
+        "Passierte Tomaten mit etwas Salz und Paprikapulver in eine Auflaufform gießen. Paprikahälften mit der Couscous-Mischung füllen und hineinsetzen.",
+        "Abgedeckt 25 Min. backen, dann Käse auf die Füllung streuen und offen 10 Min. backen, bis die Paprika weich und der Käse goldbraun ist."
       ],
       "days": 2
     },
@@ -2939,10 +2956,12 @@
         }
       ],
       "steps": [
-        "Kichererbsen mit Haferflocken, Ei, Knoblauch, Petersilie, Kreuzkümmel, Salz grob pürieren/zerdrücken, 8 Bratlinge formen.",
-        "In Öl je Seite 3–4 Min. goldbraun braten.",
-        "Rotkohl fein hobeln, mit Essig, Öl, Salz kräftig kneten. Joghurt mit Gurke und Salz als Dip.",
-        "Bratlinge mit Salat und Dip im warmen Fladenbrot servieren."
+        "Kichererbsen abgießen und gut abtropfen lassen. Mit Haferflocken, Ei, gepresstem Knoblauch, gehackter Petersilie, Kreuzkümmel und Salz grob pürieren oder mit einer Gabel zerdrücken.",
+        "Masse 5 Min. ruhen lassen, damit die Haferflocken quellen. Mit feuchten Händen 8 flache Bratlinge formen.",
+        "Rotkohl sehr fein hobeln, mit Essig, 1 EL Öl und Salz 2 Min. kräftig mit den Händen kneten – so wird er weich.",
+        "Gurke grob raspeln, leicht ausdrücken und mit Joghurt und Salz zum Dip verrühren.",
+        "Restliches Öl in einer Pfanne erhitzen, Bratlinge bei mittlerer Hitze je Seite 3–4 Min. goldbraun braten.",
+        "Fladenbrot kurz erwärmen und mit Bratlingen, Rotkohlsalat und Dip füllen."
       ],
       "days": 2
     },
@@ -3010,9 +3029,10 @@
         }
       ],
       "steps": [
-        "Spätzle über Nacht im Kühlschrank auftauen. Ofen 200 °C.",
-        "Kohl in feine Streifen, mit Zwiebelringen, Speckwürfeln, Butterflöckchen, Kümmel und Salz in der Form 15 Min. backen.",
-        "Spätzle untermischen, 10–12 Min. backen, bis sie an den Rändern goldbraun sind. Pfeffern."
+        "Gefrorene Spätzle am besten über Nacht im Kühlschrank auftauen (oder direkt gefroren nehmen und 5 Min. länger backen). Ofen auf 200 °C vorheizen.",
+        "Kohl vierteln, den harten Strunk herausschneiden und den Kohl in feine Streifen schneiden. Zwiebeln in Ringe schneiden.",
+        "Kohl, Zwiebeln und Speckwürfel in einer Auflaufform mit Butterflöckchen, Kümmel und Salz mischen und 15 Min. backen.",
+        "Spätzle untermischen und 10–12 Min. weiterbacken, bis sie an den Rändern goldbraun und der Kohl weich ist. Mit Pfeffer abschmecken."
       ],
       "fam": "spaetzle",
       "days": 2
@@ -3113,9 +3133,10 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Zucchini, Paprika und Aubergine würfeln, mit Zwiebel, Knoblauch, Öl, Kräutern der Provence und Salz in die Form, 25 Min.",
-        "Passierte Tomaten und Bohnen unterrühren, 15 Min. weiter.",
-        "Baguette die letzten 8 Min. mit aufbacken."
+        "Ofen auf 200 °C vorheizen. Zucchini, Paprika und Aubergine in 2 cm große Würfel schneiden, Zwiebel in Spalten, Knoblauch in Scheiben.",
+        "Gemüse in einer großen Auflaufform mit Öl, Kräutern der Provence und Salz gut mischen und 25 Min. backen, bis es weich wird und Farbe bekommt.",
+        "Passierte Tomaten und die abgespülten weißen Bohnen unterrühren und weitere 15 Min. backen.",
+        "Baguette in den letzten 8 Min. mit in den Ofen legen. Ratatouille abschmecken und mit dem warmen Brot servieren."
       ],
       "fam": "bohnenofen",
       "days": 3
@@ -3209,9 +3230,10 @@
         }
       ],
       "steps": [
-        "Ofen 210 °C. Rotkohl in dünne Streifen, Zwiebel in Spalten, mit Öl, 1 EL Essig, Prise Zimt und Salz aufs Blech, 20 Min. rösten.",
-        "Apfelspalten und abgespülte Linsen untermischen, 10 Min. weiter.",
-        "Mit restlichem Essig und Öl abschmecken, Feta und Walnüsse drüber, mit Brot servieren."
+        "Ofen auf 210 °C vorheizen. Rotkohl vierteln, Strunk herausschneiden, Kohl in dünne Streifen schneiden. Zwiebel in Spalten schneiden.",
+        "Rotkohl und Zwiebel auf einem Blech mit 2 EL Öl, 1 EL Essig, einer Prise Zimt und Salz mischen und 20 Min. rösten.",
+        "Äpfel in Spalten schneiden, Linsen abspülen. Beides unter den Rotkohl mischen und 10 Min. weiterrösten.",
+        "Mit restlichem Essig, Öl, Salz und Pfeffer abschmecken. Feta darüberbröseln, Walnüsse grob hacken und darüberstreuen. Mit Brot servieren."
       ],
       "fam": "blech",
       "days": 3
@@ -3505,9 +3527,11 @@
         }
       ],
       "steps": [
-        "Soja 10 Min. in heißer Brühe einweichen, ausdrücken.",
-        "Ofen 200 °C. Soja, Paprika- und Karottenwürfel, Bohnen, Mais, Bulgur, Zwiebel und Knoblauch in die Form.",
-        "Passierte Tomaten, Tomatenmark, Chili und 600 ml heiße Brühe drüber, abgedeckt 40–45 Min. backen, einmal umrühren."
+        "Sojageschnetzeltes in einer Schüssel mit der heißen Brühe übergießen und 10 Min. einweichen, dann gut ausdrücken (Brühe auffangen und aufheben).",
+        "Ofen auf 200 °C vorheizen. Paprika und Karotten klein würfeln, Zwiebel und Knoblauch hacken, Bohnen und Mais abspülen.",
+        "Soja, Gemüse, Bohnen, Mais, Bulgur, Zwiebel und Knoblauch in einer großen Auflaufform mischen.",
+        "Passierte Tomaten, Tomatenmark, Chili, Salz und die aufgefangene Brühe (mit Wasser auf 600 ml aufgefüllt) verrühren und darübergießen.",
+        "Abgedeckt 40–45 Min. backen, nach 20 Min. einmal umrühren. Fertig, wenn der Bulgur weich ist. Optional mit Joghurt servieren."
       ],
       "fam": "bohnenofen",
       "days": 3
@@ -3616,9 +3640,11 @@
         }
       ],
       "steps": [
-        "Ofen 210 °C. Aubergine und Paprika würfeln, mit Öl und Gewürzen 15 Min. rösten.",
-        "Bulgur, 2 EL Tomatenmark, Zwiebel, Knoblauch, 450 ml heiße Brühe unterrühren, abgedeckt 20 Min.",
-        "Feta drüber, 5 Min. offen. Joghurt mit Knoblauch, Minze, Salz als Dip, Kräuter drüber."
+        "Ofen auf 210 °C vorheizen. Brühe aufkochen. Aubergine und Paprika in 2 cm große Würfel schneiden, Zwiebel und Knoblauch hacken.",
+        "Aubergine und Paprika in einer Auflaufform mit Öl, Paprikapulver und Kreuzkümmel mischen und 15 Min. rösten.",
+        "Bulgur, Tomatenmark, Zwiebel, die Hälfte vom Knoblauch, die heiße Brühe und Salz unterrühren, abdecken und 20 Min. backen, bis der Bulgur die Flüssigkeit aufgesogen hat.",
+        "Feta darüberbröseln und offen 5 Min. backen.",
+        "Joghurt mit restlichem Knoblauch, Minze und Salz verrühren. Bulgur mit dem Dip und gehackter Petersilie oder Minze servieren."
       ],
       "days": 3
     },
@@ -3721,9 +3747,11 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Kartoffeln in Spalten mit Öl und Salz 15 Min. vorbacken.",
-        "Kichererbsen abtropfen und trockentupfen, mit Fenchelspalten, Zucchini, Zwiebel, Öl, Knoblauch, Oregano, Paprika und Zitronenabrieb mischen, dazulegen.",
-        "20 Min. backen, Feta drüberbröseln, 5 Min. weiter. Joghurt mit Zitronensaft und Salz als Dip."
+        "Ofen auf 220 °C vorheizen. Kartoffeln waschen und in Spalten schneiden, mit 1 EL Öl und Salz aufs Blech geben und 15 Min. vorbacken.",
+        "Kichererbsen abgießen und gut trockentupfen. Fenchel in Spalten, Zucchini in Scheiben, Zwiebel in Spalten schneiden, Knoblauch andrücken.",
+        "Kichererbsen und Gemüse mit restlichem Öl, Oregano, Paprikapulver, Salz und abgeriebener Zitronenschale mischen und zu den Kartoffeln aufs Blech geben.",
+        "20 Min. backen, Feta darüberbröseln und 5 Min. weiterbacken, bis die Kichererbsen knusprig sind.",
+        "Joghurt mit Zitronensaft und Salz verrühren und als Dip dazu servieren."
       ],
       "fam": "blech",
       "days": 2
@@ -3907,13 +3935,20 @@
           "a": "Oregano, Muskat",
           "n": "Gewürze",
           "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
         }
       ],
       "steps": [
-        "Zwiebel, Karotten, Zucchini fein würfeln, 5 Min. anbraten, Linsen, passierte Tomaten, Brühe dazu, 15 Min. köcheln.",
-        "Ofen 190 °C. Kochcreme mit Muskat, Salz würzen (schnelle Béchamel).",
-        "Abwechselnd Soße, Platten, Pilzscheiben, Creme schichten, oben Creme und Käse.",
-        "40 Min. backen, 10 Min. ruhen lassen."
+        "Zwiebel, Karotten und Zucchini fein würfeln, Knoblauch hacken, Champignons in Scheiben schneiden. Linsen abspülen.",
+        "Zwiebel, Karotten und Zucchini in einem Topf in etwas Öl 5 Min. anbraten. Linsen, passierte Tomaten, Brühe und Oregano dazugeben und 15 Min. köcheln, bis die Linsen weich sind. Salzen.",
+        "Ofen auf 190 °C vorheizen. Kochcreme mit Muskat und Salz verrühren – das ist die schnelle Béchamel.",
+        "In eine Auflaufform schichten: etwas Linsensoße, Lasagneplatten, Soße, Pilze, etwas Creme – wiederholen, bis alles verbraucht ist. Oben Platten, darauf Creme und Käse.",
+        "40 Min. backen, bis die Oberfläche goldbraun ist und ein Messer leicht durch die Platten geht. 10 Min. ruhen lassen, dann schneiden."
       ],
       "fam": "ofenpasta",
       "days": 3
@@ -4291,12 +4326,20 @@
           "a": "1 EL",
           "n": "Zucker",
           "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
         }
       ],
       "steps": [
-        "Ofen 200 °C. Reis mit 450 ml kochender Brühe abgedeckt 25 Min. backen.",
-        "Tofu würfeln, mit Stärke mischen, mit Brokkoli aufs Blech, 15 Min. rösten, Pak Choi halbiert dazu, 5 Min. weiter.",
-        "Sojasauce, Zucker, Ingwer, Knoblauch, 3 EL Wasser verrühren, über Tofu und Gemüse, 5 Min. weiter. Mit Sesam auf dem Reis."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen, Reis in eine Auflaufform geben, Brühe darübergießen, abdecken und 25 Min. backen.",
+        "Tofu gut ausdrücken, in Würfel schneiden und mit der Speisestärke mischen. Mit dem gefrorenen Brokkoli auf ein Blech mit Backpapier geben, mit etwas Öl beträufeln und 15 Min. rösten.",
+        "Pak Choi längs halbieren und dazulegen, weitere 5 Min. rösten.",
+        "Sojasauce, Zucker, geriebenen Ingwer, gepressten Knoblauch und 3 EL Wasser verrühren, über Tofu und Gemüse träufeln und 5 Min. weiterrösten, bis die Soße glänzt.",
+        "Reis auf Teller verteilen, Tofu und Gemüse daraufgeben und mit Sesam bestreuen."
       ],
       "fam": "asia",
       "days": 2
@@ -4385,9 +4428,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C (oder Herd). Karotten, Lauch, Kartoffeln und Zwiebel würfeln, mit Linsen, Lorbeer und Majoran in einen Bräter.",
-        "1,2 l kochende Brühe dazu, abgedeckt 45 Min. garen.",
-        "Würstchen in Scheiben die letzten 10 Min. mitgaren, mit Essig und Salz abschmecken."
+        "Ofen auf 200 °C vorheizen (oder auf dem Herd im Topf kochen). Brühe aufkochen.",
+        "Karotten und Kartoffeln schälen und würfeln, Lauch in Ringe schneiden und waschen, Zwiebel würfeln. Linsen in einem Sieb abspülen.",
+        "Alles mit Lorbeer und Majoran in einen Bräter geben, die kochende Brühe dazugießen, abdecken und 45 Min. garen, bis Linsen und Kartoffeln weich sind.",
+        "Würstchen in Scheiben schneiden und in den letzten 10 Min. mitgaren.",
+        "Lorbeer herausnehmen, mit Essig und Salz abschmecken."
       ],
       "fam": "eintopf",
       "days": 3
@@ -4482,9 +4527,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Kartoffeln dünn schneiden, mit Lauchringen, Salz und Öl in die Form, 20 Min. vorbacken.",
-        "Gefrorenen Fisch salzen und drauflegen, Kochcreme drumherum gießen.",
-        "Brot zerbröseln, mit Käse, Petersilie und etwas Öl mischen, auf den Fisch drücken, 20 Min. backen."
+        "Ofen auf 200 °C vorheizen. Kartoffeln schälen und in dünne Scheiben schneiden, Lauch in Ringe schneiden und waschen.",
+        "Kartoffeln und Lauch in einer Auflaufform mit Öl und Salz mischen und 20 Min. vorbacken.",
+        "Gefrorenen Fisch salzen und auf die Kartoffeln legen, die Kochcreme drumherum gießen.",
+        "Brot fein zerbröseln, mit Käse, gehackter Petersilie, gepresstem Knoblauch und etwas Öl mischen und auf den Fisch drücken.",
+        "20 Min. backen, bis die Kruste goldbraun ist und der Fisch in der Mitte nicht mehr glasig ist."
       ],
       "fam": "kartoffelauflauf",
       "days": 2
@@ -4566,9 +4613,11 @@
         }
       ],
       "steps": [
-        "Ofen 210 °C. Süßkartoffelwürfel und Kichererbsen mit Öl und Gewürzen 15 Min. rösten, Brokkoli dazu, 15 Min. weiter.",
-        "Quinoa abspülen, mit doppelter Menge Wasser 15 Min. köcheln.",
-        "In Schalen anrichten, Hummus mit Zitronensaft verdünnt drüber."
+        "Ofen auf 210 °C vorheizen. Süßkartoffel schälen und in 2 cm große Würfel schneiden, Kichererbsen abgießen und trockentupfen.",
+        "Süßkartoffel und Kichererbsen auf einem Blech mit Öl, Paprikapulver, Kreuzkümmel und Salz mischen und 15 Min. rösten. Gefrorenen Brokkoli dazugeben und 15 Min. weiterrösten.",
+        "Quinoa in einem Sieb gründlich abspülen, mit der doppelten Menge Wasser und etwas Salz aufkochen und zugedeckt 15 Min. köcheln, bis das Wasser aufgesogen ist.",
+        "Hummus mit dem Saft einer halben Zitrone und 2–3 EL Wasser glatt rühren.",
+        "Quinoa in Schalen verteilen, Ofengemüse daraufgeben und mit dem Hummus beträufeln. Restliche Zitrone dazu."
       ],
       "fam": "blech",
       "days": 2
@@ -4748,9 +4797,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Lauch in Ringe, mit Bohnen und Knoblauch in die Form.",
-        "Kochcreme mit Zitronenabrieb, Salz, Pfeffer drüber.",
-        "Brot zerbröseln, mit Parmesan drüberstreuen, 25–30 Min. backen. Mit Zitronensaft und gehackter Petersilie servieren."
+        "Ofen auf 200 °C vorheizen. Lauch in 1 cm breite Ringe schneiden und gründlich waschen, Knoblauch in Scheiben schneiden, Bohnen abspülen.",
+        "Lauch, Bohnen und Knoblauch in einer Auflaufform verteilen.",
+        "Kochcreme mit abgeriebener Zitronenschale, Salz und Pfeffer verrühren und darübergießen.",
+        "Brot fein zerbröseln, mit geriebenem Parmesan mischen und darüberstreuen. 25–30 Min. backen, bis die Brösel goldbraun sind und der Lauch weich ist.",
+        "Mit Zitronensaft beträufeln und gehackte Petersilie darüberstreuen."
       ],
       "fam": "bohnenofen",
       "days": 2
@@ -4835,9 +4886,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Feta in die Mitte der Form, Kirschtomaten und Knoblauch drumherum, mit Öl, Oregano, Chili beträufeln, 30 Min. backen.",
-        "Nudeln kochen.",
-        "Feta und Tomaten zerdrücken, mit Nudeln und etwas Nudelwasser mischen, Basilikum und Rucola unterheben."
+        "Ofen auf 200 °C vorheizen. Feta als Block in die Mitte einer Auflaufform legen, Kirschtomaten und geschälte Knoblauchzehen drumherum verteilen.",
+        "Mit Öl beträufeln, mit Oregano und Chili bestreuen und 30 Min. backen, bis die Tomaten aufplatzen und der Feta weich ist.",
+        "Inzwischen die Nudeln in Salzwasser bissfest kochen, eine Tasse Nudelwasser aufheben, dann abgießen.",
+        "Feta, Tomaten und Knoblauch in der Form mit einer Gabel zu einer Soße zerdrücken. Nudeln und etwas Nudelwasser untermischen, bis es cremig ist.",
+        "Basilikumblätter und Rucola unterheben und sofort servieren."
       ],
       "fam": "ofenpasta",
       "days": 2
@@ -5105,9 +5158,11 @@
         }
       ],
       "steps": [
-        "Kürbis entkernen, mit Zwiebel und Ingwer würfeln, mit Curry kurz anschwitzen.",
-        "Brühe dazu, 20 Min. köcheln, Kokosmilch dazu, fein pürieren.",
-        "Kichererbsen mit etwas Öl und Salz in der Pfanne knusprig rösten, mit Kürbiskernen auf die Suppe. Vollkornbrot dazu."
+        "Hokkaido waschen (die Schale kann dranbleiben), halbieren, Kerne herauslöffeln und in Würfel schneiden. Zwiebel und geschälten Ingwer würfeln.",
+        "Öl in einem großen Topf erhitzen, Zwiebel, Ingwer und Curry 2 Min. anschwitzen, Kürbis dazugeben und kurz mitdünsten.",
+        "Brühe dazugießen, aufkochen und zugedeckt 20 Min. köcheln, bis der Kürbis ganz weich ist.",
+        "Kokosmilch dazugeben und alles fein pürieren, mit Salz abschmecken.",
+        "Kichererbsen abgießen, trockentupfen und in einer Pfanne mit etwas Öl und Salz 5–6 Min. knusprig rösten. Mit Kürbiskernen auf die Suppe streuen, Vollkornbrot dazu."
       ],
       "fam": "cremesuppe",
       "days": 3
@@ -5203,9 +5258,11 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Paprika, Zwiebel, Knoblauch grob schneiden, mit Öl 20 Min. rösten.",
-        "Mit passierten Tomaten, Bohnen (die Hälfte) und Brühe pürieren, aufkochen.",
-        "Restliche Bohnen dazu, mit Basilikum, Prise Zucker, Salz abschmecken, mit geröstetem Brot."
+        "Ofen auf 220 °C vorheizen. Paprika entkernen und grob schneiden, Zwiebel vierteln, Knoblauchzehen schälen.",
+        "Alles auf einem Blech mit 2 EL Öl mischen und 20 Min. rösten, bis es weich ist und Röstspuren hat.",
+        "Geröstetes Gemüse mit passierten Tomaten, der Hälfte der abgespülten Bohnen und der Brühe in einen Topf geben und fein pürieren. Aufkochen.",
+        "Restliche Bohnen dazugeben, mit Basilikum, Oregano, einer Prise Zucker und Salz abschmecken und 5 Min. köcheln.",
+        "Brot mit restlichem Öl in einer Pfanne knusprig rösten und zur Suppe servieren, optional mit Parmesan."
       ],
       "fam": "cremesuppe",
       "days": 3
@@ -5311,9 +5368,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Reis, Zwiebel, Ingwer, Knoblauch, Currypulver und 400 ml kochende Brühe in die Form, abgedeckt 20 Min.",
-        "Tofu ausdrücken, würfeln, mit Stärke, Salz und etwas Curry mischen, in einer Pfanne mit wenig Öl knusprig braten.",
-        "Blumenkohlröschen und Erbsen unter den Reis, Kokosmilch drüber, abgedeckt 15 Min. backen, Tofu obenauf, offen 5 Min."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Zwiebel, Ingwer und Knoblauch fein würfeln.",
+        "Reis, Zwiebel, Ingwer, Knoblauch, 1 TL Currypulver und die kochende Brühe in einer Auflaufform mischen, abdecken und 20 Min. backen.",
+        "Tofu gut ausdrücken, würfeln und mit Speisestärke, Salz und etwas Curry mischen. In einer Pfanne mit dem Öl rundum knusprig braten.",
+        "Blumenkohl in kleine Röschen teilen. Mit den Erbsen unter den Reis heben, Kokosmilch mit Kurkuma und Salz verrühren und darübergießen. Abgedeckt 15 Min. backen.",
+        "Tofu obenauf legen und offen 5 Min. backen, bis der Blumenkohl weich ist."
       ],
       "fam": "curry",
       "days": 3
@@ -5411,10 +5470,11 @@
         }
       ],
       "steps": [
-        "Sojageschnetzeltes 10 Min. in heißer Brühe einweichen, gut ausdrücken.",
-        "Ofen 220 °C. Soja, Paprikastreifen und Zwiebelspalten mit Öl und Gewürzen aufs Blech, 20–25 Min., bis das Soja Röstaromen hat.",
-        "Avocado mit Limette und Salz zerdrücken, Joghurt mit Salz und Limettenabrieb verrühren.",
-        "Wraps kurz erwärmen, am Tisch füllen."
+        "Sojageschnetzeltes 10 Min. in der heißen Brühe einweichen, dann gut ausdrücken.",
+        "Ofen auf 220 °C vorheizen. Paprika in Streifen, Zwiebel in Spalten schneiden.",
+        "Soja, Paprika und Zwiebel auf einem Blech mit Öl, Paprikapulver, Kreuzkümmel, Chili und Salz mischen und 20–25 Min. rösten, bis das Soja Röstaromen hat. Einmal wenden.",
+        "Avocado mit Limettensaft und Salz zerdrücken. Joghurt mit Salz und etwas Limettenabrieb verrühren.",
+        "Wraps kurz in einer trockenen Pfanne erwärmen und am Tisch mit Blechgemüse, Avocado und Joghurt füllen."
       ],
       "fam": "wrap",
       "days": 2
@@ -5493,10 +5553,11 @@
         }
       ],
       "steps": [
-        "Spinat auftauen, gut ausdrücken, hacken, mit Ricotta, Muskat, Salz mischen.",
-        "Passierte Tomaten mit Zwiebel, Knoblauch, Oregano würzen, die Hälfte in die Form.",
-        "Cannelloni füllen, in die Form legen, restliche Soße und Käse drüber.",
-        "Abgedeckt 25 Min., offen 10 Min. bei 190 °C backen."
+        "Spinat auftauen lassen, sehr gut ausdrücken und grob hacken. Mit Ricotta, Muskat und Salz verrühren.",
+        "Ofen auf 190 °C vorheizen. Zwiebel und Knoblauch fein hacken und mit Oregano und Salz unter die passierten Tomaten rühren.",
+        "Die Hälfte der Tomatensoße in eine Auflaufform gießen.",
+        "Spinat-Ricotta mit einem Teelöffel (oder einem Gefrierbeutel mit abgeschnittener Ecke) in die rohen Cannelloni füllen und nebeneinander in die Form legen.",
+        "Restliche Soße darüber verteilen, sodass alle Röhren bedeckt sind, Käse darüberstreuen. Abgedeckt 25 Min., dann offen 10 Min. backen, bis die Nudeln weich sind."
       ],
       "fam": "ofenpasta",
       "days": 3
@@ -5865,10 +5926,11 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Aubergine und Kartoffeln in Scheiben mit Öl 20 Min. rösten.",
-        "Linsen mit Zwiebel, Knoblauch, passierten Tomaten, Zimt, Oregano 25 Min. köcheln.",
-        "Schichten: Kartoffeln, Linsensoße, Aubergine. Kochcreme mit Muskat drüber, Käse drauf.",
-        "Bei 190 °C 35–40 Min. backen, 10 Min. ruhen lassen."
+        "Ofen auf 220 °C vorheizen. Auberginen und geschälte Kartoffeln in 5 mm dicke Scheiben schneiden, auf zwei Bleche legen, mit Öl bestreichen, salzen und 20 Min. rösten.",
+        "Inzwischen Zwiebel und Knoblauch hacken, in einem Topf kurz andünsten. Linsen, passierte Tomaten, 200 ml Wasser, Zimt und Oregano dazugeben und 25 Min. köcheln, bis die Linsen weich sind. Salzen.",
+        "Ofen auf 190 °C herunterschalten. In eine Auflaufform schichten: Kartoffeln, die Hälfte der Linsensoße, Aubergine, restliche Soße.",
+        "Kochcreme mit Muskat und Salz verrühren, darübergießen und mit Käse bestreuen.",
+        "35–40 Min. backen, bis die Oberfläche goldbraun ist. 10 Min. ruhen lassen, dann in Stücke schneiden."
       ],
       "days": 3
     },
@@ -5961,9 +6023,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Reis mit 400 ml kochender Brühe abgedeckt 20 Min. backen.",
-        "Kokosmilch mit Currypaste, Ingwer, Knoblauch verrühren. Zuckerschoten, Brokkoli und gefrorenen Fisch auf den Reis, Soße drüber.",
-        "Abgedeckt 15–18 Min., bis der Fisch zerfällt. Mit Limette servieren."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen, Reis in eine Auflaufform geben, Brühe darübergießen, abdecken und 20 Min. backen.",
+        "Kokosmilch mit Currypaste, geriebenem Ingwer und gepresstem Knoblauch verrühren.",
+        "Gefrorene Zuckerschoten und Brokkoli auf dem Reis verteilen, gefrorene Fischfilets salzen und darauflegen, die Soße darübergießen.",
+        "Abgedeckt 15–18 Min. backen, bis der Fisch nicht mehr glasig ist und sich mit der Gabel leicht zerteilen lässt.",
+        "Mit Limettenspalten servieren."
       ],
       "fam": "curry",
       "days": 2
@@ -6252,9 +6316,11 @@
         }
       ],
       "steps": [
-        "Zwiebel, Karotten, Sellerie, Knoblauch fein würfeln, in Öl 5 Min. andünsten.",
-        "Passierte Tomaten, Bohnen, Rosmarin, Brühe dazu, 10 Min. köcheln, ein Viertel zerdrücken.",
-        "Nudeln einrühren, 10 Min. garen, mit Olivenöl und Parmesan servieren."
+        "Zwiebel, Karotten und Sellerie fein würfeln, Knoblauch hacken. Bohnen abgießen und abspülen.",
+        "Öl in einem Topf erhitzen, Zwiebel, Karotten und Sellerie 5 Min. andünsten, Knoblauch 1 Min. mitdünsten.",
+        "Passierte Tomaten, Bohnen, Rosmarin und die Brühe dazugeben, aufkochen und 10 Min. köcheln. Etwa ein Viertel der Bohnen mit dem Löffel am Topfrand zerdrücken – das macht den Eintopf sämig.",
+        "Nudeln einrühren und 10 Min. garen, öfter umrühren. Ist es zu dick, etwas Wasser dazugeben. Mit Salz abschmecken.",
+        "Mit einem Schuss Olivenöl und optional Parmesan servieren."
       ],
       "fam": "eintopf",
       "days": 3
@@ -6424,9 +6490,10 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Kartoffeln halbieren, mit 2 EL Öl und Salz aufs Blech, 20 Min.",
-        "Grüne Bohnen dazu, gefrorenen Seelachs salzen und auflegen, Zitronenscheiben drauf, 15–18 Min.",
-        "Restliches Öl mit Dill, Zitronensaft und Knoblauch verrühren, über Fisch und Gemüse träufeln."
+        "Ofen auf 220 °C vorheizen. Kartoffeln waschen und halbieren, mit 2 EL Öl und Salz auf ein Blech geben und 20 Min. backen.",
+        "Gefrorene grüne Bohnen dazulegen, gefrorenen Seelachs salzen und daraufsetzen, mit Zitronenscheiben belegen.",
+        "15–18 Min. backen, bis der Fisch nicht mehr glasig ist und die Kartoffeln goldbraun sind.",
+        "Restliches Öl mit Dill, Zitronensaft, gepresstem Knoblauch und Salz verrühren und über Fisch und Gemüse träufeln."
       ],
       "fam": "fischblech",
       "days": 2
@@ -6520,9 +6587,10 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Kartoffeln in dünnen Scheiben mit 2 EL Öl und Salz in die Form, 20 Min.",
-        "Gehackte Tomaten mit Zwiebel, Knoblauch, Oliven, Kapern, Oregano mischen, über die Kartoffeln.",
-        "Gefrorenen Fisch salzen und hineinlegen, 18–20 Min. backen, Petersilie drüber."
+        "Ofen auf 200 °C vorheizen. Kartoffeln schälen, in dünne Scheiben schneiden und in einer Auflaufform mit 2 EL Öl und Salz mischen. 20 Min. backen.",
+        "Zwiebel und Knoblauch fein hacken, Oliven halbieren. Mit den gehackten Tomaten, Kapern, Oregano, etwas Chili und restlichem Öl verrühren.",
+        "Tomatensoße über die Kartoffeln geben. Gefrorene Fischfilets salzen und hineinlegen.",
+        "18–20 Min. backen, bis der Fisch nicht mehr glasig ist und sich leicht zerteilen lässt. Mit gehackter Petersilie bestreuen."
       ],
       "fam": "fischblech",
       "days": 2
@@ -6601,9 +6669,10 @@
         }
       ],
       "steps": [
-        "Spaghetti in Salzwasser kochen, Brokkoli die letzten 5 Min. mitkochen.",
-        "Ein Drittel vom Brokkoli mit Walnüssen, Parmesan, Knoblauch, Zitronensaft, Öl und etwas Nudelwasser pürieren.",
-        "Pesto mit Nudeln und restlichem Brokkoli mischen, pfeffern."
+        "Reichlich Salzwasser aufkochen, Spaghetti hineingeben. In den letzten 5 Min. den gefrorenen Brokkoli mitkochen.",
+        "Eine Tasse Nudelwasser abnehmen, dann Spaghetti und Brokkoli abgießen.",
+        "Ein Drittel vom Brokkoli mit Walnüssen, geriebenem Parmesan, Knoblauch, Zitronensaft, Öl und 4–5 EL Nudelwasser zu einem Pesto pürieren, salzen.",
+        "Pesto mit den Spaghetti und dem restlichen Brokkoli mischen, bei Bedarf noch etwas Nudelwasser dazugeben, pfeffern und sofort servieren."
       ],
       "fam": "ofenpasta",
       "days": 2
@@ -6701,12 +6770,21 @@
           "a": "Thymian, Salz, Pfeffer",
           "n": "Gewürze",
           "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
         }
       ],
       "steps": [
-        "Süßkartoffeln schälen, würfeln, 15 Min. kochen, mit Butter und Salz stampfen.",
-        "Zwiebel, Pilze anbraten, Tomatenmark, Linsen, Thymian, Sojasauce, Brühe dazu, 25 Min. köcheln, Erbsen unterrühren.",
-        "Ofen 200 °C. Linsen in die Form, Püree drauf, mit der Gabel Rillen ziehen, 25–30 Min. backen."
+        "Für die Haube: Süßkartoffeln schälen, in Würfel schneiden und in Salzwasser 15 Min. weich kochen. Abgießen und mit Butter und Salz zu Püree stampfen.",
+        "Inzwischen Zwiebel und Knoblauch fein würfeln, Champignons in Scheiben schneiden, Linsen in einem Sieb abspülen.",
+        "Für die Füllung: Zwiebel und Pilze in einer großen Pfanne oder einem Topf mit etwas Öl 5 Min. anbraten, Knoblauch und Tomatenmark 1 Min. mitrösten.",
+        "Linsen, Thymian, Sojasauce und Brühe dazugeben und offen 25 Min. köcheln, bis die Linsen weich sind und kaum noch Flüssigkeit übrig ist. Erbsen unterrühren, mit Salz und Pfeffer abschmecken.",
+        "Ofen auf 200 °C vorheizen. Linsenfüllung in eine Auflaufform geben, das Püree gleichmäßig darauf verstreichen und mit einer Gabel Rillen hineinziehen.",
+        "25–30 Min. backen, bis die Rillen leicht gebräunt sind. 5 Min. stehen lassen, dann servieren."
       ],
       "fam": "kartoffelauflauf",
       "days": 3
@@ -7302,9 +7380,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Polenta mit 800 ml kochender Brühe und Butter in die Form rühren, abgedeckt 25 Min. backen.",
-        "Pilze in Öl scharf anbraten, Knoblauch, Thymian und gehackte Tomaten dazu, 10 Min. köcheln.",
-        "Polenta mit Parmesan glatt rühren, Ragout darauf, Rucola drüber."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Polenta in eine Auflaufform geben, kochende Brühe und Butter unterrühren, abdecken und 25 Min. backen.",
+        "Inzwischen die Pilze in Scheiben schneiden, Knoblauch hacken.",
+        "Öl in einer Pfanne stark erhitzen, Pilze darin 5–6 Min. scharf anbraten, bis sie Farbe haben. Knoblauch und Thymian 1 Min. mitbraten, gehackte Tomaten dazugeben und 10 Min. köcheln. Salzen.",
+        "Polenta aus dem Ofen nehmen und mit geriebenem Parmesan glatt rühren.",
+        "Polenta auf Teller geben, Pilzragout darauf, Rucola darüber."
       ],
       "fam": "getreide",
       "days": 2
@@ -7671,10 +7751,11 @@
         }
       ],
       "steps": [
-        "Sojageschnetzeltes 10 Min. in heißer Brühe einweichen, gut ausdrücken.",
-        "Ofen 220 °C. Soja mit Öl und Gewürzen mischen, mit Zwiebelspalten aufs Blech, 20–25 Min., zwischendurch wenden.",
-        "Tzatziki: Joghurt mit geriebener, ausgedrückter Gurke, Knoblauch, Salz.",
-        "Rotkohl fein hobeln, mit Essig und Salz kneten. Pita warm machen, füllen."
+        "Sojageschnetzeltes 10 Min. in der heißen Brühe einweichen, dann gut ausdrücken.",
+        "Ofen auf 220 °C vorheizen. Soja mit Öl und Gewürzen mischen, mit Zwiebelspalten auf ein Blech geben und 20–25 Min. rösten, nach der Hälfte wenden.",
+        "Für den Tzatziki Gurke grob raspeln, mit den Händen ausdrücken und mit Joghurt, gepresstem Knoblauch und Salz verrühren.",
+        "Rotkohl sehr fein hobeln und mit Essig und Salz 2 Min. kräftig kneten.",
+        "Pita kurz im Ofen oder Toaster erwärmen, aufschneiden und mit Gyros, Rotkohl und Tzatziki füllen."
       ],
       "fam": "wrap",
       "days": 2
@@ -7846,10 +7927,11 @@
         }
       ],
       "steps": [
-        "Zwiebeln würfeln, im großen Topf in Öl glasig dünsten.",
-        "Gefrorenen Grünkohl, Brühe und Gewürze dazu, zugedeckt 15 Min. köcheln.",
-        "Kartoffeln in 2-cm-Würfeln dazu, 15–20 Min. weich garen.",
-        "Würstchen in Scheiben 5 Min. mitziehen lassen, mit Senf abschmecken."
+        "Zwiebeln würfeln und in einem großen Topf in Öl glasig dünsten.",
+        "Gefrorenen Grünkohl, Brühe, Piment oder Muskat, Salz und Pfeffer dazugeben, zugedeckt 15 Min. köcheln, ab und zu umrühren.",
+        "Kartoffeln schälen, in 2 cm große Würfel schneiden, dazugeben und 15–20 Min. weich garen. Ist es zu trocken, etwas Wasser dazugeben.",
+        "Würstchen in Scheiben schneiden und 5 Min. mitziehen lassen.",
+        "Mit Senf, Salz und Pfeffer abschmecken."
       ],
       "fam": "eintopf",
       "days": 3
@@ -8048,10 +8130,11 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Auberginen würfeln, mit Öl und Salz aufs Blech, 15 Min. rösten.",
-        "Rohe Nudeln, Passata, 400 ml Wasser, Zwiebel, Knoblauch und Gewürze in die Form, Aubergine unterheben.",
-        "Abgedeckt 20 Min. backen, umrühren, Ricotta in Klecksen drauf, 10 Min. offen backen.",
-        "Mit frischem Basilikum servieren."
+        "Ofen auf 220 °C vorheizen. Auberginen in 2 cm große Würfel schneiden, auf einem Blech mit 2 EL Öl und Salz mischen und 15 Min. rösten.",
+        "Zwiebel und Knoblauch fein hacken. In einer Auflaufform die rohen Nudeln, passierte Tomaten, 400 ml Wasser, Zwiebel, Knoblauch, Oregano, Chili, Salz und restliches Öl verrühren. Alle Nudeln müssen bedeckt sein.",
+        "Geröstete Aubergine unterheben, Form abdecken und 20 Min. backen.",
+        "Umrühren, Ricotta in Klecksen daraufsetzen und offen 10 Min. backen, bis die Nudeln weich sind.",
+        "Mit frischem Basilikum und optional Parmesan servieren."
       ],
       "fam": "ofenpasta",
       "days": 3
@@ -8146,9 +8229,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Reis, Zwiebelwürfel, Karottenscheiben und 500 ml kochende Brühe in die Form, abgedeckt 25 Min. backen.",
-        "Tofu ausdrücken und würfeln. Mit Champignons und Erbsen unter den Reis heben, Kochcreme mit Muskat, Zitronensaft und Salz verrühren, drübergießen.",
-        "Offen 10 Min. backen."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Zwiebel würfeln, Karotten in Scheiben schneiden.",
+        "Reis, Zwiebel, Karotten und Lorbeer in eine Auflaufform geben, kochende Brühe darübergießen, abdecken und 25 Min. backen.",
+        "Inzwischen Tofu gut ausdrücken und in Würfel schneiden, Champignons in Scheiben schneiden.",
+        "Tofu, Champignons und Erbsen unter den Reis heben. Kochcreme mit Muskat, Zitronensaft, Salz und Pfeffer verrühren und darübergießen.",
+        "Offen 10 Min. backen, bis alles heiß und cremig ist. Lorbeer herausnehmen."
       ],
       "fam": "reisauflauf",
       "days": 3
@@ -8238,10 +8323,11 @@
         }
       ],
       "steps": [
-        "Kartoffeln in kleinen Würfeln mit Öl zugedeckt 10 Min. braten, wenden.",
-        "Räuchertofu und Zwiebel würfeln, dazu, 5 Min. offen braten.",
-        "Spitzkohl in Streifen mit Kümmel dazu, 6–8 Min. bissfest braten.",
-        "Schmand mit Senf verrühren, unterziehen, salzen, pfeffern."
+        "Kartoffeln schälen und in 1 cm kleine Würfel schneiden. Räuchertofu und Zwiebel würfeln. Spitzkohl vierteln, Strunk entfernen und in Streifen schneiden.",
+        "Öl in einer großen Pfanne erhitzen, Kartoffeln mit Deckel bei mittlerer Hitze 10 Min. braten, dann wenden.",
+        "Räuchertofu und Zwiebel dazugeben und ohne Deckel 5 Min. braten, bis alles Farbe hat.",
+        "Spitzkohl und Kümmel dazugeben und 6–8 Min. bissfest braten, dabei öfter wenden.",
+        "Schmand mit Senf verrühren und unterziehen, mit Salz und Pfeffer abschmecken, optional Petersilie darüber."
       ],
       "fam": "kohlpfanne",
       "days": 2
@@ -8330,10 +8416,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Zucchini längs halbieren, aushöhlen, Fruchtfleisch hacken.",
-        "Fruchtfleisch, Bulgur, Zwiebel, Knoblauch, Gewürze, die Hälfte Feta und 3 EL Passata mischen, in die Zucchini füllen.",
-        "Restliche Passata mit 150 ml Wasser in die Form, Zucchini hinein, Öl drüber.",
-        "Abgedeckt 20 Min., dann mit restlichem Feta offen 10 Min. backen, Petersilie drauf."
+        "Ofen auf 200 °C vorheizen. Zucchini längs halbieren und mit einem Teelöffel aushöhlen, dabei einen 1 cm dicken Rand lassen. Das Fruchtfleisch hacken.",
+        "Zwiebel und Knoblauch fein hacken. Mit dem Zucchini-Fruchtfleisch, rohem Bulgur, Paprikapulver, Minze, Salz, der Hälfte vom Feta und 3 EL passierten Tomaten mischen.",
+        "Restliche passierte Tomaten mit 150 ml Wasser verrühren und in eine Auflaufform gießen. Zucchinihälften mit der Füllung füllen und hineinsetzen, mit Öl beträufeln.",
+        "Abgedeckt 20 Min. backen – der Bulgur gart in der Füllung.",
+        "Restlichen Feta darüberbröseln und offen 10 Min. backen. Mit gehackter Petersilie bestreuen."
       ],
       "fam": "blech",
       "days": 2
@@ -8419,9 +8506,10 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Kartoffeln in dünne Scheiben, Rosenkohl halbieren, Zwiebel in Ringe – alles in die Form.",
-        "Kochcreme mit Brühe, Senf, Muskat, Salz und Pfeffer verrühren, drübergießen.",
-        "Abgedeckt 25 Min. backen, Käse und grob gehackte Walnüsse drüber, 15 Min. offen goldbraun backen."
+        "Ofen auf 200 °C vorheizen. Kartoffeln schälen und in dünne Scheiben schneiden, Rosenkohl putzen und halbieren, Zwiebel in Ringe schneiden.",
+        "Alles in einer Auflaufform verteilen.",
+        "Kochcreme mit Brühe, Senf, Muskat, Salz und Pfeffer verrühren und darübergießen.",
+        "Abgedeckt 25 Min. backen. Käse und grob gehackte Walnüsse darüberstreuen und offen 15 Min. backen, bis die Oberfläche goldbraun ist und die Kartoffeln weich sind."
       ],
       "fam": "kartoffelauflauf",
       "days": 3
@@ -8649,10 +8737,11 @@
         }
       ],
       "steps": [
-        "Zwiebel, Karotten und Sellerie würfeln, in 2 EL Öl 5 Min. dünsten, Knoblauch dazu.",
-        "Wirsing in Streifen, Tomaten, Bohnen samt Flüssigkeit, Brühe und Rosmarin dazu, 25 Min. köcheln.",
-        "Brot in Stücke zupfen, unterrühren, 5 Min. ziehen lassen, bis es sämig wird.",
-        "Mit Olivenöl beträufeln, optional Parmesan."
+        "Zwiebel, Karotten und Sellerie würfeln, Knoblauch hacken. Wirsing vierteln, Strunk entfernen und in Streifen schneiden.",
+        "2 EL Öl in einem großen Topf erhitzen, Zwiebel, Karotten und Sellerie 5 Min. dünsten, Knoblauch 1 Min. mitdünsten.",
+        "Wirsing, gehackte Tomaten, Bohnen samt Flüssigkeit, Brühe, Rosmarin und etwas Chili dazugeben, aufkochen und 25 Min. köcheln. Salzen.",
+        "Brot in kleine Stücke zupfen, unterrühren und 5 Min. ziehen lassen, bis der Eintopf sämig wird.",
+        "In Teller füllen, mit Olivenöl beträufeln, optional Parmesan darüber."
       ],
       "fam": "eintopf",
       "days": 3
@@ -8768,10 +8857,11 @@
         }
       ],
       "steps": [
-        "Ofen 200 °C. Eine Zwiebel in Ringe, mit Öl aufs obere Drittel der Form legen – wird knusprig.",
-        "Reis, Blumenkohlröschen, Kichererbsen, Karottenwürfel, zweite Zwiebel, Ingwer, Knoblauch, Gewürze und 450 ml kochende Brühe in die Form, fest abdecken, 30 Min. backen.",
-        "Erbsen unterheben, offen 10 Min. backen.",
-        "Mit Joghurt (und optional Koriander) servieren."
+        "Ofen auf 200 °C vorheizen. Brühe aufkochen. Eine Zwiebel in feine Ringe schneiden und mit 1 EL Öl mischen. Die zweite Zwiebel, Ingwer und Knoblauch fein würfeln.",
+        "Blumenkohl in kleine Röschen teilen, Karotte würfeln, Kichererbsen abgießen und abspülen.",
+        "Reis, Blumenkohl, Kichererbsen, Karotte, gewürfelte Zwiebel, Ingwer, Knoblauch, Garam Masala, Kurkuma, Kreuzkümmel, Salz und restliches Öl in einer Auflaufform mischen. Kochende Brühe darübergießen.",
+        "Zwiebelringe obendrauf legen, Form fest abdecken und 30 Min. backen.",
+        "Erbsen unterheben und offen 10 Min. backen, bis der Reis weich und die Zwiebeln knusprig sind. Mit Joghurt und optional Koriander servieren."
       ],
       "fam": "reisauflauf",
       "days": 3
@@ -8986,9 +9076,10 @@
         }
       ],
       "steps": [
-        "Soja 10 Min. in heißer Brühe einweichen, ausdrücken (Brühe aufheben).",
-        "Zwiebeln und Soja in Öl kräftig anbraten, Tomatenmark und Paprikapulver kurz mitrösten.",
-        "Sauerkraut, Paprikastreifen, Kartoffelwürfel, Knoblauch, Kümmel, Majoran und die Brühe dazu, zugedeckt 30 Min. köcheln.",
+        "Sojageschnetzeltes 10 Min. in der heißen Brühe einweichen, dann ausdrücken – die Brühe auffangen und aufheben.",
+        "Zwiebeln würfeln, Knoblauch hacken, Paprika in Streifen schneiden, Kartoffeln schälen und würfeln. Sauerkraut abtropfen lassen.",
+        "Öl in einem großen Topf erhitzen, Zwiebeln und Soja 5 Min. kräftig anbraten. Tomatenmark und Paprikapulver 1 Min. mitrösten (nicht zu heiß, sonst wird es bitter).",
+        "Sauerkraut, Paprika, Kartoffeln, Knoblauch, Kümmel, Majoran und die aufgefangene Brühe dazugeben, aufkochen und zugedeckt 30 Min. köcheln, bis die Kartoffeln weich sind. Salzen.",
         "Mit einem Klecks Schmand servieren."
       ],
       "fam": "eintopf",
@@ -9075,10 +9166,11 @@
         }
       ],
       "steps": [
-        "Brotwürfel in 2 EL Öl knusprig rösten, herausnehmen.",
-        "Zwiebel und Knoblauch im restlichen Öl dünsten, Paprikapulver und Kreuzkümmel kurz mitrösten.",
-        "Tomaten, Kichererbsen samt etwas Flüssigkeit und gefrorenen Spinat dazu, 12 Min. köcheln.",
-        "Die Hälfte der Brotwürfel mit Essig zerdrücken, unterrühren (bindet die Soße), Rest obendrauf."
+        "Brot in kleine Würfel schneiden. 2 EL Öl in einem Topf erhitzen und die Brotwürfel darin 4–5 Min. knusprig rösten, herausnehmen.",
+        "Zwiebel und Knoblauch fein hacken und im restlichen Öl 4 Min. dünsten. Paprikapulver und Kreuzkümmel 30 Sek. mitrösten.",
+        "Gehackte Tomaten, Kichererbsen samt etwas Flüssigkeit aus der Dose und den gefrorenen Spinat dazugeben, salzen und 12 Min. köcheln, bis der Spinat aufgetaut ist.",
+        "Die Hälfte der Brotwürfel mit dem Essig in einer Tasse zerdrücken und unterrühren – das bindet die Soße.",
+        "Abschmecken und die restlichen Brotwürfel darüberstreuen."
       ],
       "fam": "eintopf",
       "days": 2
@@ -9188,10 +9280,11 @@
         }
       ],
       "steps": [
-        "Reis kochen.",
-        "Pilze in Scheiben in Öl kräftig anbraten, bis sie Farbe haben, Zwiebel und Paprikastreifen dazu, 5 Min.",
-        "Tomatenmark und Paprikapulver kurz mitrösten, Brühe angießen, 3 Min. köcheln.",
-        "Herd klein, Schmand, Senf und Gewürzgurken in Streifen unterrühren, abschmecken, mit Reis (und Petersilie) servieren."
+        "Reis nach Packungsangabe kochen. Pilze in Scheiben schneiden, Zwiebel würfeln, Paprika in Streifen, Gewürzgurken in feine Streifen schneiden.",
+        "Öl in einer großen Pfanne stark erhitzen, Pilze darin 5 Min. kräftig anbraten, bis sie Farbe haben. Zwiebel und Paprika dazugeben und 5 Min. mitbraten.",
+        "Tomatenmark und Paprikapulver 1 Min. mitrösten, Brühe angießen und 3 Min. köcheln.",
+        "Hitze klein stellen, Schmand, Senf und Gewürzgurken unterrühren (nicht mehr kochen lassen), mit Salz und Pfeffer abschmecken.",
+        "Mit Reis servieren, optional mit Petersilie."
       ],
       "fam": "kohlpfanne",
       "days": 2
@@ -9508,10 +9601,11 @@
         }
       ],
       "steps": [
-        "Reis kochen und auf einem Teller ausdampfen lassen (oder Reis vom Vortag nehmen).",
-        "Karottenwürfel und Lauchringe in Öl 4 Min. scharf anbraten, Knoblauch, Ingwer und Erbsen dazu.",
-        "Gemüse zur Seite schieben, Eier in die Pfanne schlagen, stocken lassen, zerteilen.",
-        "Reis dazu, 3–4 Min. braten, mit Sojasauce würzen, Sesam drüber."
+        "Reis kochen und auf einem Teller ausdampfen lassen – Reis vom Vortag ist ideal, weil er beim Braten nicht klebt.",
+        "Karotten klein würfeln, Lauch in dünne Ringe schneiden, Knoblauch und Ingwer fein hacken.",
+        "Öl in einer großen Pfanne stark erhitzen, Karotten und Lauch 4 Min. braten. Knoblauch, Ingwer und gefrorene Erbsen dazugeben und 2 Min. mitbraten.",
+        "Gemüse an den Rand schieben, Eier in die Mitte schlagen, unter Rühren stocken lassen und zerteilen.",
+        "Reis dazugeben und 3–4 Min. unter Wenden braten, mit Sojasauce würzen und mit Sesam bestreuen."
       ],
       "fam": "asia",
       "days": 2
@@ -9605,10 +9699,11 @@
       ],
       "prep": "Pangasius heute Abend aus dem Tiefkühler in den Kühlschrank legen.",
       "steps": [
-        "Kartoffeln schälen, in Salzwasser 20 Min. kochen.",
-        "Ofen 200 °C. Kochcreme mit Senf, 2 EL Dill, Zitronensaft, Salz verrühren, in eine Form, Fisch hinein, mit Soße bedecken, 18–20 Min. backen.",
-        "Gurke hobeln, mit Zwiebelringen, Essig, Salz, Zucker und Dill mischen.",
-        "Alles zusammen servieren, Soße über die Kartoffeln."
+        "Kartoffeln schälen, halbieren und in Salzwasser 20 Min. weich kochen.",
+        "Ofen auf 200 °C vorheizen. Kochcreme mit Senf, 2 EL Dill, Zitronensaft und Salz verrühren und in eine Auflaufform gießen.",
+        "Gefrorene Fischfilets hineinlegen und mit der Soße bedecken. 18–20 Min. backen, bis der Fisch nicht mehr glasig ist.",
+        "Gurke in dünne Scheiben hobeln, Zwiebel in feine Ringe schneiden. Mit Essig, Salz, einer Prise Zucker und restlichem Dill mischen.",
+        "Fisch mit Kartoffeln und Gurkensalat servieren, die Senfsoße über die Kartoffeln geben."
       ],
       "fam": "fischblech",
       "days": 2
@@ -9813,10 +9908,11 @@
         }
       ],
       "steps": [
-        "Zwiebel, Karotte und Sellerie fein würfeln, in 2 EL Öl 6 Min. dünsten, Knoblauch, Rosmarin und Tomatenmark kurz mitrösten.",
-        "Kichererbsen dazu, ein Drittel davon mit dem Löffel zerdrücken, Brühe angießen, aufkochen.",
-        "Nudeln direkt im Topf 10–12 Min. garen, öfter umrühren, bis es sämig ist.",
-        "Mit Parmesan, Chiliflocken und einem Schuss Öl servieren."
+        "Zwiebel, Karotte und Sellerie fein würfeln, Knoblauch hacken. Kichererbsen abgießen und abspülen.",
+        "2 EL Öl in einem Topf erhitzen, Zwiebel, Karotte und Sellerie 6 Min. dünsten. Knoblauch, Rosmarin und Tomatenmark 1 Min. mitrösten.",
+        "Kichererbsen dazugeben, ein Drittel davon mit dem Löffel zerdrücken. Brühe angießen und aufkochen.",
+        "Nudeln direkt im Topf 10–12 Min. garen, öfter umrühren, bis sie weich sind und alles sämig ist. Ist es zu dick, etwas Wasser dazugeben.",
+        "Mit Salz abschmecken und mit Parmesan, Chiliflocken und einem Schuss Öl servieren."
       ],
       "fam": "eintopf",
       "days": 3
@@ -9902,9 +9998,11 @@
         }
       ],
       "steps": [
-        "Ofen 220 °C. Gnocchi, Kirschtomaten, Zucchiniwürfel und Knoblauch mit Öl, Oregano und Salz in einer Form mischen.",
-        "20 Min. backen, einmal umrühren, bis die Tomaten aufplatzen.",
-        "Mozzarella zerzupft drauf, 5 Min. weiter, mit Basilikum servieren."
+        "Ofen auf 220 °C vorheizen. Zucchini in Würfel schneiden, Knoblauch in Scheiben.",
+        "Gnocchi (roh, direkt aus der Packung), Kirschtomaten, Zucchini und Knoblauch in einer Auflaufform mit Öl, Oregano, Salz und Pfeffer mischen.",
+        "20 Min. backen, nach 10 Min. einmal umrühren, bis die Tomaten aufplatzen und die Gnocchi leicht Farbe haben.",
+        "Mozzarella in Stücke zupfen, darauf verteilen und 5 Min. weiterbacken, bis er schmilzt.",
+        "Mit Basilikumblättern bestreuen und servieren."
       ],
       "fam": "gnocchi",
       "days": 2
@@ -10581,7 +10679,7 @@
         }
       ],
       "steps": [
-        "Reis kochen. Zwiebel und Knoblauch fein würfeln, beide Bohnensorten abgießen und abspülen.",
+        "Reis kochen. Zwiebel und Knoblauch fein würfeln, Kidneybohnen und schwarze Bohnen abgießen und abspülen.",
         "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Tomatenmark, Chili und Kreuzkümmel 1 Min. mitrösten.",
         "Bohnen, passierte Tomaten und eine Prise Kakao oder Zimt dazu, 15–20 Min. offen köcheln, bis es dick ist.",
         "Mit Salz abschmecken und mit Reis servieren, optional einen Klecks Schmand drauf."
@@ -10730,9 +10828,9 @@
       "note": "Klassiker aus Omas Küche – mit Veggie-Hack und alles in einer Form.",
       "ing": [
         {
-          "k": "paprika",
+          "k": "paprika_gross",
           "a": "4",
-          "n": "Paprika",
+          "n": "Paprika, groß (zum Füllen)",
           "o": "Obst & Gemüse",
           "all": true,
           "fresh": true

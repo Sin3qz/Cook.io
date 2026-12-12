@@ -69,6 +69,7 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 - Einkaufsliste **„Einkaufen für“**: nächste *Tage* (z. B. 4), nächste *Gerichte* (1, 2, 3 …) oder *Auswahl* – einzelne Gerichte anhaken
 - Einkaufsliste: eigenes Eingabefeld, **Reihenfolge im Laden** einstellbar, **teilen** (WhatsApp, Notizen …)
 - **leer** / **−1** / **Hinzufügen** direkt im Bestand, Suche im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
+- **Plan, der zum Vorrat passt:** Für die nächsten Kochtage wählt der Planer Gerichte, für die (fast) alles da ist – fehlende Hauptzutaten wiegen schwer. Ersatz wird klar angezeigt (z. B. „Spitzpaprika (statt Paprika) · 2“); zum Füllen braucht es große Paprika
 - **Nichts verderben lassen:** Der Plan nimmt zuerst, was bald abläuft – notfalls auch mit Ersatz (frischer statt TK-Brokkoli, jede Nudelsorte). Passt etwas in keinen Kochtag, schlägt die App ein schnelles Extra-Essen vor oder „Heute einfrieren“
 - Obst, Gemüse und Frühstückssachen (Brot, Toast, Aufstrich, Aufschnitt, Joghurt …) verschwinden am Tag nach Ablauf von selbst, alles andere 3 Tage danach
 - Mengen im Bestand: Obst & Gemüse in Stück (beim Bon aus dem Gewicht geschätzt), sonst Dose, Glas, Becher, Beutel oder Packung – ein Rezept mit „2 Paprika“ nimmt 2 Stück

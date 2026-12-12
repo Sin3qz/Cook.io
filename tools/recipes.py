@@ -179,7 +179,7 @@ rec(id="kuerbis_kichererbsen", t="Ofen-Hokkaido mit Kichererbsen, Feta & Walnüs
 rec(id="gefuellte_paprika", t="Gefüllte Paprika mit Couscous, Bohnen & Käse", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
     cuisine="mediterran", protein="Kidneybohnen & Käse", carb="Couscous", base="Tomate", veg=["Paprika", "Mais", "Tomate"], h=["huelsen", "rot"],
     serv="2 Portionen", rest="Tag 2: in der Form abgedeckt aufwärmen.", note="Die Paprika ist der Topf.",
-    ing=[I("paprika", "4", "Paprika", OG, all=True, fresh=True), I("couscous", "120 g", "Couscous", VS), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1),
+    ing=[I("paprika_gross", "4", "Paprika, groß (zum Füllen)", OG, all=True, fresh=True), I("couscous", "120 g", "Couscous", VS), I("kidney", "1 Dose", "Kidneybohnen", VS, use=1),
          I("mais", "1 Dose", "Mais", VS, use=1), I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), BASIS("Paprika, Kreuzkümmel, Salz")],
     steps=["Ofen 200 °C. Couscous mit 150 ml kochendem Wasser 5 Min. quellen lassen, mit Bohnen, Mais, Gewürzen mischen.",
            "Paprika halbieren, füllen, in die Form auf die gewürzten passierten Tomaten setzen.", "Abgedeckt 25 Min., Käse drauf, offen 10 Min."])
@@ -1242,7 +1242,7 @@ rec(id="bohnen_chili_reis", t="Schnelles Zwei-Bohnen-Chili mit Reis", type="onep
          I("reis", "150 g"), I("chili", "2 TL", "Chili-Gewürz", VS), I("tomatenmark", "1 EL", "Tomatenmark", VS), I("zwiebeln", "1"), I("knoblauch", "2 Zehen"), I("olivenoel", "1 EL"),
          BASIS("Kreuzkümmel, Salz, etwas Kakao oder Zimt")],
     opt=[I("schmand", "2 EL", "Schmand", KS), I("mais", "½ Dose", "Mais", VS)],
-    steps=["Reis kochen. Zwiebel und Knoblauch fein würfeln, beide Bohnensorten abgießen und abspülen.",
+    steps=["Reis kochen. Zwiebel und Knoblauch fein würfeln, Kidneybohnen und schwarze Bohnen abgießen und abspülen.",
            "Öl in einem Topf erhitzen, Zwiebel 3 Min. dünsten, Knoblauch, Tomatenmark, Chili und Kreuzkümmel 1 Min. mitrösten.",
            "Bohnen, passierte Tomaten und eine Prise Kakao oder Zimt dazu, 15–20 Min. offen köcheln, bis es dick ist.",
            "Mit Salz abschmecken und mit Reis servieren, optional einen Klecks Schmand drauf."])
@@ -1267,7 +1267,7 @@ rec(id="veggiehack_bolo", t="One-Pot-Nudeln Bolognese mit Veggie-Hack, Karotten 
 rec(id="veggiehack_paprika", t="Gefüllte Ofen-Paprika mit Veggie-Hack, Reis & Tomatensoße", type="onepot", time="20 Min. Arbeit · 35 Min. Ofen", cost=2,
     cuisine="ungarisch", protein="Veggie-Hack", carb="Reis", base="Tomate", veg=["Paprika", "Zucchini", "Tomate", "Zwiebel"], h=["soja", "rot", "gruen"],
     serv="2–3 Portionen", rest="Tag 2: abgedeckt bei 180 °C 15 Min. oder in der Mikrowelle.", note="Klassiker aus Omas Küche – mit Veggie-Hack und alles in einer Form.",
-    ing=[I("paprika", "4", "Paprika", OG, all=True, fresh=True), I("sojahack", "250 g", "Veggie-Hack (Kühlregal oder haltbar)", KS, all=True), I("reis", "80 g"), I("zucchini", "1 kleine", "Zucchini", OG, all=True, fresh=True),
+    ing=[I("paprika_gross", "4", "Paprika, groß (zum Füllen)", OG, all=True, fresh=True), I("sojahack", "250 g", "Veggie-Hack (Kühlregal oder haltbar)", KS, all=True), I("reis", "80 g"), I("zucchini", "1 kleine", "Zucchini", OG, all=True, fresh=True),
          I("passata", "500 g", "Passierte Tomaten", VS, use=1), I("kaese", "1 Handvoll", "Geriebener Käse", KS), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"),
          I("bruehe", "150 ml"), I("olivenoel", "1 EL"), BASIS("Paprikapulver, Majoran, Salz, Pfeffer")],
     opt=[I("schmand", "2 EL", "Schmand", KS)],
@@ -1404,6 +1404,13 @@ for _rid, _fam in {"veggiehack_bolo": "ofenpasta", "veggiehack_paprika": "blech"
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "steps_detail.py"), encoding="utf-8").read())
 for _rid, _st in STEPS.items():
     get(_rid)["steps"] = _st
+# zweite Runde: alle bisher knappen Anleitungen ausführlich (steps_detail2.py)
+exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "steps_detail2.py"), encoding="utf-8").read())
+for _rid, _st in STEPS2.items():
+    get(_rid)["steps"] = _st
+for _rid in ("gemuese_lasagne", "teriyaki_tofu", "shepherds_pie"):   # Anleitung brät in Öl an
+    if not any(i["k"] == "olivenoel" for i in get(_rid)["ing"]):
+        get(_rid)["ing"].append(I("olivenoel", "1 EL"))
 
 # Tage, die ein Gericht reicht (aus der Portionenzahl, für eine Person: 2–3 Tage)
 import re as _re
