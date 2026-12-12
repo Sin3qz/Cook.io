@@ -274,24 +274,42 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.evaluate(()=>location.hash='plan');if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Sofort-Karte fehlt');
   else if(/fehlt nur/.test(await p.textContent('#ready small')))fail('Sofort-Karte zeigt Rezept mit Einkauf, obwohl Vorratsküche geht');
   if(errs.length)fail('Bearbeiten/Schätzung Skriptfehler: '+errs.join(' | '));await ctx.close()}
- // Geräte-Abgleich über GitHub-Gist (nachgebildet): Einträge, Einstellungen und Rückgängig kommen auf dem anderen Gerät an
- {const gists={};const errs=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const dev=async()=>{const ctx=await b.newContext();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
-   await ctx.route('https://api.github.com/**',async route=>{const q=route.request(),u=q.url(),m=q.method();if(q.headers()['authorization']!=='Bearer ghp_test')return route.fulfill({status:401,body:'{}'});
+ // Geräte-Abgleich über GitHub-Gist (nachgebildet): Ablage wird angelegt bzw. mit dem Schlüssel wiedergefunden, Einträge/Einstellungen/Rückgängig wandern
+ {const gists={};const errs=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));let patches=0;
+  const dev=async(pre)=>{const ctx=await b.newContext();const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+   await ctx.route('https://api.github.com/**',async route=>{const q=route.request(),u=q.url(),m=q.method();if(!/^Bearer ghp_test[A-Za-z0-9_]{20}$/.test(q.headers()['authorization']||''))return route.fulfill({status:401,body:'{}'});
+    if(/\/gists\?/.test(u))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(Object.keys(gists).map(id=>({id,updated_at:'2026-12-11T12:00:00Z',files:{'vorrat-sync.json':{}}})))});
     if(m==='POST'){const id='abc123def456abc123de';gists[id]=JSON.parse(q.postData()).files['vorrat-sync.json'].content;return route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({id})})}
     const id=u.split('/gists/')[1];if(!(id in gists))return route.fulfill({status:404,body:'{}'});
     if(m==='GET')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({id,files:{'vorrat-sync.json':{content:gists[id]}}})});
-    gists[id]=JSON.parse(q.postData()).files['vorrat-sync.json'].content;return route.fulfill({status:200,contentType:'application/json',body:'{}'})});
-   await p.clock.install({time:new Date('2026-12-11T12:00:00')});await p.goto(FILE+'#mehr');return{ctx,p}};
-  const A=await dev();await A.p.fill('#gs_in','ghp_test');await A.p.click('#gs_new');await wait(400);await A.p.click('#gs_code');const code=await A.p.inputValue('#gs_codeout');
+    patches++;gists[id]=JSON.parse(q.postData()).files['vorrat-sync.json'].content;return route.fulfill({status:200,contentType:'application/json',body:'{}'})});
+   if(pre)await ctx.addInitScript(pre);await p.clock.install({time:new Date('2026-12-11T12:00:00')});await p.goto(FILE+'#mehr');return{ctx,p}};
+  const TOK='ghp_test'+'x'.repeat(20);
+  const A=await dev();await A.p.fill('#gs_in','ghp_falsch'+'y'.repeat(20));await A.p.click('#gs_join');await wait(400);
+  if(!/ungültig/.test(await A.p.textContent('#gs_state'))||await A.p.isVisible('#gs_on'))fail('Abgleich: falscher Schlüssel nicht gemeldet');
+  await A.p.fill('#gs_in','  '+TOK+'\n');await A.p.click('#gs_join');await wait(600);
+  if(!Object.keys(gists).length||!(await A.p.isVisible('#gs_on')))fail('Abgleich: Ablage nicht angelegt');
+  await A.p.click('#gs_code');const code=await A.p.inputValue('#gs_codeout');
   await A.p.evaluate(()=>{location.hash='plan';document.querySelectorAll('.taktbox').forEach(d=>d.open=true)});await A.p.click('.tk[data-r="2"]');
   const first=await A.p.evaluate(()=>window.__PLAN[0].id);const bt=A.p.locator(`button[data-k="cooked:${first}:0"]`).first();await bt.click();await bt.click();await wait(2200);
-  const B=await dev();await B.p.fill('#gs_in',code);await B.p.click('#gs_join');await wait(700);
+  // eine künftige Eintragsart, die diese Version nicht kennt, darf nicht verloren gehen
+  {const id=Object.keys(gists)[0];const d=JSON.parse(gists[id]);d.events.push({id:'zukunft-1',type:'zukunft',ref:'x',date:'2026-12-11',at:1});gists[id]=JSON.stringify(d)}
+  // Gerät B hatte schon eigene Einträge -> Rückfrage; „Nur Stand der Ablage“ verwirft sie
+  const B=await dev(()=>{if(!localStorage.getItem('vorrat-events'))localStorage.setItem('vorrat-events',JSON.stringify([{id:'shopadd-b-1',type:'shopadd',ref:'x',item:{n:'Doppelt gekauft'},date:'2026-12-10',at:5}]))});
+  await B.p.fill('#gs_in',TOK);await B.p.click('#gs_join');await wait(600);
+  if(!(await B.p.isVisible('#gs_choice')))fail('Abgleich: keine Rückfrage bei eigenen Einträgen auf Gerät B');
+  await B.p.click('#gs_take');await wait(700);
   if((await B.p.evaluate(()=>window.__PLAN[0].takt))!==2)fail('Abgleich: Einstellung (Rhythmus) nicht auf Gerät B');
   if(await B.p.evaluate(id=>window.__PLAN.some(x=>x.id===id),first))fail('Abgleich: gekochtes Gericht nicht auf Gerät B');
+  if(await B.p.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).some(e=>e.id==='shopadd-b-1')))fail('Abgleich: „Nur Stand der Ablage“ hat eigene Einträge behalten');
   await B.p.locator('.undo').first().click();await wait(2200);await A.p.evaluate(()=>location.hash='mehr');await A.p.click('#gs_now');await wait(700);
   if(!(await A.p.evaluate(id=>window.__PLAN.some(x=>x.id===id),first)))fail('Abgleich: Rückgängig von Gerät B kommt auf A nicht an');
-  if(errs.length)fail('Abgleich Skriptfehler: '+errs.join(' | '));await A.ctx.close();await B.ctx.close()}
+  if(!JSON.parse(Object.values(gists)[0]).events.some(e=>e.id==='zukunft-1'))fail('Abgleich: unbekannte Eintragsart ging verloren');
+  // Gerät C mit Verbindungscode (über Zeilen umbrochen eingefügt), ohne eigene Einträge -> keine Rückfrage
+  const C=await dev();await C.p.fill('#gs_in',code.slice(0,30)+'\n'+code.slice(30));await C.p.click('#gs_join');await wait(700);
+  if(!(await C.p.isVisible('#gs_on'))||!(await C.p.evaluate(id=>window.__PLAN.some(x=>x.id===id),first)))fail('Abgleich: Verbindungscode auf Gerät C klappt nicht');
+  const p0=patches;await C.p.click('#gs_now');await wait(500);await C.p.click('#gs_now');await wait(500);if(patches!==p0)fail('Abgleich: schreibt ohne Änderung erneut ('+(patches-p0)+'×)');
+  if(errs.length)fail('Abgleich Skriptfehler: '+errs.join(' | '));await A.ctx.close();await B.ctx.close();await C.ctx.close()}
  // Seite bleibt über Mitternacht offen -> muss ohne Neuladen neu rechnen
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const t0=new Date();t0.setHours(23,58,0,0);await p.clock.install({time:t0});await p.goto(FILE);
