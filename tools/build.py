@@ -51,21 +51,22 @@ def eff(x):
     return d(x["b"]) + dt.timedelta(days=x["d"] + (x.get("p", 0) if x.get("mhd") and not short(x) else 0))
 
 
-ALTF = {"paprika": {"spitzpaprika": 2}}   # 1 Paprika entspricht etwa 2 Spitzpaprika
+ALTF = {"paprika": {"spitzpaprika": 2}, "tomaten_dose": {"tomaten": 4}}   # 1 Paprika entspricht etwa 2 Spitzpaprika
 # Ersatz aus dem Bestand (gleiche Liste wie ALT in template.html)
-ALT = {"paprika": ["spitzpaprika"], "paprika_gross": ["paprika"], "tk_brokkoli": ["brokkoli"], "brokkoli": ["tk_brokkoli"], "gruene_bohnen": ["brechbohnen"], "tomaten_dose": ["passata"], "passata": ["tomaten_dose"],
+ALT = {"paprika": ["spitzpaprika"], "paprika_gross": ["paprika"], "tk_brokkoli": ["brokkoli"], "brokkoli": ["tk_brokkoli"], "gruene_bohnen": ["brechbohnen"], "tomaten_dose": ["passata", "tomaten"], "weisskohl": ["wirsing"], "wirsing": ["weisskohl"], "pak_choi": ["weisskohl"], "pastinaken": ["karotten"], "karotten": ["pastinaken"], "feta": ["ziegenkaese"], "passata": ["tomaten_dose"],
        "vollkornnudeln": ["spaghetti", "bandnudeln"], "spaghetti": ["vollkornnudeln", "bandnudeln"], "bandnudeln": ["vollkornnudeln", "spaghetti"],
        "kaese": ["raclette", "mozzarella"], "tomaten": ["kirschtomaten"], "kirschtomaten": ["tomaten"], "soja": ["sojahack"], "sojahack": ["soja"]}
 
 
 def find(stock, k, day, use=None):
-    c = [x for x in stock if (key(x) == k or key(x) in ALT.get(k, [])) and (x.get("c") is None or x["c"] >= 1)
+    fx = lambda x: ALTF.get(k, {}).get(key(x), 1)   # Ersatz mit Verhältnis: 4 Tomaten = 1 Dose
+    c = [x for x in stock if (key(x) == k or key(x) in ALT.get(k, [])) and (x.get("c") is None or x["c"] >= fx(x))
          and (eff(x) is None or eff(x) >= day)]
     c.sort(key=lambda x: eff(x) or dt.date.max)
     if not c or (use or 1) <= 1:
         return c[0] if c else None
     # mehrere Stück: alle Einträge derselben Zutat zählen zusammen (gleiche Regel wie in template.html)
-    return c[0] if any(x.get("c") is None for x in c) or sum(x["c"] for x in c) >= use else None
+    return c[0] if any(x.get("c") is None for x in c) or sum(x["c"] / fx(x) for x in c) >= use else None
 
 
 LEAD = re.compile(r"^(\d+|½|¼|¾)(?!\s*(g|kg|ml|l|EL|TL|cm)(\b|$))(?![\d,.])")

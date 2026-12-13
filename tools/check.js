@@ -201,12 +201,12 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  // Flexibel: früher/später verschiebt den Tag, das Gericht bleibt; nach dem Kochen wieder normal; Dringend-Hinweis mit Frist
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-08T10:00:00')});
   await p.addInitScript(()=>{if(!sessionStorage.getItem('i')){sessionStorage.setItem('i','1');localStorage.setItem('vorrat-events',JSON.stringify([{id:'c1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-08',at:1}]))}});
-  await p.goto(FILE);const p0=await p.evaluate(()=>window.__PLAN[0]);
+  await p.goto(FILE);const p0=await p.evaluate(()=>window.__PLAN[0]);if(!(await p.locator('.urgl').count()))fail('Hinweis „Muss weg“ fehlt');
   await p.click('.shiftb:has-text("früher")');await p.waitForTimeout(60);let q=await p.evaluate(()=>window.__PLAN[0]);
   if(q.id!==p0.id||q.date>=p0.date)fail(`Früher: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
   await p.click('.shiftb[data-to=""]');await p.click('.shiftb:has-text("später")');await p.waitForTimeout(60);q=await p.evaluate(()=>window.__PLAN[0]);
   if(q.id!==p0.id||q.date<=p0.date)fail(`Später: ${p0.id} ${p0.date} -> ${q.id} ${q.date}`);
-  if(!(await p.locator('.urgl').count()))fail('Hinweis „Muss weg“ fehlt');
+
   if(errs.length)fail('Verschieben Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Automatik: Obst & Gemüse verschwindet am Tag nach Ablauf (Gurke: bis 09.12. -> weg am 10.12.), Käse erst 3 Tage danach, Basics bleiben
  {const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-09T10:00:00')});await p.goto(FILE);

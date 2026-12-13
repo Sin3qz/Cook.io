@@ -1,7 +1,7 @@
 # Mein Vorrat
 
 Vorrat, Kochplan und Einkaufsliste in einer Seite – plant automatisch gesunde, abwechslungsreiche
-Gerichte aus 111 bewährten Rezepten (ohne Fleisch, Fisch ca. alle 3 Wochen, meist Pangasius), passend zu dem, was da ist und bald abläuft.
+Gerichte aus 120 bewährten Rezepten (ohne Fleisch, Fisch ca. alle 3 Wochen, meist Pangasius), passend zu dem, was da ist und bald abläuft.
 
 Läuft komplett im Browser, ohne Abo. Alle Einträge (gekocht, eingekauft, leer, Einstellungen …)
 werden auf dem Gerät gespeichert und – wenn eingerichtet – über eine private GitHub-Ablage

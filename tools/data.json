@@ -11892,6 +11892,906 @@
       ],
       "fam": "cremesuppe",
       "days": 3
+    },
+    {
+      "id": "fenchel_orangen_couscous",
+      "t": "Couscous-Salat mit Fenchel, Orange, Kichererbsen & Feta",
+      "type": "onepot",
+      "time": "20 Min., ohne Ofen",
+      "cost": 1,
+      "cuisine": "orientalisch",
+      "protein": "Kichererbsen & Feta",
+      "carb": "Couscous",
+      "base": "Zitrone-Öl",
+      "veg": [
+        "Fenchel",
+        "Orange",
+        "Petersilie"
+      ],
+      "h": [
+        "gruen",
+        "huelsen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: kalt als Salat, schmeckt durchgezogen noch besser.",
+      "note": "Frisch und schnell – verbraucht Fenchel und Orangen.",
+      "ing": [
+        {
+          "k": "couscous",
+          "a": "150 g",
+          "n": "Couscous",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "fenchel",
+          "a": "1 Knolle",
+          "n": "Fenchel",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "orangen",
+          "a": "2",
+          "n": "Orangen",
+          "o": "Obst & Gemüse",
+          "all": true
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "feta",
+          "a": "100 g",
+          "n": "Feta/Hirtenkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "bruehe",
+          "a": "200 ml",
+          "n": "Gemüsebrühe",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kreuzkümmel, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Brühe aufkochen. Couscous in eine Schüssel geben, mit der kochenden Brühe übergießen, abdecken und 5 Min. quellen lassen, dann mit einer Gabel auflockern und etwas abkühlen lassen.",
+        "Fenchel halbieren, den harten Strunk keilförmig herausschneiden und den Fenchel in sehr dünne Streifen hobeln oder schneiden. Das Fenchelgrün hacken und aufheben.",
+        "Orangen schälen, dabei auch die weiße Haut entfernen, und in Stücke schneiden. Kichererbsen abgießen und abspülen.",
+        "Saft der Zitrone mit Öl, Kreuzkümmel, Salz und Pfeffer verrühren.",
+        "Couscous mit Fenchel, Orangen, Kichererbsen, gehackter Petersilie und dem Dressing mischen. Feta darüberbröseln und mit dem Fenchelgrün bestreuen."
+      ],
+      "fam": "getreide",
+      "days": 2
+    },
+    {
+      "id": "ofen_fenchel_bohnen",
+      "t": "Ofen-Fenchel mit Kartoffeln, weißen Bohnen, Zitrone & Parmesan",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 40 Min. Ofen",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Weiße Bohnen & Parmesan",
+      "carb": "Kartoffeln",
+      "base": "Zitrone-Öl",
+      "veg": [
+        "Fenchel",
+        "Zwiebel",
+        "Tomate"
+      ],
+      "h": [
+        "gruen",
+        "huelsen"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: bei 200 °C 10 Min. aufwärmen.",
+      "note": "Ein Blech: Fenchel wird im Ofen süß und weich.",
+      "ing": [
+        {
+          "k": "fenchel",
+          "a": "2 Knollen",
+          "n": "Fenchel",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "600 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "parmesan",
+          "a": "40 g",
+          "n": "Parmesan/Hartkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zitrone",
+          "a": "1",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "3 Zehen",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Oregano, Chiliflocken, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "kirschtomaten",
+          "a": "200 g",
+          "n": "Kirschtomaten",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Ofen auf 220 °C vorheizen. Kartoffeln waschen und in Spalten schneiden, mit 1 EL Öl und Salz aufs Blech geben und 15 Min. vorbacken.",
+        "Fenchel halbieren, Strunk herausschneiden und in Spalten schneiden. Zwiebel in Spalten schneiden, Knoblauchzehen andrücken. Bohnen abgießen und abspülen.",
+        "Fenchel, Zwiebel, Knoblauch und Bohnen (optional Kirschtomaten) mit dem restlichen Öl, Oregano, Chiliflocken, Salz und abgeriebener Zitronenschale mischen und zu den Kartoffeln aufs Blech geben.",
+        "25 Min. backen, bis der Fenchel weich ist und an den Rändern bräunt. Nach der Hälfte einmal wenden.",
+        "Mit Zitronensaft beträufeln und Parmesan darüberhobeln."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "ziegenkaese_spinat_pasta",
+      "t": "Spinat-Pasta mit Ziegenfrischkäse, Zitrone & Walnüssen",
+      "type": "onepot",
+      "time": "20 Min. Topf",
+      "cost": 2,
+      "cuisine": "französisch",
+      "protein": "Ziegenfrischkäse",
+      "carb": "Nudeln",
+      "base": "Käsesahne",
+      "veg": [
+        "Spinat",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "nuesse"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.",
+      "note": "Cremig ohne Sahne – der Ziegenfrischkäse schmilzt zur Soße.",
+      "ing": [
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Penne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ziegenkaese",
+          "a": "150 g",
+          "n": "Ziegenfrischkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "zitrone",
+          "a": "½",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Spinat in einer Schüssel antauen lassen. Zwiebel und Knoblauch fein würfeln. Reichlich Salzwasser aufkochen und die Nudeln darin bissfest kochen.",
+        "Öl in einer großen Pfanne erhitzen, Zwiebel 3 Min. dünsten, Knoblauch 1 Min. mitdünsten. Spinat dazugeben und 4 Min. mitgaren, mit Muskat, Salz und Pfeffer würzen.",
+        "Eine Tasse Nudelwasser abnehmen, Nudeln abgießen und in die Pfanne geben.",
+        "Ziegenfrischkäse in Stücken und 4–5 EL Nudelwasser dazugeben und unterrühren, bis eine cremige Soße entsteht. Mit Zitronenabrieb und etwas Saft abschmecken.",
+        "Optional grob gehackte Walnüsse in einer trockenen Pfanne kurz rösten und darüberstreuen."
+      ],
+      "fam": "ofenpasta",
+      "days": 2
+    },
+    {
+      "id": "quark_nudelauflauf",
+      "t": "Nudelauflauf mit Quark, Spinat & Tomaten",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 30 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Quark & Käse",
+      "carb": "Nudeln",
+      "base": "Quark",
+      "veg": [
+        "Spinat",
+        "Tomate",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen"
+      ],
+      "serv": "3 Portionen",
+      "rest": "Tag 2: in Stücken bei 180 °C 15 Min. aufwärmen.",
+      "note": "Viel Eiweiß dank Quark – verbraucht Quark und frische Tomaten.",
+      "ing": [
+        {
+          "k": "vollkornnudeln",
+          "a": "250 g",
+          "n": "Vollkorn-Penne",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "quark",
+          "a": "250 g",
+          "n": "Magerquark",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tk_spinat",
+          "a": "6 Nocken",
+          "n": "TK-Blattspinat",
+          "o": "Tiefkühler"
+        },
+        {
+          "k": "tomaten",
+          "a": "3",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "eier",
+          "a": "2",
+          "n": "Eier",
+          "o": "Kühlschrank",
+          "use": 2
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Muskat, Oregano, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen auf 200 °C vorheizen. Nudeln in Salzwasser 2 Min. kürzer als auf der Packung kochen und abgießen. Spinat antauen lassen und gut ausdrücken.",
+        "Zwiebel und Knoblauch fein würfeln. Tomaten in Scheiben schneiden.",
+        "Quark mit Eiern, Zwiebel, Knoblauch, Muskat, Salz und Pfeffer glatt rühren, Spinat untermischen.",
+        "Nudeln mit der Quarkmasse mischen und in eine Auflaufform geben. Tomatenscheiben darauflegen, mit Oregano und etwas Salz würzen und den Käse darüberstreuen.",
+        "30 Min. backen, bis die Masse gestockt und der Käse goldbraun ist. 5 Min. stehen lassen, dann servieren."
+      ],
+      "fam": "ofenpasta",
+      "days": 3
+    },
+    {
+      "id": "panzanella_bohnen",
+      "t": "Brotsalat (Panzanella) mit Tomaten, Gurke, weißen Bohnen & Basilikum",
+      "type": "onepot",
+      "time": "20 Min., ohne Ofen",
+      "cost": 1,
+      "cuisine": "italienisch",
+      "protein": "Weiße Bohnen",
+      "carb": "Brot",
+      "base": "Essig-Öl",
+      "veg": [
+        "Tomate",
+        "Gurke",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "huelsen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Am besten frisch – Brot und Dressing getrennt aufbewahren.",
+      "note": "Verwertet Brot vom Vortag, Tomaten und Gurke.",
+      "ing": [
+        {
+          "k": "schwarzbrot",
+          "a": "4 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "tomaten",
+          "a": "4",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "gurke",
+          "a": "1",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "weisse_bohnen",
+          "a": "1 Dose",
+          "n": "Weiße Bohnen",
+          "o": "Vorratsschrank",
+          "all": true
+        },
+        {
+          "k": "basilikum",
+          "a": "1 Topf",
+          "n": "Basilikum",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "essig",
+          "a": "2 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "4 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "feta",
+          "a": "100 g",
+          "n": "Feta/Hirtenkäse",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Brot in 2 cm große Würfel schneiden. 2 EL Öl in einer Pfanne erhitzen und die Brotwürfel darin 5 Min. rundum knusprig rösten.",
+        "Tomaten grob würfeln, Gurke längs halbieren und in Scheiben schneiden, rote Zwiebel in feine Ringe schneiden. Bohnen abgießen und abspülen.",
+        "Essig mit restlichem Öl, gepresstem Knoblauch, Salz und Pfeffer verrühren.",
+        "Tomaten, Gurke, Zwiebel, Bohnen und Dressing mischen und 5 Min. ziehen lassen – die Tomaten geben Saft ab.",
+        "Kurz vor dem Essen Brotwürfel und Basilikumblätter unterheben, optional Feta darüberbröseln."
+      ],
+      "fam": "salat",
+      "days": 2
+    },
+    {
+      "id": "rote_bete_linsen_ofen",
+      "t": "Ofen-Rote-Bete mit Linsen, Ziegenfrischkäse & Walnüssen",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 45 Min. Ofen",
+      "cost": 2,
+      "cuisine": "europäisch",
+      "protein": "Linsen & Ziegenfrischkäse",
+      "carb": "Linsen",
+      "base": "Balsamico-Öl",
+      "veg": [
+        "Rote Bete",
+        "Zwiebel",
+        "Feldsalat"
+      ],
+      "h": [
+        "huelsen",
+        "rot",
+        "nuesse"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: kalt als Salat oder kurz aufwärmen.",
+      "note": "Erdig-süß aus dem Ofen – verbraucht Rote Bete und Ziegenfrischkäse.",
+      "ing": [
+        {
+          "k": "rote_bete",
+          "a": "4",
+          "n": "Rote Bete (roh)",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "linsen",
+          "a": "150 g",
+          "n": "Linsen (grün/braun)",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "ziegenkaese",
+          "a": "150 g",
+          "n": "Ziegenfrischkäse",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "walnuesse",
+          "a": "1 Handvoll",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "essig",
+          "a": "2 EL",
+          "n": "Essig",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Thymian, Salz, Pfeffer, Prise Zucker",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "feldsalat",
+          "a": "100 g",
+          "n": "Feldsalat",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Ofen auf 200 °C vorheizen. Rote Bete schälen (am besten mit Handschuhen) und in Spalten schneiden, Zwiebel in Spalten schneiden.",
+        "Rote Bete und Zwiebel auf einem Blech mit 2 EL Öl, Thymian und Salz mischen und 40–45 Min. rösten, bis sie weich sind (mit einem Messer prüfen).",
+        "Inzwischen die Linsen abspülen und in reichlich Wasser 20–25 Min. bissfest kochen, abgießen.",
+        "Linsen noch warm mit Essig, restlichem Öl, Salz, Pfeffer und einer Prise Zucker mischen.",
+        "Linsen auf Teller geben, Rote Bete daraufsetzen, Ziegenfrischkäse in Klecksen darauf verteilen und mit grob gehackten Walnüssen bestreuen. Optional mit Feldsalat."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "halloumi_wraps",
+      "t": "Halloumi-Wraps mit Paprika, Gurke & Joghurt-Minz-Dip",
+      "type": "onepot",
+      "time": "20 Min. Pfanne",
+      "cost": 2,
+      "cuisine": "griechisch",
+      "protein": "Halloumi",
+      "carb": "Wraps",
+      "base": "Joghurt",
+      "veg": [
+        "Paprika",
+        "Gurke",
+        "Zwiebel"
+      ],
+      "h": [
+        "gruen",
+        "rot"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Am besten frisch – Halloumi wird kalt fest.",
+      "note": "Schnell aus der Pfanne – verbraucht Halloumi, Paprika und Gurke.",
+      "ing": [
+        {
+          "k": "halloumi",
+          "a": "1 Packung (225 g)",
+          "n": "Halloumi",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "wraps",
+          "a": "4",
+          "n": "Wraps",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "paprika",
+          "a": "2",
+          "n": "Paprika",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "gurke",
+          "a": "½",
+          "n": "Gurke",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "naturjoghurt",
+          "a": "150 g",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "zitrone",
+          "a": "½",
+          "n": "Zitrone",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Minze getrocknet, Paprikapulver, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "minze",
+          "a": "½ Bund",
+          "n": "Minze (frisch oder TK)",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Paprika in Streifen, rote Zwiebel in Ringe schneiden. Gurke grob raspeln und leicht ausdrücken.",
+        "Joghurt mit Gurke, gepresstem Knoblauch, Minze, einem Spritzer Zitronensaft und Salz zum Dip verrühren.",
+        "Halloumi in 1 cm dicke Scheiben schneiden. Öl in einer Pfanne erhitzen, Paprika und Zwiebel 5 Min. braten, mit Paprikapulver und Salz würzen, herausnehmen.",
+        "Halloumi in derselben Pfanne ohne weiteres Öl je Seite 2 Min. goldbraun braten.",
+        "Wraps kurz in der trockenen Pfanne erwärmen, mit Dip bestreichen und mit Paprika, Zwiebel und Halloumi füllen."
+      ],
+      "fam": "wrap",
+      "days": 2
+    },
+    {
+      "id": "wurzelgemuese_kraeuterquark",
+      "t": "Ofen-Wurzelgemüse mit Pastinaken, Karotten, Kichererbsen & Kräuterquark",
+      "type": "onepot",
+      "time": "15 Min. Arbeit · 35 Min. Ofen",
+      "cost": 1,
+      "cuisine": "deutsch",
+      "protein": "Kichererbsen & Quark",
+      "carb": "Kartoffeln",
+      "base": "Kräuterquark",
+      "veg": [
+        "Pastinaken",
+        "Karotte",
+        "Zwiebel",
+        "Petersilie"
+      ],
+      "h": [
+        "gruen",
+        "huelsen",
+        "orange"
+      ],
+      "serv": "2–3 Portionen",
+      "rest": "Tag 2: Gemüse bei 200 °C aufbacken, Quark kalt dazu.",
+      "note": "Ein Blech Wintergemüse – verbraucht Pastinaken, Karotten und Quark.",
+      "ing": [
+        {
+          "k": "pastinaken",
+          "a": "3",
+          "n": "Pastinaken",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "karotten",
+          "a": "3",
+          "n": "Karotten",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "kartoffeln",
+          "a": "400 g",
+          "n": "Kartoffeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "kichererbsen",
+          "a": "1 Dose",
+          "n": "Kichererbsen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "quark",
+          "a": "250 g",
+          "n": "Magerquark",
+          "o": "Kühlschrank",
+          "all": true
+        },
+        {
+          "k": "petersilie",
+          "a": "½ Bund",
+          "n": "Petersilie",
+          "o": "Obst & Gemüse",
+          "fresh": true
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "knoblauch",
+          "a": "1 Zehe",
+          "n": "Knoblauch",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "3 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Paprikapulver, Kreuzkümmel, Salz, Pfeffer",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Ofen auf 210 °C vorheizen. Pastinaken, Karotten und Kartoffeln schälen und in gleich große Stifte schneiden, Zwiebel in Spalten. Kichererbsen abgießen und trockentupfen.",
+        "Alles auf einem Blech mit Öl, Paprikapulver, Kreuzkümmel und Salz mischen und gleichmäßig verteilen.",
+        "30–35 Min. rösten, nach der Hälfte einmal wenden, bis das Gemüse weich ist und Röstspuren hat und die Kichererbsen knusprig sind.",
+        "Quark mit gehackter Petersilie, gepresstem Knoblauch, Salz, Pfeffer und 2–3 EL Wasser glatt rühren.",
+        "Ofengemüse mit dem Kräuterquark servieren."
+      ],
+      "fam": "blech",
+      "days": 2
+    },
+    {
+      "id": "avocado_bohnen_bowl",
+      "t": "Bohnen-Bowl mit Avocado, Mais, Tomaten & Limettenreis",
+      "type": "onepot",
+      "time": "25 Min., ein Topf",
+      "cost": 1,
+      "cuisine": "mexikanisch",
+      "protein": "Schwarze Bohnen",
+      "carb": "Reis",
+      "base": "Limette",
+      "veg": [
+        "Avocado",
+        "Tomate",
+        "Mais",
+        "Zwiebel"
+      ],
+      "h": [
+        "huelsen",
+        "gruen"
+      ],
+      "serv": "2 Portionen",
+      "rest": "Tag 2: Reis und Bohnen aufwärmen, Avocado frisch.",
+      "note": "Bunte Bowl – verbraucht Avocado und frische Tomaten.",
+      "ing": [
+        {
+          "k": "reis",
+          "a": "150 g",
+          "n": "Reis",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "schwarze_bohnen",
+          "a": "1 Dose",
+          "n": "Schwarze Bohnen",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "avocado",
+          "a": "1",
+          "n": "Avocado",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "mais",
+          "a": "1 Dose",
+          "n": "Mais",
+          "o": "Vorratsschrank",
+          "use": 1
+        },
+        {
+          "k": "tomaten",
+          "a": "2",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse",
+          "all": true,
+          "fresh": true
+        },
+        {
+          "k": "limette",
+          "a": "1",
+          "n": "Limette",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "zwiebeln",
+          "a": "1 rote",
+          "n": "Zwiebeln",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "olivenoel",
+          "a": "1 EL",
+          "n": "Olivenöl",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "gewuerze",
+          "a": "Kreuzkümmel, Chili, Salz",
+          "n": "Gewürze",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "opt": [
+        {
+          "k": "naturjoghurt",
+          "a": "3 EL",
+          "n": "Naturjoghurt",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "koriander",
+          "a": "½ Bund",
+          "n": "Koriander",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Reis nach Packungsangabe kochen und mit dem Saft einer halben Limette und etwas Salz mischen.",
+        "Bohnen und Mais abgießen und abspülen. Rote Zwiebel fein würfeln, die Hälfte davon in einer kleinen Pfanne mit dem Öl 3 Min. dünsten.",
+        "Bohnen, Mais, Kreuzkümmel, Chili und 3 EL Wasser zur Zwiebel geben, salzen und 5 Min. erhitzen.",
+        "Tomaten würfeln und mit der restlichen rohen Zwiebel, Salz und etwas Limettensaft mischen. Avocado halbieren, entkernen, in Würfel schneiden und mit Limettensaft beträufeln.",
+        "Reis in Schalen verteilen, Bohnen-Mais, Tomaten und Avocado darauf anrichten. Optional mit Joghurt und Koriander."
+      ],
+      "fam": "bowl",
+      "days": 2
     }
   ]
 }
