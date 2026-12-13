@@ -1400,6 +1400,124 @@ for _rid, _fam in {"veggiehack_bolo": "ofenpasta", "veggiehack_paprika": "blech"
                    "suesskartoffel_linsen_suppe": "cremesuppe"}.items():
     get(_rid)["fam"] = _fam
 
+# ---------- Spontan-Einkauf: Rezepte für frische Zutaten, die bisher in höchstens 2 Rezepten vorkamen ----------
+rec(id="fenchel_orangen_couscous", t="Couscous-Salat mit Fenchel, Orange, Kichererbsen & Feta", type="onepot", time="20 Min., ohne Ofen", cost=1,
+    cuisine="orientalisch", protein="Kichererbsen & Feta", carb="Couscous", base="Zitrone-Öl", veg=["Fenchel", "Orange", "Petersilie"], h=["gruen", "huelsen"],
+    serv="2 Portionen", rest="Tag 2: kalt als Salat, schmeckt durchgezogen noch besser.", note="Frisch und schnell – verbraucht Fenchel und Orangen.",
+    ing=[I("couscous", "150 g", "Couscous", VS), I("fenchel", "1 Knolle", "Fenchel", OG, all=True, fresh=True), I("orangen", "2", "Orangen", OG, all=True),
+         I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("feta", "100 g", "Feta/Hirtenkäse", KS, all=True), I("zitrone", "1", "Zitrone", OG),
+         I("petersilie", "½ Bund", "Petersilie", OG, fresh=True), I("bruehe", "200 ml"), I("olivenoel", "3 EL"), BASIS("Kreuzkümmel, Salz, Pfeffer")],
+    steps=["Brühe aufkochen. Couscous in eine Schüssel geben, mit der kochenden Brühe übergießen, abdecken und 5 Min. quellen lassen, dann mit einer Gabel auflockern und etwas abkühlen lassen.",
+           "Fenchel halbieren, den harten Strunk keilförmig herausschneiden und den Fenchel in sehr dünne Streifen hobeln oder schneiden. Das Fenchelgrün hacken und aufheben.",
+           "Orangen schälen, dabei auch die weiße Haut entfernen, und in Stücke schneiden. Kichererbsen abgießen und abspülen.",
+           "Saft der Zitrone mit Öl, Kreuzkümmel, Salz und Pfeffer verrühren.",
+           "Couscous mit Fenchel, Orangen, Kichererbsen, gehackter Petersilie und dem Dressing mischen. Feta darüberbröseln und mit dem Fenchelgrün bestreuen."])
+
+rec(id="ofen_fenchel_bohnen", t="Ofen-Fenchel mit Kartoffeln, weißen Bohnen, Zitrone & Parmesan", type="onepot", time="15 Min. Arbeit · 40 Min. Ofen", cost=1,
+    cuisine="italienisch", protein="Weiße Bohnen & Parmesan", carb="Kartoffeln", base="Zitrone-Öl", veg=["Fenchel", "Zwiebel", "Tomate"], h=["gruen", "huelsen"],
+    serv="2–3 Portionen", rest="Tag 2: bei 200 °C 10 Min. aufwärmen.", note="Ein Blech: Fenchel wird im Ofen süß und weich.",
+    ing=[I("fenchel", "2 Knollen", "Fenchel", OG, all=True, fresh=True), I("kartoffeln", "600 g", "Kartoffeln", OG), I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True),
+         I("parmesan", "40 g", "Parmesan/Hartkäse", KS), I("zitrone", "1", "Zitrone", OG), I("zwiebeln", "1"), I("knoblauch", "3 Zehen"), I("olivenoel", "3 EL"),
+         BASIS("Oregano, Chiliflocken, Salz, Pfeffer")],
+    opt=[I("kirschtomaten", "200 g", "Kirschtomaten", OG)],
+    steps=["Ofen auf 220 °C vorheizen. Kartoffeln waschen und in Spalten schneiden, mit 1 EL Öl und Salz aufs Blech geben und 15 Min. vorbacken.",
+           "Fenchel halbieren, Strunk herausschneiden und in Spalten schneiden. Zwiebel in Spalten schneiden, Knoblauchzehen andrücken. Bohnen abgießen und abspülen.",
+           "Fenchel, Zwiebel, Knoblauch und Bohnen (optional Kirschtomaten) mit dem restlichen Öl, Oregano, Chiliflocken, Salz und abgeriebener Zitronenschale mischen und zu den Kartoffeln aufs Blech geben.",
+           "25 Min. backen, bis der Fenchel weich ist und an den Rändern bräunt. Nach der Hälfte einmal wenden.",
+           "Mit Zitronensaft beträufeln und Parmesan darüberhobeln."])
+
+rec(id="ziegenkaese_spinat_pasta", t="Spinat-Pasta mit Ziegenfrischkäse, Zitrone & Walnüssen", type="onepot", time="20 Min. Topf", cost=2,
+    cuisine="französisch", protein="Ziegenfrischkäse", carb="Nudeln", base="Käsesahne", veg=["Spinat", "Zwiebel"], h=["gruen", "nuesse"],
+    serv="2 Portionen", rest="Tag 2: in der Pfanne mit einem Schuss Wasser erwärmen.", note="Cremig ohne Sahne – der Ziegenfrischkäse schmilzt zur Soße.",
+    ing=[I("vollkornnudeln", "250 g", "Vollkorn-Penne", VS), I("ziegenkaese", "150 g", "Ziegenfrischkäse", KS, all=True), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK),
+         I("zitrone", "½", "Zitrone", OG), I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), I("olivenoel", "1 EL"), BASIS("Muskat, Salz, Pfeffer")],
+    opt=[I("walnuesse", "1 Handvoll", "Walnüsse", VS)],
+    steps=["Spinat in einer Schüssel antauen lassen. Zwiebel und Knoblauch fein würfeln. Reichlich Salzwasser aufkochen und die Nudeln darin bissfest kochen.",
+           "Öl in einer großen Pfanne erhitzen, Zwiebel 3 Min. dünsten, Knoblauch 1 Min. mitdünsten. Spinat dazugeben und 4 Min. mitgaren, mit Muskat, Salz und Pfeffer würzen.",
+           "Eine Tasse Nudelwasser abnehmen, Nudeln abgießen und in die Pfanne geben.",
+           "Ziegenfrischkäse in Stücken und 4–5 EL Nudelwasser dazugeben und unterrühren, bis eine cremige Soße entsteht. Mit Zitronenabrieb und etwas Saft abschmecken.",
+           "Optional grob gehackte Walnüsse in einer trockenen Pfanne kurz rösten und darüberstreuen."])
+
+rec(id="quark_nudelauflauf", t="Nudelauflauf mit Quark, Spinat & Tomaten", type="onepot", time="15 Min. Arbeit · 30 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Quark & Käse", carb="Nudeln", base="Quark", veg=["Spinat", "Tomate", "Zwiebel"], h=["gruen"],
+    serv="3 Portionen", rest="Tag 2: in Stücken bei 180 °C 15 Min. aufwärmen.", note="Viel Eiweiß dank Quark – verbraucht Quark und frische Tomaten.",
+    ing=[I("vollkornnudeln", "250 g", "Vollkorn-Penne", VS), I("quark", "250 g", "Magerquark", KS, all=True), I("tk_spinat", "6 Nocken", "TK-Blattspinat", TK),
+         I("tomaten", "3", "Tomaten", OG, all=True, fresh=True), I("eier", "2", "Eier", KS, use=2), I("kaese", "1 Handvoll", "Geriebener Käse", KS),
+         I("zwiebeln", "1"), I("knoblauch", "1 Zehe"), BASIS("Muskat, Oregano, Salz, Pfeffer")],
+    steps=["Ofen auf 200 °C vorheizen. Nudeln in Salzwasser 2 Min. kürzer als auf der Packung kochen und abgießen. Spinat antauen lassen und gut ausdrücken.",
+           "Zwiebel und Knoblauch fein würfeln. Tomaten in Scheiben schneiden.",
+           "Quark mit Eiern, Zwiebel, Knoblauch, Muskat, Salz und Pfeffer glatt rühren, Spinat untermischen.",
+           "Nudeln mit der Quarkmasse mischen und in eine Auflaufform geben. Tomatenscheiben darauflegen, mit Oregano und etwas Salz würzen und den Käse darüberstreuen.",
+           "30 Min. backen, bis die Masse gestockt und der Käse goldbraun ist. 5 Min. stehen lassen, dann servieren."])
+
+rec(id="panzanella_bohnen", t="Brotsalat (Panzanella) mit Tomaten, Gurke, weißen Bohnen & Basilikum", type="onepot", time="20 Min., ohne Ofen", cost=1,
+    cuisine="italienisch", protein="Weiße Bohnen", carb="Brot", base="Essig-Öl", veg=["Tomate", "Gurke", "Zwiebel"], h=["gruen", "huelsen"],
+    serv="2 Portionen", rest="Am besten frisch – Brot und Dressing getrennt aufbewahren.", note="Verwertet Brot vom Vortag, Tomaten und Gurke.",
+    ing=[I("schwarzbrot", "4 Scheiben", "Vollkornbrot", KS, all=True), I("tomaten", "4", "Tomaten", OG, all=True, fresh=True), I("gurke", "1", "Gurke", OG, all=True, fresh=True),
+         I("weisse_bohnen", "1 Dose", "Weiße Bohnen", VS, all=True), I("basilikum", "1 Topf", "Basilikum", OG, fresh=True), I("essig", "2 EL", "Essig", VS),
+         I("zwiebeln", "1 rote"), I("knoblauch", "1 Zehe"), I("olivenoel", "4 EL"), BASIS("Salz, Pfeffer")],
+    opt=[I("feta", "100 g", "Feta/Hirtenkäse", KS)],
+    steps=["Brot in 2 cm große Würfel schneiden. 2 EL Öl in einer Pfanne erhitzen und die Brotwürfel darin 5 Min. rundum knusprig rösten.",
+           "Tomaten grob würfeln, Gurke längs halbieren und in Scheiben schneiden, rote Zwiebel in feine Ringe schneiden. Bohnen abgießen und abspülen.",
+           "Essig mit restlichem Öl, gepresstem Knoblauch, Salz und Pfeffer verrühren.",
+           "Tomaten, Gurke, Zwiebel, Bohnen und Dressing mischen und 5 Min. ziehen lassen – die Tomaten geben Saft ab.",
+           "Kurz vor dem Essen Brotwürfel und Basilikumblätter unterheben, optional Feta darüberbröseln."])
+
+rec(id="rote_bete_linsen_ofen", t="Ofen-Rote-Bete mit Linsen, Ziegenfrischkäse & Walnüssen", type="onepot", time="15 Min. Arbeit · 45 Min. Ofen", cost=2,
+    cuisine="europäisch", protein="Linsen & Ziegenfrischkäse", carb="Linsen", base="Balsamico-Öl", veg=["Rote Bete", "Zwiebel", "Feldsalat"], h=["huelsen", "rot", "nuesse"],
+    serv="2–3 Portionen", rest="Tag 2: kalt als Salat oder kurz aufwärmen.", note="Erdig-süß aus dem Ofen – verbraucht Rote Bete und Ziegenfrischkäse.",
+    ing=[I("rote_bete", "4", "Rote Bete (roh)", OG, all=True, fresh=True), I("linsen", "150 g", "Linsen (grün/braun)", VS), I("ziegenkaese", "150 g", "Ziegenfrischkäse", KS, all=True),
+         I("walnuesse", "1 Handvoll", "Walnüsse", VS), I("essig", "2 EL", "Essig", VS), I("zwiebeln", "1 rote"), I("olivenoel", "3 EL"), BASIS("Thymian, Salz, Pfeffer, Prise Zucker")],
+    opt=[I("feldsalat", "100 g", "Feldsalat", OG)],
+    steps=["Ofen auf 200 °C vorheizen. Rote Bete schälen (am besten mit Handschuhen) und in Spalten schneiden, Zwiebel in Spalten schneiden.",
+           "Rote Bete und Zwiebel auf einem Blech mit 2 EL Öl, Thymian und Salz mischen und 40–45 Min. rösten, bis sie weich sind (mit einem Messer prüfen).",
+           "Inzwischen die Linsen abspülen und in reichlich Wasser 20–25 Min. bissfest kochen, abgießen.",
+           "Linsen noch warm mit Essig, restlichem Öl, Salz, Pfeffer und einer Prise Zucker mischen.",
+           "Linsen auf Teller geben, Rote Bete daraufsetzen, Ziegenfrischkäse in Klecksen darauf verteilen und mit grob gehackten Walnüssen bestreuen. Optional mit Feldsalat."])
+
+rec(id="halloumi_wraps", t="Halloumi-Wraps mit Paprika, Gurke & Joghurt-Minz-Dip", type="onepot", time="20 Min. Pfanne", cost=2,
+    cuisine="griechisch", protein="Halloumi", carb="Wraps", base="Joghurt", veg=["Paprika", "Gurke", "Zwiebel"], h=["gruen", "rot"],
+    serv="2 Portionen", rest="Am besten frisch – Halloumi wird kalt fest.", note="Schnell aus der Pfanne – verbraucht Halloumi, Paprika und Gurke.",
+    ing=[I("halloumi", "1 Packung (225 g)", "Halloumi", KS, all=True), I("wraps", "4", "Wraps", VS), I("paprika", "2", "Paprika", OG, all=True, fresh=True),
+         I("gurke", "½", "Gurke", OG, fresh=True), I("naturjoghurt", "150 g", "Naturjoghurt", KS), I("zitrone", "½", "Zitrone", OG), I("zwiebeln", "1 rote"),
+         I("knoblauch", "1 Zehe"), I("olivenoel", "1 EL"), BASIS("Minze getrocknet, Paprikapulver, Salz")],
+    opt=[I("minze", "½ Bund", "Minze (frisch oder TK)", OG)],
+    steps=["Paprika in Streifen, rote Zwiebel in Ringe schneiden. Gurke grob raspeln und leicht ausdrücken.",
+           "Joghurt mit Gurke, gepresstem Knoblauch, Minze, einem Spritzer Zitronensaft und Salz zum Dip verrühren.",
+           "Halloumi in 1 cm dicke Scheiben schneiden. Öl in einer Pfanne erhitzen, Paprika und Zwiebel 5 Min. braten, mit Paprikapulver und Salz würzen, herausnehmen.",
+           "Halloumi in derselben Pfanne ohne weiteres Öl je Seite 2 Min. goldbraun braten.",
+           "Wraps kurz in der trockenen Pfanne erwärmen, mit Dip bestreichen und mit Paprika, Zwiebel und Halloumi füllen."])
+
+rec(id="wurzelgemuese_kraeuterquark", t="Ofen-Wurzelgemüse mit Pastinaken, Karotten, Kichererbsen & Kräuterquark", type="onepot", time="15 Min. Arbeit · 35 Min. Ofen", cost=1,
+    cuisine="deutsch", protein="Kichererbsen & Quark", carb="Kartoffeln", base="Kräuterquark", veg=["Pastinaken", "Karotte", "Zwiebel", "Petersilie"], h=["gruen", "huelsen", "orange"],
+    serv="2–3 Portionen", rest="Tag 2: Gemüse bei 200 °C aufbacken, Quark kalt dazu.", note="Ein Blech Wintergemüse – verbraucht Pastinaken, Karotten und Quark.",
+    ing=[I("pastinaken", "3", "Pastinaken", OG, all=True, fresh=True), I("karotten", "3", "Karotten", OG, fresh=True), I("kartoffeln", "400 g", "Kartoffeln", OG),
+         I("kichererbsen", "1 Dose", "Kichererbsen", VS, use=1), I("quark", "250 g", "Magerquark", KS, all=True), I("petersilie", "½ Bund", "Petersilie", OG, fresh=True),
+         I("zwiebeln", "1 rote"), I("knoblauch", "1 Zehe"), I("olivenoel", "3 EL"), BASIS("Paprikapulver, Kreuzkümmel, Salz, Pfeffer")],
+    steps=["Ofen auf 210 °C vorheizen. Pastinaken, Karotten und Kartoffeln schälen und in gleich große Stifte schneiden, Zwiebel in Spalten. Kichererbsen abgießen und trockentupfen.",
+           "Alles auf einem Blech mit Öl, Paprikapulver, Kreuzkümmel und Salz mischen und gleichmäßig verteilen.",
+           "30–35 Min. rösten, nach der Hälfte einmal wenden, bis das Gemüse weich ist und Röstspuren hat und die Kichererbsen knusprig sind.",
+           "Quark mit gehackter Petersilie, gepresstem Knoblauch, Salz, Pfeffer und 2–3 EL Wasser glatt rühren.",
+           "Ofengemüse mit dem Kräuterquark servieren."])
+
+rec(id="avocado_bohnen_bowl", t="Bohnen-Bowl mit Avocado, Mais, Tomaten & Limettenreis", type="onepot", time="25 Min., ein Topf", cost=1,
+    cuisine="mexikanisch", protein="Schwarze Bohnen", carb="Reis", base="Limette", veg=["Avocado", "Tomate", "Mais", "Zwiebel"], h=["huelsen", "gruen"],
+    serv="2 Portionen", rest="Tag 2: Reis und Bohnen aufwärmen, Avocado frisch.", note="Bunte Bowl – verbraucht Avocado und frische Tomaten.",
+    ing=[I("reis", "150 g"), I("schwarze_bohnen", "1 Dose", "Schwarze Bohnen", VS, use=1), I("avocado", "1", "Avocado", OG, all=True, fresh=True),
+         I("mais", "1 Dose", "Mais", VS, use=1), I("tomaten", "2", "Tomaten", OG, all=True, fresh=True), I("limette", "1", "Limette", OG),
+         I("zwiebeln", "1 rote"), I("olivenoel", "1 EL"), BASIS("Kreuzkümmel, Chili, Salz")],
+    opt=[I("naturjoghurt", "3 EL", "Naturjoghurt", KS), I("koriander", "½ Bund", "Koriander", OG)],
+    steps=["Reis nach Packungsangabe kochen und mit dem Saft einer halben Limette und etwas Salz mischen.",
+           "Bohnen und Mais abgießen und abspülen. Rote Zwiebel fein würfeln, die Hälfte davon in einer kleinen Pfanne mit dem Öl 3 Min. dünsten.",
+           "Bohnen, Mais, Kreuzkümmel, Chili und 3 EL Wasser zur Zwiebel geben, salzen und 5 Min. erhitzen.",
+           "Tomaten würfeln und mit der restlichen rohen Zwiebel, Salz und etwas Limettensaft mischen. Avocado halbieren, entkernen, in Würfel schneiden und mit Limettensaft beträufeln.",
+           "Reis in Schalen verteilen, Bohnen-Mais, Tomaten und Avocado darauf anrichten. Optional mit Joghurt und Koriander."])
+
+for _rid, _fam in {"fenchel_orangen_couscous": "getreide", "ofen_fenchel_bohnen": "blech", "ziegenkaese_spinat_pasta": "ofenpasta", "quark_nudelauflauf": "ofenpasta",
+                   "panzanella_bohnen": "salat", "rote_bete_linsen_ofen": "blech", "halloumi_wraps": "wrap", "wurzelgemuese_kraeuterquark": "blech",
+                   "avocado_bohnen_bowl": "bowl"}.items():
+    get(_rid)["fam"] = _fam
+
 # ---------- Anleitungen ausführlicher (die 30 knappsten) ----------
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "steps_detail.py"), encoding="utf-8").read())
 for _rid, _st in STEPS.items():
