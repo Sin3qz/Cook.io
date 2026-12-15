@@ -1535,3 +1535,6 @@ import re as _re
 for _r in R:
     _n = int(_re.match(r"\d+", _r["serv"]).group())
     _r["days"] = max(2, min(3, _n))
+
+# Frühstück, Abendbrot & Snacks (Seite „Frühstück“)
+exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "snacks.py"), encoding="utf-8").read())

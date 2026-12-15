@@ -348,6 +348,10 @@ def apply_events(path):
                         db["stock"].remove(x)
                 if e.get("o") in ORTE:
                     x["o"] = e["o"]
+                if e.get("open"):
+                    x["open"] = True
+                if e.get("part"):
+                    x["part"] = float(e["part"])
                 x["edited"] = True
                 db["log"].insert(0, {"d": e["date"], "t": f"{x['n']} geändert."})
         elif e["type"] == "freeze":
