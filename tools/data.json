@@ -48,15 +48,6 @@
       "c": 4
     },
     {
-      "id": "orangen",
-      "n": "Orangen",
-      "o": "Obst & Gemüse",
-      "q": "Stück",
-      "b": "2026-11-29",
-      "d": 18,
-      "c": 3
-    },
-    {
       "id": "ingwer",
       "n": "Ingwer",
       "o": "Obst & Gemüse",
@@ -179,7 +170,9 @@
       "n": "Eier",
       "o": "Kühlschrank",
       "q": "Stück",
-      "c": 2
+      "c": 2,
+      "b": "2026-12-05",
+      "d": 28
     },
     {
       "id": "schmand",
@@ -286,7 +279,9 @@
       "n": "Dürüm-Wraps",
       "o": "Vorratsschrank",
       "q": "Stück",
-      "c": 8
+      "c": 8,
+      "b": "2026-12-05",
+      "d": 60
     },
     {
       "id": "brechbohnen",
@@ -392,7 +387,9 @@
       "id": "kokosmakronen",
       "n": "Kokosmakronen",
       "o": "Vorratsschrank",
-      "q": "1 Packung"
+      "q": "1 Packung",
+      "b": "2026-12-05",
+      "d": 90
     },
     {
       "id": "tomatenmark",
@@ -565,10 +562,10 @@
     {
       "id": "orangen_1212",
       "k": "orangen",
-      "n": "Orangen (1,5-kg-Netz)",
+      "n": "Orangen",
       "o": "Obst & Gemüse",
       "q": "Stück",
-      "c": 7,
+      "c": 4,
       "b": "2026-12-12",
       "d": 18
     },
@@ -595,6 +592,14 @@
     }
   ],
   "log": [
+    {
+      "d": "2026-12-15",
+      "t": "Orangen korrigiert: die älteren sind gegessen, vom Einkauf am 12.12. sind 4 Stück da."
+    },
+    {
+      "d": "2026-12-13",
+      "t": "Haltbarkeit geschätzt für Eier (ca. 4 Wochen), Dürüm-Wraps (ca. 2 Monate) und Kokosmakronen (ca. 3 Monate) – ab Einkauf 5.12. Dosen, Trockenware und Tiefgekühltes stehen als „lange haltbar“."
+    },
     {
       "d": "2026-12-12",
       "t": "Einkauf vom 12.12. eingetragen (Haferdrink, Sauerkraut, Mais (jetzt 2 Dosen), Mini-Laugen, Frischkäse, vegane Salami & Lyoner, Vollkorntoast, Spitzpaprika, Orangen, Äpfel). Veggie-Hack ist eine haltbare Packung (dm) – jetzt im Vorratsschrank ohne Ablaufdatum. Mengen im Bestand vereinheitlicht (Stück, Dose, Becher, Packung)."
@@ -710,167 +715,523 @@
   ],
   "snacks": [
     {
+      "cat": "fruehstueck",
       "t": "Overnight Oats mit Himbeeren, Banane & Walnüssen",
-      "w": "Frühstück · 5 Min. am Vorabend",
+      "w": "5 Min. am Vorabend",
       "ing": [
         {
-          "a": "50 g",
           "k": "haferflocken",
-          "n": "Haferflocken"
+          "a": "50 g",
+          "n": "Haferflocken",
+          "o": "Vorratsschrank"
         },
         {
+          "k": "hafer_drink",
           "a": "150 ml",
-          "k": "hafer_drink"
+          "n": "Haferdrink",
+          "o": "Vorratsschrank"
         },
         {
           "k": "tk_beeren",
+          "a": "1 Handvoll",
           "n": "TK-Himbeeren",
-          "a": "1 Handvoll"
+          "o": "Tiefkühler"
         },
         {
+          "k": "bananen",
           "a": "½",
-          "k": "bananen"
+          "n": "Bananen",
+          "o": "Obst & Gemüse"
         },
         {
+          "k": "walnuesse",
           "a": "1 EL",
           "n": "Walnüsse",
-          "k": "walnuesse"
-        },
-        {
-          "a": "1 Prise Zimt",
-          "k": "gewuerze"
+          "o": "Vorratsschrank"
         }
       ],
       "steps": [
-        "Abends Haferflocken, Hafer-Mandel-Drink, Zimt und eine Handvoll gefrorene Himbeeren in einem Glas verrühren, abgedeckt in den Kühlschrank – die Himbeeren tauen über Nacht auf.",
-        "Morgens umrühren (bei Bedarf 1 Schuss Drink dazu), Banane in Scheiben und gehackte Walnüsse drauf."
+        "Am Vorabend Haferflocken mit Haferdrink und einer Prise Zimt in einem Glas verrühren.",
+        "Gefrorene Himbeeren obendrauf geben, Glas verschließen und über Nacht in den Kühlschrank stellen – die Beeren tauen dabei auf.",
+        "Morgens umrühren, Banane in Scheiben und gehackte Walnüsse darauf."
       ]
     },
     {
-      "t": "Joghurt-Bowl mit TK-Himbeeren & Leinsamen",
-      "w": "Frühstück · 3 Min.",
+      "cat": "fruehstueck",
+      "t": "Joghurt-Bowl mit TK-Himbeeren & Haferflocken",
+      "w": "3 Min.",
       "ing": [
         {
+          "k": "joghurt_honig",
           "a": "1 Becher",
-          "k": "joghurt_honig"
+          "n": "Joghurt mit Honig",
+          "o": "Kühlschrank"
         },
         {
+          "k": "tk_beeren",
           "a": "1 Handvoll",
-          "n": "TK-Beeren",
-          "k": "tk_beeren"
+          "n": "TK-Himbeeren",
+          "o": "Tiefkühler"
         },
         {
-          "a": "1 EL",
-          "n": "Leinsamen (geschrotet)",
-          "k": "leinsamen"
-        }
-      ],
-      "steps": [
-        "Beeren abends in eine Schale geben und im Kühlschrank antauen lassen (oder 1 Min. Mikrowelle).",
-        "Joghurt drauf, Leinsamen drüberstreuen – der Beerensaft ersetzt zusätzlichen Zucker."
-      ]
-    },
-    {
-      "t": "Schwarzbrot mit Avocado & Ei",
-      "w": "Frühstück / Abendbrot · 10 Min.",
-      "ing": [
-        {
-          "a": "2 Scheiben",
-          "k": "schwarzbrot"
-        },
-        {
-          "a": "½",
-          "n": "Avocado",
-          "k": "avocado"
-        },
-        {
-          "a": "1",
-          "k": "eier"
-        },
-        {
-          "a": "1 Prise",
-          "k": "chili"
-        }
-      ],
-      "steps": [
-        "Ei 8 Min. kochen, abschrecken, pellen.",
-        "Avocado mit Gabel zerdrücken, salzen, aufs Brot streichen.",
-        "Ei in Scheiben drauf, Chili und Pfeffer drüber."
-      ]
-    },
-    {
-      "t": "Schwarzbrot mit Philadelphia, Gurke & Kresse",
-      "w": "Abendbrot · 5 Min.",
-      "ing": [
-        {
-          "a": "2 Scheiben",
-          "k": "schwarzbrot"
-        },
-        {
+          "k": "haferflocken",
           "a": "2 EL",
-          "k": "philadelphia"
+          "n": "Haferflocken",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Himbeeren 5 Min. antauen lassen (oder kurz in der Mikrowelle).",
+        "Joghurt in eine Schale geben, Himbeeren und Haferflocken darüberstreuen."
+      ]
+    },
+    {
+      "cat": "fruehstueck",
+      "t": "Rührei auf Vollkorntoast mit Paprika",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "eier",
+          "a": "2",
+          "n": "Eier",
+          "o": "Kühlschrank"
         },
         {
+          "k": "toast",
+          "a": "2 Scheiben",
+          "n": "Vollkorntoast",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika (oder 2 Spitzpaprika)",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "butter",
+          "a": "1 TL"
+        }
+      ],
+      "steps": [
+        "Paprika klein würfeln und in einer Pfanne mit der Butter 3 Min. andünsten.",
+        "Eier mit Salz und Pfeffer verquirlen, dazugeben und bei kleiner Hitze unter Rühren stocken lassen.",
+        "Toast rösten und das Rührei daraufgeben."
+      ]
+    },
+    {
+      "cat": "fruehstueck",
+      "t": "Warmer Apfel-Zimt-Porridge",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "haferflocken",
+          "a": "50 g",
+          "n": "Haferflocken",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "hafer_drink",
+          "a": "250 ml",
+          "n": "Haferdrink",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "apfel",
+          "a": "1",
+          "n": "Äpfel",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "walnuesse",
+          "a": "1 EL",
+          "n": "Walnüsse",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Apfel in kleine Würfel schneiden.",
+        "Haferflocken, Haferdrink, Apfel und eine Prise Zimt in einem Topf aufkochen und unter Rühren 3–4 Min. köcheln, bis es cremig ist.",
+        "Mit gehackten Walnüssen servieren."
+      ]
+    },
+    {
+      "cat": "fruehstueck",
+      "t": "Vollkorntoast mit Frischkäse, Gurke & Tomate",
+      "w": "5 Min.",
+      "ing": [
+        {
+          "k": "toast",
+          "a": "2 Scheiben",
+          "n": "Vollkorntoast",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "frischkaese",
+          "a": "2 EL",
+          "n": "Frischkäse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "gurke",
           "a": "¼",
           "n": "Gurke",
-          "k": "gurke"
+          "o": "Obst & Gemüse"
         },
         {
-          "a": "1 Schale (optional)",
-          "n": "Kresse",
-          "k": "kresse"
+          "k": "tomaten",
+          "a": "1",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse"
         }
       ],
       "steps": [
-        "Brot dick mit Frischkäse bestreichen.",
-        "Gurke in dünne Scheiben, auflegen, pfeffern, Kresse drüber."
+        "Toast rösten und mit Frischkäse bestreichen.",
+        "Mit Gurken- und Tomatenscheiben belegen, salzen und pfeffern."
       ]
     },
     {
-      "t": "Orange mit Walnüssen & Zimt",
-      "w": "Snack · 3 Min.",
+      "cat": "fruehstueck",
+      "t": "Mini-Laugen mit veganem Aufschnitt & Frischkäse",
+      "w": "15 Min. (Aufbacken)",
       "ing": [
         {
-          "a": "1",
-          "k": "orangen"
+          "k": "minilaugen",
+          "a": "3–4",
+          "n": "Mini-Laugen (TK)",
+          "o": "Tiefkühler"
         },
         {
+          "k": "salami",
+          "a": "3 Scheiben",
+          "n": "Vegane Salami",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "frischkaese",
+          "a": "1 EL",
+          "n": "Frischkäse",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Mini-Laugen nach Packung aufbacken (meist 10–12 Min. bei 200 °C).",
+        "Aufschneiden, mit Frischkäse bestreichen und mit veganer Salami belegen."
+      ]
+    },
+    {
+      "cat": "fruehstueck",
+      "t": "Orangen-Quark mit Haferflocken",
+      "w": "5 Min.",
+      "ing": [
+        {
+          "k": "quark",
+          "a": "150 g",
+          "n": "Magerquark",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "orangen",
+          "a": "1",
+          "n": "Orangen",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "haferflocken",
+          "a": "2 EL",
+          "n": "Haferflocken",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Quark mit 2 EL Wasser (oder Haferdrink) glatt rühren.",
+        "Orange schälen, in Stücke schneiden und mit dem Saft unterheben.",
+        "Haferflocken darüberstreuen."
+      ]
+    },
+    {
+      "cat": "abend",
+      "t": "Brotzeit mit veganem Aufschnitt, Gurke & Paprika-Sticks",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "schwarzbrot",
+          "a": "2–3 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "lyoner",
+          "a": "3 Scheiben",
+          "n": "Vegane Lyoner",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "streichcreme",
+          "a": "1 EL",
+          "n": "Vegane Streichcreme",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "gurke",
+          "a": "½",
+          "n": "Gurke",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika (oder 2 Spitzpaprika)",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Brot mit Streichcreme bestreichen und mit Lyoner belegen.",
+        "Gurke und Paprika in Sticks schneiden und als Rohkost dazu essen."
+      ]
+    },
+    {
+      "cat": "abend",
+      "t": "Schwarzbrot mit Avocado & Ei",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "avocado",
+          "a": "½",
+          "n": "Avocado",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "eier",
+          "a": "1",
+          "n": "Eier",
+          "o": "Kühlschrank"
+        }
+      ],
+      "steps": [
+        "Ei 8 Min. kochen, kalt abschrecken und pellen.",
+        "Avocado mit einer Gabel zerdrücken, salzen und auf das Brot streichen.",
+        "Ei in Scheiben darauflegen, mit Pfeffer und etwas Chili würzen."
+      ]
+    },
+    {
+      "cat": "abend",
+      "t": "Schwarzbrot mit Philadelphia, Gurke & Kresse",
+      "w": "5 Min.",
+      "ing": [
+        {
+          "k": "schwarzbrot",
+          "a": "2 Scheiben",
+          "n": "Vollkornbrot",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "philadelphia",
+          "a": "2 EL",
+          "n": "Philadelphia",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "gurke",
+          "a": "¼",
+          "n": "Gurke",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "kresse",
+          "a": "½ Beet",
+          "n": "Kresse",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Brot mit Philadelphia bestreichen.",
+        "Mit Gurkenscheiben belegen und Kresse darüberschneiden."
+      ]
+    },
+    {
+      "cat": "abend",
+      "t": "Strammer Max vegetarisch: Toast mit Spiegelei & Tomate",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "toast",
+          "a": "2 Scheiben",
+          "n": "Vollkorntoast",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "eier",
+          "a": "2",
+          "n": "Eier",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "tomaten",
+          "a": "1",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "butter",
+          "a": "1 TL"
+        }
+      ],
+      "steps": [
+        "Toast rösten. Butter in einer Pfanne erhitzen und 2 Spiegeleier bei mittlerer Hitze 4 Min. braten.",
+        "Toast mit Tomatenscheiben belegen, salzen, je ein Spiegelei darauf, pfeffern."
+      ]
+    },
+    {
+      "cat": "abend",
+      "t": "Käsetoast mit Tomate aus der Pfanne",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "toast",
+          "a": "2 Scheiben",
+          "n": "Vollkorntoast",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kaese",
+          "a": "1 Handvoll",
+          "n": "Geriebener Käse",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "tomaten",
+          "a": "1",
+          "n": "Tomaten",
+          "o": "Obst & Gemüse"
+        }
+      ],
+      "steps": [
+        "Toast mit Tomatenscheiben belegen, salzen und den Käse darauf verteilen.",
+        "In einer Pfanne mit Deckel bei mittlerer Hitze 5 Min. braten, bis der Käse geschmolzen und die Unterseite knusprig ist."
+      ]
+    },
+    {
+      "cat": "abend",
+      "t": "Rohkost-Teller mit Hummus & Fladenbrot",
+      "w": "10 Min.",
+      "ing": [
+        {
+          "k": "hummus",
+          "a": "½ Becher",
+          "n": "Hummus",
+          "o": "Kühlschrank"
+        },
+        {
+          "k": "karotten",
+          "a": "2",
+          "n": "Karotten",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "gurke",
+          "a": "½",
+          "n": "Gurke",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "paprika",
+          "a": "1",
+          "n": "Paprika (oder 2 Spitzpaprika)",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "wraps",
+          "a": "1",
+          "n": "Wraps/Fladenbrot",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Karotten schälen, Karotten, Gurke und Paprika in Sticks schneiden.",
+        "Fladenbrot kurz in der trockenen Pfanne erwärmen und in Stücke schneiden.",
+        "Alles mit Hummus zum Dippen servieren."
+      ]
+    },
+    {
+      "cat": "snack",
+      "t": "Orange mit Walnüssen & Zimt",
+      "w": "3 Min.",
+      "ing": [
+        {
+          "k": "orangen",
+          "a": "1",
+          "n": "Orangen",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "walnuesse",
           "a": "1 Handvoll",
           "n": "Walnüsse",
-          "k": "walnuesse"
-        },
-        {
-          "a": "1 Prise Zimt",
-          "k": "gewuerze"
+          "o": "Vorratsschrank"
         }
       ],
       "steps": [
-        "Orange schälen, in Scheiben schneiden, auf einen Teller legen.",
-        "Walnüsse grob hacken und drüberstreuen, Prise Zimt – Vitamin C plus gesunde Fette."
+        "Orange schälen und in Scheiben schneiden.",
+        "Mit einer Prise Zimt bestreuen und mit Walnüssen essen."
       ]
     },
     {
-      "t": "Banane mit Mandelmus & Kürbiskernen",
-      "w": "Snack · 2 Min.",
+      "cat": "snack",
+      "t": "Apfel mit Quark-Zimt-Dip",
+      "w": "3 Min.",
       "ing": [
         {
+          "k": "apfel",
           "a": "1",
-          "k": "bananen"
+          "n": "Äpfel",
+          "o": "Obst & Gemüse"
         },
         {
-          "a": "1 TL",
-          "n": "Mandelmus",
-          "k": "mandelmus"
-        },
-        {
-          "a": "1 TL",
-          "n": "Kürbiskerne",
-          "k": "kuerbiskerne"
+          "k": "quark",
+          "a": "100 g",
+          "n": "Magerquark",
+          "o": "Kühlschrank"
         }
       ],
       "steps": [
-        "Banane längs halbieren.",
-        "Mandelmus drauf verstreichen, Kürbiskerne drüber – gut vor dem Sport oder am Nachmittag."
+        "Quark mit 1 EL Wasser und einer Prise Zimt glatt rühren.",
+        "Apfel in Spalten schneiden und in den Quark dippen."
+      ]
+    },
+    {
+      "cat": "snack",
+      "t": "Banane mit Mandelmus & Kürbiskernen",
+      "w": "2 Min.",
+      "ing": [
+        {
+          "k": "bananen",
+          "a": "1",
+          "n": "Bananen",
+          "o": "Obst & Gemüse"
+        },
+        {
+          "k": "mandelmus",
+          "a": "1 EL",
+          "n": "Mandelmus",
+          "o": "Vorratsschrank"
+        },
+        {
+          "k": "kuerbiskerne",
+          "a": "1 EL",
+          "n": "Kürbiskerne",
+          "o": "Vorratsschrank"
+        }
+      ],
+      "steps": [
+        "Banane längs aufschneiden.",
+        "Mit Mandelmus bestreichen und Kürbiskerne darüberstreuen."
       ]
     }
   ],

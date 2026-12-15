@@ -49,7 +49,7 @@ richtig, wenn du dasselbe schon auf dem anderen Gerät eingetragen hast).
 
 **iPhone:** Liegt die App auf dem Home-Bildschirm, dort einrichten – nicht in Safari. Beide haben getrennte Speicher.
 
-Danach gleicht die App bei jeder Änderung, beim Öffnen und alle 2 Minuten ab. Der Schlüssel darf nur Gists
+Danach gleicht die App ganz von selbst ab: kurz nach jeder Änderung, beim Öffnen, alle 2 Minuten, sobald das Netz wieder da ist und sofort, wenn du die App schließt oder wegwischst. Einträge werden dabei zusammengeführt, nie überschrieben. Der Schlüssel darf nur Gists
 bearbeiten, liegt nur auf deinen Geräten und **nie** im Repository. Den Verbindungscode nur an eigene Geräte
 geben. Widerrufen: GitHub → Settings → Developer settings → Personal access tokens.
 
@@ -74,6 +74,11 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 - Obst, Gemüse und Frühstückssachen (Brot, Toast, Aufstrich, Aufschnitt, Joghurt …) verschwinden am Tag nach Ablauf von selbst, alles andere 3 Tage danach
 - Mengen im Bestand: Obst & Gemüse in Stück (beim Bon aus dem Gewicht geschätzt), sonst Dose, Glas, Becher, Beutel oder Packung – ein Rezept mit „2 Paprika“ nimmt 2 Stück
 - **Bestand bearbeiten:** auf den Namen tippen → Haltbarkeit, Menge, Ort ändern
+- **Angebrochen:** beim Bearbeiten „noch ¾ / ½ / ¼“ tippen → Menge wird angepasst, die Packung als „offen“ markiert und die Haltbarkeit auf die Zeit nach dem Öffnen verkürzt (z. B. Käse 7 Tage, Joghurt 5 Tage, Mozzarella 2 Tage)
+- **Selbst hinzufügen:** Die App erkennt Ort und Haltbarkeit (Dosen und Gläser → Vorrat, lange haltbar; Pizza, Pommes → Tiefkühler …) und öffnet gleich das Bearbeiten-Feld zum Prüfen
+- **Frühstück-Seite:** Ideen für Frühstück, Abendbrot und zwischendurch aus deinem Bestand – was bald abläuft zuerst. „✓ gegessen“ zieht die Zutaten ab, fehlende kommen mit einem Tipp auf die Einkaufsliste
+- **Extra verbrauchen:** Passt etwas in keinen Kochtag, steht oben im Plan ein Vorschlag – mit aufklappbarem Rezept
+- Ist das nächste Gericht auch heute schon ohne Einkauf kochbar, steht es nur einmal da, mit beiden Hinweisen
 - Ab und zu **„Sicherung kopieren“** und z. B. in einer Notiz ablegen
 
 ## Für Entwickler
@@ -81,7 +86,7 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 `tools/` enthält Datenquelle und Werkzeuge:
 
 - `data.json` – Grundbestand, Rezepte, Snacks, Grundvorrat
-- `recipes.py` – Quelle der Rezept-Bibliothek
+- `recipes.py` – Quelle der Rezept-Bibliothek (Anleitungen in `steps_detail*.py`, Frühstück/Abendbrot in `snacks.py`)
 - `template.html` – Seite ohne Daten
 - `build.py` – prüft die Daten und baut `index.html` (`python3 tools/build.py`, danach `index.html` aus `tools/` nach oben kopieren)
 - `check.js` – spielt den Planer in vielen Szenarien durch (`node tools/check.js index.html`, braucht Playwright)

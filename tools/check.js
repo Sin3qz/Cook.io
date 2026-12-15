@@ -318,6 +318,26 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    return [!!window.__find(sp,'paprika',d,1),!window.__find(sp,'paprika_gross',d,4),!!window.__find(gp,'paprika_gross',d,4),st[0].c].join(',')});
   if(pap!=='true,true,true,4')fail('Paprika-Regel (Spitzpaprika ersetzt Paprika 2:1, aber nicht zum Füllen): '+pap);
   if(errs.length)fail('Bon/Mengen Skriptfehler: '+errs.join(' | '));await ctx.close()}
+ // Neu: Erkennung von Dosen/TK/Getränken, angebrochene Packung, Frühstücks-Seite, „nächstes Gericht“ und „heute ohne Einkauf“ zusammengeführt
+ {const ctx=await b.newContext({viewport:{width:390,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await ctx.addInitScript(()=>{if(!sessionStorage.getItem('i')){sessionStorage.setItem('i','1');localStorage.setItem('vorrat-events',JSON.stringify([{id:'c13',type:'cooked',ref:'mex_ofentopf',date:'2026-12-13',at:1}]))}});
+  await p.clock.install({time:new Date('2026-12-15T09:00:00')});await p.goto(FILE+'#plan');
+  const g=await p.evaluate(()=>['Thunfisch','Pizza','Kürbis','Orangensaft','Tomatenmark','Babyspinat'].map(n=>{const x=guess(n);return x.k+':'+x.o+':'+(x.d==null?'-':x.d)}).join(','));
+  if(g!=='thunfisch:Vorratsschrank:-,pizza:Tiefkühler:-,hokkaido:Obst & Gemüse:60,orangensaft:Vorratsschrank:-,tomatenmark:Vorratsschrank:-,babyspinat:Obst & Gemüse:3')fail('Erkennung: '+g);
+  const nxid=await p.evaluate(()=>window.__PLAN[0]);if(nxid.date>'2026-12-15'&&!nxid.need.length){if(!/Auch heute schon ohne Einkauf/.test(await p.textContent('#next'))||!(await p.evaluate(()=>document.getElementById('ready').hidden)))fail('Nächstes Gericht = heute ohne Einkauf: nicht zusammengeführt')}
+  else console.log('  ~ Zusammenführen nicht prüfbar (nächstes Gericht '+nxid.date+', fehlt '+nxid.need.length+')');
+  // Bestand: schnell hinzufügen öffnet gleich das Bearbeiten; angebrochen
+  await p.evaluate(()=>location.hash='bestand');await p.fill('#qn','Thunfisch');await p.press('#qn','Enter');await p.waitForTimeout(100);
+  if(!(await p.locator('.editf').count())||(await p.inputValue('.editf select[name=o]'))!=='Vorratsschrank')fail('Schnell hinzufügen: Bearbeiten öffnet nicht / falscher Ort');
+  await p.locator('.editf [data-cancel]').click();await p.click('[data-edit="kaese"]');await p.locator('.edpart[data-part="0.5"]').click();
+  const until=await p.inputValue('.editf input[name=until]');await p.locator('.editf button[type=submit]').click();await p.waitForTimeout(100);
+  const row=await p.evaluate(()=>[...document.querySelectorAll('#stock li')].map(l=>l.innerText.replace(/\s+/g,' ')).find(t=>/Geriebener Käse/.test(t))||'');
+  if(until!=='2026-12-22'||!/½ Beutel \(offen\)/.test(row)||!/offen/.test(row))fail('Angebrochen: '+until+' / '+row);
+  // Frühstücks-Seite: drei Bereiche, gegessen zieht Eier ab
+  await p.evaluate(()=>location.hash='fruehstueck');const nM=await p.locator('.meal').count();if(nM<10)fail('Frühstücks-Seite: nur '+nM+' Ideen');
+  const e0=await p.evaluate(()=>(window.__STOCK.find(s=>s.startsWith('eier:'))||'eier:0').split(':')[1]);const eat=p.locator('.meal',{hasText:'Rührei'}).locator('.mealeat');
+  if(await eat.count()){await eat.click();await p.waitForTimeout(100);const e1=await p.evaluate(()=>(window.__STOCK.find(s=>s.startsWith('eier:'))||'eier:0').split(':')[1]);if(+e1!==Math.max(0,+e0-2))fail(`Frühstück gegessen: Eier ${e0} -> ${e1}`)}
+  if(errs.length)fail('Neue Funktionen Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
  {const ctx=await b.newContext();const A=await ctx.newPage(),B=await ctx.newPage();const errs=[];[A,B].forEach(q=>q.on('pageerror',e=>errs.push(e.message)));
   await A.goto(FILE+'#einkauf');await B.goto(FILE+'#einkauf');
