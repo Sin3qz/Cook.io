@@ -362,7 +362,11 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
     const s1=await q.evaluate(()=>window.__STOCK.filter(x=>/sauerkraut|aepfel/.test(x)).join());
     if(s0!=='aepfel_1212:2'||s1!=='aepfel_1212:1,sauerkraut_1212')fail('Verbrauch prüfen: '+s0+' -> '+s1);
     if(await q.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).filter(e=>e.type==='adj').length)!==2)fail('Verbrauch prüfen: Anpassungen doppelt gespeichert');
-    await q.locator('.chkok').evaluate(e=>e.click());await q.waitForTimeout(50);if(!(await q.evaluate(()=>document.getElementById('cookchk').hidden)))fail('Verbrauch prüfen: „Stimmt so“ schließt nicht')}
+    await q.locator('.chkok').evaluate(e=>e.click());await q.waitForTimeout(50);if(!(await q.evaluate(()=>document.getElementById('cookchk').hidden)))fail('Verbrauch prüfen: „Stimmt so“ schließt nicht')
+    if(!(await q.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).some(e=>e.type==='adj'&&e.k==='__ok'))))fail('Verbrauch prüfen: Bestätigung wird nicht abgeglichen (kein Eintrag)');
+    await q.evaluate(()=>location.hash='mehr');await q.waitForTimeout(50);const ck=q.locator('#clicklist li',{hasText:'gekocht'}).locator('.undo');await ck.first().evaluate(e=>e.click());await q.waitForTimeout(100);
+    const left=await q.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).filter(e=>e.type==='adj'||e.type==='cooked').length);if(left)fail('Gekocht rückgängig: '+left+' Anpassungen bleiben übrig');
+    if(await q.evaluate(()=>window.__STOCK.filter(x=>/sauerkraut|aepfel_1212:3|schupf/.test(x)).length)!==3)fail('Gekocht rückgängig: Bestand nicht wie vorher '+await q.evaluate(()=>window.__STOCK.join()))}
    if(er2.length)fail('Verbrauch prüfen Skriptfehler: '+er2.join(' | '));await c2.close()}
   if(errs.length)fail('Neue Funktionen Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
