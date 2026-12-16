@@ -60,7 +60,7 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 
 ## Bedienung
 
-- **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu
+- **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu. Danach erscheint oben **„Verbrauch prüfen“**: Stückzahl mit − / + anpassen (z. B. 2 statt 1 Apfel), bei Packungen „aufgebraucht“, „noch ¼ / ½ / ¾ übrig“ (wird als angebrochen geführt) oder „nicht verwendet“ (bleibt im Bestand) → „✓ Stimmt so“. Später ändern: beim gekochten Gericht „Mengen ändern“
 - **📷 Kassenzettel scannen** (Einkauf): Foto vom Bon → Liste prüfen → „Alle eintragen“. Zeilen mit „(?)“ werden erst nach Korrektur übernommen. Beim ersten Scan wird die Texterkennung (ca. 4 MB) geladen.
 - **Eingekauft?** Formular oder „Ganzer Einkauf“ (eine Zeile pro Artikel, Zahl = Anzahl; „Tofu 2“ = zwei Packungen)
 - Einkaufsliste abhaken → **„Abgehakte als gekauft eintragen“**
@@ -73,10 +73,12 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 - **Nichts verderben lassen:** Der Plan nimmt zuerst, was bald abläuft – notfalls auch mit Ersatz (frischer statt TK-Brokkoli, jede Nudelsorte). Passt etwas in keinen Kochtag, schlägt die App ein schnelles Extra-Essen vor oder „Heute einfrieren“
 - Obst, Gemüse und Frühstückssachen (Brot, Toast, Aufstrich, Aufschnitt, Joghurt …) verschwinden am Tag nach Ablauf von selbst, alles andere 3 Tage danach
 - Mengen im Bestand: Obst & Gemüse in Stück (beim Bon aus dem Gewicht geschätzt), sonst Dose, Glas, Becher, Beutel oder Packung – ein Rezept mit „2 Paprika“ nimmt 2 Stück
-- **Bestand bearbeiten:** auf den Namen tippen → Haltbarkeit, Menge, Ort ändern
-- **Angebrochen:** beim Bearbeiten „noch ¾ / ½ / ¼“ tippen → Menge wird angepasst, die Packung als „offen“ markiert und die Haltbarkeit auf die Zeit nach dem Öffnen verkürzt (z. B. Käse 7 Tage, Joghurt 5 Tage, Mozzarella 2 Tage)
+- **Bestand bearbeiten:** auf den Namen tippen → Haltbarkeit, Menge, Ort ändern. Pro Ort steht oben, was zuerst abläuft
+- **Zubereitung:** unter der Woche immer nur ein Kochgeschirr – Ofen (eine Form/ein Blech), Pfanne oder Topf, je nachdem was für das Gericht sinnvoller ist; der Wasserkocher hilft. Gerichte mit zwei Töpfen gibt es am Wochenende
+- **Fisch:** etwa alle 3 Wochen, fast immer Pangasius; ist er über eine Woche überfällig, bleibt er fest im Plan
+- **Angebrochen:** beim Bearbeiten „noch ¾ / ½ / ¼“ tippen → Menge wird angepasst, die Packung als „offen“ markiert und die Haltbarkeit auf die Zeit nach dem Öffnen verkürzt (z. B. Käse 7 Tage, Joghurt 5 Tage, Mozzarella 2 Tage). Offene Dosen und Gläser wandern in den Kühlschrank; bei mehreren (z. B. 2 Dosen Mais) wird nur die geöffnete abgetrennt
 - **Selbst hinzufügen:** Die App erkennt Ort und Haltbarkeit (Dosen und Gläser → Vorrat, lange haltbar; Pizza, Pommes → Tiefkühler …) und öffnet gleich das Bearbeiten-Feld zum Prüfen
-- **Frühstück-Seite:** Ideen für Frühstück, Abendbrot und zwischendurch aus deinem Bestand – was bald abläuft zuerst. „✓ gegessen“ zieht die Zutaten ab, fehlende kommen mit einem Tipp auf die Einkaufsliste
+- **Frühstück-Seite:** Ideen für Frühstück, Abendbrot und zwischendurch aus deinem Bestand – was bald abläuft zuerst. „✓ gegessen“ zieht ganze Stücke ab (z. B. 2 Eier); bei Teilmengen (2 Scheiben, 1 EL) fragt die App kurz, was übrig ist. Fehlende kommen mit einem Tipp auf die Einkaufsliste
 - **Extra verbrauchen:** Passt etwas in keinen Kochtag, steht oben im Plan ein Vorschlag – mit aufklappbarem Rezept
 - Ist das nächste Gericht auch heute schon ohne Einkauf kochbar, steht es nur einmal da, mit beiden Hinweisen
 - Ab und zu **„Sicherung kopieren“** und z. B. in einer Notiz ablegen
@@ -86,7 +88,7 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 `tools/` enthält Datenquelle und Werkzeuge:
 
 - `data.json` – Grundbestand, Rezepte, Snacks, Grundvorrat
-- `recipes.py` – Quelle der Rezept-Bibliothek (Anleitungen in `steps_detail*.py`, Frühstück/Abendbrot in `snacks.py`)
+- `recipes.py` – Quelle der Rezept-Bibliothek (Anleitungen in `steps_detail*.py`, Zubereitungsart in `methods.py`, Frühstück/Abendbrot in `snacks.py`)
 - `template.html` – Seite ohne Daten
 - `build.py` – prüft die Daten und baut `index.html` (`python3 tools/build.py`, danach `index.html` aus `tools/` nach oben kopieren)
 - `check.js` – spielt den Planer in vielen Szenarien durch (`node tools/check.js index.html`, braucht Playwright)

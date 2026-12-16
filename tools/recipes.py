@@ -1526,6 +1526,8 @@ for _rid, _st in STEPS.items():
 exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "steps_detail2.py"), encoding="utf-8").read())
 for _rid, _st in STEPS2.items():
     get(_rid)["steps"] = _st
+# Zubereitung: unter der Woche ein Kochgeschirr – Ofen, Pfanne oder Topf, je nachdem was sinnvoller ist (methods.py)
+exec(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "methods.py"), encoding="utf-8").read())
 for _rid in ("gemuese_lasagne", "teriyaki_tofu", "shepherds_pie"):   # Anleitung brät in Öl an
     if not any(i["k"] == "olivenoel" for i in get(_rid)["ing"]):
         get(_rid)["ing"].append(I("olivenoel", "1 EL"))

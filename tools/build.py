@@ -100,6 +100,30 @@ def consume(stock, i, x):
     return False
 
 
+# Haltbarkeit nach dem Öffnen und Packungsart (gleiche Tabelle wie OPEND/packUnit in template.html)
+OPEND = {"kaese": 7, "feta": 5, "ziegenkaese": 5, "frischkaese": 7, "philadelphia": 7, "mozzarella": 2, "ricotta": 3, "halloumi": 5, "raclette": 5, "parmesan": 21, "quark": 4, "naturjoghurt": 5, "joghurt_honig": 5, "skyr": 5, "schmand": 5, "kochcreme": 4, "hafer_drink": 5, "tofu": 4, "raeuchertofu": 7, "hummus": 4, "pesto": 14, "tomatenmark": 14, "passata": 4, "tomaten_dose": 3, "kokosmilch": 3, "mais": 3, "kidney": 3, "schwarze_bohnen": 3, "weisse_bohnen": 3, "kichererbsen": 3, "brechbohnen": 3, "erbsen_karotten": 3, "oliven": 14, "kapern": 30, "sauerkraut": 5, "salami": 4, "lyoner": 4, "aufschnitt": 4, "streichcreme": 7, "schwarzbrot": 5, "toast": 5, "wraps": 7, "gnocchi": 3, "schupfnudeln": 3, "kaesspatzen": 2, "spaetzle": 3, "wiener": 4, "sojahack": 3, "dosenwurst": 3, "senf": 60, "butter": 30}
+PACKU = ["Dose", "Glas", "Becher", "Packung", "Beutel", "Flasche", "Tube", "Netz", "Box", "Schale", "Tüte"]
+
+
+def open_days(x):
+    k = key(x)
+    if k in OPEND:
+        return OPEND[k]
+    return 4 if x.get("o") == "Kühlschrank" else 2 if x.get("o") == "Obst & Gemüse" else None
+
+
+def pack_unit(x):
+    q = str(x.get("q") or "")
+    for u in PACKU:
+        if re.search(r"(^|[^a-zäöü])" + u, q, re.I):
+            return u
+    return "Stück" if re.match(r"^\s*(\d+\s*)?Stück\b", q) else "Packung"
+
+
+def exp_d(x):
+    return None if x.get("d") is None else d(x["b"]) + dt.timedelta(days=x["d"])
+
+
 def validate(db):
     err, warn = [], []
     meta, stock, recs = db["meta"], db["stock"], db["recipes"]
@@ -267,19 +291,50 @@ def apply_events(path):
     db = json.loads((HERE / "data.json").read_text(encoding="utf-8"))
     recs = {r["id"]: r for r in db["recipes"]}
     applied = db["meta"].setdefault("applied", [])
+    adj = {}   # nach dem Kochen angepasst: tatsächlich verbrauchte Menge je Zutat (gleiche Logik wie in der Seite)
+    for e in sorted((e for e in evs if e.get("type") == "adj"), key=lambda e: e.get("at", 0)):
+        adj.setdefault(e["ref"], {})[e["k"]] = e
     for e in sorted(evs, key=lambda e: e.get("at", 0)):
-        if e["id"] in applied:
+        if e["id"] in applied or e["type"] == "adj":
             continue
         if e["type"] == "cooked":
             r = recs.get(e["ref"])
             if not r:
                 print("übersprungen (unbekanntes Rezept):", e)
                 continue
-            day, used = d(e["date"]), []
+            day, used, seen, aj = d(e["date"]), [], set(), adj.get(e["id"], {})
             for i in r["ing"]:
                 x = find(db["stock"], i["k"], day, i.get("use") or (lead_count(i.get("a")) if i.get("all") else 0) or None)
-                if x and consume(db["stock"], i, x):
-                    used.append(x["n"])
+                if not x or x.get("basic") or i["k"] in seen:
+                    continue
+                seen.add(i["k"])
+                a, kx = aj.get(i["k"]), key(x)
+                if x.get("c") is not None:
+                    avail = sum(y["c"] for y in db["stock"] if key(y) == kx and y.get("c") is not None)
+                    dflt = min(avail, (i.get("use") or (lead_count(i.get("a")) if i.get("all") else 0)) * ALTF.get(i["k"], {}).get(kx, 1))
+                    n = max(0, min(avail, round(float(a["use"])))) if a and a.get("use") is not None else dflt
+                    if n > 0:
+                        consume(db["stock"], {"k": kx, "use": n, "all": True, "a": ""}, x)
+                        used.append((f"{n}× " if n > 1 else "") + x["n"])
+                else:
+                    left = float(a["left"]) if a and a.get("left") is not None else (0 if i.get("all") else 1)
+                    if left <= 0:
+                        db["stock"].remove(x)
+                        used.append(x["n"])
+                    elif left < 1:
+                        t = {0.25: "¼", 0.5: "½", 0.75: "¾"}.get(left, "Rest")
+                        od, cur = open_days(x), exp_d(x)
+                        x["q"] = f"{t} {pack_unit(x)} (offen)"[:40]
+                        x["open"], x["part"] = True, left
+                        if od is not None:
+                            nu = day + dt.timedelta(days=od)
+                            if not cur or nu < cur:
+                                x.update(b=nu.isoformat(), d=0)
+                                x.pop("mhd", None)
+                                x.pop("p", None)
+                            if x.get("o") == "Vorratsschrank":
+                                x["o"] = "Kühlschrank"
+                        used.append("Teil von " + x["n"] if t == "Rest" else {0.5: "½", 0.75: "¼", 0.25: "¾"}[left] + " " + x["n"])
             for n in db["meta"].get("notes", []):   # einmalige Extras (gleiche Logik wie in der Seite)
                 if n.get("dish") == r["id"] and e["date"] <= n.get("until", ""):
                     for sid in n.get("uses", []):
@@ -326,6 +381,12 @@ def apply_events(path):
             db["log"].insert(0, {"d": e["date"], "t": f"{recs[e['ref']]['t']}: " + ("♥ Lieblingsgericht." if v == 1 else "👎 nicht mehr vorschlagen." if v == -1 else "Bewertung entfernt.")})
         elif e["type"] == "edit":
             x = next((s for s in db["stock"] if s["id"] == e["ref"]), None)
+            if x and e.get("split") and (x.get("c") or 0) > 1:   # eine von mehreren angebrochen: eigener Eintrag
+                x["c"] -= 1
+                y = {k: v for k, v in x.items() if k != "c"}
+                y["id"] = "open-" + e["id"]
+                db["stock"].insert(db["stock"].index(x) + 1, y)
+                x = y
             if x:
                 u = e.get("until")
                 if isinstance(u, str):
@@ -342,7 +403,7 @@ def apply_events(path):
                             x.pop("p", None)
                 if isinstance(e.get("q"), str) and e["q"]:
                     x["q"] = e["q"][:40]
-                if e.get("c") is not None and x.get("c") is not None:
+                if e.get("c") is not None and x.get("c") is not None and not e.get("split"):
                     x["c"] = max(0, int(e["c"]))
                     if not x["c"]:
                         db["stock"].remove(x)
