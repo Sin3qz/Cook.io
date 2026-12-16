@@ -21,7 +21,7 @@
   3. "leer/gegessen" -> Eintrag entfernen; "noch da" -> mit neuem b/d wieder eintragen.
   4. Gerichte plant die SEITE selbst aus recipes (Planer: Bestand, Haltbarkeit, Kosten, Abwechslung, Fisch alle meta.fishEveryDays,
      Wochenende, Takt). Claude pflegt nur die Bibliothek: neue Rezepte OHNE FLEISCH (Fisch ja, Würstchen/Speck nur vegan – build.py prüft das), gesund, gemüsereich (veg>=2), geschmacklich stimmig,
-     unter der Woche One-Pot Ofen (type onepot), aufwendiger = weekend. Wunschgericht zuerst: meta.pin = [rezept-id]; pausiert: meta.skip = {rezept-id: 'bis-Datum'}.
+     unter der Woche ein Kochgeschirr – Ofenform, Pfanne oder Topf (type onepot, siehe methods.py), aufwendiger = weekend. Wunschgericht zuerst: meta.pin = [rezept-id]; pausiert: meta.skip = {rezept-id: 'bis-Datum'}.
      Events pin/skip (Knöpfe) übernimmt build.py --apply genauso.
   5. python3 build.py && node check.js – nur bei "OK" und "CHECK OK" veröffentlichen; log-Eintrag oben anfügen.
 -->
@@ -236,7 +236,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 <section class="band"><div class="wrap">
   <h2>Kochplan</h2>
   <p class="sub">Plant sich bei jedem Öffnen neu aus <span id="libn"></span> Rezepten – zuerst, was da ist und bald abläuft.</p>
-  <details class="more" id="balbox"><summary id="balsum">Plan-Check: gesund &amp; abwechslungsreich?</summary><p class="note" style="margin:8px 0 0">Saisongemüse leicht bevorzugt, wenig Einkauf, abwechslungsreich, Fisch etwa alle 3 Wochen (meist Pangasius), unter der Woche One-Pot aus dem Ofen, am Wochenende darf's aufwendiger sein.</p><div class="bal" id="balance" style="margin-top:8px"></div></details>
+  <details class="more" id="balbox"><summary id="balsum">Plan-Check: gesund &amp; abwechslungsreich?</summary><p class="note" style="margin:8px 0 0">Saisongemüse leicht bevorzugt, wenig Einkauf, abwechslungsreich, Fisch etwa alle 3 Wochen (meist Pangasius), unter der Woche nur ein Kochgeschirr (Ofen, Pfanne oder Topf), am Wochenende darf's aufwendiger sein.</p><div class="bal" id="balance" style="margin-top:8px"></div></details>
   <div class="plan" id="plan"></div>
   <div class="box" style="margin-top:16px"><h3>📅 Erinnerung im Kalender</h3>
    <p class="note" style="margin-top:0">Lädt die geplanten Kochtage als Termine (mit Erinnerung, fehlenden Zutaten und Rezept) in deinen Handy-Kalender. Fehlt noch etwas, erinnert er dich schon am Vortag ans Einkaufen. Der Plan passt sich laufend an – nach größeren Änderungen einfach neu laden.</p>
@@ -676,7 +676,9 @@ const gone=x=>!x.basic&&x.d!=null&&effLeft(x)<=-GR(x);
 const GONE=DB.stock.filter(gone),LIVE=DB.stock.filter(x=>!gone(x));
 const DONE=[...DB.done].sort((a,b)=>pd(a.date)-pd(b.date));
 // nach dem Kochen: tatsächlich verbrauchte Mengen prüfen und anpassen (Stückzahl, angebrochen, nicht verwendet)
-let CHK={};try{CHK=JSON.parse(localStorage.getItem('vorrat-cookchk')||'{}')}catch(e){}
+let CHK={};try{CHK=JSON.parse(localStorage.getItem('vorrat-cookchk')||'{}')}catch(e){}   // alte, nur lokale Bestätigungen (vor dem Abgleich)
+const OKEV=ev=>EV.find(e=>e.type==='adj'&&e.ref===ev&&e.k==='__ok');   // „Stimmt so“ – wird zwischen den Geräten abgeglichen
+const CHKD=ev=>!!CHK[ev]||!!OKEV(ev);
 const LEFTT=[[0,'aufgebraucht'],[.25,'noch ¼ übrig'],[.5,'noch ½ übrig'],[.75,'noch ¾ übrig'],[1,'nicht verwendet']];
 const chkHTML=g=>{const rows=g.rows||[];return `<h3>Verbrauch prüfen: ${esc(g.t)}</h3><p class="note" style="margin:2px 0 8px">Gekocht am ${esc(fmtW(pd(g.date)))}. Das wurde aus dem Bestand genommen – stimmt das? Sonst hier anpassen.</p>`+(rows.length?`<ul class="cklist">${rows.map(w=>`<li><span class="cn">${esc(w.n)}</span>`+(w.cnt?`<span class="stp"><button type="button" class="leer adjn" data-ev="${esc(g.ev)}" data-ing="${esc(w.k)}" data-nm="${esc(w.n)}" data-v="${w.use-1}"${w.use<=0?' disabled':''} aria-label="eins weniger">−</button><b>${w.use}</b><button type="button" class="leer adjn" data-ev="${esc(g.ev)}" data-ing="${esc(w.k)}" data-nm="${esc(w.n)}" data-v="${w.use+1}"${w.use>=w.avail?' disabled':''} aria-label="eins mehr">+</button> von ${w.avail} verbraucht</span>`
   :`<span class="lfb">${LEFTT.map(([v,t])=>[v,v===1&&w.def===1?'Rest noch da':t]).map(([v,t])=>`<button type="button" class="leer adjl${w.left===v?' on':''}" data-ev="${esc(g.ev)}" data-ing="${esc(w.k)}" data-nm="${esc(w.n)}" data-v="${v}">${t}</button>`).join('')}</span>`)+'</li>').join('')}</ul>`:'<p class="note">Aus dem Bestand wurde nichts abgezogen.</p>')+
@@ -791,7 +793,7 @@ const AUTOK=new Set();PLAN.forEach(p=>p.rows.forEach(w=>{if(w.st!=='ok')AUTOK.ad
 const onList=(k,n)=>AUTOK.has(k)||MAN.some(e=>e.item.k===k||e.item.n===n);CUR.onList=onList;
 const GARNISH=new Set(['petersilie','dill','koriander','basilikum','minze','zitrone','limette','sesam','kuerbiskerne','walnuesse','kresse','leinsamen','senf']);   // Kleinigkeiten zum Verfeinern – fehlen sie, geht das Rezept trotzdem
 // Immer ein Rezept zeigen, das heute ohne Einkauf geht (bevorzugt eines, das Ablaufendes verbraucht)
-{const el=document.getElementById('ready');const nxReadyToday=nx&&nx.ready&&diff(nx.date,today)<=0;
+{const el=document.getElementById('ready');const nxReadyToday=nx&&nx.ready&&diff(nx.date,today)<=0,cookedToday=DONE.some(g=>g.date===iso(today));   // heute schon gekocht: Karte als Idee fürs nächste Mal
  const lastCook=id=>DONE.filter(g=>g.id===id).map(g=>pd(g.date)).sort((a,b)=>b-a)[0];
  const XR=new Set(EXTRA.filter(e=>e.opt).map(e=>e.opt.r.id));   // steht schon oben als Zwischendurch-Vorschlag
  const cand=DB.recipes.filter(r=>!XR.has(r.id)&&!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
@@ -805,13 +807,13 @@ const GARNISH=new Set(['petersilie','dill','koriander','basilikum','minze','zitr
   const row=ne.querySelector('.shiftrow');if(row)row.insertAdjacentHTML('afterbegin',`<button type="button" class="btn ck" data-k="cooked:${esc(nx.r.id)}:0">✓ Heute gekocht</button>`);
   el.hidden=true}
  else  if(best){const r=best.r,planned=PLAN.findIndex(p=>p.r.id===r.id);
-  el.innerHTML=`<small>${best.miss.length?'🍳 Fast ohne Einkauf – fehlt nur: '+esc(best.miss[0]):(nxReadyToday?'🍳 Oder stattdessen – auch alles da':'🍳 Heute ohne Einkaufen kochbar')}</small><h3>${esc(r.t)}</h3>${best.skip.length?`<p class="note" style="margin:0 0 6px">Geht auch ohne ${esc(best.skip.join(', '))}.</p>`:''}
+  el.innerHTML=`<small>${best.miss.length?'🍳 Fast ohne Einkauf – fehlt nur: '+esc(best.miss[0]):(nxReadyToday?'🍳 Oder stattdessen – auch alles da':cookedToday?'🍳 Fürs nächste Mal – geht ohne Einkaufen':'🍳 Heute ohne Einkaufen kochbar')}</small><h3>${esc(r.t)}</h3>${best.skip.length?`<p class="note" style="margin:0 0 6px">Geht auch ohne ${esc(best.skip.join(', '))}.</p>`:''}
   <div class="meta">${typeB(r)}<span class="badge">${esc(r.time)}</span>${planned>=0?`<span class="badge">im Plan: Nr. ${planned+1}</span>`:''}</div>
   ${best.used.length?`<p class="why" style="margin:8px 0 0"><b>Verbraucht, was bald abläuft:</b> ${esc([...new Set(best.used)].join(', '))}</p>`:''}
   <details class="more" data-open="ready:${esc(r.id)}"${OPEN.has('ready:'+r.id)?' open':''}><summary>Zutaten &amp; Rezept</summary>
   <div class="tags">${r.ing.map(i=>`<span class="tag">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}</div>
   <ol class="sst" style="margin-top:10px">${stepsOf(r).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
-  <div class="acts"><button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>${planned!==0?`<button type="button" class="btn sec ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes einplanen</button>`:''}${best.missI.length&&!onList(best.missI[0].k,best.missI[0].n)?`<button type="button" class="btn sec readyshop">🛒 ${esc(best.missI[0].n||best.missI[0].k)} auf die Liste</button>`:best.missI.length?'<span class="onl">✓ steht auf deiner Einkaufsliste</span>':''}</div>`;el.hidden=false;
+  <div class="acts">${cookedToday?'':`<button type="button" class="btn ck" data-k="cooked:${esc(r.id)}:0">✓ Heute gekocht</button>`}${planned!==0?`<button type="button" class="btn ${cookedToday?'':'sec '}ck" data-k="pin:${esc(r.id)}:0">↑ Als Nächstes einplanen</button>`:''}${best.missI.length&&!onList(best.missI[0].k,best.missI[0].n)?`<button type="button" class="btn sec readyshop">🛒 ${esc(best.missI[0].n||best.missI[0].k)} auf die Liste</button>`:best.missI.length?'<span class="onl">✓ steht auf deiner Einkaufsliste</span>':''}</div>`;el.hidden=false;
   const rs=el.querySelector('.readyshop');if(rs)rs.onclick=()=>{const i=best.missI[0];addEvent({type:'shopadd',ref:i.k,date:iso(today),item:{n:i.n||i.k,k:i.k,o:i.o||'Sonstiges',a:i.a||'',src:r.t}})}}
  else el.hidden=true}
 let SHOPD=4;{const v=getSet('shopd','vorrat-shopd');if(v!==null&&v!==undefined)SHOPD=Math.max(0,Math.min(30,+v||0))}   // Standard 4 Tage: 1–2× Einkaufen pro Woche   // Einkauf für die nächsten N Tage (0 = ganzer Plan) – passt sich so automatisch dem Kochrhythmus an
@@ -828,8 +830,8 @@ const chip=w=>{if(w.st==='ok'&&w.x&&keyOf(w.x)!==w.i.k){const f=altF(w.i,w.x),c=
  return `<span class="tag ${w.st}">${esc(n)}${w.i.a?' · '+esc(w.i.a):''}${t?' – '+t:''}</span>`};
 const RATE=M.rate||{};const rateBtns=id=>`<span class="rateb"><button type="button" class="leer rate${RATE[id]===1?' on':''}" data-rate="${esc(id)}:${RATE[id]===1?0:1}" aria-pressed="${RATE[id]===1}">♥ ${RATE[id]===1?'Liebling':'Lieblingsgericht'}</button><button type="button" class="leer rate${RATE[id]===-1?' on':''}" data-rate="${esc(id)}:${RATE[id]===-1?0:-1}" aria-pressed="${RATE[id]===-1}">👎 ${RATE[id]===-1?'aussortiert – zurückholen':'nicht mehr vorschlagen'}</button></span>`;
 {const g=[...DONE].reverse().find(g=>g.ev&&EV.some(e=>e.id===g.ev)&&diff(today,pd(g.date))<=3);const el=document.getElementById('cookchk');   // zuletzt Gekochtes: Verbrauch bestätigen
- const show=g&&!CHK[g.ev];el.hidden=!show;el.innerHTML=show?chkHTML(g):''}
-document.getElementById('plan').innerHTML=DONE.slice(-1).map(g=>`<article class="dish isdone"><div class="day"><strong>✓</strong>${esc(fmtW(pd(g.date)))}</div><div><h3>${esc(g.t)}</h3><p class="why">Gekocht. Verbraucht: ${esc(g.used)}${g.ev&&EV.some(e=>e.id===g.ev)&&CHK[g.ev]?' <button type="button" class="leer chkre" data-ev="'+esc(g.ev)+'">Mengen ändern</button>':''}</p>${REC[g.id]?`<div class="acts" style="margin-top:6px"><span class="sub" style="margin:auto 4px auto 0;font-size:14px">Wie war's?</span>${rateBtns(g.id)}</div>`:''}</div><div></div></article>`).join('')+
+ const show=g&&!CHKD(g.ev);el.hidden=!show;el.innerHTML=show?chkHTML(g):''}
+document.getElementById('plan').innerHTML=DONE.slice(-1).map(g=>`<article class="dish isdone"><div class="day"><strong>✓</strong>${esc(fmtW(pd(g.date)))}</div><div><h3>${esc(g.t)}</h3><p class="why">Gekocht. Verbraucht: ${esc(g.used)}${g.ev&&EV.some(e=>e.id===g.ev)&&CHKD(g.ev)&&diff(today,pd(g.date))<=3?' <button type="button" class="leer chkre" data-ev="'+esc(g.ev)+'">Mengen ändern</button>':''}</p>${REC[g.id]?`<div class="acts" style="margin-top:6px"><span class="sub" style="margin:auto 4px auto 0;font-size:14px">Wie war's?</span>${rateBtns(g.id)}</div>`:''}</div><div></div></article>`).join('')+
  PLAN.map((p,k)=>{const r=p.r;const urg=p.rows.filter(w=>w.st==='ok'&&w.x&&!w.x.basic&&w.l!=null&&w.l<=7).map(w=>`${w.x.n} (noch ${Math.max(w.l,0)} T.)`);
  const optMiss=p.opt.filter(w=>w.st==='opt').map(w=>({n:w.i.n||w.i.k,k:w.i.k,o:w.i.o||'Sonstiges',a:w.i.a||''}));SHOPQ['o:'+r.id]=optMiss;
  const optTodo=optMiss.filter(x=>!onList(x.k,x.n));
@@ -853,7 +855,7 @@ const ob=document.getElementById('otherbox');ob.hidden=false;
  const sim=LIVE.map(x=>({...x}));
  const L=DB.recipes.map(r=>{const miss=r.ing.filter(i=>!find(sim,i.k,today,needN(i)));const urg=r.ing.map(i=>find(sim,i.k,today,needN(i))).filter(x=>x&&!x.basic&&urgD(x)&&diff(urgD(x),today)<=5).map(x=>x.n);
   const last=DONE.filter(d=>d.id===r.id).map(d=>pd(d.date)).sort((a,b)=>b-a)[0];return{r,miss,urg,last}})
-  .filter(o=>(!LIBNOW||!o.miss.length)&&(!LIBWE||o.r.type==='weekend')&&(!LIBFAV||RATE[o.r.id]===1)&&(!q||(o.r.t+' '+o.r.cuisine+' '+o.r.protein+' '+(o.r.veg||[]).join(' ')+' '+o.r.ing.map(i=>i.n||i.k).join(' ')).toLowerCase().includes(q)))
+  .filter(o=>(!LIBNOW||!o.miss.length)&&(!LIBWE||o.r.type==='weekend')&&(!LIBFAV||RATE[o.r.id]===1)&&(!q||(o.r.t+' '+o.r.time+' '+o.r.cuisine+' '+o.r.protein+' '+(o.r.veg||[]).join(' ')+' '+o.r.ing.map(i=>i.n||i.k).join(' ')).toLowerCase().includes(q)))
   .sort((a,b)=>(RATE[a.r.id]===-1)-(RATE[b.r.id]===-1)||b.urg.length-a.urg.length||a.miss.length-b.miss.length||a.r.t.localeCompare(b.r.t,'de'));
  document.getElementById('libcount').textContent=`${L.length} von ${DB.recipes.length} Rezepten`;
  document.getElementById('lib').innerHTML=L.length?L.map(({r,miss,urg,last})=>{const sk=M.skip&&M.skip[r.id]&&pd(M.skip[r.id])>=today;
@@ -1011,7 +1013,7 @@ const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)&&e.type!
 document.getElementById('clicks').hidden=!mine.length;
 document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und gespeichert – in deinem Claude-Konto (alle Geräte) und auf diesem Gerät.':'Schon eingerechnet und auf diesem Gerät gespeichert.';
 const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);if(e&&e.item)return e.item.n;const o=EV.find(v=>'open-'+v.id===id);return o?((BASE.stock.find(s=>s.id===o.ref)||{}).n||addName(o.ref)||o.ref):null};
-document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='edit'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+(e.open?' angebrochen, noch '+(e.q||'').replace(/ .*/,''):' geändert')+(e.until?' (hält bis '+fmt(pd(e.until))+')':e.until===''?' (kein Ablauf)':''):e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='adj'?'Verbrauch angepasst: '+(e.nm||e.k)+(e.use!=null?' – '+e.use+' verbraucht':' – '+((LEFTT.find(v=>v[0]===e.left)||[0,''])[1])):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
+document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='edit'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+(e.open?' angebrochen, noch '+(e.q||'').replace(/ .*/,''):' geändert')+(e.until?' (hält bis '+fmt(pd(e.until))+')':e.until===''?' (kein Ablauf)':''):e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='adj'&&e.k==='__ok'?'Verbrauch bestätigt: '+(((REC[(EV.find(c=>c.id===e.ref)||{}).ref]||{}).t)||'Gericht'):e.type==='adj'?'Verbrauch angepasst: '+(e.nm||e.k)+(e.use!=null?' – '+e.use+' verbraucht':' – '+((LEFTT.find(v=>v[0]===e.left)||[0,''])[1])):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
  return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
 {const ti=document.getElementById('icstime'),v=getSet('icstime','vorrat-icstime');if(document.activeElement!==ti&&/^\d\d:\d\d$/.test(v||''))ti.value=v}if(typeof drawAreas==='function'&&!document.querySelector('#arealist :focus'))drawAreas();
 const nShop=merge(NOW).length+MAN.length;   // nur, was jetzt gekauft werden muss (ohne „Später frisch“)
@@ -1034,8 +1036,8 @@ f.querySelectorAll('.edpart').forEach(b=>b.onclick=()=>{const E=f.elements,x=LIV
  f.onsubmit=ev=>{ev.preventDefault();const E=f.elements;const e={type:'edit',ref:f.dataset.id,date:iso(today),until:E.until.value||'',mhd:E.mhd.checked,q:E.q.value.trim().slice(0,40),o:E.o.value};if(E.open.value)e.open=true;if(E.part.value)e.part=+E.part.value;if(E.c)e.c=Math.max(0,Math.min(99,+E.c.value||0));EDIT=null;addEvent(e)}});
 document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
 document.querySelectorAll('.adjn,.adjl').forEach(b=>b.onclick=()=>setAdj(b.dataset.ev,b.dataset.ing,b.dataset.nm,b.classList.contains('adjn')?{use:+b.dataset.v}:{left:+b.dataset.v}));
-document.querySelectorAll('.chkok').forEach(b=>b.onclick=()=>{CHK[b.dataset.ev]=1;try{localStorage.setItem('vorrat-cookchk',JSON.stringify(CHK))}catch(e){}render()});
-document.querySelectorAll('.chkre').forEach(b=>b.onclick=()=>{delete CHK[b.dataset.ev];try{localStorage.setItem('vorrat-cookchk',JSON.stringify(CHK))}catch(e){}render();const c=document.getElementById('cookchk');if(c)c.scrollIntoView({block:'nearest'})});
+document.querySelectorAll('.chkok').forEach(b=>b.onclick=()=>{if(!OKEV(b.dataset.ev))addEvent({type:'adj',ref:b.dataset.ev,k:'__ok',date:iso(today)})});
+document.querySelectorAll('.chkre').forEach(b=>b.onclick=()=>{delete CHK[b.dataset.ev];try{localStorage.setItem('vorrat-cookchk',JSON.stringify(CHK))}catch(e){}const o=OKEV(b.dataset.ev);if(o)undo(o.id);else render();const c=document.getElementById('cookchk');if(c)c.scrollIntoView({block:'nearest'})});
 filterStock();
 document.querySelectorAll('.mdel').forEach(b=>b.onclick=ev=>{ev.preventDefault();addEvent({type:'shopdel',ref:b.dataset.del,date:iso(today)})});
 document.querySelectorAll('.tk[data-r]').forEach(b=>b.onclick=()=>setSet('takt',b.dataset.r,'vorrat-takt'));
@@ -1337,7 +1339,8 @@ function click(b){
 function setAdj(ref,k,nm,val){const prev=EV.filter(e=>e.type==='adj'&&e.ref===ref&&e.k===k).map(e=>e.id);   // nur die letzte Anpassung je Zutat behalten
  if(prev.length){prev.forEach(id=>{DELETED.add(id);if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})});saveDel();LOCAL=LOCAL.filter(e=>!DELETED.has(e.id));REMOTE=REMOTE.filter(e=>!DELETED.has(e.id))}
  addEvent({type:'adj',ref,k,nm,...val,date:iso(today)})}
-function undo(id){DELETED.add(id);saveDel();gsSoon();LOCAL=LOCAL.filter(e=>e.id!==id);saveLocal();REMOTE=REMOTE.filter(e=>e.id!==id);mergeEV();render();if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})}
+function undo(id){const ids=[id,...EV.filter(e=>e.type==='adj'&&e.ref===id).map(e=>e.id)];   // „gekocht“ zurück: dazugehörige Verbrauchs-Anpassungen gleich mit
+ ids.forEach(x=>DELETED.add(x));saveDel();gsSoon();LOCAL=LOCAL.filter(e=>!ids.includes(e.id));saveLocal();REMOTE=REMOTE.filter(e=>!ids.includes(e.id));mergeEV();render();if(STORE)ids.forEach(x=>STORE.doc('events/'+x).delete().catch(()=>{}))}
 function msg(t){document.getElementById('syncmsg').textContent=t}
 // ---------- Geräte abgleichen über ein privates GitHub-Gist (nur in der App; in Claude macht das der Claude-Speicher) ----------
 const GKEY='vorrat-gist',DKEY='vorrat-deleted',GFILE='vorrat-sync.json',GAPI='https://api.github.com/gists';

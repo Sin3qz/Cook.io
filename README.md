@@ -60,7 +60,7 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 
 ## Bedienung
 
-- **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu. Danach erscheint oben **„Verbrauch prüfen“**: Stückzahl mit − / + anpassen (z. B. 2 statt 1 Apfel), bei Packungen „aufgebraucht“, „noch ¼ / ½ / ¾ übrig“ (wird als angebrochen geführt) oder „nicht verwendet“ (bleibt im Bestand) → „✓ Stimmt so“. Später ändern: beim gekochten Gericht „Mengen ändern“
+- **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu. Danach erscheint oben **„Verbrauch prüfen“**: Stückzahl mit − / + anpassen (z. B. 2 statt 1 Apfel), bei Packungen „aufgebraucht“, „noch ¼ / ½ / ¾ übrig“ (wird als angebrochen geführt) oder „nicht verwendet“ (bleibt im Bestand) → „✓ Stimmt so“. Später ändern: beim gekochten Gericht „Mengen ändern“. Die Bestätigung gilt auf allen Geräten; „gekocht“ rückgängig nimmt die Anpassungen mit
 - **📷 Kassenzettel scannen** (Einkauf): Foto vom Bon → Liste prüfen → „Alle eintragen“. Zeilen mit „(?)“ werden erst nach Korrektur übernommen. Beim ersten Scan wird die Texterkennung (ca. 4 MB) geladen.
 - **Eingekauft?** Formular oder „Ganzer Einkauf“ (eine Zeile pro Artikel, Zahl = Anzahl; „Tofu 2“ = zwei Packungen)
 - Einkaufsliste abhaken → **„Abgehakte als gekauft eintragen“**

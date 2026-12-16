@@ -198,9 +198,21 @@ METHOD = {
     "veggiehack_paprika": dict(type="weekend"),
 }
 
+# Kurztexte passend zur neuen Zubereitung
+for _rid, _f, _v in [("kokos_curry", "rest", "Tag 2: mit einem Schuss Wasser aufwärmen."),
+                     ("ofen_minestrone", "note", "Wärmende Suppe aus einem Topf – die Nudeln garen gleich mit."),
+                     ("pastinaken_suppe", "note", "Kräftiges Anrösten im Topf gibt Tiefe – ein Pürierstab genügt."),
+                     ("tomatensuppe_bohnen", "note", "Scharf angebratene Paprika bringen Röstaroma wie aus dem Ofen."),
+                     ("haehnchen_curry", "note", "Mildes Curry, alles in einer Form – der Tofu backt obenauf knusprig."),
+                     ("fried_rice", "note", "Mit Reis vom Vortag in 20 Minuten fertig."),
+                     ("vorratsreis_ei", "note", "Vorratsküche: Gemüse aus Glas und Dose, Reis und Eier – mit Reis vom Vortag in 20 Minuten fertig."),
+                     ("schupfnudel_auflauf", "note", "Der schwäbische Klassiker aus einer Pfanne – Sauerkraut bringt Vitamin C, der Apfel eine milde Süße."),
+                     ("pilzrahm_nudeln", "note", "Schnell und cremig – die Nudeln garen direkt in der Soße.")]:
+    METHOD.setdefault(_rid, {})[_f] = _v
+
 for _rid, _m in METHOD.items():
     _g = get(_rid)
-    for _f in ("t", "time", "type", "steps", "carb"):
+    for _f in ("t", "time", "type", "steps", "carb", "note", "rest"):
         if _f in _m:
             _g[_f] = _m[_f]
     for _k, _a in _m.get("ing", {}).items():
