@@ -167,7 +167,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   const ov=await p.evaluate(()=>{const out=[];document.querySelectorAll('#stock li').forEach(li=>{const[a,c]=li.children;if(!c)return;const rc=c.getBoundingClientRect();
    a.querySelectorAll('em').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>rc.left+1&&r.top<rc.bottom&&r.bottom>rc.top)out.push(a.textContent)});if(a.scrollWidth>a.clientWidth+1)out.push('zu breit: '+a.textContent)});return out});
   if(ov.length)fail('Bestand überlappt: '+ov.join(' | '));await ctx.close()}
- // Langzeit: 8 Wochen kochen + Fehlendes einkaufen -> keine Wiederholung unter 3 Wochen, Fisch ca. alle 3 Wochen, nicht seltener als alle 5, keine Fehler
+ // Langzeit: 8 Wochen kochen + Fehlendes einkaufen -> Wiederholung frühestens nach 3 Wochen (zum Retten ausnahmsweise 2), Fisch ca. alle 3 Wochen, nicht seltener als alle 5, keine Fehler
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.clock.install({time:new Date('2026-12-08T09:00:00')});await p.goto(FILE);const cooked=[];
   const td=()=>p.evaluate(()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')});
@@ -177,7 +177,8 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
     await p.reload();cooked.push({id:nx.id,date:t,fish:nx.fish})}
    await p.clock.runFor(864e5);await p.evaluate(()=>window.dispatchEvent(new Event('focus')))}
   const dd=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-  cooked.forEach((c,i)=>{const prev=cooked.slice(0,i).filter(x=>x.id===c.id).pop();if(prev&&dd(prev.date,c.date)<21)fail(`Langzeit: ${c.id} nach ${dd(prev.date,c.date)} Tagen wieder`)});
+  {let early=0;cooked.forEach((c,i)=>{const prev=cooked.slice(0,i).filter(x=>x.id===c.id).pop();if(!prev)return;const g=dd(prev.date,c.date);if(g<14)fail(`Langzeit: ${c.id} nach ${g} Tagen wieder`);else if(g<21)early++});   // 14–20 Tage nur als Rettung (sonst verdirbt etwas), höchstens einmal
+   if(early>1)fail('Langzeit: '+early+'× Wiederholung unter 3 Wochen')}
   const f=cooked.filter(c=>c.fish).map(c=>c.date);for(let i=1;i<f.length;i++)if(dd(f[i-1],f[i])>35)fail(`Langzeit: ${dd(f[i-1],f[i])} Tage ohne Fisch`);
   if(cooked.length<20)fail('Langzeit: nur '+cooked.length+' Gerichte in 8 Wochen');
   if(errs.length)fail('Langzeit Skriptfehler: '+errs.join(' | '));await ctx.close()}
@@ -234,7 +235,9 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   for(const f of ['build.py','data.json','template.html','recipes.py'])if(fs.existsSync(path.join(__dirname,f)))fs.copyFileSync(path.join(__dirname,f),path.join(dir,f));
   const ev=[{id:'a1',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-09',at:1},{id:'a2',type:'rate',ref:'gyros_pita',val:1,date:'2026-12-09',at:2},{id:'a3',type:'rate',ref:'moussaka',val:-1,date:'2026-12-09',at:3},
    {id:'a4',type:'use',ref:'eier',date:'2026-12-09',at:4},{id:'a5',type:'add',ref:'paprika',date:'2026-12-09',at:5,item:{n:'Paprika',k:'paprika',o:'Obst & Gemüse',q:'1',d:7}},
-   {id:'a6',type:'gone',ref:'bananen',date:'2026-12-09',at:6},{id:'a7',type:'pin',ref:'moussaka',date:'2026-12-09',at:7},{id:'a8',type:'skip',ref:'kuerbissuppe',date:'2026-12-09',at:8},{id:'a9',type:'edit',ref:'orangen',until:'2026-12-20',mhd:false,q:'2 Stück',o:'Obst & Gemüse',date:'2026-12-09',at:9},{id:'a10',type:'freeze',ref:'veggiehack',date:'2026-12-09',at:10}];
+   {id:'a6',type:'gone',ref:'bananen',date:'2026-12-09',at:6},{id:'a7',type:'pin',ref:'moussaka',date:'2026-12-09',at:7},{id:'a8',type:'skip',ref:'kuerbissuppe',date:'2026-12-09',at:8},{id:'a9',type:'edit',ref:'orangen',until:'2026-12-20',mhd:false,q:'2 Stück',o:'Obst & Gemüse',date:'2026-12-09',at:9},{id:'a10',type:'freeze',ref:'veggiehack',date:'2026-12-09',at:10},
+   {id:'a11',type:'cooked',ref:'schupfnudel_auflauf',date:'2026-12-09',at:11},{id:'a12',type:'adj',ref:'a11',k:'apfel',use:2,date:'2026-12-09',at:12},{id:'a13',type:'adj',ref:'a11',k:'sauerkraut',left:1,date:'2026-12-09',at:13},
+   {id:'a14',type:'adj',ref:'a11',k:'wiener',left:0.5,date:'2026-12-09',at:14},{id:'a15',type:'edit',ref:'haferdrink_1212',split:true,until:'2026-12-14',mhd:false,q:'½ Packung (offen)',o:'Kühlschrank',open:true,part:0.5,date:'2026-12-09',at:15}];
   fs.writeFileSync(path.join(dir,'ev.json'),JSON.stringify(ev));
   try{cp.execFileSync('python3',['build.py','--apply','ev.json'],{cwd:dir,stdio:'pipe'});
    const ctx=await b.newContext();const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-09T12:00:00')});
@@ -248,8 +251,9 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
  // Karte „Heute ohne Einkaufen kochbar“: alle Zutaten da (oder höchstens eine fehlt und das ist gesagt); „gekocht“ wirkt
  {const ctx=await b.newContext();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date('2026-12-10T17:00:00')});
   await p.addInitScript(()=>localStorage.setItem('vorrat-events',JSON.stringify([{id:'c',type:'cooked',ref:'tofu_ofenreis',date:'2026-12-09',at:1}])));await p.goto(FILE);
-  if(await p.evaluate(()=>document.getElementById('ready').hidden))fail('Karte „ohne Einkaufen“ fehlt, obwohl das nächste Gericht Einkauf braucht');
-  else{const lbl=await p.textContent('#ready small');const id=await p.evaluate(()=>document.querySelector('#ready button.ck[data-k^="cooked:"]').dataset.k.split(':')[1]);
+  const xrec=await p.evaluate(()=>[...document.querySelectorAll('#today .xrec')].map(d=>d.dataset.open.slice(2)));
+  if(await p.evaluate(()=>document.getElementById('ready').hidden)){if(!xrec.length)fail('Karte „ohne Einkaufen“ fehlt, obwohl das nächste Gericht Einkauf braucht')}
+  else{if(xrec.includes(await p.evaluate(()=>document.querySelector('#ready button.ck[data-k^="cooked:"]').dataset.k.split(':')[1])))fail('Dasselbe Rezept oben als Zwischendurch und als „ohne Einkaufen“');const lbl=await p.textContent('#ready small');const id=await p.evaluate(()=>document.querySelector('#ready button.ck[data-k^="cooked:"]').dataset.k.split(':')[1]);
    const miss=await p.evaluate(id=>{const r=JSON.parse(document.getElementById('db').textContent).recipes.find(x=>x.id===id);return r.ing.length},id);
    if(/fehlt nur/.test(lbl)===false&&!/ohne Einkaufen|alles da/i.test(lbl))fail('Karte „ohne Einkaufen“: unklare Überschrift '+lbl);
    const bt=p.locator('#ready button.ck[data-k^="cooked:"]');await bt.click();await bt.click();await p.waitForTimeout(100);
@@ -337,6 +341,29 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
   await p.evaluate(()=>location.hash='fruehstueck');const nM=await p.locator('.meal').count();if(nM<10)fail('Frühstücks-Seite: nur '+nM+' Ideen');
   const e0=await p.evaluate(()=>(window.__STOCK.find(s=>s.startsWith('eier:'))||'eier:0').split(':')[1]);const eat=p.locator('.meal',{hasText:'Rührei'}).locator('.mealeat');
   if(await eat.count()){await eat.click();await p.waitForTimeout(100);const e1=await p.evaluate(()=>(window.__STOCK.find(s=>s.startsWith('eier:'))||'eier:0').split(':')[1]);if(+e1!==Math.max(0,+e0-2))fail(`Frühstück gegessen: Eier ${e0} -> ${e1}`)}
+  // Teilmengen beim Essen: 3 Scheiben Lyoner tragen keine ganze Packung aus, sondern fragen nach dem Rest
+  {const ly0=await p.evaluate(()=>window.__STOCK.filter(s=>s.startsWith('lyoner')).join());await p.locator('.meal',{hasText:'Brotzeit'}).locator('.mealeat').click();await p.waitForTimeout(100);
+   const ly1=await p.evaluate(()=>window.__STOCK.filter(s=>s.startsWith('lyoner')).join());if(ly0!==ly1)fail('Brotzeit: Lyoner '+ly0+' -> '+ly1);
+   if(!(await p.locator('#mealmsg .mpart').count()))fail('Brotzeit: keine Rückfrage, was übrig ist')}
+  // eine von zwei Packungen Haferdrink angebrochen: wird abgetrennt, kommt in den Kühlschrank
+  await p.evaluate(()=>location.hash='bestand');await p.click('[data-edit="haferdrink_1212"]');await p.locator('.edpart[data-t="½"]').click();await p.waitForTimeout(100);
+  {const m=await p.evaluate(()=>window.__LIVE.filter(x=>/^(haferdrink_1212|open-)/.test(x.id)).map(x=>x.id.slice(0,5)+':'+(x.c==null?'-':x.c)+':'+x.o+':'+x.q).join(','));
+   if(!/hafer:1:Vorratsschrank:1 l/.test(m)||!/open-:-:Kühlschrank:½ Packung \(offen\)/.test(m))fail('Haferdrink angebrochen: '+m)}
+  {const g2=await p.evaluate(()=>['Rucola','Sauerrahm','Maultaschen','Apfelsaft'].map(n=>guess(n).o).join());if(g2!=='Obst & Gemüse,Kühlschrank,Kühlschrank,Vorratsschrank')fail('Erkennung 2: '+g2)}
+  // Fisch ist fällig (keiner in der Liste): muss im Plan stehen und sollte Pangasius sein
+  {const f=await p.evaluate(()=>window.__PLAN.filter(x=>/fisch|seelachs|lachs/.test(x.id)).map(x=>x.id));if(!f.length)fail('Fisch fällig, aber nicht im Plan');else if(f[0]==='lachs_linsen')fail('Fisch: Lachs statt Pangasius')}
+  // Nach dem Kochen: Verbrauch prüfen – Sauerkraut nicht verwendet, 2 statt 1 Apfel, bestätigen
+  {const c2=await b.newContext();const q=await c2.newPage();const er2=[];q.on('pageerror',e=>er2.push(e.message));await q.clock.install({time:new Date('2026-12-16T18:00:00')});await q.goto(FILE+'#plan');
+   const ck=q.locator('button.ck[data-k="cooked:schupfnudel_auflauf:0"]').first();await ck.evaluate(e=>e.click());await ck.evaluate(e=>e.click());await q.waitForTimeout(100);
+   if(await q.evaluate(()=>document.getElementById('cookchk').hidden))fail('Verbrauch prüfen: Kasten fehlt nach dem Kochen');
+   else{const s0=await q.evaluate(()=>window.__STOCK.filter(x=>/sauerkraut|aepfel/.test(x)).join());
+    await q.locator('#cookchk li',{hasText:'Sauerkraut'}).locator('.adjl[data-v="1"]').evaluate(e=>e.click());await q.waitForTimeout(50);
+    await q.locator('#cookchk li',{hasText:'Äpfel'}).locator('.adjn[aria-label="eins mehr"]').evaluate(e=>e.click());await q.waitForTimeout(50);
+    const s1=await q.evaluate(()=>window.__STOCK.filter(x=>/sauerkraut|aepfel/.test(x)).join());
+    if(s0!=='aepfel_1212:2'||s1!=='aepfel_1212:1,sauerkraut_1212')fail('Verbrauch prüfen: '+s0+' -> '+s1);
+    if(await q.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).filter(e=>e.type==='adj').length)!==2)fail('Verbrauch prüfen: Anpassungen doppelt gespeichert');
+    await q.locator('.chkok').evaluate(e=>e.click());await q.waitForTimeout(50);if(!(await q.evaluate(()=>document.getElementById('cookchk').hidden)))fail('Verbrauch prüfen: „Stimmt so“ schließt nicht')}
+   if(er2.length)fail('Verbrauch prüfen Skriptfehler: '+er2.join(' | '));await c2.close()}
   if(errs.length)fail('Neue Funktionen Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
  {const ctx=await b.newContext();const A=await ctx.newPage(),B=await ctx.newPage();const errs=[];[A,B].forEach(q=>q.on('pageerror',e=>errs.push(e.message)));

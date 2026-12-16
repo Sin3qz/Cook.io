@@ -181,6 +181,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
 .facts{line-height:1.5}.urgl{display:inline-block;margin-top:2px;color:var(--ink);font-weight:500}.urgl.hot{color:var(--red);font-weight:600}
 .today .xrec{background:var(--card);color:var(--ink);border-radius:10px;padding:2px 12px;margin:8px 0 4px}.today .xrec summary{color:var(--green)}
 .next small .also{color:var(--ok);font-weight:600}
+.mo{display:block;margin-top:6px}.cookchk{background:var(--bg);color:var(--ink);border:2px solid var(--amber);border-radius:14px;padding:18px 20px;margin-top:14px}.cookchk h3{margin:0;color:var(--ink);font-size:19px}.cookchk .note{color:var(--mute)}.cklist{list-style:none;padding:0;margin:0 0 10px}.cklist li{display:block;padding:10px 0;border-top:1px solid var(--line)}.cklist .cn{display:block;font-weight:600;margin-bottom:6px}.cklist .stp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cklist .stp b{min-width:1.6em;text-align:center;font-size:18px}.cklist .stp .leer{min-width:44px;min-height:44px;font-size:20px;margin:0}.cklist .lfb{display:flex;flex-wrap:wrap;gap:6px}.cklist .adjl{margin:0;white-space:nowrap;min-height:40px}.cklist .adjl.on{background:var(--green);color:var(--on);border-color:var(--green)}.mo .leer{margin:2px 2px 0 0}
 .edpart.on{background:var(--green);color:var(--on);border-color:var(--green)}
 .nmbtn{font:inherit;color:inherit;background:none;border:0;padding:8px 0;margin:-8px 0;text-align:left;cursor:pointer}.nmbtn .pen{color:var(--mute);font-size:12px}
 .editrow{display:block!important;background:var(--okbg);border-radius:10px;padding:10px 12px!important;margin:4px 0}.editf .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editf input[type=checkbox]{width:auto;min-height:0;margin-right:6px}.editf input:not([type=checkbox]),.editf select{font:inherit;min-height:40px;width:100%;box-sizing:border-box;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -218,6 +219,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px;margin-bottom:6px}h3{font-si
     <p class="stand" id="stand"></p>
     <p class="stand" id="syncmsg" role="status"></p>
     <div class="week" id="week" aria-label="Die nächsten 7 Tage"></div>
+    <div class="cookchk" id="cookchk" hidden role="region" aria-label="Verbrauch prüfen"></div>
     <div class="today" id="today" hidden></div>
     <div class="next" id="next"></div>
   </div>
@@ -492,20 +494,37 @@ const consume=(st,i,x)=>{if(!x||x.basic)return false;const nUse=(i.use||(i.all&&
  while(need>0&&cur){const t=Math.min(need,cur.c);cur.c-=t;need-=t;if(cur.c<=0)st.splice(st.indexOf(cur),1);if(need>0)cur=st.filter(y=>y.c!=null&&y.c>0&&keyOf(y)===k).sort((a,b)=>(effD(a)||9e15)-(effD(b)||9e15))[0]}
  return true}if(i.all){st.splice(st.indexOf(x),1);return true}return false};
 
+// Haltbarkeit nach dem Öffnen (Tage) und Packungsart – auch für build.py gespiegelt
+const OPEND={kaese:7,feta:5,ziegenkaese:5,frischkaese:7,philadelphia:7,mozzarella:2,ricotta:3,halloumi:5,raclette:5,parmesan:21,quark:4,naturjoghurt:5,joghurt_honig:5,skyr:5,schmand:5,kochcreme:4,hafer_drink:5,
+ tofu:4,raeuchertofu:7,hummus:4,pesto:14,tomatenmark:14,passata:4,tomaten_dose:3,kokosmilch:3,mais:3,kidney:3,schwarze_bohnen:3,weisse_bohnen:3,kichererbsen:3,brechbohnen:3,erbsen_karotten:3,oliven:14,kapern:30,
+ sauerkraut:5,salami:4,lyoner:4,aufschnitt:4,streichcreme:7,schwarzbrot:5,toast:5,wraps:7,gnocchi:3,schupfnudeln:3,kaesspatzen:2,spaetzle:3,wiener:4,sojahack:3,dosenwurst:3,senf:60,butter:30};
+const openDays=x=>{const k=keyOf(x);if(k in OPEND)return OPEND[k];return x.o==='Kühlschrank'?4:x.o==='Obst & Gemüse'?2:null};
+const PACKU=['Dose','Glas','Becher','Packung','Beutel','Flasche','Tube','Netz','Box','Schale','Tüte'];
+const packUnit=x=>{const q=String(x.q||'');return PACKU.find(u=>new RegExp('(^|[^a-zäöü])'+u,'i').test(q))||(/^\s*(\d+\s*)?Stück\b/.test(q)?'Stück':'Packung')};
 // Klicks (Gekocht / leer) – gleiche Logik wie build.py --apply
 function applyEvents(B,evs){
  const D=JSON.parse(JSON.stringify(B));const done=new Set(D.meta.applied||[]);
+ const ADJ={};evs.filter(e=>e.type==='adj').sort((a,b)=>(a.at||0)-(b.at||0)).forEach(e=>{(ADJ[e.ref]=ADJ[e.ref]||{})[e.k]=e});   // nach dem Kochen angepasst: tatsächlich verbrauchte Menge je Zutat
  evs.filter(e=>!done.has(e.id)).sort((a,b)=>(a.at||0)-(b.at||0)).forEach(e=>{
-  if(e.type==='cooked'){const r=REC[e.ref];if(!r)return;const day=pd(e.date),used=[];
-   r.ing.forEach(i=>{const x=find(D.stock,i.k,day,needN(i));if(x&&consume(D.stock,i,x))used.push(x.n)});
+  if(e.type==='cooked'){const r=REC[e.ref];if(!r)return;const day=pd(e.date),used=[],rows=[],AJ=ADJ[e.id]||{};
+   r.ing.forEach(i=>{const x=find(D.stock,i.k,day,needN(i));if(!x||x.basic||rows.some(w=>w.k===i.k))return;const a=AJ[i.k],kx=keyOf(x);
+    if(x.c!=null){const avail=D.stock.filter(y=>keyOf(y)===kx&&y.c!=null).reduce((t,y)=>t+y.c,0),def=Math.min(avail,(i.use||(i.all?leadCount(i.a):0))*altF(i,x));
+     const n=a&&a.use!=null?Math.max(0,Math.min(avail,Math.round(+a.use))):def;if(n>0){consume(D.stock,{k:kx,use:n,all:true,a:''},x);used.push((n>1?n+'× ':'')+x.n)}
+     rows.push({k:i.k,n:x.n,cnt:true,avail,def,use:n,unit:packUnit(x),adj:a?a.id:null})}
+    else{const def=i.all?0:1,left=a&&a.left!=null?+a.left:def;
+     if(left<=0){D.stock.splice(D.stock.indexOf(x),1);used.push(x.n)}
+     else if(left<1){const t={0.25:'¼',0.5:'½',0.75:'¾'}[left]||'Rest',od=openDays(x),cur=expD(x);x.q=(t+' '+packUnit(x)+' (offen)').slice(0,40);x.open=true;x.part=left;
+      if(od!=null){const nu=addD(day,od);if(!cur||nu<cur){x.b=iso(nu);x.d=0;delete x.mhd;delete x.p}if(x.o==='Vorratsschrank')x.o='Kühlschrank'}used.push(t==='Rest'?'Teil von '+x.n:(1-left===0.5?'½':1-left===0.25?'¼':'¾')+' '+x.n)}
+     rows.push({k:i.k,n:x.n,cnt:false,def,left,unit:packUnit(x),adj:a?a.id:null})}});
    (D.meta.notes||[]).filter(n=>n.dish===r.id&&e.date<=n.until).forEach(n=>(n.uses||[]).forEach(id=>{const x=D.stock.find(s=>s.id===id);if(x){D.stock=D.stock.filter(s=>s!==x);used.push(x.n)}}));   // einmalige Extras
-   D.done.push({id:r.id,t:r.t,date:e.date,used:used.join(', ')||'–',h:r.h,ev:e.id});
+   D.done.push({id:r.id,t:r.t,date:e.date,used:used.join(', ')||'–',h:r.h,ev:e.id,rows});
    if(e.date>D.meta.lastCooked)D.meta.lastCooked=e.date;D.meta.pin=(D.meta.pin||[]).filter(p=>p!==r.id)}
   else if(e.type==='gone'){const x=D.stock.find(s=>s.id===e.ref);if(x)D.stock=D.stock.filter(s=>s!==x)}
   else if(e.type==='freeze'){const x=D.stock.find(s=>s.id===e.ref);if(x){x.o='Tiefkühler';delete x.d;delete x.b;delete x.mhd;delete x.p;delete x.gr;if(!/eingefroren/.test(x.n))x.n+=' (eingefroren)'}}
-  else if(e.type==='edit'){const x=D.stock.find(s=>s.id===e.ref);if(x){
+  else if(e.type==='edit'){let x=D.stock.find(s=>s.id===e.ref);if(x&&e.split&&x.c>1){x.c-=1;const y={...x,id:'open-'+e.id};delete y.c;D.stock.splice(D.stock.indexOf(x)+1,0,y);x=y}   // eine von mehreren Dosen angebrochen: als eigener Eintrag
+   if(x){
     if(typeof e.until==='string'){if(!e.until){delete x.b;delete x.d;delete x.mhd;delete x.p;delete x.gr}else{x.b=e.until;x.d=0;if(e.mhd){x.mhd=true;x.p=x.p||3}else{delete x.mhd;delete x.p}}}
-    if(typeof e.q==='string'&&e.q)x.q=e.q.slice(0,40);if(e.c!=null&&x.c!=null){x.c=Math.max(0,+e.c||0);if(!x.c)D.stock=D.stock.filter(s=>s!==x)}if(ORTE_ALL.includes(e.o))x.o=e.o;if(e.open)x.open=true;if(e.part)x.part=+e.part;x.edited=true}}
+    if(typeof e.q==='string'&&e.q)x.q=e.q.slice(0,40);if(e.c!=null&&x.c!=null&&!e.split){x.c=Math.max(0,+e.c||0);if(!x.c)D.stock=D.stock.filter(s=>s!==x)}if(ORTE_ALL.includes(e.o))x.o=e.o;if(e.open)x.open=true;if(e.part)x.part=+e.part;x.edited=true}}
   else if(e.type==='use'){const x=D.stock.find(s=>s.id===e.ref);if(x&&x.c!=null){x.c-=1;if(x.c<=0)D.stock=D.stock.filter(s=>s!==x)}}
   else if(e.type==='add'&&e.item){const it=e.item,x={id:'add-'+e.id,n:String(it.n).slice(0,80),o:ORTE_ALL.includes(it.o)?it.o:'Vorratsschrank',q:String(it.q||'1').slice(0,40)};
    if(it.k)x.k=String(it.k);if(+it.c>0)x.c=+it.c;if(it.basic)x.basic=true;
@@ -547,8 +566,8 @@ function planner(DB,LIVE,DONE,START,gapOf){
   const lastSame=hist.filter(h=>h.r.id===r.id).map(h=>h.date).sort((a,b)=>b-a)[0];
   if(lastSame){const ago=diff(D,lastSame);if(ago<21)v-=40;else if(ago<35)v-=25;else if(ago<56)v-=8}   // bei über 90 Rezepten: Abwechslung vor Bequemlichkeit
   if(r.type==='weekend')v+=isWE(D)?16:-30;   // am Wochenende darf's aufwendiger sein
-  if(isFish(r)&&r.ing.some(i=>i.k==='pangasius_tk'))v+=10;   // wenn Fisch, dann fast immer Pangasius
-  if(isFish(r)&&(!lastFish||D-lastFish>=GAP))v+=14+Math.min(26,2*(lastFish?Math.round((D-lastFish-GAP)/DAY):0));   // Fisch fällig (ca. alle 3 Wochen) – je länger her, desto stärker
+  if(isFish(r))v+=r.ing.some(i=>i.k==='pangasius_tk')?10:find(st,r.ing[0].k,D)?0:-15;   // wenn Fisch, dann fast immer Pangasius – anderer Fisch nur, wenn er schon da ist
+  if(isFish(r)&&(!lastFish||D-lastFish>=GAP))v+=14+Math.min(26,2*Math.max(0,Math.round((lastFish?D-lastFish-GAP:hist.length?D-hist[0].date:0)/DAY)));   // kein Fisch seit Beginn der Aufzeichnung: zählt als überfällig   // Fisch fällig (ca. alle 3 Wochen) – je länger her, desto stärker
   const rescues=r.ing.some(i=>{const x=find(st,i.k,D,needN(i));return x&&!x.basic&&urgD(x)&&urgD(x)<=addD(D,gapOf(r))});   // rettet etwas vor dem Ablauf
   if((r.h||[]).includes('deftig')&&!rescues){v-=4;v-=14*prev.slice(0,3).filter(q=>q&&(q.h||[]).includes('deftig')).length}   // deftig: höchstens eins in vier Gerichten
   v-=5*prev.slice(1,3).filter(q=>q&&q.cuisine===r.cuisine).length;   // gleiche Küche kurz hintereinander
@@ -593,6 +612,7 @@ function planner(DB,LIVE,DONE,START,gapOf){
  // ---------- Rettungsdurchgang: Tauschen, wenn sonst etwas verdirbt ----------
  const USEDK=usedKeys(DB.recipes);
  const histFish=hist.filter(h=>isFish(h.r)).map(h=>h.date).sort((a,b)=>b-a)[0]||null;
+ const fishOver=histFish?diff(START,histFish)>=GAP/DAY+7:hist.length>0&&diff(START,hist[0].date)>=7;   // Fisch über eine Woche überfällig: bleibt beim Retten im Plan
  const lastHist=hist.length&&diff(START,hist[hist.length-1].date)<=4?hist[hist.length-1].r:null;   // nur ein kürzlich gekochtes Gericht zählt für die Abwechslung
  const evalRaw=seq=>{const s2=LIVE.map(x=>x.c!=null?{...x}:x);   // nur Stückware wird verändert, der Rest nur entfernt
  let D2=new Date(START);const res=[];
@@ -619,9 +639,9 @@ function planner(DB,LIVE,DONE,START,gapOf){
  const wv=res=>{if(res._wv!=null)return res._wv;const W=wasteOf(res),L=res._L;return res._wv=W.reduce((a,x)=>a+(SNACKY.has(keyOf(x))?0.4:FRZ.has(keyOf(x))?0.5:1)*(x.c?((L.get(x.id)||{}).c||0)/x.c:1),0)};   // gewichtete Verschwendung, Stückware anteilig
  let seq=out.map(o=>o.r),cur=out,curW=wv(out);
  const n=seq.length;
- for(const relax of [false,true])for(let iter=0;iter<12&&curW>0.01;iter++){let found=null;
+ for(const[relax,keepF] of [[false,true],[false,false],[true,true],[true,false]])for(let iter=0;iter<12&&curW>0.01;iter++){let found=null;   // erst mit Fisch im Plan retten, dann darf er ein paar Tage später kommen, zuletzt eine frühere Wiederholung
   const tryIt=trial=>{if(new Set(trial.map(x=>x.id)).size!==trial.length)return;if(trial.some((r,k)=>pinned.has(r.id)&&seq.indexOf(r)!==k&&seq.indexOf(r)>=0&&k>seq.indexOf(r)))return;   // Wunschgerichte nicht nach hinten schieben
-   const res=evalSeq(trial);if(!validSeq(res,relax))return;const nb=a=>a.slice(0,2).reduce((s,p)=>s+p.need.length,0);if(res[0]&&cur[0]&&(res[0].need.length>cur[0].need.length||nb(res)>nb(cur)))return;   // die nächsten zwei Gerichte nicht einkaufsbedürftiger machen
+   const res=evalSeq(trial);if(!validSeq(res,relax))return;if((keepF||fishOver)&&cur.some(p=>isFish(p.r))&&!res.some(p=>isFish(p.r)))return;const nb=a=>a.slice(0,2).reduce((s,p)=>s+p.need.length,0);if(res[0]&&cur[0]&&(res[0].need.length>cur[0].need.length||nb(res)>nb(cur)))return;   // die nächsten zwei Gerichte nicht einkaufsbedürftiger machen
    const w=wv(res);const buys=res.reduce((a,p)=>a+p.need.length,0);
    if(w<curW-0.01&&(!found||w<found.w-0.01||(Math.abs(w-found.w)<0.01&&buys<found.buys)))found={seq:trial,res,w,buys}};
   // 1) Reihenfolge ändern: zwei tauschen, eins nach vorne ziehen
@@ -655,6 +675,12 @@ const GR=x=>isShort(x)?1:Math.max(1,x.gr!=null?+x.gr:GRACE);   // Puffer nach Ab
 const gone=x=>!x.basic&&x.d!=null&&effLeft(x)<=-GR(x);
 const GONE=DB.stock.filter(gone),LIVE=DB.stock.filter(x=>!gone(x));
 const DONE=[...DB.done].sort((a,b)=>pd(a.date)-pd(b.date));
+// nach dem Kochen: tatsächlich verbrauchte Mengen prüfen und anpassen (Stückzahl, angebrochen, nicht verwendet)
+let CHK={};try{CHK=JSON.parse(localStorage.getItem('vorrat-cookchk')||'{}')}catch(e){}
+const LEFTT=[[0,'aufgebraucht'],[.25,'noch ¼ übrig'],[.5,'noch ½ übrig'],[.75,'noch ¾ übrig'],[1,'nicht verwendet']];
+const chkHTML=g=>{const rows=g.rows||[];return `<h3>Verbrauch prüfen: ${esc(g.t)}</h3><p class="note" style="margin:2px 0 8px">Gekocht am ${esc(fmtW(pd(g.date)))}. Das wurde aus dem Bestand genommen – stimmt das? Sonst hier anpassen.</p>`+(rows.length?`<ul class="cklist">${rows.map(w=>`<li><span class="cn">${esc(w.n)}</span>`+(w.cnt?`<span class="stp"><button type="button" class="leer adjn" data-ev="${esc(g.ev)}" data-ing="${esc(w.k)}" data-nm="${esc(w.n)}" data-v="${w.use-1}"${w.use<=0?' disabled':''} aria-label="eins weniger">−</button><b>${w.use}</b><button type="button" class="leer adjn" data-ev="${esc(g.ev)}" data-ing="${esc(w.k)}" data-nm="${esc(w.n)}" data-v="${w.use+1}"${w.use>=w.avail?' disabled':''} aria-label="eins mehr">+</button> von ${w.avail} verbraucht</span>`
+  :`<span class="lfb">${LEFTT.map(([v,t])=>[v,v===1&&w.def===1?'Rest noch da':t]).map(([v,t])=>`<button type="button" class="leer adjl${w.left===v?' on':''}" data-ev="${esc(g.ev)}" data-ing="${esc(w.k)}" data-nm="${esc(w.n)}" data-v="${v}">${t}</button>`).join('')}</span>`)+'</li>').join('')}</ul>`:'<p class="note">Aus dem Bestand wurde nichts abgezogen.</p>')+
+ `<div class="acts"><button type="button" class="btn chkok" data-ev="${esc(g.ev)}">✓ Stimmt so</button></div>`};
 const LAST=pd(M.lastCooked),lastRec=DONE.length?REC[DONE[DONE.length-1].id]:null,LASTGAP=gapOf(lastRec),LEFT=(lastRec&&lastRec.days)||2;   // LEFT: so viele Tage reicht das letzte Gericht
 // Flexibel: „einen Tag früher/später“ legt das nächste Kochdatum fest – gilt bis zum nächsten Kochen
 const lastCookAt=Math.max(0,...EV.filter(e=>e.type==='cooked').map(e=>e.at||0));
@@ -666,7 +692,7 @@ const NOTED=(M.notes||[]).filter(n=>REC[n.dish]&&iso(today)<=n.until&&!(M.rate&&
 const PINS=[...new Set([SHDISH,...(M.pin||[]),...NOTED].filter(Boolean))];   // deine Klicks vor der einmaligen Anpassung
 const PLAN=planner(PINS.length?{...DB,meta:{...M,pin:PINS}}:DB,LIVE,DONE,START,gapOf);
 window.__GONE=GONE.map(x=>x.id);   // für Tests
-window.__STOCK=LIVE.map(x=>x.id+(x.c!=null?':'+x.c:'')).sort();
+window.__STOCK=LIVE.map(x=>x.id+(x.c!=null?':'+x.c:'')).sort();window.__LIVE=LIVE;
 CUR.plan=PLAN;window.__PLAN=PLAN.map(p=>({fam:p.r.fam,heavy:(p.r.h||[]).includes('deftig'),cuisine:p.r.cuisine,days:p.r.days,takt:R,id:p.r.id,date:iso(p.date),type:p.r.type,protein:p.r.protein,carb:p.r.carb,base:p.r.base,fish:isFish(p.r),need:p.need,score:p.score,rescue:p.rows.some(w=>w.st==='ok'&&w.x&&!w.x.basic&&urgD(w.x)&&urgD(w.x)<=addD(p.date,gapOf(p.r)))}));
 // Was verdirbt, obwohl es Rezepte dafür gäbe? (nicht im Plan, läuft vor dem letzten geplanten Kochtag ab)
 const USEDK=usedKeys(DB.recipes);const LP=leftAfter(LIVE,PLAN);const INPLAN=new Set(PLAN.flatMap(p=>p.rows.filter(w=>w.st==='ok'&&w.x).map(w=>w.x.id)));
@@ -735,7 +761,7 @@ else document.getElementById('next').innerHTML='<small>Kein Gericht planbar</sma
  if(SIDES._heute)h+=(h?'<br>':'')+SIDES._heute.map(s=>/einfrieren/.test(s.how)?`❄️ <b>Heute einfrieren:</b> ${esc(s.x.n)} (hält sonst nur noch ${s.left} ${s.left===1?'Tag':'Tage'}) – in keinem Gericht vor dem Ablauf. <button type="button" class="leer sideok" data-freeze="${esc(s.x.id)}">❄️ eingefroren</button>`:`🥗 <b>Heute verbrauchen:</b> ${esc(s.x.n)} – ${esc(s.how.replace(/\.$/,''))}. <button type="button" class="leer sideok" data-gone="${esc(s.x.id)}">✓ verbraucht</button>`).join('<br>');
  if(nx&&nx.r.prep&&dd<=1)h+=`<br>⏰ <b>${dd<=0?'Heute':'Für morgen'}:</b> ${esc(nx.r.prep)}`;
  // passt in keinen Kochtag: gut sichtbar oben, mit schnellem Extra-Essen oder Einfrieren
- EXTRA.forEach(e=>{h+=(h?'<br>':'')+`🍳 <b>Zwischendurch, damit nichts verdirbt:</b> ${esc(e.x.n)} (${e.x.mhd?'MHD '+esc(fmt(expD(e.x))):e.left<=0?'nur noch heute':'noch '+e.left+(e.left===1?' Tag':' Tage')}) passt in keinen Kochtag. ${e.opt?`Schnell gemacht: <b>${esc(e.opt.r.t)}</b> (${e.opt.miss.length?'fehlt nur '+esc(e.opt.miss[0]):'alles da'}, ${esc(e.opt.r.time)}) <button type="button" class="leer ck" data-k="cooked:${esc(e.opt.r.id)}:0">✓ gekocht</button> – oder `:''}einfrieren <button type="button" class="leer sideok" data-freeze="${esc(e.x.id)}">❄️ eingefroren</button>`
+ EXTRA.forEach(e=>{h+=(h?'<br>':'')+`🍳 <b>Zwischendurch, damit nichts verdirbt:</b> ${esc(e.x.n)} (${e.x.mhd?'MHD '+esc(fmt(expD(e.x))):e.left<=0?'nur noch heute':'noch '+e.left+(e.left===1?' Tag':' Tage')}) passt in keinen Kochtag. ${e.opt?`Schnell gemacht: <b>${esc(e.opt.r.t)}</b> (${e.opt.miss.length?'fehlt nur '+esc(e.opt.miss[0]):'alles da'}, ${esc(e.opt.r.time)}) <button type="button" class="leer ck" data-k="cooked:${esc(e.opt.r.id)}:0">✓ heute gekocht</button> <button type="button" class="leer ck" data-k="cooked:${esc(e.opt.r.id)}:1">gestern gekocht</button> – oder `:''}einfrieren <button type="button" class="leer sideok" data-freeze="${esc(e.x.id)}">❄️ eingefroren</button>`
   +(e.opt?`<details class="more xrec" data-open="x:${esc(e.opt.r.id)}"${OPEN.has('x:'+e.opt.r.id)?' open':''}><summary>Zutaten &amp; Rezept: ${esc(e.opt.r.t)}</summary><div class="tags">${e.opt.r.ing.map(i=>`<span class="tag">${esc(i.n||(BYK(i.k)||{}).n||i.k)} · ${esc(i.a)}</span>`).join('')}</div><ol class="sst" style="margin-top:10px">${stepsOf(e.opt.r).map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`:'')});   // Rezept gleich dabei
  const el=document.getElementById('today');el.innerHTML=h;el.hidden=!h}
 
@@ -767,7 +793,8 @@ const GARNISH=new Set(['petersilie','dill','koriander','basilikum','minze','zitr
 // Immer ein Rezept zeigen, das heute ohne Einkauf geht (bevorzugt eines, das Ablaufendes verbraucht)
 {const el=document.getElementById('ready');const nxReadyToday=nx&&nx.ready&&diff(nx.date,today)<=0;
  const lastCook=id=>DONE.filter(g=>g.id===id).map(g=>pd(g.date)).sort((a,b)=>b-a)[0];
- const cand=DB.recipes.filter(r=>!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
+ const XR=new Set(EXTRA.filter(e=>e.opt).map(e=>e.opt.r.id));   // steht schon oben als Zwischendurch-Vorschlag
+ const cand=DB.recipes.filter(r=>!XR.has(r.id)&&!(M.rate&&M.rate[r.id]===-1)&&!(nxReadyToday&&r.id===nx.r.id)&&!(lastCook(r.id)&&diff(today,lastCook(r.id))<21)).map(r=>{
    const sim=LIVE.map(x=>({...x}));let urg=0;const used=[];const miss=[],missI=[],skip=[];
    r.ing.forEach(i=>{const x=find(sim,i.k,today,needN(i));if(!x){if(GARNISH.has(i.k)){skip.push(i.n||i.k);return}miss.push(i.n||i.k);missI.push(i);return}const u=urgD(x);if(!x.basic&&u){const l=diff(u,today);if(l<=2){urg+=3;used.push(x.n)}else if(l<=5){urg+=1.5;used.push(x.n)}}consume(sim,i,x)});
    const s=urg*10-miss.length*25+(M.rate&&M.rate[r.id]===1?6:0)-(r.type==='weekend'&&!isWE(today)?8:0)-(r.cost||1);return{r,miss,missI,used,skip,s:s-skip.length*2}}).sort((a,b)=>b.s-a.s);
@@ -800,7 +827,9 @@ const chip=w=>{if(w.st==='ok'&&w.x&&keyOf(w.x)!==w.i.k){const f=altF(w.i,w.x),c=
  const n=w.i.n||(w.x&&w.x.n)||w.i.k;const t=w.st==='ok'?'':w.st==='exp'?'bis dahin abgelaufen – neu kaufen':(w.usedBy&&w.usedBy.length?'nachkaufen (deins für Nr. '+w.usedBy.join(', ')+')':'kaufen');
  return `<span class="tag ${w.st}">${esc(n)}${w.i.a?' · '+esc(w.i.a):''}${t?' – '+t:''}</span>`};
 const RATE=M.rate||{};const rateBtns=id=>`<span class="rateb"><button type="button" class="leer rate${RATE[id]===1?' on':''}" data-rate="${esc(id)}:${RATE[id]===1?0:1}" aria-pressed="${RATE[id]===1}">♥ ${RATE[id]===1?'Liebling':'Lieblingsgericht'}</button><button type="button" class="leer rate${RATE[id]===-1?' on':''}" data-rate="${esc(id)}:${RATE[id]===-1?0:-1}" aria-pressed="${RATE[id]===-1}">👎 ${RATE[id]===-1?'aussortiert – zurückholen':'nicht mehr vorschlagen'}</button></span>`;
-document.getElementById('plan').innerHTML=DONE.slice(-1).map(g=>`<article class="dish isdone"><div class="day"><strong>✓</strong>${esc(fmtW(pd(g.date)))}</div><div><h3>${esc(g.t)}</h3><p class="why">Gekocht. Verbraucht: ${esc(g.used)}</p>${REC[g.id]?`<div class="acts" style="margin-top:6px"><span class="sub" style="margin:auto 4px auto 0;font-size:14px">Wie war's?</span>${rateBtns(g.id)}</div>`:''}</div><div></div></article>`).join('')+
+{const g=[...DONE].reverse().find(g=>g.ev&&EV.some(e=>e.id===g.ev)&&diff(today,pd(g.date))<=3);const el=document.getElementById('cookchk');   // zuletzt Gekochtes: Verbrauch bestätigen
+ const show=g&&!CHK[g.ev];el.hidden=!show;el.innerHTML=show?chkHTML(g):''}
+document.getElementById('plan').innerHTML=DONE.slice(-1).map(g=>`<article class="dish isdone"><div class="day"><strong>✓</strong>${esc(fmtW(pd(g.date)))}</div><div><h3>${esc(g.t)}</h3><p class="why">Gekocht. Verbraucht: ${esc(g.used)}${g.ev&&EV.some(e=>e.id===g.ev)&&CHK[g.ev]?' <button type="button" class="leer chkre" data-ev="'+esc(g.ev)+'">Mengen ändern</button>':''}</p>${REC[g.id]?`<div class="acts" style="margin-top:6px"><span class="sub" style="margin:auto 4px auto 0;font-size:14px">Wie war's?</span>${rateBtns(g.id)}</div>`:''}</div><div></div></article>`).join('')+
  PLAN.map((p,k)=>{const r=p.r;const urg=p.rows.filter(w=>w.st==='ok'&&w.x&&!w.x.basic&&w.l!=null&&w.l<=7).map(w=>`${w.x.n} (noch ${Math.max(w.l,0)} T.)`);
  const optMiss=p.opt.filter(w=>w.st==='opt').map(w=>({n:w.i.n||w.i.k,k:w.i.k,o:w.i.o||'Sonstiges',a:w.i.a||''}));SHOPQ['o:'+r.id]=optMiss;
  const optTodo=optMiss.filter(x=>!onList(x.k,x.n));
@@ -852,11 +881,24 @@ const MEALS=(DB.snacks||[]).map((sn,ix)=>{const sim=LIVE.map(x=>x.c!=null?{...x}
   <details class="more" data-open="m:${m.ix}"${OPEN.has('m:'+m.ix)?' open':''}><summary>Zutaten &amp; Anleitung</summary><div class="tags" style="margin:6px 0 10px">${sn.ing.map(i=>{const u=m.used.find(v=>v.i===i);return `<span class="tag ${u?'ok':'buy'}">${esc(u?u.x.n:(i.n||i.k))}${i.a?' · '+esc(i.a):''}${u?'':' – kaufen'}</span>`}).join('')}</div><ol class="sst">${sn.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>
   <div class="acts"><button type="button" class="btn sec mealeat" data-meal="${m.ix}">✓ gegessen</button>${todo.length?`<button type="button" class="btn sec mealshop" data-meal="${m.ix}">🛒 Fehlendes auf die Liste (${todo.length})</button>`:m.miss.length?'<span class="onl">✓ steht auf der Liste</span>':''}</div></div>`}).join('')||'<p class="empty">Keine Ideen.</p>'});
 document.querySelectorAll('.mealshop').forEach(b=>b.onclick=()=>{const m=MEALS[+b.dataset.meal];batch(()=>m.miss.filter(i=>!onList(i.k,i.n||i.k)).forEach(i=>addEvent({type:'shopadd',ref:i.k,date:iso(today),item:{n:i.n||i.k,k:i.k,o:i.o||'Sonstiges',a:i.a||'',src:m.sn.t}})))});
-// gegessen: Stückware (Eier, Orangen …) wird abgezogen, eine ganze Packung („1 Becher“ = ganzer Becher) ausgetragen; angebrochene Packungen bleiben
-document.querySelectorAll('.mealeat').forEach(b=>b.onclick=()=>{const m=MEALS[+b.dataset.meal],done=[];
- batch(()=>m.used.forEach(({i,x})=>{if(x.basic)return;const n=leadCount(i.a)*altF(i,x);if(x.c!=null&&n){for(let k=0;k<Math.min(n,x.c);k++)addEvent({type:'use',ref:x.id,date:iso(today)});done.push(n+'× '+x.n)}
-  else if(x.c==null&&/^1 /.test(i.a)&&String(x.q||'').trim()===i.a.trim()){addEvent({type:'gone',ref:x.id,date:iso(today)});done.push(x.n)}}));
- document.getElementById('mealmsg').textContent=`✓ ${m.sn.t} – ${done.length?'aus dem Bestand: '+done.join(', '):'Bestand unverändert (angebrochene Packungen bei Bedarf unter Bestand anpassen)'}.`});
+// gegessen: ganze Stücke/Packungen werden abgezogen; nur teils Gebrauchtes (2 EL, 3 Scheiben, ½ Gurke) fragt nach, was übrig ist
+const mealUse=(i,x)=>{const a=String(i.a||'').trim(),ux=packUnit(x);
+ if(!a||/[½¼¾]|Scheibe|EL\b|TL\b|Handvoll|Prise|Beet|\d\s*(g|ml|l)\b/i.test(a))return{part:true};
+ const m=a.match(/^(\d+)(?:\s*[–-]\s*\d+)?(?:\s+(\S+))?$/);if(!m)return{part:true};const n=+m[1]*altF(i,x),ua=m[2]||'';
+ if(x.c!=null)return (ux==='Stück'&&(!ua||/^Stück/.test(ua)))||(ua&&ua.slice(0,3)===ux.slice(0,3))?{n}:{part:true};
+ return n===1&&ua&&ua.slice(0,3)===ux.slice(0,3)&&!x.open?{gone:true}:{part:true}};
+document.querySelectorAll('.mealeat').forEach(b=>b.onclick=()=>{const m=MEALS[+b.dataset.meal],done=[],ask=[];
+ batch(()=>m.used.forEach(({i,x})=>{if(x.basic)return;const u=mealUse(i,x);
+  if(u.n){const k=Math.min(u.n,x.c);for(let j=0;j<k;j++)addEvent({type:'use',ref:x.id,date:iso(today)});done.push(k+'× '+x.n)}
+  else if(u.gone){addEvent({type:'gone',ref:x.id,date:iso(today)});done.push(x.n)}
+  else ask.push({x,a:i.a})}));
+ const el=document.getElementById('mealmsg');
+ el.innerHTML=`✓ ${esc(m.sn.t)}${done.length?' – aus dem Bestand: '+esc(done.join(', ')):''}.`+(ask.length?`<br>Was ist noch übrig? ${ask.map(({x,a})=>`<span class="mo"><b>${esc(x.n)}</b> (${esc(a)} gebraucht): `+(x.c!=null&&packUnit(x)==='Stück'?`<button type="button" class="leer mu" data-id="${esc(x.id)}">ganz weg (−1)</button> <button type="button" class="leer mk">Rest liegt noch da</button>`
+  :[['¾',.75],['½',.5],['¼',.25]].map(([t,v])=>`<button type="button" class="leer mpart" data-id="${esc(x.id)}" data-part="${v}" data-t="${t}">noch ${t}</button>`).join(' ')+` <button type="button" class="leer mg" data-id="${esc(x.id)}">leer</button> <button type="button" class="leer mk">passt so</button>`)+'</span>').join(' ')}`:'');
+ el.querySelectorAll('.mpart').forEach(c=>c.onclick=()=>{const x=LIVE.find(y=>y.id===c.dataset.id);if(!x)return;const e=openEv(x,c.dataset.part,c.dataset.t);const s=c.closest('.mo');addEvent(e);if(s)s.innerHTML=`✓ ${esc(x.n)}: noch ${esc(c.dataset.t)}, offen${e.until?' – hält bis '+esc(fmt(pd(e.until))):''}${e.o!==x.o?' · jetzt im '+esc(e.o):''}`});
+ el.querySelectorAll('.mg').forEach(c=>c.onclick=()=>{const x=LIVE.find(y=>y.id===c.dataset.id);if(!x)return;const s=c.closest('.mo');addEvent({type:'gone',ref:x.id,date:iso(today)});if(s)s.innerHTML=`✓ ${esc(x.n)} ausgetragen.`});
+ el.querySelectorAll('.mu').forEach(c=>c.onclick=()=>{const x=LIVE.find(y=>y.id===c.dataset.id);if(!x)return;const s=c.closest('.mo');addEvent({type:'use',ref:x.id,date:iso(today)});if(s)s.innerHTML=`✓ 1× ${esc(x.n)} ausgetragen.`});
+ el.querySelectorAll('.mk').forEach(c=>c.onclick=()=>{const s=c.closest('.mo');if(s)s.remove()});el.scrollIntoView({block:'nearest'})});
 
 // Einkaufsliste
 let ticks={};try{ticks=JSON.parse(localStorage.getItem('vorrat-ticks')||'{}')}catch(e){}
@@ -929,14 +971,15 @@ document.getElementById('copy').onclick=async()=>{const tk=Object.keys(ticks).fi
 
 // Bestand von Hand ändern: Haltbarkeit, MHD, Menge, Anzahl, Ort
 // Haltbarkeit nach dem Öffnen (Tage) – für „angebrochen“ im Bestand
-const OPEND={kaese:7,feta:5,ziegenkaese:5,frischkaese:7,philadelphia:7,mozzarella:2,ricotta:3,halloumi:5,raclette:5,parmesan:21,quark:4,naturjoghurt:5,joghurt_honig:5,skyr:5,schmand:5,kochcreme:4,hafer_drink:5,
- tofu:4,raeuchertofu:7,hummus:4,pesto:14,tomatenmark:14,passata:4,tomaten_dose:3,kokosmilch:3,mais:3,kidney:3,schwarze_bohnen:3,weisse_bohnen:3,kichererbsen:3,brechbohnen:3,erbsen_karotten:3,oliven:14,kapern:30,
- sauerkraut:5,salami:4,lyoner:4,aufschnitt:4,streichcreme:7,schwarzbrot:5,toast:5,wraps:7,gnocchi:3,schupfnudeln:3,kaesspatzen:2,spaetzle:3,wiener:4,sojahack:3,dosenwurst:3,senf:60,butter:30};
-const openDays=x=>{const k=keyOf(x);if(k in OPEND)return OPEND[k];return x.o==='Kühlschrank'?4:x.o==='Obst & Gemüse'?2:null};
+// angebrochen: Menge, Haltbarkeit nach dem Öffnen, Dosen/Gläser in den Kühlschrank; bei mehreren wird eine abgetrennt
+const openEv=(x,part,t)=>{const od=openDays(x),cur=expD(x)?iso(expD(x)):'';let until=cur,mhd=!!x.mhd;
+ if(od!=null){const nu=iso(addD(today,od));if(!cur||nu<cur){until=nu;mhd=false}}
+ const e={type:'edit',ref:x.id,date:iso(today),until,mhd,q:(t+' '+packUnit(x)+' (offen)').slice(0,40),o:x.o==='Vorratsschrank'&&od!=null?'Kühlschrank':x.o,open:true,part:+part};
+ if(x.c>1)e.split=true;return e};
 const editHTML=x=>{const until=expD(x)?iso(expD(x)):'';const od=openDays(x);return `<li class="editrow"><form class="editf" data-id="${esc(x.id)}">
- <div class="fl" style="margin:0 0 4px">Angebrochen? Was ist noch übrig:</div>
+ ${x.basic?'':`<div class="fl" style="margin:0 0 4px">${x.c>1?`Eine ${esc(packUnit(x)==='Stück'?'davon':packUnit(x))} angebrochen? Was ist noch übrig:`:'Angebrochen? Was ist noch übrig:'}</div>
  <div class="acts" style="margin:0 0 4px">${[['¾',.75],['½',.5],['¼',.25]].map(([t,v])=>`<button type="button" class="leer edpart" data-part="${v}" data-t="${t}">noch ${t}</button>`).join('')}</div>
- <p class="note edpartmsg" style="margin:0 0 8px">${od!=null?`Offen hält ${esc(x.n)} noch ca. ${od} ${od===1?'Tag':'Tage'} – das Datum wird dann automatisch vorgezogen.`:'Offen ändert sich die Haltbarkeit kaum.'}</p>
+ <p class="note edpartmsg" style="margin:0 0 8px">${od!=null?`Offen hält ${esc(x.n)} noch ca. ${od} ${od===1?'Tag':'Tage'} – das Datum wird dann automatisch vorgezogen.`:'Offen ändert sich die Haltbarkeit kaum.'}${od!=null&&x.o==='Vorratsschrank'?' Offen gehört es in den Kühlschrank – wird mit umgestellt.':''}</p>`}
  <input type="hidden" name="part" value=""><input type="hidden" name="open" value="">
  <label class="fl">Hält bis<input type="date" name="until" value="${until}"></label>
  <div class="acts" style="margin:4px 0 8px">${[1,3,7,14].map(n=>`<button type="button" class="leer edq" data-add="${n}">${n===1?'morgen':'+'+n+' T.'}</button>`).join('')}<button type="button" class="leer edq" data-add="none">kein Ablauf</button></div>
@@ -953,7 +996,8 @@ const qtyText=x=>{const q=String(x.q||'').trim(),m=q.match(/^1 (\S+)$/),u=PLU[q]
 const life=x=>{const l=left(x),e=effLeft(x);if(l==null)return x.basic?'':` · <span class="lf" style="color:var(--mute)">${x.o==='Tiefkühler'?'tiefgekühlt, ':''}lange haltbar</span>`;if(e<0)return ` · <span class="lf" style="color:var(--red)">abgelaufen, weg ${esc(fmt(addD(effD(x),GR(x))))}</span>`;
  if(x.mhd)return ` · <span class="lf" style="color:${col(e)}">${l<0?'MHD vorbei, prüfen':'MHD '+esc(fmt(expD(x)))}</span>`;
  return ` · <span class="lf" style="color:${col(l)}">${l===0?'heute':l>=60?'~'+Math.round(l/30)+' Mon.':'~'+l+' T.'}</span>`};   // geschätzt: mit ~
-document.getElementById('stock').innerHTML=ORT.map(o=>{const it=LIVE.filter(x=>x.o===o);return `<div class="box"><h3>${esc(o)} <span class="cnt">${it.length}</span></h3><ul>${it.map(x=>
+const SORTK=x=>x.basic?[2,0]:x.d==null?[1,0]:[0,effLeft(x)];   // was zuerst abläuft, steht oben; lange Haltbares und Basics unten
+document.getElementById('stock').innerHTML=ORT.map(o=>{const it=LIVE.filter(x=>x.o===o).map((x,i)=>({x,i,k:SORTK(x)})).sort((a,b)=>a.k[0]-b.k[0]||a.k[1]-b.k[1]||a.i-b.i).map(v=>v.x);return `<div class="box"><h3>${esc(o)} <span class="cnt">${it.length}</span></h3><ul>${it.map(x=>
  `<li><span><button type="button" class="nmbtn" data-edit="${esc(x.id)}" aria-label="${esc(x.n)} bearbeiten">${esc(x.n).replace(/ (%|g\b|ml\b)/g,"&nbsp;$1")}&nbsp;<span class="pen" aria-hidden="true">✎</span></button>${badges(x)}</span><span>${esc(qtyText(x))}${life(x)}${x.c>1?` <button type="button" class="leer use1" data-use="${esc(x.id)}" aria-label="Ein Stück ${esc(x.n)} verbraucht">−1</button>`:''} <button type="button" class="leer ck" data-k="gone:${esc(x.id)}:0" aria-label="${esc(x.n)} ist leer">leer</button></span></li>${EDIT===x.id?editHTML(x):''}`).join('')}</ul></div>`}).join('');
 
 // Gekocht, Ausgetragen, Verlauf, Klicks
@@ -966,8 +1010,8 @@ document.getElementById('log').innerHTML=DB.log.slice(0,6).map(LG).join('')+(DB.
 const ap=new Set(BASE.meta.applied||[]),mine=EV.filter(e=>!ap.has(e.id)&&e.type!=='shopadd'&&e.type!=='shopdel'&&e.type!=='set').sort((a,b)=>(b.at||0)-(a.at||0));
 document.getElementById('clicks').hidden=!mine.length;
 document.getElementById('savednote').textContent=STORE?'Schon eingerechnet und gespeichert – in deinem Claude-Konto (alle Geräte) und auf diesem Gerät.':'Schon eingerechnet und auf diesem Gerät gespeichert.';
-const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);return e&&e.item?e.item.n:null};
-document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='edit'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' geändert'+(e.until?' (hält bis '+fmt(pd(e.until))+')':e.until===''?' (kein Ablauf)':''):e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
+const addName=id=>{const e=EV.find(v=>'add-'+v.id===id);if(e&&e.item)return e.item.n;const o=EV.find(v=>'open-'+v.id===id);return o?((BASE.stock.find(s=>s.id===o.ref)||{}).n||addName(o.ref)||o.ref):null};
+document.getElementById('clicklist').innerHTML=mine.slice(0,15).map(e=>{const name=e.type==='cooked'?((REC[e.ref]||{}).t||e.ref)+' gekocht':e.type==='pin'?((REC[e.ref]||{}).t||e.ref)+' – als Nächstes':e.type==='skip'?((REC[e.ref]||{}).t||e.ref)+' – 2 Wochen pausiert':e.type==='add'?'+ '+((e.item&&e.item.n)||e.ref)+' eingekauft':e.type==='edit'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+(e.open?' angebrochen, noch '+(e.q||'').replace(/ .*/,''):' geändert')+(e.until?' (hält bis '+fmt(pd(e.until))+')':e.until===''?' (kein Ablauf)':''):e.type==='freeze'?((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' eingefroren':e.type==='shift'?(e.to?'Nächstes Kochen auf '+fmtW(pd(e.to))+' gelegt':'Kochtag wieder wie geplant'):e.type==='rate'?((REC[e.ref]||{}).t||e.ref)+(+e.val===1?' – ♥ Liebling':+e.val===-1?' – 👎 nicht mehr vorschlagen':' – Bewertung entfernt'):e.type==='adj'?'Verbrauch angepasst: '+(e.nm||e.k)+(e.use!=null?' – '+e.use+' verbraucht':' – '+((LEFTT.find(v=>v[0]===e.left)||[0,''])[1])):e.type==='use'?'1 × '+((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' verbraucht':((BASE.stock.find(s=>s.id===e.ref)||{}).n||addName(e.ref)||e.ref)+' leer';
  return `<li><span>${esc(name)} · ${esc(fmt(pd(e.date)))}</span><span><button type="button" class="leer undo" data-id="${esc(e.id)}">rückgängig</button></span></li>`}).join('')+(mine.length>15?`<li><span class="note" style="margin:0">… und ${mine.length-15} ältere (bleiben gespeichert)</span><span></span></li>`:'');
 {const ti=document.getElementById('icstime'),v=getSet('icstime','vorrat-icstime');if(document.activeElement!==ti&&/^\d\d:\d\d$/.test(v||''))ti.value=v}if(typeof drawAreas==='function'&&!document.querySelector('#arealist :focus'))drawAreas();
 const nShop=merge(NOW).length+MAN.length;   // nur, was jetzt gekauft werden muss (ohne „Später frisch“)
@@ -981,13 +1025,17 @@ document.querySelectorAll('.sideok').forEach(b=>b.onclick=()=>addEvent(b.dataset
 document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{EDIT=EDIT===b.dataset.edit?null:b.dataset.edit;render();const f=document.querySelector('.editf');if(f)f.scrollIntoView({block:'nearest'})});
 document.querySelectorAll('.editf').forEach(f=>{f.querySelectorAll('.edq').forEach(q=>q.onclick=()=>{const u=f.elements.until;if(q.dataset.add==='none'){u.value='';return}u.value=iso(addD(today,+q.dataset.add))});
  f.querySelector('[data-cancel]').onclick=()=>{EDIT=null;render()};
-f.querySelectorAll('.edpart').forEach(b=>b.onclick=()=>{const E=f.elements,x=LIVE.find(y=>y.id===f.dataset.id);if(!x)return;E.part.value=b.dataset.part;E.open.value='1';
+f.querySelectorAll('.edpart').forEach(b=>b.onclick=()=>{const E=f.elements,x=LIVE.find(y=>y.id===f.dataset.id);if(!x)return;
+  if(x.c>1){const e=openEv(x,b.dataset.part,b.dataset.t);EDIT=null;addEvent(e);const m=document.getElementById('qmsg');if(m)m.textContent=`✓ ${x.n}: eine ${packUnit(x)==='Stück'?'davon':packUnit(x)} ist jetzt angebrochen (noch ${b.dataset.t}${e.until?', hält bis '+fmt(pd(e.until)):''}${e.o!==x.o?', '+e.o:''}).`;return}
+  E.part.value=b.dataset.part;E.open.value='1';
   f.querySelectorAll('.edpart').forEach(o=>o.classList.toggle('on',o===b));
-  const unit=String(x.q||'Packung').replace(/\(offen\)/,'').replace(/^\s*(\d+([.,]\d+)?|[½¼¾])\s*(×\s*)?/,'').trim()||'Packung';E.q.value=(b.dataset.t+' '+unit+' (offen)').slice(0,40);   // „½ Beutel (offen)“
-  const od=openDays(x);if(od!=null){const nu=iso(addD(today,od));if(!E.until.value||nu<E.until.value)E.until.value=nu;E.mhd.checked=false}
-  f.querySelector('.edpartmsg').textContent=`Gemerkt: noch ${b.dataset.t} übrig, offen.`+(od!=null?` Hält bis ${fmt(pd(E.until.value))} – jetzt „Speichern“.`:' Jetzt „Speichern“.')});
+  const e=openEv(x,b.dataset.part,b.dataset.t),od=openDays(x);E.q.value=e.q;if(od!=null){const nu=iso(addD(today,od));if(!E.until.value||nu<E.until.value){E.until.value=nu;E.mhd.checked=false}}if(e.o!==x.o)E.o.value=e.o;   // „½ Beutel (offen)“
+  f.querySelector('.edpartmsg').textContent=`Gemerkt: noch ${b.dataset.t} übrig, offen.`+(od!=null?` Hält bis ${fmt(pd(E.until.value))}`+(e.o!==x.o?`, kommt in den ${e.o}`:'')+' – jetzt „Speichern“.':' Jetzt „Speichern“.')});
  f.onsubmit=ev=>{ev.preventDefault();const E=f.elements;const e={type:'edit',ref:f.dataset.id,date:iso(today),until:E.until.value||'',mhd:E.mhd.checked,q:E.q.value.trim().slice(0,40),o:E.o.value};if(E.open.value)e.open=true;if(E.part.value)e.part=+E.part.value;if(E.c)e.c=Math.max(0,Math.min(99,+E.c.value||0));EDIT=null;addEvent(e)}});
 document.querySelectorAll('.use1').forEach(b=>b.onclick=()=>addEvent({type:'use',ref:b.dataset.use,date:iso(today)}));
+document.querySelectorAll('.adjn,.adjl').forEach(b=>b.onclick=()=>setAdj(b.dataset.ev,b.dataset.ing,b.dataset.nm,b.classList.contains('adjn')?{use:+b.dataset.v}:{left:+b.dataset.v}));
+document.querySelectorAll('.chkok').forEach(b=>b.onclick=()=>{CHK[b.dataset.ev]=1;try{localStorage.setItem('vorrat-cookchk',JSON.stringify(CHK))}catch(e){}render()});
+document.querySelectorAll('.chkre').forEach(b=>b.onclick=()=>{delete CHK[b.dataset.ev];try{localStorage.setItem('vorrat-cookchk',JSON.stringify(CHK))}catch(e){}render();const c=document.getElementById('cookchk');if(c)c.scrollIntoView({block:'nearest'})});
 filterStock();
 document.querySelectorAll('.mdel').forEach(b=>b.onclick=ev=>{ev.preventDefault();addEvent({type:'shopdel',ref:b.dataset.del,date:iso(today)})});
 document.querySelectorAll('.tk[data-r]').forEach(b=>b.onclick=()=>setSet('takt',b.dataset.r,'vorrat-takt'));
@@ -1039,7 +1087,7 @@ const GENW=new Set(['veggie','vegane','veganer','veganes','vegan','bio','frische
 // Feste Regeln vor der Katalogsuche: Dosen, Tiefkühlware, Getränke und Trockenware, die sonst falsch landen (z. B. Thunfisch, Pizza, Pommes)
 const PRE=[[/(thunfisch|sardine|makrele|hering|sprotten)(?!.*(frisch|steak))/,'Vorratsschrank',null],[/raeucherlachs|lachs geraeuchert|geraeucherter lachs/,'Kühlschrank',10],
  [/^tk |tiefgek|pizza(?!teig)|fischstaebchen|pommes|kroketten|\beis\b|eiscreme|gemuesepfanne/,'Tiefkühler',null],
- [/saft\b|saft |schorle|limo|cola|mineralwasser|\bwasser\b|sprudel|\bbier\b|\bwein\b/,'Vorratsschrank',null],
+ [/saft\b|saft |schorle|\blimo|\bcola\b|coca|mineralwasser|\bwasser\b|sprudel|\bbier\b|\bwein\b/,'Vorratsschrank',null],
  [/apfelmus|apfelrotkohl|rotkohl glas|\bglas\b|konserve|\bdose\b/,'Vorratsschrank',null],[/sojamilch|reismilch|hafermilch|mandelmilch|mandeldrink|h milch|haltbare milch/,'Vorratsschrank',null],
  [/knaeckebrot|zwieback|cracker|reiswaffel/,'Vorratsschrank',null],[/babyspinat|spinat frisch|frischer spinat/,'Obst & Gemüse',3],[/margarine/,'Kühlschrank',30]];
 function guess(name){const q0=norm(name);if(!q0||!/[a-z]/.test(q0))return null;const q=q0.slice(0,80);   // reine Zahlen sind kein Artikel
@@ -1049,7 +1097,7 @@ function guess(name){const q0=norm(name);if(!q0||!/[a-z]/.test(q0))return null;c
  if(hit){const d=hit.k in DAYS?DAYS[hit.k]:estDays(norm(hit.n),hit.o);return{k:hit.k,n:hit.n,o:hit.o,d,count:COUNT.has(hit.k)}}
  const o=/^tk|tiefk|gefroren|eiscreme|\beis\b/.test(q)?'Tiefkühler'
   :/dose|konserve|\bglas\b|h milch|haltbar|hafer|mandel|soja drink|reisdrink|drink|kokos|brot|broetchen|toast|baguette|kern|nudel|mehl|zucker|muesli|flocken|keks|chips|nuss|nuesse/.test(q)?'Vorratsschrank'
-  :/milch|joghurt|skyr|kefir|kaese|gouda|emmentaler|cheddar|mozzarella|feta|halloumi|ricotta|quark|sahne|creme|schmand|butter|wurst|schinken|aufschnitt|leberkaes|eier?\b|hackfl|fleisch|haehnchen|fisch|lachs|tofu|tempeh|seitan|veggie|vegan|hefe|pudding/.test(q)?'Kühlschrank'
+  :/milch|joghurt|skyr|kefir|kaese|gouda|emmentaler|cheddar|mozzarella|feta|halloumi|ricotta|quark|sahne|creme|schmand|butter|wurst|schinken|aufschnitt|leberkaes|eier?\b|hackfl|fleisch|haehnchen|fisch|lachs|tofu|tempeh|seitan|veggie|vegan|hefe|pudding|rahm|maultasch|tortellini|ravioli|falafel|frische pasta|frischei/.test(q)&&!/getrocknet|trocken/.test(q)?'Kühlschrank'
   :/apfel|aepfel|birne|banane|beere|traube|orange|mandarin|clementin|zitron|limette|kiwi|mango|ananas|melone|pfirsich|nektarin|pflaume|salat|rucola|tomate|gurke|paprika|zucchini|aubergine|spargel|moehre|karotte|lauch|kohl|wirsing|spinat|pilz|champignon|zwiebel|knoblauch|kartoffel|kraeuter|petersilie|schnittlauch|basilikum|koriander|minze|radieschen|rettich|sellerie|fenchel|kuerbis|avocado|ingwer/.test(q)?'Obst & Gemüse':'Vorratsschrank';
  const d=estDays(q,o);
  return{k:q.replace(/ /g,'_').slice(0,40),n:String(name).trim().slice(0,80),o,d,count:false,unknown:true}}
@@ -1274,7 +1322,7 @@ const delSet=()=>{try{return DELETED}catch(e){return new Set()}};
 const saveLocal=()=>{try{const D=delSet(),ids=new Set(LOCAL.map(e=>e.id));const extra=loadLocal().filter(e=>e&&typeof e.id==='string'&&!ids.has(e.id)&&!D.has(e.id));
  if(extra.length)LOCAL=[...LOCAL,...extra];localStorage.setItem(LKEY,JSON.stringify(LOCAL))}catch(e){}};
 let LOCAL=loadLocal(),REMOTE=[];
-const valid=e=>!!e&&['cooked','gone','use','freeze','edit','pin','skip','rate','add','shopadd','shopdel','shift','set'].includes(e.type)&&(e.type!=='set'||SETKEYS.includes(e.ref)&&typeof e.val==='string'&&e.val.length<=300)&&(e.type!=='edit'||e.until===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.until)))&&(e.type!=='shift'||e.to===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.to)))&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
+const valid=e=>!!e&&['cooked','gone','use','freeze','edit','pin','skip','rate','add','shopadd','shopdel','shift','set','adj'].includes(e.type)&&(e.type!=='adj'||typeof e.k==='string'&&e.k.length<=40&&(e.use==null||Number.isInteger(e.use)&&e.use>=0&&e.use<=50)&&(e.left==null||[0,.25,.5,.75,1].includes(e.left)))&&(e.type!=='set'||SETKEYS.includes(e.ref)&&typeof e.val==='string'&&e.val.length<=300)&&(e.type!=='edit'||e.until===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.until)))&&(e.type!=='shift'||e.to===''||/^\d{4}-\d{2}-\d{2}$/.test(String(e.to)))&&typeof e.ref==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))&&((e.type!=='add'&&e.type!=='shopadd')||(!!e.item&&typeof e.item.n==='string'&&e.item.n.length<=80));
 const mergeEV=()=>{const m=new Map();[...REMOTE,...LOCAL].forEach(e=>{if(valid(e)&&!DELETED.has(e.id))m.set(e.id,e)});EV=[...m.values()]};
 const upload=e=>{if(!STORE)return;const{id,synced,...body}=e;STORE.collection('events').doc(id).set(body).then(()=>{e.synced=true;saveLocal()}).catch(()=>msg('Auf diesem Gerät gespeichert – der gemeinsame Speicher ist gerade nicht erreichbar.'))};
 function addEvent(ev){const id=ev.type+'-'+String(ev.ref||'x').replace(/[^a-z0-9_-]/gi,'').slice(0,40)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
@@ -1284,7 +1332,11 @@ function click(b){
  if(ARMED!==b.dataset.k){ARMED=b.dataset.k;const old=b.textContent;b.textContent='Sicher? Nochmal tippen';b.classList.add('armed');
   setTimeout(()=>{if(ARMED===b.dataset.k){ARMED=null;b.textContent=old;b.classList.remove('armed')}},4000);return}
  ARMED=null;const[type,ref,back]=b.dataset.k.split(':');if(!ref)return;addEvent({type,ref,date:iso(addD(today,-(+back||0)))});
+ if(type==='cooked'){const c=document.getElementById('cookchk');if(c&&!c.hidden)c.scrollIntoView({block:'start',behavior:'smooth'})}   // gleich zeigen, was abgezogen wurde
 }
+function setAdj(ref,k,nm,val){const prev=EV.filter(e=>e.type==='adj'&&e.ref===ref&&e.k===k).map(e=>e.id);   // nur die letzte Anpassung je Zutat behalten
+ if(prev.length){prev.forEach(id=>{DELETED.add(id);if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})});saveDel();LOCAL=LOCAL.filter(e=>!DELETED.has(e.id));REMOTE=REMOTE.filter(e=>!DELETED.has(e.id))}
+ addEvent({type:'adj',ref,k,nm,...val,date:iso(today)})}
 function undo(id){DELETED.add(id);saveDel();gsSoon();LOCAL=LOCAL.filter(e=>e.id!==id);saveLocal();REMOTE=REMOTE.filter(e=>e.id!==id);mergeEV();render();if(STORE)STORE.doc('events/'+id).delete().catch(()=>{})}
 function msg(t){document.getElementById('syncmsg').textContent=t}
 // ---------- Geräte abgleichen über ein privates GitHub-Gist (nur in der App; in Claude macht das der Claude-Speicher) ----------
