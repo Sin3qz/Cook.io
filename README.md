@@ -60,12 +60,12 @@ In der alten Seite unten bei **„Daten sichern“ → „Sicherung kopieren“*
 
 ## Bedienung
 
-- **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu. Danach erscheint oben **„Verbrauch prüfen“**: Stückzahl mit − / + anpassen (z. B. 2 statt 1 Apfel), bei Packungen „aufgebraucht“, „noch ¼ / ½ / ¾ übrig“ (wird als angebrochen geführt) oder „nicht verwendet“ (bleibt im Bestand) → „✓ Stimmt so“. Später ändern: beim gekochten Gericht „Mengen ändern“. Die Bestätigung gilt auf allen Geräten; „gekocht“ rückgängig nimmt die Anpassungen mit
+- **✓ Heute gekocht** am Gericht → Zutaten raus, Plan neu. Danach erscheint oben **„Verbrauch prüfen“**: Stückzahl mit − / + anpassen (z. B. 2 statt 1 Apfel), bei Packungen „aufgebraucht“, „noch ¼ / ½ / ¾ übrig“ (wird als angebrochen geführt) oder „nicht verwendet“ (bleibt im Bestand) → „✓ Stimmt so“. Später ändern: beim gekochten Gericht „Mengen ändern“. Der Kasten kommt von selbst am Koch- und am Folgetag, danach bis 3 Tage über „Mengen ändern“. Die Bestätigung gilt auf allen Geräten; „gekocht“ rückgängig nimmt die Anpassungen mit
 - **📷 Kassenzettel scannen** (Einkauf): Foto vom Bon → Liste prüfen → „Alle eintragen“. Zeilen mit „(?)“ werden erst nach Korrektur übernommen. Beim ersten Scan wird die Texterkennung (ca. 4 MB) geladen.
 - **Eingekauft?** Formular oder „Ganzer Einkauf“ (eine Zeile pro Artikel, Zahl = Anzahl; „Tofu 2“ = zwei Packungen)
 - Einkaufsliste abhaken → **„Abgehakte als gekauft eintragen“**
 - **♥ Lieblingsgericht** (kommt öfter) / **👎 nicht mehr vorschlagen** am Rezept
-- **📅 In den Kalender**: Kochtage mit Erinnerung (und Einkaufs-Erinnerung am Vortag)
+- **📅 In den Kalender**: Kochtage mit Erinnerung (und Einkaufs-Erinnerung am Vortag), Dauer laut Rezept
 - Einkaufsliste **„Einkaufen für“**: nächste *Tage* (z. B. 4), nächste *Gerichte* (1, 2, 3 …) oder *Auswahl* – einzelne Gerichte anhaken
 - Einkaufsliste: eigenes Eingabefeld, **Reihenfolge im Laden** einstellbar, **teilen** (WhatsApp, Notizen …)
 - **leer** / **−1** / **Hinzufügen** direkt im Bestand, Suche im Bestand, **↷ Anderes Gericht**, **↑ Als Nächstes kochen**
