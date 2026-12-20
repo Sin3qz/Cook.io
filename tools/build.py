@@ -210,13 +210,26 @@ def validate(db):
     return err, warn
 
 
+def packed(x):
+    """Verpackt und ungeöffnet in Kühlschrank, Vorrat oder Tiefkühler (gleiche Regel wie PACKED in template.html)."""
+    return (not x.get("basic") and not short(x) and x.get("d") is not None and x.get("gr") is None and not x.get("open")
+            and not re.search(r"\b(rest|offen)\b", f"{x.get('n', '')} {x.get('q', '')}", re.I)
+            and x.get("o") in ("Kühlschrank", "Vorratsschrank", "Tiefkühler"))
+
+
 def prune(db):
     """Sachen mit Datum, die seit > 14 Tagen ausgetragen sind, aus den Daten entfernen."""
     today, grace = dt.date.today(), db["meta"].get("graceDays", 3)
     keep, gone = [], []
     for x in db["stock"]:
         e = eff(x)
-        if not x.get("basic") and e and (today - (e + dt.timedelta(days=1 if short(x) else grace))).days > 14:
+        if not e or x.get("basic"):
+            keep.append(x)
+            continue
+        end = e + dt.timedelta(days=1 if short(x) else max(1, x["gr"] if x.get("gr") is not None else grace))
+        if packed(x):   # verpackt: bleibt nach Ablauf im Bestand (gleiche Regel wie PACKED/KEEPD in template.html)
+            end = max(end, d(x["b"]) + dt.timedelta(days=x["d"] + (14 if x.get("o") == "Kühlschrank" else 30)))
+        if (today - end).days > 14:
             gone.append(x["n"])
         else:
             keep.append(x)

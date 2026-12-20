@@ -368,6 +368,17 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
     const left=await q.evaluate(()=>JSON.parse(localStorage.getItem('vorrat-events')).filter(e=>e.type==='adj'||e.type==='cooked').length);if(left)fail('Gekocht rückgängig: '+left+' Anpassungen bleiben übrig');
     if(await q.evaluate(()=>window.__STOCK.filter(x=>/sauerkraut|aepfel_1212:3|schupf/.test(x)).length)!==3)fail('Gekocht rückgängig: Bestand nicht wie vorher '+await q.evaluate(()=>window.__STOCK.join()))}
    if(er2.length)fail('Verbrauch prüfen Skriptfehler: '+er2.join(' | '));await c2.close()}
+  // Verpackte Kühlware bleibt nach Ablauf im Bestand („seit N Tagen abgelaufen“), „noch gut“ plant sie wieder ein; Obst realistisch geschätzt
+  {const c3=await b.newContext();const q=await c3.newPage();const er3=[];q.on('pageerror',e=>er3.push(e.message));await q.clock.install({time:new Date('2026-12-20T12:00:00')});await q.goto(FILE+'#bestand');
+   if(await q.evaluate(()=>window.__GONE.includes('kaesspatzen')))fail('Kässpatzen 6 Tage nach MHD schon ausgetragen');
+   const row=await q.evaluate(()=>[...document.querySelectorAll('#stock li')].map(l=>l.innerText.replace(/\s+/g,' ')).find(t=>/^Kässpatzen/.test(t))||'');
+   if(!/seit 6 Tagen abgelaufen/.test(row)||!/noch gut/.test(row))fail('Kässpatzen-Zeile: '+row);
+   if(!(await q.evaluate(()=>window.__GONE.includes('spitzpaprika_1212'))))fail('Obst (Spitzpaprika) nicht am Tag nach Ablauf ausgetragen');
+   await q.locator('.okgood[data-ok="kaesspatzen"]').evaluate(e=>e.click());await q.waitForTimeout(100);
+   if(!(await q.evaluate(()=>window.__PLAN.some(x=>/kaesspatzen/.test(x.id)))))fail('„noch gut“: Kässpatzen werden nicht wieder eingeplant');
+   const g=await q.evaluate(()=>['Orangen','Äpfel','Clementinen','Bananen','Baguette'].map(n=>guess(n).d).join());if(g!=='12,14,10,5,3')fail('Obst-Haltbarkeit: '+g);
+   {const c4=await b.newContext();const r=await c4.newPage();await r.clock.install({time:new Date('2026-12-29T12:00:00')});await r.goto(FILE+'#bestand');if(!(await r.evaluate(()=>window.__GONE.includes('schupfnudeln'))))fail('Schupfnudeln 15 Tage nach MHD noch im Bestand');await c4.close()}
+   if(er3.length)fail('Ablauf Skriptfehler: '+er3.join(' | '));await c3.close()}
   if(errs.length)fail('Neue Funktionen Skriptfehler: '+errs.join(' | '));await ctx.close()}
  // Zwei Fenster gleichzeitig offen (Home-Bildschirm + Browser): kein Eintrag darf verloren gehen, Rückgängig wirkt überall
  {const ctx=await b.newContext();const A=await ctx.newPage(),B=await ctx.newPage();const errs=[];[A,B].forEach(q=>q.on('pageerror',e=>errs.push(e.message)));
