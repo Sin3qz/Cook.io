@@ -377,6 +377,10 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    await q.locator('.okgood[data-ok="kaesspatzen"]').evaluate(e=>e.click());await q.waitForTimeout(100);
    if(!(await q.evaluate(()=>window.__PLAN.some(x=>/kaesspatzen/.test(x.id)))))fail('„noch gut“: Kässpatzen werden nicht wieder eingeplant');
    const g=await q.evaluate(()=>['Orangen','Äpfel','Clementinen','Bananen','Baguette'].map(n=>guess(n).d).join());if(g!=='10,12,8,5,3')fail('Obst-Haltbarkeit: '+g);
+   {const c5=await b.newContext();const r=await c5.newPage();await r.clock.install({time:new Date('2026-12-20T13:00:00')});await r.goto(FILE+'#plan');
+    await r.evaluate(()=>{const s=document.getElementById('other');s.value='kaesspatzen_spinat';s.dispatchEvent(new Event('change'))});const ob=r.locator('#otherbtn');await ob.evaluate(x=>x.click());await ob.evaluate(x=>x.click());await r.waitForTimeout(100);
+    if(await r.evaluate(()=>window.__STOCK.some(x=>x.startsWith('kaesspatzen'))))fail('Gekocht mit abgelaufenen Kässpatzen: nicht ausgetragen');
+    if(!/Kässpatzen/.test(await r.innerText('#cookchk')))fail('Verbrauch prüfen zeigt die abgelaufenen Kässpatzen nicht');await c5.close()}
    {const c4=await b.newContext();const r=await c4.newPage();await r.clock.install({time:new Date('2026-12-29T12:00:00')});await r.goto(FILE+'#bestand');if(!(await r.evaluate(()=>window.__GONE.includes('schupfnudeln'))))fail('Schupfnudeln 15 Tage nach MHD noch im Bestand');await c4.close()}
    if(er3.length)fail('Ablauf Skriptfehler: '+er3.join(' | '));await c3.close()}
   if(errs.length)fail('Neue Funktionen Skriptfehler: '+errs.join(' | '));await ctx.close()}

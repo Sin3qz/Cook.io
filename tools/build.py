@@ -317,7 +317,8 @@ def apply_events(path):
                 continue
             day, used, seen, aj = d(e["date"]), [], set(), adj.get(e["id"], {})
             for i in r["ing"]:
-                x = find(db["stock"], i["k"], day, i.get("use") or (lead_count(i.get("a")) if i.get("all") else 0) or None)
+                n_need = i.get("use") or (lead_count(i.get("a")) if i.get("all") else 0) or None
+                x = find(db["stock"], i["k"], day, n_need) or find(db["stock"], i["k"], dt.date.min, n_need)   # auch Abgelaufenes im Bestand
                 if not x or x.get("basic") or i["k"] in seen:
                     continue
                 seen.add(i["k"])
