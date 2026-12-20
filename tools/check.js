@@ -376,7 +376,7 @@ const DAY=864e5,pd=s=>new Date(s+'T00:00:00');
    if(!(await q.evaluate(()=>window.__GONE.includes('spitzpaprika_1212'))))fail('Obst (Spitzpaprika) nicht am Tag nach Ablauf ausgetragen');
    await q.locator('.okgood[data-ok="kaesspatzen"]').evaluate(e=>e.click());await q.waitForTimeout(100);
    if(!(await q.evaluate(()=>window.__PLAN.some(x=>/kaesspatzen/.test(x.id)))))fail('„noch gut“: Kässpatzen werden nicht wieder eingeplant');
-   const g=await q.evaluate(()=>['Orangen','Äpfel','Clementinen','Bananen','Baguette'].map(n=>guess(n).d).join());if(g!=='12,14,10,5,3')fail('Obst-Haltbarkeit: '+g);
+   const g=await q.evaluate(()=>['Orangen','Äpfel','Clementinen','Bananen','Baguette'].map(n=>guess(n).d).join());if(g!=='10,12,8,5,3')fail('Obst-Haltbarkeit: '+g);
    {const c4=await b.newContext();const r=await c4.newPage();await r.clock.install({time:new Date('2026-12-29T12:00:00')});await r.goto(FILE+'#bestand');if(!(await r.evaluate(()=>window.__GONE.includes('schupfnudeln'))))fail('Schupfnudeln 15 Tage nach MHD noch im Bestand');await c4.close()}
    if(er3.length)fail('Ablauf Skriptfehler: '+er3.join(' | '));await c3.close()}
   if(errs.length)fail('Neue Funktionen Skriptfehler: '+errs.join(' | '));await ctx.close()}

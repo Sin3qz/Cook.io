@@ -567,7 +567,7 @@
       "q": "Stück",
       "c": 4,
       "b": "2026-12-12",
-      "d": 12
+      "d": 10
     },
     {
       "id": "aepfel_1212",
@@ -577,7 +577,7 @@
       "q": "Stück",
       "c": 3,
       "b": "2026-12-12",
-      "d": 14
+      "d": 12
     }
   ],
   "done": [
@@ -594,7 +594,7 @@
   "log": [
     {
       "d": "2026-12-20",
-      "t": "Haltbarkeiten überprüft: Obst realistischer (Orangen ~12 Tage, Äpfel ~14, Mandarinen ~10, Birnen ~7 bei Zimmertemperatur). Verpackte Kühlware bleibt nach Ablauf 2 Wochen im Bestand („seit … abgelaufen“, mit „noch gut“)."
+      "t": "Haltbarkeiten überprüft: Obst realistischer (Orangen ~10 Tage, Äpfel ~12, Mandarinen ~8, Birnen ~7 bei Zimmertemperatur). Verpackte Kühlware bleibt nach Ablauf 2 Wochen im Bestand („seit … abgelaufen“, mit „noch gut“)."
     },
     {
       "d": "2026-12-15",
